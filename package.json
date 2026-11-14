@@ -1,0 +1,17 @@
+{
+  "name": "elsa-show",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Animated children's show: script JSON in, finished MP4 out.",
+  "scripts": {
+    "build:rigs": "tsx tools/build-rigs.ts",
+    "sheets": "tsx tools/build-rigs.ts && node tools/render-sheets.cjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}
