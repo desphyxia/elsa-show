@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
-  <!-- Ice harvester (name TBD) — style B. Ground at y=565. Tousled blond hair, moss sweater, fur-trimmed vest, ice tongs + ice block. -->
-  <g id="harvester" stroke="#2B2D5C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Ice kristoffer (name TBD) — style B. Ground at y=565. Tousled blond hair, moss sweater, fur-trimmed vest, ice tongs + ice block. -->
+  <g id="kristoffer" stroke="#2B2D5C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
     <g id="hair-back"><path fill="#D9AE4E" d="M104 196 Q100 96 200 92 Q300 96 296 196 Q296 226 284 236 L116 236 Q104 226 104 196Z"/></g>
     <g id="leg-l">
       <rect x="160" y="460" width="36" height="80" rx="10" fill="#4A4F5C"/>

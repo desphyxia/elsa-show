@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 720" width="1800" height="720">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEBFA"/><stop offset="1" stop-color="#F4FBFF"/></linearGradient></defs>
+<rect width="1800" height="720" fill="url(#sky)"/>
+<path d="M-10 620 Q450 580 900 615 Q1350 585 1810 620 V730 H-10Z" fill="#FFFFFF" stroke="#8FA8CF" stroke-width="3"/>
+<image href="olof.svg" x="40" y="244" width="280" height="420"/><image href="anna.svg" x="330" y="197" width="313" height="470"/><image href="elsa.svg" x="653" y="179" width="327" height="490"/><image href="kristoffer.svg" x="990" y="113" width="373" height="560"/><image href="sven.svg" x="1373" y="113" width="467" height="560"/>
+<g font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#2B2D5C"><text x="180" y="692" text-anchor="middle">Olof</text><text x="487" y="692" text-anchor="middle">Anna</text><text x="817" y="692" text-anchor="middle">Elsa</text><text x="1177" y="692" text-anchor="middle">Kristoffer</text><text x="1627" y="692" text-anchor="middle">Sven</text></g>
+</svg>
