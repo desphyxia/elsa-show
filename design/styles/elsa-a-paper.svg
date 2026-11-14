@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 600" width="400" height="600">
+  <!-- Style A: "Pappersklipp" - flat Nordic paper cut-out, no outlines, layered paper shadows -->
+  <defs>
+    <filter id="p" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="1.4" flood-color="#5a4632" flood-opacity="0.25"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.2  0 0 0 0.09 0"/>
+    </filter>
+    <g id="flower">
+      <circle r="5" fill="#FFFFFF"/>
+      <circle r="2" fill="#E0868F"/>
+    </g>
+    <g id="flake" stroke="#6FAEDB" stroke-width="3" stroke-linecap="round">
+      <path d="M0 -13 V13 M-11.3 -6.5 L11.3 6.5 M-11.3 6.5 L11.3 -6.5"/>
+      <path d="M-4 -9 L0 -5 L4 -9 M-4 9 L0 5 L4 9" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <!-- background: paper hills + cut-out pines -->
+  <rect width="400" height="600" fill="#F3EBDD"/>
+  <circle cx="320" cy="90" r="34" fill="#F8DDA8" filter="url(#p)"/>
+  <g filter="url(#p)" fill="#86A99E">
+    <path d="M40 470 L70 330 L100 470Z"/>
+    <path d="M350 460 L374 350 L398 460Z"/>
+    <path d="M318 470 L338 390 L358 470Z" fill="#6E9488"/>
+  </g>
+  <path d="M0 470 Q100 425 200 458 T400 445 V600 H0Z" fill="#E4EEF2" filter="url(#p)"/>
+  <path d="M0 528 Q120 500 230 522 T400 512 V600 H0Z" fill="#FFFFFF" filter="url(#p)"/>
+  <ellipse cx="200" cy="560" rx="80" ry="8" fill="#5a4632" opacity="0.1"/>
+
+  <!-- CHARACTER -->
+  <!-- cape -->
+  <path filter="url(#p)" fill="#D6ECF6" d="M160 262 Q200 250 240 262 L298 546 Q274 558 249 546 Q224 558 200 546 Q176 558 151 546 Q126 558 102 546 Z"/>
+  <!-- back hair -->
+  <path filter="url(#p)" fill="#D8CBB0" d="M132 180 Q124 96 200 90 Q276 96 268 180 Q272 236 252 250 L148 250 Q128 236 132 180Z"/>
+  <!-- legs + shoes -->
+  <rect x="181" y="515" width="13" height="36" rx="6" fill="#F3D3C2"/>
+  <rect x="206" y="515" width="13" height="36" rx="6" fill="#F3D3C2"/>
+  <ellipse filter="url(#p)" cx="185" cy="553" rx="14" ry="7" fill="#3D5F93"/>
+  <ellipse filter="url(#p)" cx="215" cy="553" rx="14" ry="7" fill="#3D5F93"/>
+  <!-- left arm (hanging) -->
+  <g filter="url(#p)" transform="rotate(14 170 272)">
+    <rect x="159" y="264" width="22" height="96" rx="11" fill="#4F86BE"/>
+    <circle cx="170" cy="366" r="11" fill="#F6DACB"/>
+  </g>
+  <!-- skirt -->
+  <path filter="url(#p)" fill="#A6D4EC" d="M172 318 L228 318 Q262 420 288 530 Q244 546 200 538 Q156 546 112 530 Q138 420 172 318Z"/>
+  <!-- hem band -->
+  <path filter="url(#p)" fill="#4F86BE" d="M121 500 Q200 514 279 500 L285 522 Q200 538 115 522Z"/>
+  <use href="#flower" x="138" y="512"/>
+  <use href="#flower" x="169" y="517"/>
+  <use href="#flower" x="200" y="519"/>
+  <use href="#flower" x="231" y="517"/>
+  <use href="#flower" x="262" y="512"/>
+  <!-- bodice -->
+  <path filter="url(#p)" fill="#4F86BE" d="M164 262 Q200 252 236 262 L229 326 Q200 334 171 326Z"/>
+  <path fill="#E0868F" d="M171 318 Q200 326 229 318 L229 326 Q200 334 171 326Z"/>
+  <!-- right arm (raised, making a snowflake) -->
+  <g filter="url(#p)" transform="rotate(-112 230 272)">
+    <rect x="219" y="264" width="22" height="92" rx="11" fill="#4F86BE"/>
+    <circle cx="230" cy="362" r="11" fill="#F6DACB"/>
+  </g>
+  <g transform="translate(346 214) rotate(10)" filter="url(#p)"><use href="#flake"/></g>
+  <circle cx="330" cy="246" r="3" fill="#8CC3E6" filter="url(#p)"/>
+  <circle cx="362" cy="240" r="2.2" fill="#8CC3E6" filter="url(#p)"/>
+  <!-- neck -->
+  <rect x="190" y="230" width="20" height="30" rx="6" fill="#F0CDBC"/>
+  <!-- head -->
+  <ellipse filter="url(#p)" cx="200" cy="172" rx="66" ry="70" fill="#F8E1D3"/>
+  <!-- front hair: soft side-swept fringe -->
+  <path filter="url(#p)" fill="#F2E9D4" d="M134 176 Q124 100 200 94 Q276 98 270 170 Q262 128 230 122 Q194 120 166 146 Q148 162 134 176Z"/>
+  <path fill="#E2D5B9" d="M168 140 Q196 116 236 120 Q206 122 176 146Z"/>
+  <path filter="url(#p)" fill="#F2E9D4" d="M262 140 Q284 192 264 238 Q262 200 252 160Z"/>
+  <!-- braid over shoulder -->
+  <g filter="url(#p)" fill="#EEE3CA">
+    <ellipse cx="146" cy="226" rx="17" ry="15" transform="rotate(-20 146 226)"/>
+    <ellipse cx="151" cy="251" rx="16" ry="15" transform="rotate(20 151 251)"/>
+    <ellipse cx="156" cy="276" rx="15" ry="14" transform="rotate(-20 156 276)"/>
+    <ellipse cx="160" cy="300" rx="14" ry="14" transform="rotate(20 160 300)"/>
+    <ellipse cx="163" cy="323" rx="13" ry="13" transform="rotate(-20 163 323)"/>
+    <ellipse cx="164" cy="345" rx="12" ry="12" transform="rotate(20 164 345)"/>
+    <path d="M157 368 Q164 360 171 368 L176 392 Q164 398 152 392Z"/>
+  </g>
+  <circle cx="164" cy="362" r="6" fill="#E0868F" filter="url(#p)"/>
+  <!-- snowflake hair clip -->
+  <g transform="translate(240 116) scale(0.55)"><use href="#flake" stroke="#7FB6DC"/></g>
+  <!-- face -->
+  <path d="M163 160 Q175 153 187 158" stroke="#CDBFAC" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M213 158 Q225 153 237 160" stroke="#CDBFAC" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <ellipse cx="176" cy="180" rx="8.5" ry="11.5" fill="#2C4C82"/>
+  <ellipse cx="224" cy="180" rx="8.5" ry="11.5" fill="#2C4C82"/>
+  <ellipse cx="176" cy="184" rx="5" ry="6" fill="#5B9BD5"/>
+  <ellipse cx="224" cy="184" rx="5" ry="6" fill="#5B9BD5"/>
+  <circle cx="179" cy="175" r="3" fill="#FFFFFF"/>
+  <circle cx="227" cy="175" r="3" fill="#FFFFFF"/>
+  <circle cx="165" cy="204" r="10" fill="#F2A3AA" opacity="0.55"/>
+  <circle cx="235" cy="204" r="10" fill="#F2A3AA" opacity="0.55"/>
+  <ellipse cx="200" cy="198" rx="4" ry="3" fill="#EDBFAB"/>
+  <path d="M189 211 Q200 223 211 211 Q200 216 189 211Z" fill="#C85A6E"/>
+  <!-- snowflake brooch -->
+  <g transform="translate(200 268) scale(0.5)"><use href="#flake" stroke="#FFFFFF"/></g>
+
+  <rect width="400" height="600" filter="url(#grain)"/>
+</svg>

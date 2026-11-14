@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elsa Style Directions</title>
+<style>
+  :root { --bg:#FBF8F3; --ink:#26303F; --muted:#6B7484; --card:#FFFFFF; --line:#E7E1D6; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:1360px; margin:0 auto; padding:32px 24px 40px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  .lead { color:var(--muted); margin:0 0 24px; }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img.big { width:100%; display:block; aspect-ratio:2/3; }
+  .body { padding:14px 18px 18px; }
+  .tag { display:inline-block; font-weight:700; font-size:13px; letter-spacing:.06em; color:#fff; background:var(--ink); border-radius:6px; padding:2px 8px; }
+  h2 { font-size:20px; margin:8px 0 2px; }
+  .sv { color:var(--muted); font-style:italic; margin:0 0 8px; }
+  ul { margin:6px 0 10px; padding-left:18px; }
+  li { margin:2px 0; }
+  .small { display:flex; align-items:flex-end; gap:12px; border-top:1px dashed var(--line); padding-top:10px; color:var(--muted); font-size:13px; }
+  .small img { height:110px; border-radius:6px; }
+  .small img.tiny { height:56px; }
+  @media (max-width:900px){ .grid { grid-template-columns:1fr; } }
+</style></head>
+<body><main>
+<h1>Elsa: three style directions</h1>
+<p class="lead">Same character and pose drawn three ways. Pick one; the other four characters will be drawn in the chosen style. Bottom row of each card shows legibility at small sizes.</p>
+<div class="grid">
+
+<div class="card"><img class="big" src="elsa-a-paper.png" alt="Style A">
+<div class="body"><span class="tag">A</span><h2>Paper cut-out</h2><p class="sv">“Pappersklipp”</p>
+<ul>
+<li>Flat shapes, <b>no outlines</b>; each part casts a soft paper shadow, like layered cut paper.</li>
+<li>Calm Nordic palette, folk-embroidery details, subtle paper grain.</li>
+<li>Head ≈ 1/3 of height: cute but not baby-like.</li>
+<li>Eyes: blue ovals + one highlight. Mouth: small filled shape.</li>
+<li>Most “handmade” and coziest; very natural for cut-out animation.</li>
+</ul>
+<div class="small"><img src="elsa-a-paper.png" alt=""><img class="tiny" src="elsa-a-paper.png" alt=""><span>small sizes</span></div>
+</div></div>
+
+<div class="card"><img class="big" src="elsa-b-soft.png" alt="Style B">
+<div class="body"><span class="tag">B</span><h2>Soft &amp; round</h2><p class="sv">“Mjuk &amp; rund”</p>
+<ul>
+<li><b>Thick soft navy outline</b>, bright pastels, one-tone shading.</li>
+<li>Big head (≈ 1/2 of height), huge sparkly eyes.</li>
+<li>Most expressive faces: emotions read from across the room.</li>
+<li>Eyes: white + blue iris + pupil + 2 highlights. Mouth: outlined, open shapes.</li>
+<li>Most “classic preschool TV”; reads best at tiny sizes.</li>
+</ul>
+<div class="small"><img src="elsa-b-soft.png" alt=""><img class="tiny" src="elsa-b-soft.png" alt=""><span>small sizes</span></div>
+</div></div>
+
+<div class="card"><img class="big" src="elsa-c-storybook.png" alt="Style C">
+<div class="body"><span class="tag">C</span><h2>Storybook geometric</h2><p class="sv">“Sagobok”</p>
+<ul>
+<li>Built from simple geometry: circle head, triangle dress, diamond braid.</li>
+<li><b>Thin tonal outlines</b> (each shape lined in a darker shade), limited palette, lots of cream.</li>
+<li>Slim, tall, elegant (head ≈ 1/5 of height): the most “royal”.</li>
+<li>Eyes: small almond shapes with blue iris. Mouth: tiny shapes.</li>
+<li>Most grown-up and picture-book-like; faces are smaller, so emotions read less strongly.</li>
+</ul>
+<div class="small"><img src="elsa-c-storybook.png" alt=""><img class="tiny" src="elsa-c-storybook.png" alt=""><span>small sizes</span></div>
+</div></div>
+
+</div></main></body></html>
