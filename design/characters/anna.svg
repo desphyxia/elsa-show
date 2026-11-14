@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <!-- Anna — style B. Ground at y=565. Younger sister: auburn twin braids, folk apron, raspberry capelet, freckles. -->
+  <defs>
+    <clipPath id="apron-clip"><path d="M166 356 L234 356 L252 512 Q200 526 148 512Z"/></clipPath>
+  </defs>
+  <g id="anna" stroke="#2B2D5C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <g id="hair-back"><path fill="#C8643B" d="M100 214 Q94 102 200 96 Q306 102 300 214 Q300 250 290 262 L110 262 Q100 250 100 214Z"/></g>
+    <g id="leg-l"><path fill="#8A5A3B" d="M152 552 Q152 532 174 532 Q196 532 196 552 Q196 564 174 564 Q152 564 152 552Z"/></g>
+    <g id="leg-r"><path fill="#8A5A3B" d="M204 552 Q204 532 226 532 Q248 532 248 552 Q248 564 226 564 Q204 564 204 552Z"/></g>
+    <g id="arm-l" transform="rotate(20 162 318)">
+      <rect x="149" y="310" width="28" height="72" rx="14" fill="#6B4A8E"/>
+      <circle cx="163" cy="390" r="15" fill="#FFE3D3"/>
+    </g>
+    <g id="body">
+      <path fill="#6B4A8E" d="M160 302 Q200 292 240 302 Q262 420 284 520 Q200 546 116 520 Q138 420 160 302Z"/>
+      <path fill="#583A78" stroke="none" d="M232 312 Q254 420 274 516 Q250 526 230 530 Q240 430 222 316Z"/>
+      <!-- folk apron with stripes -->
+      <g clip-path="url(#apron-clip)" stroke="none">
+        <rect x="140" y="350" width="120" height="180" fill="#FFF4E0"/>
+        <rect x="174" y="350" width="10" height="180" fill="#D9577A"/>
+        <rect x="216" y="350" width="10" height="180" fill="#D9577A"/>
+        <rect x="196" y="350" width="8" height="180" fill="#F2C14E"/>
+        <rect x="150" y="350" width="6" height="180" fill="#3FB0A8"/>
+        <rect x="244" y="350" width="6" height="180" fill="#3FB0A8"/>
+      </g>
+      <path fill="none" stroke-width="5" d="M166 356 L234 356 L252 512 Q200 526 148 512Z"/>
+      <!-- embroidered flowers on bodice -->
+      <g stroke="none">
+        <circle cx="184" cy="330" r="6" fill="#F2C14E"/><circle cx="184" cy="330" r="2.5" fill="#D9577A"/>
+        <circle cx="216" cy="330" r="6" fill="#F2C14E"/><circle cx="216" cy="330" r="2.5" fill="#D9577A"/>
+        <circle cx="200" cy="340" r="4" fill="#FFF4E0"/>
+      </g>
+    </g>
+    <g id="capelet">
+      <path fill="#D9577A" d="M144 300 Q200 284 256 300 L268 344 Q200 364 132 344Z"/>
+      <circle cx="190" cy="318" r="7" fill="#FFF4E0" stroke-width="4"/>
+      <circle cx="210" cy="318" r="7" fill="#FFF4E0" stroke-width="4"/>
+    </g>
+    <g id="head">
+      <ellipse cx="200" cy="212" rx="98" ry="92" fill="#FFE5D6"/>
+      <path fill="#D2703F" d="M103 202 Q98 108 200 104 Q302 108 298 202 Q284 152 238 144 Q216 162 200 150 Q176 170 138 174 Q114 182 103 202Z"/>
+      <path fill="#A9512E" stroke="none" d="M206 140 Q222 118 262 126 Q232 128 214 148Z"/>
+      <g id="braid-l" stroke-width="5" fill="#D2703F">
+        <circle cx="110" cy="276" r="21"/><circle cx="108" cy="310" r="19"/><circle cx="108" cy="342" r="17"/><circle cx="110" cy="370" r="15"/>
+        <path d="M103 386 Q110 380 117 386 L124 412 Q110 418 96 412Z"/>
+        <circle cx="110" cy="386" r="7" fill="#3FB0A8"/>
+      </g>
+      <g id="braid-r" stroke-width="5" fill="#D2703F">
+        <circle cx="290" cy="276" r="21"/><circle cx="292" cy="310" r="19"/><circle cx="292" cy="342" r="17"/><circle cx="290" cy="370" r="15"/>
+        <path d="M283 386 Q290 380 297 386 L304 412 Q290 418 276 412Z"/>
+        <circle cx="290" cy="386" r="7" fill="#3FB0A8"/>
+      </g>
+      <g id="eyes">
+        <g stroke-width="5"><ellipse cx="158" cy="228" rx="26" ry="31" fill="#FFFFFF"/><ellipse cx="242" cy="228" rx="26" ry="31" fill="#FFFFFF"/></g>
+        <g stroke="none">
+          <ellipse cx="158" cy="234" rx="19" ry="24" fill="#3FA7D6"/><ellipse cx="242" cy="234" rx="19" ry="24" fill="#3FA7D6"/>
+          <ellipse cx="158" cy="238" rx="10" ry="13" fill="#1F2A55"/><ellipse cx="242" cy="238" rx="10" ry="13" fill="#1F2A55"/>
+          <circle cx="166" cy="223" r="7" fill="#FFFFFF"/><circle cx="250" cy="223" r="7" fill="#FFFFFF"/>
+          <circle cx="151" cy="247" r="3" fill="#FFFFFF"/><circle cx="235" cy="247" r="3" fill="#FFFFFF"/>
+        </g>
+      </g>
+      <g id="brows" stroke="#A9512E" stroke-width="7" fill="none">
+        <path d="M140 186 Q156 174 174 182"/><path d="M226 182 Q244 174 260 186"/>
+      </g>
+      <g stroke="none" fill="#D98A6A">
+        <circle cx="130" cy="262" r="2.6"/><circle cx="140" cy="270" r="2.6"/><circle cx="122" cy="272" r="2.6"/>
+        <circle cx="270" cy="262" r="2.6"/><circle cx="260" cy="270" r="2.6"/><circle cx="278" cy="272" r="2.6"/>
+      </g>
+      <g stroke="none"><ellipse cx="128" cy="266" rx="15" ry="9" fill="#FF9FB3" opacity="0.45"/><ellipse cx="272" cy="266" rx="15" ry="9" fill="#FF9FB3" opacity="0.45"/></g>
+      <path d="M196 256 Q200 260 204 256" stroke="#E2A58C" stroke-width="4" fill="none"/>
+      <g id="mouth" stroke-width="5"><path d="M176 268 Q200 302 224 268Z" fill="#D9506A"/><path stroke="none" d="M188 286 Q200 278 212 286 Q200 294 188 286Z" fill="#FF9FB3"/></g>
+    </g>
+    <g id="arm-r" transform="rotate(-118 238 318)">
+      <rect x="225" y="310" width="28" height="72" rx="14" fill="#6B4A8E"/>
+      <circle cx="239" cy="390" r="15" fill="#FFE3D3"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" width="500" height="600">
+  <!-- Sven — style B. Ground at y=565. Chibi reindeer: body in profile, face toward the viewer, folk-pattern collar with bell. -->
+  <g id="sven" stroke="#2B2D5C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <g id="tail"><path fill="#A0704A" d="M420 392 Q438 360 456 372 Q452 398 428 410Z"/><path stroke="none" fill="#F1E2C4" d="M438 382 Q448 376 450 380 Q446 394 434 398Z"/></g>
+    <g id="leg-fl-far"><rect x="236" y="452" width="30" height="96" rx="14" fill="#7E5434"/><ellipse cx="251" cy="552" rx="20" ry="10" fill="#4A3426"/></g>
+    <g id="leg-bl-far"><rect x="352" y="452" width="30" height="96" rx="14" fill="#7E5434"/><ellipse cx="367" cy="552" rx="20" ry="10" fill="#4A3426"/></g>
+    <g id="body">
+      <ellipse cx="310" cy="420" rx="132" ry="72" fill="#A0704A"/>
+      <path stroke="none" fill="#F1E2C4" d="M214 452 Q310 500 404 452 Q310 482 214 452Z"/>
+      <path stroke="none" fill="#8C5F3C" d="M330 352 Q420 360 440 420 Q420 380 330 352Z"/>
+    </g>
+    <g id="leg-fr"><rect x="200" y="456" width="32" height="96" rx="15" fill="#A0704A"/><ellipse cx="216" cy="556" rx="22" ry="11" fill="#4A3426"/></g>
+    <g id="leg-br"><rect x="316" y="456" width="32" height="96" rx="15" fill="#A0704A"/><ellipse cx="332" cy="556" rx="22" ry="11" fill="#4A3426"/></g>
+    <g id="neck">
+      <path fill="#A0704A" d="M180 404 Q168 340 180 300 L248 300 Q256 360 252 404Z"/>
+      <path stroke="none" fill="#F1E2C4" d="M196 400 Q188 354 196 322 L232 322 Q240 360 236 404Z"/>
+      <path fill="#C8453C" d="M178 340 Q214 354 252 340 L254 362 Q214 376 176 362Z"/>
+      <path fill="none" stroke="#F2C14E" stroke-width="3" d="M186 352 L194 346 L202 354 L210 348 L218 356 L226 348 L234 354 L242 346 L248 352"/>
+      <circle cx="214" cy="380" r="14" fill="#F2C14E"/>
+      <path d="M208 384 L220 384" stroke-width="4"/>
+    </g>
+    <g id="head">
+      <g id="antlers" fill="none">
+        <path d="M184 200 Q156 150 116 104 M156 156 Q124 150 98 160 M138 130 Q142 100 152 78 M116 104 Q104 86 108 66 M250 200 Q278 150 318 104 M278 156 Q310 150 336 160 M296 130 Q292 100 282 78 M318 104 Q330 86 326 66" stroke-width="22"/>
+        <path d="M184 200 Q156 150 116 104 M156 156 Q124 150 98 160 M138 130 Q142 100 152 78 M116 104 Q104 86 108 66 M250 200 Q278 150 318 104 M278 156 Q310 150 336 160 M296 130 Q292 100 282 78 M318 104 Q330 86 326 66" stroke="#E3CFA6" stroke-width="10"/>
+      </g>
+      <g id="ear-l"><path fill="#A0704A" d="M156 236 Q110 206 92 230 Q118 258 156 252Z"/><path stroke="none" fill="#E9B9A0" d="M146 238 Q116 222 106 232 Q122 248 146 246Z"/></g>
+      <g id="ear-r"><path fill="#A0704A" d="M272 236 Q318 206 336 230 Q310 258 272 252Z"/><path stroke="none" fill="#E9B9A0" d="M282 238 Q312 222 322 232 Q306 248 282 246Z"/></g>
+      <ellipse cx="214" cy="248" rx="74" ry="66" fill="#A0704A"/>
+      <path fill="#8C5F3C" d="M196 186 Q206 170 214 186 Q222 170 232 186" stroke-width="4"/>
+      <ellipse cx="214" cy="302" rx="60" ry="40" fill="#F1E2C4"/>
+      <g id="eyes">
+        <g stroke-width="5"><ellipse cx="184" cy="240" rx="16" ry="20" fill="#FFFFFF"/><ellipse cx="244" cy="240" rx="16" ry="20" fill="#FFFFFF"/></g>
+        <g stroke="none">
+          <ellipse cx="185" cy="244" rx="11" ry="15" fill="#7A4B2A"/><ellipse cx="245" cy="244" rx="11" ry="15" fill="#7A4B2A"/>
+          <ellipse cx="185" cy="246" rx="6" ry="8" fill="#2B1C14"/><ellipse cx="245" cy="246" rx="6" ry="8" fill="#2B1C14"/>
+          <circle cx="190" cy="236" r="4.5" fill="#FFFFFF"/><circle cx="250" cy="236" r="4.5" fill="#FFFFFF"/>
+        </g>
+      </g>
+      <g id="brows" stroke="#5E3E26" stroke-width="6" fill="none"><path d="M168 212 Q182 206 196 212"/><path d="M232 212 Q246 206 260 212"/></g>
+      <ellipse cx="214" cy="286" rx="28" ry="17" fill="#3B2A22"/>
+      <ellipse cx="206" cy="280" rx="8" ry="4" fill="#7A6458" stroke="none"/>
+      <g id="mouth"><path d="M194 318 Q214 330 234 318" fill="none" stroke-width="5"/></g>
+    </g>
+  </g>
+</svg>

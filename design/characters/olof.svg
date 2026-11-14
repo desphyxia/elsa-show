@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <!-- Olof — style B. Ground at y=565. Three-snowball snowman with a sunny summer scarf and a flower in his twig hair. -->
+  <g id="olof" stroke="#2B2D5C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <g id="leg-l"><ellipse cx="174" cy="550" rx="24" ry="15" fill="#FFFFFF"/></g>
+    <g id="leg-r"><ellipse cx="226" cy="550" rx="24" ry="15" fill="#FFFFFF"/></g>
+    <g id="arm-l">
+      <g fill="none">
+        <path d="M158 396 L108 352 M126 368 L112 382 M108 352 L96 340 M108 352 L104 334" stroke-width="14"/>
+        <path d="M158 396 L108 352 M126 368 L112 382 M108 352 L96 340 M108 352 L104 334" stroke="#8B5E3C" stroke-width="6"/>
+      </g>
+    </g>
+    <g id="arm-r">
+      <g fill="none">
+        <path d="M242 396 L296 328 M276 352 L294 360 M296 328 L298 310 M296 328 L314 320" stroke-width="14"/>
+        <path d="M242 396 L296 328 M276 352 L294 360 M296 328 L298 310 M296 328 L314 320" stroke="#8B5E3C" stroke-width="6"/>
+      </g>
+    </g>
+    <g id="body">
+      <circle cx="200" cy="486" r="66" fill="#FFFFFF"/>
+      <path stroke="none" fill="#DCEBF7" d="M246 438 Q276 486 238 534 Q206 552 168 546 Q238 520 246 438Z"/>
+      <circle cx="200" cy="400" r="50" fill="#FFFFFF"/>
+      <path stroke="none" fill="#DCEBF7" d="M232 364 Q256 400 228 436 Q212 446 192 448 Q238 420 232 364Z"/>
+      <g stroke="none" fill="#2B2D5C"><circle cx="200" cy="392" r="7"/><circle cx="200" cy="420" r="7"/><circle cx="200" cy="476" r="7"/></g>
+      <!-- summer scarf -->
+      <path fill="#F6C945" d="M146 352 Q200 374 254 352 L256 372 Q200 394 144 372Z"/>
+      <path fill="#F6C945" d="M222 370 L232 426 L256 420 L242 366Z"/>
+      <g stroke="#EE9B3A" stroke-width="4" fill="none"><path d="M170 364 L168 384"/><path d="M200 370 L200 390"/><path d="M230 364 L232 384"/><path d="M234 404 L252 400"/></g>
+    </g>
+    <g id="head">
+      <!-- twig hair with a little flower -->
+      <g fill="none">
+        <path d="M200 200 L196 160 M196 172 L180 160 M214 198 L230 168 M188 200 L172 176" stroke-width="13"/>
+        <path d="M200 200 L196 160 M196 172 L180 160 M214 198 L230 168 M188 200 L172 176" stroke="#8B5E3C" stroke-width="5"/>
+      </g>
+      <g stroke-width="4">
+        <circle cx="236" cy="160" r="7" fill="#FF9FB3"/><circle cx="246" cy="168" r="7" fill="#FF9FB3"/><circle cx="238" cy="176" r="7" fill="#FF9FB3"/><circle cx="228" cy="170" r="7" fill="#FF9FB3"/>
+        <circle cx="237" cy="168" r="5" fill="#F6C945"/>
+      </g>
+      <ellipse cx="200" cy="276" rx="84" ry="78" fill="#FFFFFF"/>
+      <path stroke="none" fill="#DCEBF7" d="M262 232 Q296 280 260 330 Q232 352 196 352 Q270 320 262 232Z"/>
+      <g id="eyes" stroke="none">
+        <ellipse cx="170" cy="258" rx="14" ry="18" fill="#2B2D5C"/><ellipse cx="230" cy="258" rx="14" ry="18" fill="#2B2D5C"/>
+        <circle cx="175" cy="251" r="5" fill="#FFFFFF"/><circle cx="235" cy="251" r="5" fill="#FFFFFF"/>
+      </g>
+      <g id="brows" stroke-width="6" fill="none"><path d="M156 226 Q168 220 182 224"/><path d="M218 224 Q232 220 244 226"/></g>
+      <ellipse cx="146" cy="292" rx="14" ry="8" fill="#FF9FB3" opacity="0.45" stroke="none"/>
+      <ellipse cx="254" cy="292" rx="14" ry="8" fill="#FF9FB3" opacity="0.45" stroke="none"/>
+      <g id="mouth" stroke="none" fill="#2B2D5C">
+        <circle cx="176" cy="304" r="5"/><circle cx="188" cy="313" r="5"/><circle cx="200" cy="316" r="5"/><circle cx="212" cy="313" r="5"/><circle cx="224" cy="304" r="5"/>
+      </g>
+      <g id="nose">
+        <path d="M198 274 L250 292 L198 296Z" fill="#F28C38"/>
+        <path d="M214 280 L216 290 M230 286 L231 292" stroke="#D86E22" stroke-width="3" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <!-- Elsa — style B. Ground at y=565. -->
+  <defs>
+    <g id="flake">
+      <path d="M0 -20 L5 -7 L18 -10 L9 0 L18 10 L5 7 L0 20 L-5 7 L-18 10 L-9 0 L-18 -10 L-5 -7Z" fill="#E9F7FF" stroke="#2B2D5C" stroke-width="4" stroke-linejoin="round"/>
+      <circle r="4" fill="#9BD9F7"/>
+    </g>
+  </defs>
+  <g id="elsa" stroke="#2B2D5C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <g id="hair-back"><path fill="#EADDBE" d="M100 214 Q94 102 200 96 Q306 102 300 214 Q302 256 286 266 L114 266 Q98 256 100 214Z"/></g>
+    <g id="cape"><path fill="#D4EFFC" d="M152 304 Q200 294 248 304 L304 540 Q200 562 96 540Z"/></g>
+    <g id="leg-l"><ellipse cx="174" cy="550" rx="24" ry="15" fill="#5B79D6"/></g>
+    <g id="leg-r"><ellipse cx="226" cy="550" rx="24" ry="15" fill="#5B79D6"/></g>
+    <g id="arm-l" transform="rotate(22 162 318)">
+      <rect x="149" y="310" width="28" height="72" rx="14" fill="#7FC6EE"/>
+      <circle cx="163" cy="390" r="15" fill="#FFE3D3"/>
+    </g>
+    <g id="body">
+      <path fill="#96D4F4" d="M160 302 Q200 292 240 302 Q262 420 284 520 Q200 546 116 520 Q138 420 160 302Z"/>
+      <path fill="#74BEE8" stroke="none" d="M232 312 Q254 420 274 516 Q250 526 230 530 Q240 430 222 316Z"/>
+      <path fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="0 16" d="M126 500 Q200 520 274 500"/>
+      <path fill="none" stroke-width="4" d="M166 340 Q200 350 234 340"/>
+    </g>
+    <g id="arm-r" transform="rotate(-105 238 318)">
+      <rect x="225" y="310" width="28" height="72" rx="14" fill="#7FC6EE"/>
+      <circle cx="239" cy="390" r="15" fill="#FFE3D3"/>
+    </g>
+    <g id="head">
+      <ellipse cx="200" cy="212" rx="98" ry="90" fill="#FFE5D6"/>
+      <path fill="#F8F0DC" d="M103 194 Q98 110 200 104 Q302 110 298 190 Q286 160 250 154 Q210 152 178 166 Q140 180 103 194Z"/>
+      <path fill="#E6D7B5" stroke="none" d="M180 158 Q214 140 256 146 Q218 148 190 166Z"/>
+      <g id="braid" stroke-width="5" fill="#F3E8CF">
+        <circle cx="116" cy="282" r="23"/>
+        <circle cx="120" cy="318" r="21"/>
+        <circle cx="125" cy="352" r="19"/>
+        <circle cx="129" cy="384" r="17"/>
+        <circle cx="132" cy="413" r="15"/>
+        <path d="M124 432 Q132 424 140 432 L148 462 Q132 470 116 462Z"/>
+        <circle cx="132" cy="430" r="8" fill="#FF8FA8"/>
+      </g>
+      <g id="eyes">
+        <g stroke-width="5"><ellipse cx="160" cy="226" rx="24" ry="30" fill="#FFFFFF"/><ellipse cx="240" cy="226" rx="24" ry="30" fill="#FFFFFF"/></g>
+        <g stroke="none">
+          <ellipse cx="160" cy="232" rx="18" ry="23" fill="#3D8FE0"/><ellipse cx="240" cy="232" rx="18" ry="23" fill="#3D8FE0"/>
+          <ellipse cx="160" cy="236" rx="9" ry="12" fill="#1F2A55"/><ellipse cx="240" cy="236" rx="9" ry="12" fill="#1F2A55"/>
+          <circle cx="167" cy="222" r="6.5" fill="#FFFFFF"/><circle cx="247" cy="222" r="6.5" fill="#FFFFFF"/>
+          <circle cx="154" cy="244" r="3" fill="#FFFFFF"/><circle cx="234" cy="244" r="3" fill="#FFFFFF"/>
+        </g>
+      </g>
+      <g id="brows" stroke="#D3BF95" stroke-width="7" fill="none">
+        <path d="M144 190 Q160 183 176 188"/><path d="M224 188 Q240 183 256 190"/>
+      </g>
+      <g stroke="none"><ellipse cx="124" cy="264" rx="15" ry="9" fill="#FF9FB3" opacity="0.6"/><ellipse cx="276" cy="264" rx="15" ry="9" fill="#FF9FB3" opacity="0.6"/></g>
+      <path d="M196 252 Q200 256 204 252" stroke="#E2A58C" stroke-width="4" fill="none"/>
+      <g id="mouth" stroke-width="5"><path d="M184 268 Q200 290 216 268Z" fill="#D9506A"/><path stroke="none" d="M192 280 Q200 274 208 280 Q200 286 192 280Z" fill="#FF9FB3"/></g>
+    </g>
+  </g>
+  <g id="magic">
+    <g transform="translate(348 270) rotate(12)"><use href="#flake"/></g>
+    <circle cx="330" cy="236" r="5" fill="#9BD9F7" stroke="#2B2D5C" stroke-width="3"/>
+    <circle cx="372" cy="306" r="4" fill="#9BD9F7" stroke="#2B2D5C" stroke-width="3"/>
+  </g>
+</svg>
