@@ -1,0 +1,93 @@
+{
+  "title": "Prototyp: Det snöar!",
+  "scenes": [
+    {
+      "background": "snowy-hill",
+      "cast": [
+        {
+          "character": "elsa",
+          "x": 0.34,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": 0.66,
+          "expression": "neutral"
+        }
+      ],
+      "beats": [
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Hej Elsa! Titta, det snöar! Stora, mjuka snöflingor!",
+          "expression": "glad",
+          "action": "wave"
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Hej Olof! Vad fint det är. Jag blir så glad när det snöar!",
+          "expression": "glad",
+          "pauseAfter": 0.3
+        },
+        {
+          "type": "action",
+          "character": "elsa",
+          "action": "jump"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.8
+        },
+        {
+          "type": "expression",
+          "character": "olof",
+          "expression": "fundersam"
+        },
+        {
+          "type": "pause",
+          "seconds": 1.5
+        },
+        {
+          "type": "action",
+          "character": "olof",
+          "action": "surprised",
+          "wait": false
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Oj! En snöflinga landade på min morot!",
+          "expression": "forvanad"
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Hihi! Nu kittlas det, eller hur? Kom, vi fångar fler!",
+          "expression": "glad"
+        },
+        {
+          "type": "expression",
+          "character": "olof",
+          "expression": "glad"
+        },
+        {
+          "type": "action",
+          "character": "olof",
+          "action": "wave",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "elsa",
+          "action": "wave"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "gapAfterLine": 0.8,
+    "leadIn": 1.2,
+    "tail": 2.0
+  }
+}

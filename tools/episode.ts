@@ -1,0 +1,105 @@
+// Script in, MP4 out.
+//   npm run episode -- scripts/proto.json [--fake] [--yes] [--out out/x.mp4]
+//   --fake  silent audio with estimated lengths (no credits used)
+//   --yes   allow runs that would bill more than 2000 characters
+import fs from 'node:fs';
+import path from 'node:path';
+import { bundle } from '@remotion/bundler';
+import { renderMedia, selectComposition } from '@remotion/renderer';
+import { Script } from '../src/script/schema';
+import { buildTimeline, type LineAudio } from '../src/timeline/build';
+import { getLine, logUsage, pendingChars } from '../src/tts';
+import { MODEL_COST, loadEnv } from '../src/tts/elevenlabs';
+import { CAST_VOICES } from '../src/voices';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const CACHE = path.join(ROOT, 'cache');
+const CHAR_LIMIT = 2000;
+
+const args = process.argv.slice(2);
+const flag = (f: string) => args.includes(f);
+const opt = (f: string) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
+const scriptPath = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--out');
+if (!scriptPath) {
+  console.error('usage: npm run episode -- <script.json> [--fake] [--yes] [--out file.mp4]');
+  process.exit(1);
+}
+const fake = flag('--fake');
+loadEnv(ROOT);
+
+// 1. read + validate
+const raw = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
+const parsed = Script.safeParse(raw);
+if (!parsed.success) {
+  console.error(`Manuset är ogiltigt (${scriptPath}):`);
+  for (const i of parsed.error.issues) console.error(`  - ${i.path.join('.')}: ${i.message}`);
+  process.exit(1);
+}
+const script = parsed.data;
+const name = path.basename(scriptPath, '.json');
+const outFile = path.resolve(opt('--out') ?? path.join(ROOT, 'out', `${name}.mp4`));
+console.log(`▶ ${script.title}  (${fake ? 'FAKE TTS' : 'ElevenLabs'})`);
+
+// 2. voices: budget check before any API call
+const lines = script.scenes.flatMap((s, si) => s.beats.map((b, bi) => ({ b, si, bi }))).filter((x) => x.b.type === 'line');
+const voiceOf = (character: string) => {
+  const v = CAST_VOICES[character];
+  if (!v) throw new Error(`Ingen röst för ${character} i src/voices.ts`);
+  return v;
+};
+const toBill = lines.reduce((s, { b }) => (b.type === 'line' ? s + pendingChars(CACHE, b.text, voiceOf(b.character), fake) : s), 0);
+const credits = lines.reduce(
+  (s, { b }) => (b.type === 'line' ? s + pendingChars(CACHE, b.text, voiceOf(b.character), fake) * (MODEL_COST[voiceOf(b.character).model] ?? 1) : s),
+  0
+);
+console.log(`  ${lines.length} repliker · ${toBill} nya tecken att generera (~${credits} krediter)`);
+if (toBill > CHAR_LIMIT && !flag('--yes')) {
+  console.error(`  Stopp: mer än ${CHAR_LIMIT} tecken. Kör igen med --yes för att godkänna.`);
+  process.exit(2);
+}
+
+// 3. TTS (cached per line)
+const audio = new Map<string, LineAudio>();
+let billed = 0;
+for (const { b, si, bi } of lines) {
+  if (b.type !== 'line') continue;
+  const r = await getLine(CACHE, b.text, voiceOf(b.character), fake);
+  billed += r.charsBilled;
+  audio.set(`${si}:${bi}`, r);
+  console.log(`  ${r.cached ? 'cache' : 'ny   '} ${b.character.padEnd(10)} ${r.durationSec.toFixed(2)}s  ${b.text}`);
+}
+logUsage(CACHE, { kind: 'episode', script: scriptPath, fake, charsBilled: billed, credits: billed * 0.5 });
+console.log(`  Förbrukat denna körning: ${billed} tecken`);
+
+// 4. timeline
+const timeline = buildTimeline(script, (si, bi) => audio.get(`${si}:${bi}`)!);
+fs.mkdirSync(path.dirname(outFile), { recursive: true });
+fs.writeFileSync(outFile.replace(/\.mp4$/, '.timeline.json'), JSON.stringify(timeline));
+console.log(`  Tidslinje: ${timeline.durationInFrames} frames = ${(timeline.durationInFrames / timeline.fps).toFixed(1)} s`);
+
+// 5. render
+const browserExecutable =
+  process.env.REMOTION_BROWSER ??
+  ['/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell'].find((p) => fs.existsSync(p)) ??
+  null;
+const serveUrl = await bundle({ entryPoint: path.join(ROOT, 'src/remotion/index.ts'), publicDir: CACHE });
+const inputProps = { timeline };
+const composition = await selectComposition({ serveUrl, id: 'Episode', inputProps, browserExecutable, logLevel: 'error' });
+let lastPct = -10;
+await renderMedia({
+  composition,
+  serveUrl,
+  codec: 'h264',
+  outputLocation: outFile,
+  inputProps,
+  browserExecutable,
+  logLevel: 'error',
+  onProgress: ({ progress }) => {
+    const pct = Math.floor(progress * 100);
+    if (pct >= lastPct + 10) {
+      lastPct = pct;
+      console.log(`  rendering ${pct}%`);
+    }
+  },
+});
+console.log(`✔ ${path.relative(process.cwd(), outFile)}`);

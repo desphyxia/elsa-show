@@ -6,7 +6,7 @@ export const DRAFT_MODEL = 'eleven_turbo_v2_5'; // supports Swedish, 0.5 credits
 const LANG = 'sv';
 
 /** Calm, clear delivery for small children: a touch slower than normal. */
-const BASE: VoiceSettings = { stability: 0.55, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 0.92 };
+const BASE: VoiceSettings = { stability: 0.55, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 0.88 };
 
 export const VOICE_IDS: Record<string, string> = {
   Sarah: 'EXAVITQu4vr4xnSDxMaL',
@@ -35,7 +35,7 @@ export function voice(name: keyof typeof VOICE_IDS, settings: Partial<VoiceSetti
 export const CAST_VOICES: Record<string, VoiceConfig> = {
   elsa: voice('Jessica'),
   anna: voice('Laura'),
-  olof: voice('Will', { speed: 0.95 }),
+  olof: voice('Will', { speed: 0.92 }),
   kristoffer: voice('Chris'),
 };
 
