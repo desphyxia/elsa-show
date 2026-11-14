@@ -97,6 +97,16 @@ export interface CharacterRig {
   poses: Record<string, Record<string, PartTransform>>;
   expressions: Record<Expression, ExpressionSpec>;
   palette: Record<string, string>;
+  /** Relative size when characters share a shot (style guide §4). */
+  sceneScale: number;
+  /** Which parts the generic motion library drives. */
+  motion: {
+    breathe: string; // part that gently scales for breathing
+    head: string;
+    /** Pose + joint that oscillates when waving; null = character can't wave (nods instead). */
+    wave: { pose: string; joint: string } | null;
+    armsUp: string | null; // pose used for jumps/surprise
+  };
 }
 
 export interface RigState {

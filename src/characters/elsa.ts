@@ -31,6 +31,8 @@ export const elsa: CharacterRig = {
   outline: OUTLINE,
   speaks: true,
   palette: P,
+  sceneScale: 0.82,
+  motion: { breathe: 'body', head: 'head', wave: { pose: 'wave', joint: 'arm-r-lower' }, armsUp: 'armsUp' },
   parts: [
     { kind: 'static', id: 'hair-back', parent: 'head', pivot: [200, 300], svg: `<path fill="${P.hairBack}" d="M100 214 Q94 102 200 96 Q306 102 300 214 Q302 256 286 266 L114 266 Q98 256 100 214Z"/>` },
     { kind: 'static', id: 'cape', parent: 'body', pivot: [200, 300], svg: `<path fill="${P.cape}" d="M152 304 Q200 294 248 304 L304 540 Q200 562 96 540Z"/>` },

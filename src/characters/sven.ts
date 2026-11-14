@@ -36,6 +36,8 @@ export const sven: CharacterRig = {
   outline: OUTLINE,
   speaks: false, // Sven doesn't talk: he snorts, nods and makes faces
   palette: P,
+  sceneScale: 0.94,
+  motion: { breathe: 'body', head: 'head', wave: null, armsUp: null },
   parts: [
     {
       kind: 'static',

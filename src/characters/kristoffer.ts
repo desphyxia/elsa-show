@@ -32,6 +32,8 @@ export const kristoffer: CharacterRig = {
   outline: OUTLINE,
   speaks: true,
   palette: P,
+  sceneScale: 0.94,
+  motion: { breathe: 'body', head: 'head', wave: { pose: 'wave', joint: 'arm-r-lower' }, armsUp: 'armsUp' },
   parts: [
     { kind: 'static', id: 'hair-back', parent: 'head', pivot: [200, 276], svg: `<path fill="${P.hairBack}" d="M104 196 Q100 96 200 92 Q300 96 296 196 Q296 226 284 236 L116 236 Q104 226 104 196Z"/>` },
     {

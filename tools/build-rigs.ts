@@ -148,14 +148,13 @@ for (const s of document.querySelectorAll('svg.fit')) {
 
 function lineupHtml(): string {
   const order = ['olof', 'anna', 'elsa', 'kristoffer', 'sven'];
-  const scale: Record<string, number> = { olof: 0.7, anna: 0.78, elsa: 0.82, kristoffer: 0.94, sven: 0.94 };
   const G = 640;
   let x = 30;
   let body = '';
   let labels = '';
   for (const id of order) {
     const rig = CHARACTERS[id];
-    const s = scale[id];
+    const s = rig.sceneScale;
     const pose = DESIGN_POSE[id];
     const y = G - rig.ground * s;
     body += `<g transform="translate(${x} ${y}) scale(${s})">${renderCharacter(rig, expressionState(rig, 'glad', pose), `l-${id}-`)}</g>`;

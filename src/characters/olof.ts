@@ -29,6 +29,8 @@ export const olof: CharacterRig = {
   outline: OUTLINE,
   speaks: true,
   palette: P,
+  sceneScale: 0.7,
+  motion: { breathe: 'torso', head: 'head', wave: { pose: 'wave', joint: 'arm-r' }, armsUp: 'armsUp' },
   parts: [
     { kind: 'static', id: 'leg-l', parent: 'base', pivot: [174, 540], svg: `<ellipse cx="174" cy="550" rx="24" ry="15" fill="${P.snow}"/>` },
     { kind: 'static', id: 'leg-r', parent: 'base', pivot: [226, 540], svg: `<ellipse cx="226" cy="550" rx="24" ry="15" fill="${P.snow}"/>` },
@@ -112,7 +114,7 @@ export const olof: CharacterRig = {
   ],
   poses: {
     idle: {},
-    wave: { 'arm-l': { rot: 10 }, 'arm-r': { rot: -95 }, head: { rot: 5 } },
+    wave: { 'arm-l': { rot: 10 }, 'arm-r': { rot: -62 }, head: { rot: 5 } },
     hello: { 'arm-l': { rot: 72 }, 'arm-r': { rot: -82 } }, // the "both arms up" design pose
     armsUp: { 'arm-l': { rot: 80 }, 'arm-r': { rot: -80 } },
   },

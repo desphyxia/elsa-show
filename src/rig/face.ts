@@ -96,7 +96,7 @@ export function renderMouth(spec: MouthSpec, shape: MouthShape, outline: { color
     case 'rest':
       return `<path d="M${n(cx - w * 0.45)} ${cy} Q${cx} ${n(cy + w * 0.32)} ${n(cx + w * 0.45)} ${cy}" fill="none" ${stroke}/>`;
     case 'mbp':
-      return `<path d="M${n(cx - w * 0.36)} ${n(cy + 4)} Q${cx} ${n(cy + w * 0.14)} ${n(cx + w * 0.36)} ${n(cy + 4)}" fill="none" ${stroke} stroke-width="${sw + 2}"/>`;
+      return `<path d="M${n(cx - w * 0.36)} ${n(cy + 4)} Q${cx} ${n(cy + w * 0.14)} ${n(cx + w * 0.36)} ${n(cy + 4)}" fill="none" stroke="${o}" stroke-width="${sw + 2}" stroke-linecap="round"/>`;
     case 'a':
       return `<g ${stroke}><path d="M${n(cx - w * 0.45)} ${cy} Q${cx} ${n(cy + w * 1.05)} ${n(cx + w * 0.45)} ${cy}Z" fill="${spec.fill}"/></g>${tongue(cy + w * 0.4, w * 0.2)}`;
     case 'e':

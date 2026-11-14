@@ -36,6 +36,8 @@ export const anna: CharacterRig = {
   outline: OUTLINE,
   speaks: true,
   palette: P,
+  sceneScale: 0.78,
+  motion: { breathe: 'body', head: 'head', wave: { pose: 'wave', joint: 'arm-r-lower' }, armsUp: 'armsUp' },
   parts: [
     { kind: 'static', id: 'hair-back', parent: 'head', pivot: [200, 300], svg: `<path fill="${P.hairBack}" d="M100 214 Q94 102 200 96 Q306 102 300 214 Q300 250 290 262 L110 262 Q100 250 100 214Z"/>` },
     { kind: 'static', id: 'foot-l', pivot: [174, 540], svg: `<path fill="${P.boots}" d="M152 552 Q152 532 174 532 Q196 532 196 552 Q196 564 174 564 Q152 564 152 552Z"/>` },
