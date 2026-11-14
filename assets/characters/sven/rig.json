@@ -1,0 +1,364 @@
+{
+  "id": "sven",
+  "name": "Sven",
+  "size": [
+    500,
+    600
+  ],
+  "ground": 566,
+  "faceBox": [
+    80,
+    56,
+    270,
+    304
+  ],
+  "speaks": false,
+  "outline": {
+    "color": "#2B2D5C",
+    "width": 6
+  },
+  "drawOrder": [
+    "tail",
+    "leg-fl",
+    "leg-bl",
+    "body",
+    "leg-fr",
+    "leg-br",
+    "neck",
+    "antlers",
+    "ear-l",
+    "ear-r",
+    "head",
+    "eye-l",
+    "eye-r",
+    "brow-l",
+    "brow-r",
+    "mouth"
+  ],
+  "parts": [
+    {
+      "id": "tail",
+      "kind": "static",
+      "parent": "body",
+      "pivot": [
+        424,
+        402
+      ],
+      "files": [
+        "parts/tail.svg"
+      ]
+    },
+    {
+      "id": "leg-fl",
+      "kind": "static",
+      "parent": "body",
+      "pivot": [
+        251,
+        460
+      ],
+      "files": [
+        "parts/leg-fl.svg"
+      ]
+    },
+    {
+      "id": "leg-bl",
+      "kind": "static",
+      "parent": "body",
+      "pivot": [
+        367,
+        460
+      ],
+      "files": [
+        "parts/leg-bl.svg"
+      ]
+    },
+    {
+      "id": "body",
+      "kind": "static",
+      "parent": null,
+      "pivot": [
+        310,
+        490
+      ],
+      "files": [
+        "parts/body.svg"
+      ]
+    },
+    {
+      "id": "leg-fr",
+      "kind": "static",
+      "parent": "body",
+      "pivot": [
+        216,
+        462
+      ],
+      "files": [
+        "parts/leg-fr.svg"
+      ]
+    },
+    {
+      "id": "leg-br",
+      "kind": "static",
+      "parent": "body",
+      "pivot": [
+        332,
+        462
+      ],
+      "files": [
+        "parts/leg-br.svg"
+      ]
+    },
+    {
+      "id": "neck",
+      "kind": "static",
+      "parent": "body",
+      "pivot": [
+        216,
+        400
+      ],
+      "files": [
+        "parts/neck.svg"
+      ]
+    },
+    {
+      "id": "antlers",
+      "kind": "static",
+      "parent": "head",
+      "pivot": [
+        214,
+        200
+      ],
+      "files": [
+        "parts/antlers.svg"
+      ]
+    },
+    {
+      "id": "ear-l",
+      "kind": "static",
+      "parent": "head",
+      "pivot": [
+        154,
+        244
+      ],
+      "files": [
+        "parts/ear-l.svg"
+      ]
+    },
+    {
+      "id": "ear-r",
+      "kind": "static",
+      "parent": "head",
+      "pivot": [
+        274,
+        244
+      ],
+      "files": [
+        "parts/ear-r.svg"
+      ]
+    },
+    {
+      "id": "head",
+      "kind": "static",
+      "parent": "neck",
+      "pivot": [
+        214,
+        310
+      ],
+      "files": [
+        "parts/head.svg"
+      ]
+    },
+    {
+      "id": "eye-l",
+      "kind": "eye",
+      "parent": "head",
+      "pivot": [
+        184,
+        240
+      ],
+      "files": [
+        "parts/eye-l-open.svg",
+        "parts/eye-l-half.svg",
+        "parts/eye-l-closed.svg"
+      ]
+    },
+    {
+      "id": "eye-r",
+      "kind": "eye",
+      "parent": "head",
+      "pivot": [
+        244,
+        240
+      ],
+      "files": [
+        "parts/eye-r-open.svg",
+        "parts/eye-r-half.svg",
+        "parts/eye-r-closed.svg"
+      ]
+    },
+    {
+      "id": "brow-l",
+      "kind": "static",
+      "parent": "head",
+      "pivot": [
+        182,
+        210
+      ],
+      "files": [
+        "parts/brow-l.svg"
+      ]
+    },
+    {
+      "id": "brow-r",
+      "kind": "static",
+      "parent": "head",
+      "pivot": [
+        246,
+        210
+      ],
+      "files": [
+        "parts/brow-r.svg"
+      ]
+    },
+    {
+      "id": "mouth",
+      "kind": "mouth",
+      "parent": "head",
+      "pivot": [
+        214,
+        320
+      ],
+      "files": [
+        "parts/mouth-rest.svg",
+        "parts/mouth-mbp.svg",
+        "parts/mouth-a.svg",
+        "parts/mouth-e.svg",
+        "parts/mouth-o.svg",
+        "parts/mouth-u.svg",
+        "parts/mouth-smile.svg",
+        "parts/mouth-sad.svg",
+        "parts/mouth-surprised.svg",
+        "parts/mouth-thinking.svg"
+      ]
+    }
+  ],
+  "poses": {
+    "idle": {},
+    "nod": {
+      "head": {
+        "rot": 8
+      }
+    },
+    "happy": {
+      "tail": {
+        "rot": -20
+      },
+      "ear-l": {
+        "rot": -10
+      },
+      "ear-r": {
+        "rot": 10
+      },
+      "head": {
+        "rot": -4
+      }
+    }
+  },
+  "expressions": {
+    "neutral": {
+      "mouth": "rest",
+      "lid": 0,
+      "look": [
+        0,
+        0
+      ],
+      "parts": {}
+    },
+    "glad": {
+      "mouth": "smile",
+      "lid": 0,
+      "look": [
+        0,
+        0
+      ],
+      "parts": {
+        "brow-l": {
+          "dy": -3.5
+        },
+        "brow-r": {
+          "dy": -3.5
+        }
+      }
+    },
+    "ledsen": {
+      "mouth": "sad",
+      "lid": 0.32,
+      "look": [
+        0,
+        0.7
+      ],
+      "parts": {
+        "brow-l": {
+          "rot": -16,
+          "dy": -1.4
+        },
+        "brow-r": {
+          "rot": 16,
+          "dy": -1.4
+        }
+      }
+    },
+    "forvanad": {
+      "mouth": "surprised",
+      "lid": 0,
+      "look": [
+        0,
+        0
+      ],
+      "eyeScale": 1.1,
+      "parts": {
+        "brow-l": {
+          "dy": -8.399999999999999
+        },
+        "brow-r": {
+          "dy": -8.399999999999999
+        }
+      }
+    },
+    "fundersam": {
+      "mouth": "thinking",
+      "lid": 0.18,
+      "look": [
+        0.7,
+        -0.7
+      ],
+      "parts": {
+        "brow-l": {
+          "dy": -6.3,
+          "rot": -8
+        },
+        "brow-r": {
+          "dy": 2.0999999999999996,
+          "rot": -6
+        }
+      }
+    }
+  },
+  "palette": {
+    "fur": "#A0704A",
+    "furDark": "#7E5434",
+    "furShade": "#8C5F3C",
+    "cream": "#F1E2C4",
+    "earInner": "#E9B9A0",
+    "antler": "#E3CFA6",
+    "hoof": "#4A3426",
+    "nose": "#3B2A22",
+    "noseHi": "#7A6458",
+    "collar": "#C8453C",
+    "gold": "#F2C14E",
+    "brow": "#5E3E26",
+    "iris": "#7A4B2A",
+    "mouth": "#8E3B45",
+    "tongue": "#F29CA8"
+  }
+}
