@@ -7,11 +7,16 @@
   "scripts": {
     "build:rigs": "tsx tools/build-rigs.ts",
     "sheets": "tsx tools/build-rigs.ts && node tools/render-sheets.cjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "voices": "tsx tools/voice-samples.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "music-metadata": "^10.6.4",
+    "zod": "^3.23.8"
   }
 }
