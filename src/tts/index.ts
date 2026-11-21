@@ -13,8 +13,9 @@ export * from './types';
 
 const CACHE_VERSION = 1;
 
-export function lineKey(text: string, voice: VoiceConfig, fake: boolean): string {
+export function lineKey(text: string, voice: VoiceConfig, fake: boolean, take = 0): string {
   const payload = JSON.stringify({
+    ...(take ? { take } : {}),
     v: CACHE_VERSION,
     fake,
     text,
@@ -61,10 +62,62 @@ export function pendingCharsBatch(cacheRoot: string, items: { text: string; voic
   return n;
 }
 
-/** Get a line; post-processing (pitch) is applied to a cached raw take, so variants never re-bill. */
-export async function getLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean): Promise<TtsLine> {
+/** Speaking pace in letters per second (punctuation, spaces and pauses at the edges excluded). */
+export function pace(line: Pick<TtsLine, 'timings'>): number {
+  const t = line.timings.filter((c) => /\p{L}/u.test(c.char));
+  if (t.length < 2) return 0;
+  return t.length / Math.max(0.01, t[t.length - 1].end - t[0].start);
+}
+
+/**
+ * Longest single letter in a take, in seconds. A known TTS glitch stretches one sound for 1–3 s
+ * (normal letters last < 0.25 s). Intentionally long sounds are ignored: runs of the same letter
+ * ("Wiii", "Zzz", "Hmm") and the letter right before an ellipsis or a dash.
+ */
+export function longestLetter(line: Pick<TtsLine, 'timings'>): number {
+  const t = line.timings;
+  let worst = 0;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i].char.toLowerCase();
+    if (!/\p{L}/u.test(c)) continue;
+    const run = t[i - 1]?.char.toLowerCase() === c || t[i + 1]?.char.toLowerCase() === c;
+    const beforePause = /[…—-]/.test(t[i + 1]?.char ?? '');
+    if (run || beforePause) continue;
+    worst = Math.max(worst, t[i].end - t[i].start);
+  }
+  return worst;
+}
+
+export function isGlitchy(line: Pick<TtsLine, 'timings'>, _text?: string): boolean {
+  return longestLetter(line) > 0.6;
+}
+
+const MAX_RETAKES = 4;
+
+/**
+ * Get a line; post-processing (pitch) is applied to a cached raw take, so variants never re-bill.
+ * Glitchy takes are re-recorded with a new seed (up to MAX_RETAKES) and the most normal take is used.
+ * Deterministic: later runs pick the same take from the cache without billing.
+ */
+export async function getLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean): Promise<TtsLine & { retakes: number; glitchy: boolean }> {
   const { post, ...raw } = voice;
-  const base = await getRawLine(cacheRoot, text, raw, fake);
+  let best = await getRawLine(cacheRoot, text, raw, fake, 0);
+  let charsBilled = best.charsBilled;
+  let retakes = 0;
+  if (!fake && isGlitchy(best)) {
+    for (let take = 1; take <= MAX_RETAKES; take++) {
+      const r = await getRawLine(cacheRoot, text, raw, fake, take);
+      charsBilled += r.charsBilled;
+      retakes++;
+      if (longestLetter(r) < longestLetter(best)) best = r;
+      if (!isGlitchy(r)) break;
+    }
+  }
+  const out = { ...best, charsBilled, retakes, glitchy: !fake && isGlitchy(best) };
+  return applyPost(cacheRoot, out, post, fake);
+}
+
+function applyPost<T extends TtsLine>(cacheRoot: string, base: T, post: VoiceConfig['post'], fake: boolean): T {
   if (!post?.pitch || post.pitch === 1 || fake) return base;
   const tag = crypto.createHash('sha256').update(JSON.stringify(post)).digest('hex').slice(0, 8);
   const rel = `tts/${base.key}-p${tag}.mp3`;
@@ -73,10 +126,10 @@ export async function getLine(cacheRoot: string, text: string, voice: VoiceConfi
   return { ...base, audio: rel };
 }
 
-async function getRawLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean): Promise<TtsLine> {
+async function getRawLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean, take: number): Promise<TtsLine> {
   const dir = path.join(cacheRoot, 'tts');
   fs.mkdirSync(dir, { recursive: true });
-  const key = lineKey(text, voice, fake);
+  const key = lineKey(text, voice, fake, take);
   const metaFile = path.join(dir, `${key}.json`);
   if (fs.existsSync(metaFile)) {
     const m = JSON.parse(fs.readFileSync(metaFile, 'utf8')) as Meta;
@@ -92,7 +145,7 @@ async function getRawLine(cacheRoot: string, text: string, voice: VoiceConfig, f
     audioRel = `tts/${key}.wav`;
     fs.writeFileSync(path.join(cacheRoot, audioRel), silentWav(durationSec));
   } else {
-    const r = await synthesizeWithTimestamps(text, voice);
+    const r = await synthesizeWithTimestamps(text, voice, take ? 1000 + take : undefined);
     audioRel = `tts/${key}.mp3`;
     fs.writeFileSync(path.join(cacheRoot, audioRel), r.audio);
     const mm = await parseBuffer(r.audio, { mimeType: 'audio/mpeg' }, { duration: true });

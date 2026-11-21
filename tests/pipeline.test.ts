@@ -105,3 +105,20 @@ test('schema rejects unknown things and non-speaking lines', () => {
   assert.equal(bad({ type: 'line', character: 'elsa', text: 'Hej!' }), true);
   assert.ok(ACTIONS.length >= 4);
 });
+
+test('TTS glitch guard flags one stretched sound but allows intentional long sounds', async () => {
+  const { isGlitchy, longestLetter } = await import('../src/tts');
+  const take = (chars: [string, number][]) => {
+    let t = 0;
+    return { timings: chars.map(([c, d]) => ({ char: c, start: t, end: (t += d) })) };
+  };
+  const normal = take([...'Hej Elsa!'].map((c) => [c, 0.08] as [string, number]));
+  assert.equal(isGlitchy(normal), false);
+  const stretched = take([['S', 0.1], ['v', 0.08], ['e', 2.5], ['n', 0.08]]);
+  assert.equal(isGlitchy(stretched), true);
+  assert.ok(longestLetter(stretched) > 2);
+  const wiii = take([['W', 0.1], ['i', 0.7], ['i', 0.7], ['i', 0.7], ['!', 0.1]]);
+  assert.equal(isGlitchy(wiii), false);
+  const ellipsis = take([['I', 0.1], ['n', 0.9], ['…', 0.3]]);
+  assert.equal(isGlitchy(ellipsis), false);
+});

@@ -49,7 +49,7 @@ export const CAST_VOICES: Record<string, VoiceConfig> = {
   anna: voice('Bella'),
   olof: voice('Charlie', { speed: 1.05 }),
   kristoffer: voice('Chris'),
-  narrator: voice('George', { speed: 0.95 }), // PROVISIONAL until the narrator tasting
+  narrator: voice('Will', { speed: 0.95 }),
 };
 
 export type Candidate = keyof typeof VOICE_IDS | { label: string; v: VoiceConfig };

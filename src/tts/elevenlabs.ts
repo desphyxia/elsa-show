@@ -31,13 +31,15 @@ function apiKey(): string {
 
 export async function synthesizeWithTimestamps(
   text: string,
-  voice: VoiceConfig
+  voice: VoiceConfig,
+  seed?: number
 ): Promise<{ audio: Buffer; timings: CharTiming[] }> {
   const body = {
     text,
     model_id: voice.model,
     language_code: voice.language,
     voice_settings: voice.settings,
+    ...(seed ? { seed } : {}),
   };
   let lastErr: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {

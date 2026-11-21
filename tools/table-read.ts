@@ -76,7 +76,8 @@ if (process.argv[1]?.endsWith('table-read.ts')) {
   let t = 0.5;
   let scene = lines[0]?.scene ?? 0;
   let billed = 0;
-  const inputs: { file: string; at: number }[] = [];
+  const inputs: { file: string; at: number; vol: number }[] = [];
+  let retakes = 0;
   const transcript: string[] = [];
   for (const l of lines) {
     if (l.scene !== scene) {
@@ -88,7 +89,10 @@ if (process.argv[1]?.endsWith('table-read.ts')) {
     for (const role of l.roles) {
       const r = await getLine(CACHE, l.text, voiceFor(role, l.svenVoice), fake);
       billed += r.charsBilled;
-      inputs.push({ file: path.join(CACHE, r.audio), at: t });
+      retakes += r.retakes;
+      if (r.retakes) console.log(`  retake ×${r.retakes}${r.glitchy ? ' (STILL ODD: consider rephrasing)' : ''}: ${l.speaker}: ${l.text}`);
+      // layered voices (ALLA) are turned down so the sum doesn't clip
+      inputs.push({ file: path.join(CACHE, r.audio), at: t, vol: l.roles.length > 1 ? 0.45 : 1 });
       dur = Math.max(dur, r.durationSec);
     }
     const mm = Math.floor(t / 60);
@@ -103,14 +107,14 @@ if (process.argv[1]?.endsWith('table-read.ts')) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   // mix all takes at their offsets (ALLA lines overlap on purpose)
   const filter =
-    inputs.map((x, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,adelay=${Math.round(x.at * 1000)}[a${i}]`).join(';') +
+    inputs.map((x, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,volume=${x.vol},adelay=${Math.round(x.at * 1000)}[a${i}]`).join(';') +
     ';' +
     inputs.map((_, i) => `[a${i}]`).join('') +
-    `amix=inputs=${inputs.length}:normalize=0:dropout_transition=0,apad=pad_dur=1`;
+    `amix=inputs=${inputs.length}:normalize=0:dropout_transition=0,volume=0.9,apad=pad_dur=1`;
   const filterFile = path.join(CACHE, 'tableread-filter.txt');
   fs.writeFileSync(filterFile, filter);
   ffmpeg([...inputs.flatMap((x) => ['-i', x.file]), '-filter_complex_script', filterFile, '-c:a', 'libmp3lame', '-b:a', '128k', out]);
   fs.writeFileSync(out.replace(/\.mp3$/, '.txt'), transcript.join('\n') + '\n');
-  console.log(`Billed: ${billed} characters (~${billed * 0.5} credits). Length ${Math.floor(t / 60)}:${(t % 60).toFixed(0).padStart(2, '0')}`);
+  console.log(`Billed: ${billed} characters (~${billed * 0.5} credits), ${retakes} automatic retakes. Length ${Math.floor(t / 60)}:${(t % 60).toFixed(0).padStart(2, '0')}`);
   console.log(`Wrote ${path.relative(ROOT, out)} + transcript`);
 }
