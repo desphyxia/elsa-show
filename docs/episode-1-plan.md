@@ -1,6 +1,16 @@
 # Proposal: Episode 1, "Var är Olofs morot?"
 
-Status: **proposal, not built yet.** Answers from the questionnaire will change it.
+Status: **proposal, waiting for approval to start phase 1.**
+
+**Decisions (questionnaire):**
+- **Story:** "Var är Olofs morot?"
+- **Magic:** all four parts: ice building, snowflakes and frost, living snow creatures, and magic that follows feelings.
+- **Narrator:** yes.
+- **Free ElevenLabs plan:**
+  - the current voices stay: Elsa Jessica, Anna Bella, Olof Charlie, Kristoffer Chris
+  - the narrator gets a built-in voice, picked by listening to samples
+  - music and sound effects are composed in code
+  - the title song is instrumental (no singing)
 
 ## 1. The goal
 
@@ -38,7 +48,7 @@ Why this premise: it gives every character a clear moment.
 | 4 | **Try 2: Kristoffer's way** (40 s) | "Spår berättar allt." But the new snow has covered the tracks. Sven sniffs and goes straight to… the carrot basket. MUNCH. Everyone gasps: "SVEN!" Sven droops his ears. | Kristoffer's cabin | sniff walk, accusing pointing, a sad Sven |
 | 5 | **Try 3: Elsa, nervous** (35 s) | Elsa wants to help but is worried. Her magic goes wobbly: a giant snowball rolls away with Olof on top. | Forest | wobbly magic, slapstick (nobody gets hurt) |
 | 6 | **Turn** (25 s) | Anna holds her hand: "Andas lugnt, Elsa." In… and out. The magic turns calm and beautiful. | Forest | breathing, the magic changes colour and mood |
-| 7 | **Solution** (50 s) | Glittering frost makes small tracks shine: hare tracks! They lead to a stream, and Elsa builds an **ice bridge**. Under the big spruce: the hare kids have built their own snowman, with Olof's nose! | Stream → the big spruce | glittering tracks, a growing ice bridge |
+| 7 | **Solution** (50 s) | Elsa makes a small **snow hare** that comes alive and sniffs around. Glittering frost makes small tracks shine: hare tracks! The snow hare hops ahead to a stream, and Elsa builds an **ice bridge**. Under the big spruce: the hare kids have built their own snowman, with Olof's nose! | Stream → the big spruce | living snow hare, glittering tracks, a growing ice bridge |
 | 8 | **Warm ending** (35 s) | Olof: "Den är ju fin på honom!" He lets them keep it. Sven trots up with his very best carrot and gives it to Olof. Everyone falls over laughing in the snow. | The big spruce | Sven's gift, everyone falls over laughing |
 | 9 | **Home** (15 s) | Elsa makes an **ice slide** home, and everyone slides down. "Wiii!" | Slope → village | ice slide, sliding |
 | 10 | **Godnatt** (30 s) | Evening at the cabin, with northern lights. Elsa makes a snowflake night light. "Godnatt, Olof." "Godnatt… näsa." | Evening cabin | calm, slow pace, night light |
@@ -63,7 +73,7 @@ Built as procedural, deterministic SVG effects in the same style (navy outline, 
 | **Frost writing / frost flowers** | frost patterns grow across the ground, a window or the title card |
 | **Ice bridge / ice slide** | ice grows piece by piece along a path, with a shimmer |
 | **Glitter frost** | a wave of glitter that makes hidden things (tracks) shine |
-| **Little snow shapes** | stars, hearts and small figures built from snow |
+| **Living snow creatures** | small snow animals she shapes that come alive and play, like the snow hare in episode 1. Always cute, never scary. |
 | **Night light** | a softly glowing ice snowflake that stays lit |
 
 **The magic follows her feelings**, a rule viewers can see on screen:
@@ -104,14 +114,15 @@ Today the characters only stand still and wave. They'll get:
 - **Camera:** wide shot, two-shot and close-up (the face crops already exist), gentle pans that follow someone walking, and a slow zoom on big emotions. The script says "auto" and the system chooses, or the script sets the shot. No fast cuts.
 - **Transitions:** soft wipes, for example a snowflake that grows and becomes the next scene.
 - **Props:** carrots, a carrot basket, a sled, a pine cone, a mitten, Kristoffer's hat, hares, the hare snowman, a cocoa mug, a lantern. They're made in the style guide's style, and the prop generator from the brief gets built here.
-- **Sound:**
+- **Narrator:** a warm storyteller voice introduces scenes and wraps up, as in Peppa. For example: "Det var en alldeles vit morgon på Snökullen…" and "Och så hittade de Olofs näsa."
+- **Sound (made in code, free and original):**
   - sound effects: snow crunching, the magic's glitter chimes, Sven's snorts and snuffles, the "ATJO" sneeze, sliding
-  - background music and an intro/outro jingle
-  - the title song (see the questionnaire for options)
+  - background music in a music-box and glockenspiel style
+  - an instrumental intro and outro jingle
 
 ## 6. Writing and approval
 
-1. You (and Elsa) choose the premise and anything she wants included.
+1. You (and Elsa) choose the premise and anything she wants included. Done: "Var är Olofs morot?".
 2. I write the script in Swedish and render it as a **readable script** (screenplay format) for you to approve.
 3. A **table read**: audio only, cheap, so you can hear the dialogue and tempo before any animation.
 4. Then animation. You review drafts at each phase.
