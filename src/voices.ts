@@ -32,10 +32,10 @@ export function voice(name: keyof typeof VOICE_IDS, settings: Partial<VoiceSetti
   return { voiceId: VOICE_IDS[name], name, model, language: LANG, settings: { ...BASE, ...settings } };
 }
 
-/** The cast (chosen after the voice tasting). Anna is still provisional. */
+/** The cast (chosen after the voice tasting). */
 export const CAST_VOICES: Record<string, VoiceConfig> = {
   elsa: voice('Jessica'),
-  anna: voice('Bella'), // PROVISIONAL
+  anna: voice('Bella'),
   olof: voice('Charlie', { speed: 1.05 }),
   kristoffer: voice('Chris'),
 };

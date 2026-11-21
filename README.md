@@ -73,7 +73,7 @@ Lines are capped at 90 characters and 14 words. For calmer moments (godnatt), ra
 
 ## Voices
 
-There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Olof = Charlie, Kristoffer = Chris, and Anna is not chosen yet.
+There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Olof = Charlie, Kristoffer = Chris, Anna = Bella.
 `npm run voices -- anna` generates short test lines for that character's candidates and writes `out/voices/index.html`.
 
 ## Other commands
