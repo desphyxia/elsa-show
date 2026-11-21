@@ -8,7 +8,7 @@ import { bundle } from '@remotion/bundler';
 import { renderMedia, selectComposition } from '@remotion/renderer';
 import { Script } from '../src/script/schema';
 import { buildTimeline, type LineAudio } from '../src/timeline/build';
-import { getLine, logUsage, pendingChars } from '../src/tts';
+import { getLine, logUsage, pendingCharsBatch } from '../src/tts';
 import { MODEL_COST, loadEnv } from '../src/tts/elevenlabs';
 import { CAST_VOICES } from '../src/voices';
 
@@ -47,11 +47,9 @@ const voiceOf = (character: string) => {
   if (!v) throw new Error(`Ingen röst för ${character} i src/voices.ts`);
   return v;
 };
-const toBill = lines.reduce((s, { b }) => (b.type === 'line' ? s + pendingChars(CACHE, b.text, voiceOf(b.character), fake) : s), 0);
-const credits = lines.reduce(
-  (s, { b }) => (b.type === 'line' ? s + pendingChars(CACHE, b.text, voiceOf(b.character), fake) * (MODEL_COST[voiceOf(b.character).model] ?? 1) : s),
-  0
-);
+const batch = lines.flatMap(({ b }) => (b.type === 'line' ? [{ text: b.text, voice: voiceOf(b.character) }] : []));
+const toBill = pendingCharsBatch(CACHE, batch, fake);
+const credits = toBill * (MODEL_COST[batch[0]?.voice.model] ?? 1);
 console.log(`  ${lines.length} repliker · ${toBill} nya tecken att generera (~${credits} krediter)`);
 if (toBill > CHAR_LIMIT && !flag('--yes')) {
   console.error(`  Stopp: mer än ${CHAR_LIMIT} tecken. Kör igen med --yes för att godkänna.`);

@@ -13,6 +13,8 @@ export interface VoiceConfig {
   model: string;
   language: string; // ISO 639-1, e.g. "sv"
   settings: VoiceSettings;
+  /** Optional post-processing of the generated audio (free: no extra credits). */
+  post?: { pitch?: number };
 }
 
 export interface CharTiming {

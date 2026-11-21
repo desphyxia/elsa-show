@@ -79,6 +79,7 @@ There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, 
 ## Other commands
 
 ```bash
+npm run tableread -- docs/episode-1-script.md [--fake] [--yes]  # voice a screenplay -> out/*-tableread.mp3 + transcript
 npm test                 # schema, lip sync, timeline, rendering
 npm run typecheck
 npm run sheets           # rebuild the rig parts + character sheets (design/sheets/*.png)

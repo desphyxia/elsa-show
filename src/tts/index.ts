@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseBuffer } from 'music-metadata';
+import { pitchShift } from '../audio/ffmpeg';
 import { synthesizeWithTimestamps } from './elevenlabs';
 import { estimateDuration, fakeTimings, silentWav } from './fake';
 import type { CharTiming, TtsLine, VoiceConfig } from './types';
@@ -40,11 +41,39 @@ interface Meta {
 /** Characters this line would bill if it is not cached yet (0 when cached or fake). */
 export function pendingChars(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean): number {
   if (fake) return 0;
-  const key = lineKey(text, voice, fake);
+  const { post: _post, ...raw } = voice;
+  const key = lineKey(text, raw, fake);
   return fs.existsSync(path.join(cacheRoot, 'tts', `${key}.json`)) ? 0 : [...text].length;
 }
 
+/** Characters a batch would bill, counting each uncached raw take once. */
+export function pendingCharsBatch(cacheRoot: string, items: { text: string; voice: VoiceConfig }[], fake: boolean): number {
+  if (fake) return 0;
+  const seen = new Set<string>();
+  let n = 0;
+  for (const { text, voice } of items) {
+    const { post: _post, ...raw } = voice;
+    const key = lineKey(text, raw, fake);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    n += pendingChars(cacheRoot, text, voice, fake);
+  }
+  return n;
+}
+
+/** Get a line; post-processing (pitch) is applied to a cached raw take, so variants never re-bill. */
 export async function getLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean): Promise<TtsLine> {
+  const { post, ...raw } = voice;
+  const base = await getRawLine(cacheRoot, text, raw, fake);
+  if (!post?.pitch || post.pitch === 1 || fake) return base;
+  const tag = crypto.createHash('sha256').update(JSON.stringify(post)).digest('hex').slice(0, 8);
+  const rel = `tts/${base.key}-p${tag}.mp3`;
+  const abs = path.join(cacheRoot, rel);
+  if (!fs.existsSync(abs)) pitchShift(path.join(cacheRoot, base.audio), abs, post.pitch);
+  return { ...base, audio: rel };
+}
+
+async function getRawLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean): Promise<TtsLine> {
   const dir = path.join(cacheRoot, 'tts');
   fs.mkdirSync(dir, { recursive: true });
   const key = lineKey(text, voice, fake);

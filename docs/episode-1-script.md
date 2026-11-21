@@ -10,7 +10,7 @@
 
 ## INTRO
 
-*En instrumental vinjett på speldosa och klockspel. En mörkblå ruta. Elsa kliver in och drar handen genom luften. Frost växer fram och skriver seriens namn i glittrande is.*
+*En instrumental vinjett på speldosa och klockspel. En mörkblå ruta. Elsa kliver in och drar handen genom luften. Frost växer fram och skriver seriens namn i glittrande is: **Elsas Vinterland**.*
 
 *Snöflingor dalar. Frosten skriver avsnittets titel: **Var är Olofs morot?***
 

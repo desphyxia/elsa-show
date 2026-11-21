@@ -26,11 +26,21 @@ export const VOICE_IDS: Record<string, string> = {
   Lily: 'pFZP5JQG7iQjIQuC4Bku',
   Bella: 'hpp4J3VqNfWAUOO0d1Us',
   Roger: 'CwhRBWXzGAHq8TQ4Fs17',
+  Daniel: 'onwK4e9ZLuTAKqWW03F9',
+  Bill: 'pqHfZKP75CvOlQylNhV4',
 };
 
-export function voice(name: keyof typeof VOICE_IDS, settings: Partial<VoiceSettings> = {}, model = DRAFT_MODEL): VoiceConfig {
-  return { voiceId: VOICE_IDS[name], name, model, language: LANG, settings: { ...BASE, ...settings } };
+export function voice(
+  name: keyof typeof VOICE_IDS,
+  settings: Partial<VoiceSettings> = {},
+  model = DRAFT_MODEL,
+  post?: VoiceConfig['post']
+): VoiceConfig {
+  return { voiceId: VOICE_IDS[name], name, model, language: LANG, settings: { ...BASE, ...settings }, ...(post ? { post } : {}) };
 }
+
+/** Kristoffer doing his silly "Sven voice": same voice, livelier settings, pitched up afterwards. PROVISIONAL. */
+export const SVEN_VOICE = voice('Chris', { stability: 0.3, style: 0.5, speed: 1.05 }, DRAFT_MODEL, { pitch: 1.3 });
 
 /** The cast (chosen after the voice tasting). */
 export const CAST_VOICES: Record<string, VoiceConfig> = {
@@ -38,12 +48,27 @@ export const CAST_VOICES: Record<string, VoiceConfig> = {
   anna: voice('Bella'),
   olof: voice('Charlie', { speed: 1.05 }),
   kristoffer: voice('Chris'),
+  narrator: voice('George', { speed: 0.95 }), // PROVISIONAL until the narrator tasting
 };
 
+export type Candidate = keyof typeof VOICE_IDS | { label: string; v: VoiceConfig };
+
 /** Candidates for the voice tasting (provlyssning). */
-export const VOICE_CANDIDATES: Record<string, { line: string; voices: (keyof typeof VOICE_IDS)[] }> = {
-  elsa: { line: 'Hej! Jag heter Elsa. Vill du se när jag gör en snöflinga?', voices: ['Jessica', 'Sarah', 'Lily', 'Matilda'] },
-  anna: { line: 'Kom igen, Elsa! Vi springer upp på kullen, det blir jättekul!', voices: ['Bella', 'River'] }, // round 1 (Laura, Jessica, Alice) rejected
-  olof: { line: 'Hej hej! Jag är Olof, och jag älskar varma kramar!', voices: ['Will', 'Liam', 'Charlie', 'Callum'] },
-  kristoffer: { line: 'Jaha. Det där isblocket bär sig inte själv, Sven.', voices: ['Chris', 'Eric', 'Roger', 'Brian'] },
+export const VOICE_CANDIDATES: Record<string, { line: string; voices: Candidate[] }> = {
+  elsa: { line: 'Hej! Jag heter Elsa. Vill du se när jag gör en snöflinga?', voices: ['Jessica'] },
+  anna: { line: 'Kom igen, Elsa! Vi springer upp på kullen, det blir jättekul!', voices: ['Bella'] },
+  olof: { line: 'Hej hej! Jag är Olof, och jag älskar varma kramar!', voices: ['Charlie'] },
+  kristoffer: { line: 'Jaha. Det där isblocket bär sig inte själv, Sven.', voices: ['Chris'] },
+  narrator: {
+    line: 'Det här är Olof. Olof är en snögubbe. Och Olof sover fortfarande.',
+    voices: ['George', 'Brian', 'Bill', 'Daniel'].map((n) => ({ label: n, v: voice(n as keyof typeof VOICE_IDS, { speed: 0.95 }) })),
+  },
+  'sven-voice': {
+    line: 'Jag luktar morot!',
+    voices: [
+      { label: 'Chris-livlig', v: voice('Chris', { stability: 0.3, style: 0.5, speed: 1.05 }) },
+      { label: 'Chris-ljus', v: SVEN_VOICE },
+      { label: 'Chris-djup', v: voice('Chris', { stability: 0.3, style: 0.5, speed: 1.05 }, DRAFT_MODEL, { pitch: 0.82 }) },
+    ],
+  },
 };
