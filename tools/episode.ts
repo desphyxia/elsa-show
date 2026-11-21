@@ -64,7 +64,7 @@ for (const { b, si, bi } of lines) {
   if (b.type !== 'line') continue;
   const r = await getLine(CACHE, b.text, voiceOf(b.character, b.voice), fake);
   billed += r.charsBilled;
-  if (r.retakes) console.log(`  (omtagning ×${r.retakes} p.g.a. onormalt tempo)`);
+  if (r.retakes && r.charsBilled) console.log(`  (omtagning ×${r.retakes}: en utdragen ljudglitch spelades in igen)`);
   audio.set(`${si}:${bi}`, r);
   console.log(`  ${r.cached ? 'cache' : 'ny   '} ${b.character.padEnd(10)} ${r.durationSec.toFixed(2)}s  ${b.text}`);
 }

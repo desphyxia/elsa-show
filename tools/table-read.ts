@@ -90,7 +90,7 @@ if (process.argv[1]?.endsWith('table-read.ts')) {
       const r = await getLine(CACHE, l.text, voiceFor(role, l.svenVoice), fake);
       billed += r.charsBilled;
       retakes += r.retakes;
-      if (r.retakes) console.log(`  retake ×${r.retakes}${r.glitchy ? ' (STILL ODD: consider rephrasing)' : ''}: ${l.speaker}: ${l.text}`);
+      if (r.retakes && r.charsBilled) console.log(`  retake ×${r.retakes}${r.glitchy ? ' (STILL ODD: consider rephrasing)' : ''}: ${l.speaker}: ${l.text}`);
       // layered voices (ALLA) are turned down so the sum doesn't clip
       inputs.push({ file: path.join(CACHE, r.audio), at: t, vol: l.roles.length > 1 ? 0.45 : 1 });
       dur = Math.max(dur, r.durationSec);
