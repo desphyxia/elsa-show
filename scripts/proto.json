@@ -4,90 +4,20 @@
     {
       "background": "snowy-hill",
       "cast": [
-        {
-          "character": "elsa",
-          "x": 0.34,
-          "expression": "glad"
-        },
-        {
-          "character": "olof",
-          "x": 0.66,
-          "expression": "neutral"
-        }
+        { "character": "elsa", "x": 0.34, "expression": "glad" },
+        { "character": "olof", "x": 0.66, "expression": "glad" }
       ],
       "beats": [
-        {
-          "type": "line",
-          "character": "olof",
-          "text": "Hej Elsa! Titta, det snöar! Stora, mjuka snöflingor!",
-          "expression": "glad",
-          "action": "wave"
-        },
-        {
-          "type": "line",
-          "character": "elsa",
-          "text": "Hej Olof! Vad fint det är. Jag blir så glad när det snöar!",
-          "expression": "glad",
-          "pauseAfter": 0.3
-        },
-        {
-          "type": "action",
-          "character": "elsa",
-          "action": "jump"
-        },
-        {
-          "type": "pause",
-          "seconds": 0.8
-        },
-        {
-          "type": "expression",
-          "character": "olof",
-          "expression": "fundersam"
-        },
-        {
-          "type": "pause",
-          "seconds": 1.5
-        },
-        {
-          "type": "action",
-          "character": "olof",
-          "action": "surprised",
-          "wait": false
-        },
-        {
-          "type": "line",
-          "character": "olof",
-          "text": "Oj! En snöflinga landade på min morot!",
-          "expression": "forvanad"
-        },
-        {
-          "type": "line",
-          "character": "elsa",
-          "text": "Hihi! Nu kittlas det, eller hur? Kom, vi fångar fler!",
-          "expression": "glad"
-        },
-        {
-          "type": "expression",
-          "character": "olof",
-          "expression": "glad"
-        },
-        {
-          "type": "action",
-          "character": "olof",
-          "action": "wave",
-          "wait": false
-        },
-        {
-          "type": "action",
-          "character": "elsa",
-          "action": "wave"
-        }
+        { "type": "line", "character": "olof", "text": "Hej Elsa! Det snöar!", "action": "wave" },
+        { "type": "line", "character": "elsa", "text": "Hurra! Jag älskar snö!", "action": "jump" },
+        { "type": "line", "character": "olof", "text": "Hmm. Undrar hur snö smakar?", "expression": "fundersam" },
+        { "type": "line", "character": "elsa", "text": "Gapa stort, Olof!", "expression": "glad", "action": "nod", "pauseAfter": 0.5 },
+        { "type": "line", "character": "olof", "text": "Oj! Den landade på min morot!", "expression": "forvanad", "action": "surprised" },
+        { "type": "line", "character": "elsa", "text": "Hihi! Kittlas det?", "expression": "glad" },
+        { "type": "line", "character": "olof", "text": "Ja! Mer snö, mer snö!", "expression": "glad", "action": "jump" },
+        { "type": "action", "character": "elsa", "action": "wave", "wait": false },
+        { "type": "action", "character": "olof", "action": "wave" }
       ]
     }
-  ],
-  "settings": {
-    "gapAfterLine": 0.8,
-    "leadIn": 1.2,
-    "tail": 2.0
-  }
+  ]
 }

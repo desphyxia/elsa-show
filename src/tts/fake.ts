@@ -2,16 +2,16 @@
 // timings, so the whole pipeline can run without spending credits.
 import type { CharTiming } from './types';
 
-/** Calm pace for 4-year-olds: about 12 characters per second, plus a little lead-out. */
+/** Estimated pace at normal speed: about 15 characters per second (measured on the real voices), plus a little lead-out. */
 export function estimateDuration(text: string, speed = 1): number {
   const chars = [...text].length;
   const commas = (text.match(/[,;:]/g) ?? []).length;
-  return (chars / 12 + commas * 0.15 + 0.25) / speed;
+  return (chars / 15 + commas * 0.1 + 0.15) / speed;
 }
 
 export function fakeTimings(text: string, duration: number): CharTiming[] {
   const chars = [...text];
-  const speak = duration - 0.25;
+  const speak = duration - 0.15;
   const step = speak / Math.max(1, chars.length);
   return chars.map((c, i) => ({ char: c, start: i * step, end: (i + 1) * step }));
 }

@@ -37,6 +37,7 @@ To change a line, edit the text in the JSON and run the same command again. You 
 - Before calling the API, each run prints how many **new** characters it will send and the estimated credits. It stops if that is more than **2000 characters**, unless you pass `--yes`.
 - Every run is logged to `cache/usage-log.jsonl`.
 - Draft model: `eleven_turbo_v2_5`, which supports Swedish and costs 0.5 credits per character.
+- Only the account's built-in voices work: on the free plan, Voice Library voices (including native Swedish ones) are blocked in the API.
 
 ## Script format
 
@@ -67,12 +68,13 @@ To change a line, edit the text in the JSON and run the same command again. You 
 
 These always happen automatically: breathing, blinking, lip sync, a small head movement while talking, and listeners looking at whoever is speaking.
 
-Tempo rules for 4-year-olds: at most 90 characters and 14 words per line, with a calm pause after each line (default 0.6 s).
-For more tempo, use `pause` beats and repetition in the text itself.
+Tempo ("Peppa tempo"): voices at normal speed, 0.25 s between lines and short actions that can run during a line.
+Lines are capped at 90 characters and 14 words. For calmer moments (godnatt), raise `gapAfterLine` or use `pause` beats.
 
 ## Voices
 
-There is one fixed voice per character, set in `src/voices.ts`. `npm run voices` generates short test lines for the candidates and writes `out/voices/index.html`.
+There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Olof = Charlie, Kristoffer = Chris, and Anna is not chosen yet.
+`npm run voices -- anna` generates short test lines for that character's candidates and writes `out/voices/index.html`.
 
 ## Other commands
 

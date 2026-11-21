@@ -1,5 +1,5 @@
 // Generate short sample lines for each voice candidate and a listening page.
-// Usage: npm run voices [-- --yes]   (asks for --yes above 2000 characters)
+// Usage: npm run voices [-- anna olof] [-- --yes]   (asks for --yes above 2000 characters)
 import fs from 'node:fs';
 import path from 'node:path';
 import { getLine, logUsage, pendingChars } from '../src/tts';
@@ -12,7 +12,11 @@ const OUT = path.join(ROOT, 'out/voices');
 const LIMIT = 2000;
 loadEnv(ROOT);
 
-const jobs = Object.entries(VOICE_CANDIDATES).flatMap(([role, c]) => c.voices.map((v) => ({ role, text: c.line, v: voice(v) })));
+// optional role filter: npm run voices -- anna
+const roles = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const jobs = Object.entries(VOICE_CANDIDATES)
+  .filter(([role]) => !roles.length || roles.includes(role))
+  .flatMap(([role, c]) => c.voices.map((v) => ({ role, text: c.line, v: voice(v) })));
 const pending = jobs.reduce((s, j) => s + pendingChars(CACHE, j.text, j.v, false), 0);
 const credits = jobs.reduce((s, j) => s + pendingChars(CACHE, j.text, j.v, false) * (MODEL_COST[j.v.model] ?? 1), 0);
 console.log(`Voice samples: ${jobs.length} lines, ${pending} new characters (~${credits} credits).`);

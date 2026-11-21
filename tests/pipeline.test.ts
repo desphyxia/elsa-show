@@ -75,10 +75,11 @@ test('timeline is derived from audio lengths, pauses and actions', () => {
   const [l1, l2] = tl.audio;
   const gap = Math.round(proto.settings.gapAfterLine * 30);
   const jump = tl.actions.find((a) => a.action === 'jump')!;
-  assert.equal(l1.from, 30); // lead-in
+  const fr = (sec: number) => Math.round(sec * 30);
+  assert.equal(l1.from, fr(proto.settings.leadIn));
   assert.equal(jump.from, l1.from + l1.durationInFrames + gap + 30); // + 1 s pause
   assert.equal(l2.from, jump.from + jump.durationInFrames);
-  assert.equal(tl.durationInFrames, l2.from + l2.durationInFrames + gap + 45);
+  assert.equal(tl.durationInFrames, l2.from + l2.durationInFrames + gap + fr(proto.settings.tail));
   // longer audio pushes everything after it
   const tl2 = buildTimeline(proto, (si, bi) => ({ ...fakeAudio(lineText(si, bi)), durationSec: fakeAudio(lineText(si, bi)).durationSec + 1 }));
   assert.equal(tl2.audio[1].from, l2.from + 30);

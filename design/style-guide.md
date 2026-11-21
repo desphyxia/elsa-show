@@ -134,6 +134,7 @@ A prop is an SVG in its own frame with a `pivot` (usually its bottom centre). It
 ## 12. Motion rules
 
 - Everything eases in and out. There are no snaps, no fast cuts and no flashing or strobing light.
+- Tempo is brisk, like a preschool cartoon ("Peppa tempo"): voices at normal speed, about 0.25 s between lines, and short actions (a jump 0.8 s, a wave 1.4 s) that often run during a line. Calm scenes such as godnatt slow down on purpose.
 - Blinks happen every 3–5 s, with some randomness, but are deterministic per seed.
 - Idle breathing: the body scales by ±1.5% over about 3 s.
 - Magic (Elsa's snowflakes) is gentle: slow sparkles that drift and fade. It is never scary and never a storm aimed at someone.

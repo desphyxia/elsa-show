@@ -77,10 +77,10 @@ export const Script = z.object({
       fps: z.number().int().default(30),
       width: z.number().int().default(1920),
       height: z.number().int().default(1080),
-      /** Pause after each line, seconds. Calm pacing for small children. */
-      gapAfterLine: z.number().min(0).default(0.6),
-      leadIn: z.number().min(0).default(1.0),
-      tail: z.number().min(0).default(1.5),
+      /** Pause after each line, seconds. Default is brisk "Peppa tempo"; raise it for calmer scenes (e.g. godnatt). */
+      gapAfterLine: z.number().min(0).default(0.25),
+      leadIn: z.number().min(0).default(0.5),
+      tail: z.number().min(0).default(1.0),
     })
     .default({}),
   scenes: z.array(Scene).min(1),

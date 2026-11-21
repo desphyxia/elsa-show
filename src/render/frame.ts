@@ -9,7 +9,7 @@ import type { Timeline } from '../timeline/build';
 
 /** Stage scale: character frame units -> 1080p pixels (times the rig's sceneScale). */
 export const STAGE_SCALE = 1.6;
-const EXPR_BLEND = 6; // frames
+const EXPR_BLEND = 4; // frames
 
 function expressionAt(tl: Timeline, character: string, frame: number): { prev: Expression; cur: Expression; w: number } {
   let prev: Expression = 'neutral';

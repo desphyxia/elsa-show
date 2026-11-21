@@ -7,7 +7,8 @@ export const ACTIONS = ['wave', 'jump', 'surprised', 'nod'] as const;
 export type Action = (typeof ACTIONS)[number];
 
 /** Default durations in seconds. */
-export const ACTION_DURATION: Record<Action, number> = { wave: 2.2, jump: 1.2, surprised: 1.4, nod: 1.0 };
+/** Default durations in seconds ("Peppa tempo": brisk, but still eased). */
+export const ACTION_DURATION: Record<Action, number> = { wave: 1.4, jump: 0.8, surprised: 0.9, nod: 0.6 };
 
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
@@ -103,44 +104,47 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, dur = 
   if (action === 'wave' && !rig.motion.wave) action = 'nod';
   switch (action) {
     case 'wave': {
-      const w = envelope(t, dur, 0.4);
+      const w = envelope(t, dur, 0.25);
       const wave = rig.motion.wave!;
-      const swing = 14 * Math.sin(2 * Math.PI * 1.5 * (t - 0.4)) * w;
+      const swing = 16 * Math.sin(2 * Math.PI * 2.2 * (t - 0.25)) * w;
       out.pose = mergePoses(scalePose(rig.poses[wave.pose], w), { [wave.joint]: { rot: swing } });
       break;
     }
     case 'jump': {
-      // anticipation (0-0.2), air (0.2-0.8), landing squash (0.8-1.05), settle
+      // phases as fractions of the duration: anticipation 17%, air 50%, landing squash 20%, settle
       const h = 70;
-      if (t < 0.2) {
-        const k = easeInOut(t / 0.2);
+      const u = t / dur;
+      const [a1, a2, a3] = [0.17, 0.67, 0.87];
+      if (u < a1) {
+        const k = easeInOut(u / a1);
         out.sy = 1 - 0.07 * k;
         out.sx = 1 + 0.04 * k;
-      } else if (t < 0.8) {
-        const k = (t - 0.2) / 0.6;
+      } else if (u < a2) {
+        const k = (u - a1) / (a2 - a1);
         out.lift = -h * Math.sin(Math.PI * k);
         out.sy = 1 + 0.04 * Math.sin(Math.PI * k);
         out.sx = 1 - 0.02 * Math.sin(Math.PI * k);
-      } else if (t < 1.05) {
-        const k = Math.sin((Math.PI * (t - 0.8)) / 0.25);
+      } else if (u < a3) {
+        const k = Math.sin((Math.PI * (u - a2)) / (a3 - a2));
         out.sy = 1 - 0.06 * k;
         out.sx = 1 + 0.035 * k;
       }
-      if (rig.motion.armsUp) out.pose = scalePose(rig.poses[rig.motion.armsUp], 0.55 * envelope(t, dur * 0.85, 0.25));
+      if (rig.motion.armsUp) out.pose = scalePose(rig.poses[rig.motion.armsUp], 0.55 * envelope(t, dur * 0.85, dur * 0.2));
       break;
     }
     case 'surprised': {
-      const hop = t < 0.45 ? Math.sin((Math.PI * t) / 0.45) : 0;
+      const hopDur = dur * 0.35;
+      const hop = t < hopDur ? Math.sin((Math.PI * t) / hopDur) : 0;
       out.lift = -22 * hop;
-      const w = envelope(t, dur, 0.25);
+      const w = envelope(t, dur, Math.min(0.2, dur * 0.25));
       if (rig.motion.armsUp) out.pose = scalePose(rig.poses[rig.motion.armsUp], 0.45 * w);
       out.pose = mergePoses(out.pose, { [head]: { rot: -3 * w, dy: -3 * w } });
       out.expression = 'forvanad';
       break;
     }
     case 'nod': {
-      const w = envelope(t, dur, 0.2);
-      out.pose = { [head]: { rot: 7 * Math.sin(2 * Math.PI * 1.5 * t) * w } };
+      const w = envelope(t, dur, Math.min(0.15, dur * 0.25));
+      out.pose = { [head]: { rot: 7 * Math.sin((2 * Math.PI * 2 * t) / (dur / 0.6)) * w } };
       break;
     }
   }
