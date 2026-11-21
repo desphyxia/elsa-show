@@ -1,5 +1,5 @@
 import type { CharacterRig } from '../rig/types';
-import { OUTLINE, armParts, humanEyes, standardExpressions } from './common';
+import { OUTLINE, armParts, humanEyes, humanMotion, standardExpressions } from './common';
 
 const P = {
   skin: '#F4D2B8',
@@ -33,7 +33,11 @@ export const kristoffer: CharacterRig = {
   speaks: true,
   palette: P,
   sceneScale: 0.94,
-  motion: { breathe: 'body', head: 'head', wave: { pose: 'wave', joint: 'arm-r-lower' }, armsUp: 'armsUp' },
+  motion: humanMotion({
+    feet: ['leg-l', 'leg-r'],
+    style: { speed: 1.0, stepRate: 2.0, bounce: 4, armSwing: 10, idle: 'steady' },
+    extraTurn: { 'eye-l': 12, 'eye-r': 12, 'brow-l': 12, 'brow-r': 12, mouth: 10, face: 8, 'hair-back': -6 },
+  }),
   parts: [
     { kind: 'static', id: 'hair-back', parent: 'head', pivot: [200, 276], svg: `<path fill="${P.hairBack}" d="M104 196 Q100 96 200 92 Q300 96 296 196 Q296 226 284 236 L116 236 Q104 226 104 196Z"/>` },
     {

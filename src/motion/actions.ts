@@ -1,0 +1,354 @@
+// The action library. Each action is a pure function of local time.
+// Arm gestures are written once in "human" terms and retargeted (Olof's sticks);
+// Sven has his own versions where it matters.
+import { mergePoses } from '../rig/render';
+import type { CharacterRig, Expression, EyeShape, MouthShape } from '../rig/types';
+import { arms, bump, envelope, keyed, keyedN, mirrorPose, scalePose, snowSpray, TAU, type Pose } from './core';
+
+export const ACTIONS = [
+  'wave', 'jump', 'surprised', 'nod', 'point', 'clap', 'hug', 'holdHand', 'laugh', 'fallLaugh',
+  'think', 'shrug', 'crossArms', 'dig', 'sniff', 'lookAround', 'shiver', 'dance', 'sneeze', 'breathe',
+  'shakeHead', 'highFive', 'munch', 'prance', 'sitDown', 'headOff', 'tailWag',
+] as const;
+export type Action = (typeof ACTIONS)[number];
+
+/** Default durations in seconds ("Peppa tempo"); a script can override with `seconds`. */
+export const ACTION_DURATION: Record<Action, number> = {
+  wave: 1.4, jump: 0.8, surprised: 0.9, nod: 0.6, point: 1.2, clap: 1.2, hug: 1.6, holdHand: 1.6,
+  laugh: 1.4, fallLaugh: 2.2, think: 1.8, shrug: 1.0, crossArms: 1.8, dig: 1.6, sniff: 1.2,
+  lookAround: 1.8, shiver: 1.2, dance: 2.0, sneeze: 1.4, breathe: 3.0, shakeHead: 0.9, highFive: 1.0,
+  munch: 1.4, prance: 1.4, sitDown: 1.6, headOff: 2.4, tailWag: 1.2,
+};
+
+export interface ActionCtx {
+  dur: number;
+  /** Direction of the target: −1 left, +1 right. */
+  dir: number;
+  seed: number;
+}
+
+export interface ActionFrame {
+  /** Absolute pose for the parts the action controls, blended in by targetW. */
+  target: Pose;
+  targetW: number;
+  /** Additive pose on top of everything. */
+  add: Pose;
+  /** Whole-character transform around the feet (or `pivot`). */
+  lift: number;
+  rot: number;
+  sx: number;
+  sy: number;
+  pivot?: [number, number];
+  expression?: Expression;
+  mouth?: MouthShape;
+  eyes?: EyeShape;
+  lid?: number;
+  /** Override where the character is turned (−1..1). */
+  turn?: number;
+  look?: [number, number];
+  particles?: { x: number; y: number; r: number }[];
+}
+
+const empty = (): ActionFrame => ({ target: {}, targetW: 0, add: {}, lift: 0, rot: 0, sx: 1, sy: 1 });
+
+/** Fallbacks for things a body type can't do. */
+function resolve(rig: CharacterRig, a: Action): Action {
+  const k = rig.motion.kind;
+  if (k === 'reindeer') {
+    const map: Partial<Record<Action, Action>> = {
+      wave: 'nod', point: 'nod', clap: 'prance', hug: 'nod', holdHand: 'nod', think: 'sniff', shrug: 'shakeHead',
+      crossArms: 'nod', dig: 'sniff', highFive: 'nod', fallLaugh: 'sitDown', headOff: 'laugh', dance: 'prance',
+    };
+    return map[a] ?? a;
+  }
+  if (a === 'headOff' && k !== 'snowman') return 'laugh';
+  if (a === 'tailWag') return 'dance';
+  if (a === 'prance') return 'jump';
+  return a;
+}
+
+export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: ActionCtx): ActionFrame {
+  const out = empty();
+  const { dur, dir, seed } = ctx;
+  if (t < 0 || t > dur) return out;
+  const a = resolve(rig, action);
+  const u = t / dur;
+  const head = rig.motion.head;
+  const human = rig.motion.kind === 'human';
+  const sven = rig.motion.kind === 'reindeer';
+  const env = (fade = 0.2) => envelope(t, dur, Math.min(fade, dur / 3));
+  const side = (p: Pose) => (dir < 0 ? mirrorPose(p) : p);
+  switch (a) {
+    case 'wave': {
+      const w = env(0.25);
+      const wave = rig.motion.wave!;
+      out.target = rig.poses[wave.pose];
+      out.targetW = w;
+      out.add = { [wave.joint]: { rot: 16 * Math.sin(TAU * 2.2 * (t - 0.25)) * w } };
+      break;
+    }
+    case 'jump': {
+      const [a1, a2, a3] = [0.17, 0.67, 0.87];
+      if (u < a1) {
+        const k = Math.sin((Math.PI / 2) * (u / a1));
+        out.sy = 1 - 0.07 * k;
+        out.sx = 1 + 0.04 * k;
+      } else if (u < a2) {
+        const k = (u - a1) / (a2 - a1);
+        out.lift = -70 * Math.sin(Math.PI * k);
+        out.sy = 1 + 0.04 * Math.sin(Math.PI * k);
+        out.sx = 1 - 0.02 * Math.sin(Math.PI * k);
+      } else if (u < a3) {
+        const k = Math.sin((Math.PI * (u - a2)) / (a3 - a2));
+        out.sy = 1 - 0.06 * k;
+        out.sx = 1 + 0.035 * k;
+      }
+      if (rig.motion.armsUp) {
+        out.target = rig.poses[rig.motion.armsUp];
+        out.targetW = 0.55 * envelope(t, dur * 0.85, dur * 0.2);
+      }
+      break;
+    }
+    case 'surprised': {
+      out.lift = -22 * bump(t, dur * 0.35);
+      const w = env(0.2);
+      if (rig.motion.armsUp) {
+        out.target = rig.poses[rig.motion.armsUp];
+        out.targetW = 0.45 * w;
+      }
+      out.add = { [head]: { rot: -3 * w, dy: -3 * w } };
+      out.expression = 'forvanad';
+      break;
+    }
+    case 'nod': {
+      out.add = { [head]: { rot: 7 * Math.sin((TAU * 2 * t) / (dur / 0.6)) * env(0.15) } };
+      if (sven) out.add.neck = { rot: 4 * Math.sin((TAU * 2 * t) / (dur / 0.6)) * env(0.15) };
+      break;
+    }
+    case 'point': {
+      out.target = side(arms(rig, 0, 0, -85, -5));
+      out.targetW = env(0.2);
+      out.turn = dir * 0.7;
+      break;
+    }
+    case 'clap': {
+      const open = 0.5 + 0.5 * Math.cos(TAU * 3 * t);
+      out.target = arms(rig, 15, -95 + 25 * open, -15, 95 - 25 * open);
+      out.targetW = env(0.2);
+      out.expression = 'glad';
+      break;
+    }
+    case 'hug': {
+      out.target = keyed(u, [
+        [0, arms(rig, 70, -20, -70, 20)],
+        [0.35, arms(rig, 70, -20, -70, 20)],
+        [0.5, arms(rig, 20, -115, -20, 115)],
+      ]);
+      out.targetW = env(0.25);
+      out.rot = dir * 4 * env(0.3);
+      out.expression = 'glad';
+      out.eyes = u > 0.45 && u < 0.9 ? 'happy' : undefined;
+      break;
+    }
+    case 'holdHand': {
+      out.target = side(arms(rig, 0, 0, -48, -8));
+      out.targetW = env(0.25);
+      out.turn = dir * 0.4;
+      break;
+    }
+    case 'laugh': {
+      const w = env(0.15);
+      out.sy = 1 + 0.03 * Math.sin(TAU * 5 * t) * w;
+      out.add = { [head]: { rot: (-5 + 3 * Math.sin(TAU * 5 * t)) * w } };
+      if (sven) out.add.tail = { rot: 20 * Math.sin(TAU * 4 * t) * w };
+      out.expression = 'skrattar';
+      out.mouth = Math.sin(TAU * 5 * t) > 0 ? 'smile' : 'a';
+      break;
+    }
+    case 'fallLaugh':
+    case 'sitDown': {
+      // plop down on the bum (front view: squash down, feet kick up)
+      const down = keyedN(u, [[0, 0], [0.18, 1], [0.82, 1], [1, 0]]);
+      out.sy = 1 - 0.18 * down;
+      out.sx = 1 + 0.06 * down;
+      const kick = a === 'fallLaugh' ? Math.abs(Math.sin(TAU * 2.5 * t)) : 0.4;
+      const [f1, f2] = rig.motion.feet;
+      out.add = {
+        ...(f1 ? { [f1]: { dy: -26 * down * kick, rot: 20 * down * kick } } : {}),
+        ...(f2 ? { [f2]: { dy: -26 * down * (1 - kick * 0.5), rot: -20 * down * kick } } : {}),
+      };
+      out.rot = (a === 'fallLaugh' ? 6 * Math.sin(TAU * 1.2 * t) : 0) * down;
+      if (sven) {
+        // Sven sits on his rump: tip back around the hind legs, front legs up
+        out.sy = 1;
+        out.sx = 1;
+        out.rot = 16 * down;
+        out.pivot = [380, 556];
+        out.add = { 'leg-fr': { rot: -35 * down }, 'leg-fl': { rot: -25 * down } };
+      }
+      out.target = arms(rig, 60, 30, -60, -30);
+      out.targetW = down;
+      if (a === 'fallLaugh') {
+        out.expression = 'skrattar';
+        out.mouth = Math.sin(TAU * 5 * t) > 0 ? 'smile' : 'a';
+        out.add = mergePoses(out.add, { [head]: { rot: 4 * Math.sin(TAU * 5 * t) * down } });
+      } else {
+        out.expression = u < 0.35 ? 'forvanad' : 'glad';
+      }
+      break;
+    }
+    case 'think': {
+      out.target = arms(rig, 5, 0, 22, 150);
+      out.targetW = env(0.3);
+      out.add = { [head]: { rot: -4 * env(0.3) } };
+      out.expression = 'fundersam';
+      break;
+    }
+    case 'shrug': {
+      const w = env(0.25);
+      out.target = arms(rig, 35, 70, -35, -70);
+      out.targetW = w;
+      out.sy = 1 + 0.03 * w;
+      out.add = { [head]: { rot: 6 * w }, 'brow-l': { dy: -6 * w }, 'brow-r': { dy: -6 * w } };
+      break;
+    }
+    case 'crossArms': {
+      out.target = arms(rig, -10, -100, 10, 100);
+      out.targetW = env(0.3);
+      break;
+    }
+    case 'dig': {
+      const w = env(0.2);
+      const s = Math.sin(TAU * 3 * t);
+      out.sy = 1 - 0.08 * w;
+      out.target = arms(rig, 25 + 20 * s, -40 + 30 * s, -25 + 20 * s, 40 + 30 * s);
+      out.targetW = w;
+      out.add = { [head]: { dy: 6 * w } };
+      out.particles = snowSpray(seed, t * w, [rig.size[0] / 2, rig.ground - 60], 220, 26, 0.55);
+      break;
+    }
+    case 'sniff': {
+      const w = env(0.2);
+      const sn = Math.max(0, Math.sin(TAU * 4 * t));
+      if (sven) {
+        out.add = { neck: { rot: -20 * w }, [head]: { dy: 3 * sn * w } };
+      } else {
+        out.add = { [head]: { dy: 4 * sn * w, rot: 2 * sn * w } };
+      }
+      out.eyes = sn > 0.7 ? 'closed' : undefined;
+      break;
+    }
+    case 'lookAround': {
+      out.turn = keyedN(u, [[0, 0], [0.25, -0.9], [0.45, -0.9], [0.7, 0.9], [0.85, 0.9], [1, 0]]);
+      out.look = [out.turn, -0.2];
+      break;
+    }
+    case 'shiver': {
+      const w = env(0.2);
+      out.sx = 1 + 0.015 * Math.sin(TAU * 12 * t) * w;
+      out.target = arms(rig, -5, -110, 5, 110);
+      out.targetW = w;
+      out.expression = 'frustrerad';
+      break;
+    }
+    case 'dance': {
+      const w = env(0.25);
+      out.lift = -10 * Math.abs(Math.sin(TAU * 2 * t)) * w;
+      out.rot = 6 * Math.sin(TAU * t) * w;
+      const s = Math.sin(TAU * t);
+      out.target = arms(rig, 120 + 25 * s, 20, -120 + 25 * s, -20);
+      out.targetW = w;
+      out.expression = 'skrattar';
+      break;
+    }
+    case 'sneeze': {
+      // "ah… ah…" (head back, squint) then ATJO (snap forward)
+      const ah = keyedN(u, [[0, 0], [0.4, 1], [0.48, 1], [0.52, 0]]);
+      const atjo = bump(u - 0.46, 0.2);
+      out.lid = 0.55 * ah;
+      out.eyes = atjo > 0.2 ? 'closed' : undefined;
+      out.sy = 1 - 0.08 * atjo;
+      out.add = { [head]: { rot: -4 * ah + 10 * atjo, dy: -4 * ah } };
+      out.mouth = ah > 0.3 ? 'o' : atjo > 0.2 ? 'a' : undefined;
+      if (rig.motion.kind === 'snowman') {
+        // Olof's head flies up… and lands a little crooked
+        const fly = keyedN(u, [[0, 0], [0.48, 0], [0.62, 1], [0.78, 0], [1, 0]]);
+        const crooked = keyedN(u, [[0, 0], [0.7, 0], [0.8, 1], [1, 1]]);
+        out.add = { [head]: { dy: -170 * fly - 4 * ah, rot: 25 * fly + 12 * crooked } };
+      }
+      break;
+    }
+    case 'breathe': {
+      // in… (shoulders up) and out… (eyes closed)
+      const inh = keyedN(u, [[0, 0], [0.42, 1], [0.55, 1], [0.95, 0], [1, 0]]);
+      out.sy = 1 + 0.05 * inh;
+      out.add = {
+        [head]: { dy: -3 * inh },
+        ...(human ? { 'arm-l-upper': { dy: -5 * inh }, 'arm-r-upper': { dy: -5 * inh } } : {}),
+      };
+      out.eyes = u > 0.5 && u < 0.92 ? 'closed' : undefined;
+      break;
+    }
+    case 'shakeHead': {
+      const w = env(0.15);
+      out.add = { [head]: { rot: 8 * Math.sin(TAU * 3 * t) * w } };
+      out.turn = 0.3 * Math.sin(TAU * 3 * t) * w;
+      if (sven) out.add.neck = { rot: 3 * Math.sin(TAU * 3 * t) * w };
+      break;
+    }
+    case 'highFive': {
+      const slap = keyedN(u, [[0, 0], [0.45, 0], [0.55, 1], [0.7, 0], [1, 0]]);
+      out.target = side(arms(rig, 0, 0, -150 + 25 * slap, -10));
+      out.targetW = env(0.2);
+      out.expression = 'glad';
+      out.eyes = slap > 0.5 ? 'happy' : undefined;
+      break;
+    }
+    case 'munch': {
+      const w = env(0.25);
+      const chew = Math.sin(TAU * 4 * t) > 0;
+      if (sven) out.add = { neck: { rot: -22 * w }, [head]: { dy: 2 * (chew ? 1 : 0) * w } };
+      else {
+        out.target = arms(rig, 0, 0, 20, 140);
+        out.targetW = w;
+      }
+      out.mouth = w > 0.5 ? (chew ? 'a' : 'mbp') : undefined;
+      out.eyes = u > 0.5 ? 'happy' : undefined;
+      break;
+    }
+    case 'prance': {
+      const w = env(0.2);
+      const s = Math.sin(TAU * 2.5 * t);
+      out.lift = -22 * Math.abs(s) * w;
+      const [f1, f2, f3, f4] = rig.motion.feet;
+      out.add = {
+        ...(f1 ? { [f1]: { rot: 25 * s * w } } : {}),
+        ...(f3 ? { [f3]: { rot: -25 * s * w } } : {}),
+        ...(f2 ? { [f2]: { rot: -15 * s * w } } : {}),
+        ...(f4 ? { [f4]: { rot: 15 * s * w } } : {}),
+        tail: { rot: 25 * Math.sin(TAU * 4 * t) * w },
+      };
+      out.expression = 'glad';
+      break;
+    }
+    case 'headOff': {
+      // Olof laughs so hard his head falls off, rolls… and pops back on
+      const off = keyedN(u, [[0, 0], [0.15, 0], [0.35, 1], [0.7, 1], [0.9, 0], [1, 0]]);
+      const roll = keyedN(u, [[0, 0], [0.35, 0], [0.55, 1], [0.7, 1], [1, 0]]);
+      out.add = { [head]: { dy: 190 * off, dx: 70 * roll, rot: 90 * roll } };
+      out.expression = 'skrattar';
+      out.mouth = Math.sin(TAU * 5 * t) > 0 ? 'smile' : 'a';
+      break;
+    }
+    case 'tailWag': {
+      out.add = { tail: { rot: 22 * Math.sin(TAU * 4 * t) * env(0.15) } };
+      break;
+    }
+  }
+  return out;
+}
+
+/** Scale a frame's target weight (used when actions overlap). */
+export function weightFrame(f: ActionFrame, w: number): ActionFrame {
+  return { ...f, targetW: f.targetW * w, add: scalePose(f.add, w) };
+}

@@ -20,6 +20,11 @@ const EXPR_LABEL: Record<Expression, string> = {
   ledsen: 'ledsen',
   forvanad: 'förvånad',
   fundersam: 'fundersam',
+  skrattar: 'skrattar',
+  blyg: 'blyg',
+  stolt: 'stolt',
+  somnig: 'sömnig',
+  frustrerad: 'frustrerad',
 };
 const DESIGN_POSE: Record<string, string> = { elsa: 'magic', anna: 'wave', olof: 'hello', kristoffer: 'idle', sven: 'happy' };
 

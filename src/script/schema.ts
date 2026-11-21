@@ -1,18 +1,23 @@
-// Script (manus) schema. Only characters, backgrounds, actions and expressions
-// that exist in the library are allowed.
+// Script (manus) schema. Only characters, backgrounds, actions, gaits, parts and
+// expressions that exist in the library are allowed.
 import { z } from 'zod';
 import { BACKGROUNDS } from '../backgrounds';
 import { CHARACTERS } from '../characters';
-import { ACTIONS } from '../motion';
+import { ACTIONS, GAITS } from '../motion';
 import { EXPRESSIONS } from '../rig/types';
 
 const oneOf = (values: string[], what: string) =>
   z.string().refine((v) => values.includes(v), (v) => ({ message: `Okänd ${what} "${v}". Tillåtna: ${values.join(', ')}` }));
 
+export const NARRATOR = 'narrator';
 export const CharacterId = oneOf(Object.keys(CHARACTERS), 'figur');
+export const SpeakerId = oneOf([...Object.keys(CHARACTERS), NARRATOR], 'talare');
 export const BackgroundId = oneOf(Object.keys(BACKGROUNDS), 'miljö');
 export const ActionId = z.enum(ACTIONS);
+export const GaitId = z.enum(GAITS);
 export const ExpressionId = z.enum(EXPRESSIONS);
+/** A direction for gestures: another character, or a side. */
+export const Toward = z.union([z.enum(['left', 'right']), CharacterId]);
 
 /** Tempo for 4-year-olds: short lines. Longer lines are an error, not a warning. */
 export const MAX_LINE_CHARS = 90;
@@ -20,14 +25,18 @@ export const MAX_LINE_WORDS = 14;
 
 const Line = z.object({
   type: z.literal('line'),
-  character: CharacterId,
+  /** A character, or "narrator" (voice-over, not on stage). */
+  character: SpeakerId,
   text: z
     .string()
     .min(1)
     .max(MAX_LINE_CHARS, `Repliken är för lång (max ${MAX_LINE_CHARS} tecken). Dela upp den.`)
     .refine((t) => t.trim().split(/\s+/).length <= MAX_LINE_WORDS, `Max ${MAX_LINE_WORDS} ord per replik.`),
+  /** Kristoffer talking for Sven in his silly voice. */
+  voice: z.enum(['sven-voice']).optional(),
   expression: ExpressionId.optional(),
   action: ActionId.optional(),
+  toward: Toward.optional(),
   /** Silence after the line, seconds (default: settings.gapAfterLine). */
   pauseAfter: z.number().min(0).max(5).optional(),
 });
@@ -37,35 +46,62 @@ const Action = z.object({
   character: CharacterId,
   action: ActionId,
   expression: ExpressionId.optional(),
+  /** Who/where the gesture is aimed at (point, hug, holdHand, highFive…). Default: the nearest character. */
+  toward: Toward.optional(),
+  /** Override the action's length (e.g. hold a thinking pose). */
+  seconds: z.number().min(0.3).max(10).optional(),
   /** Wait for the action to finish before the next beat (default true). */
   wait: z.boolean().default(true),
 });
 
+const MoveTarget = z.union([
+  z.number().min(-0.5).max(1.5),
+  z.enum(['off-left', 'off-right']),
+  z.object({ character: CharacterId, side: z.enum(['left', 'right']).optional(), gap: z.number().min(0).max(0.5).optional() }),
+]);
+
+const Move = z.object({
+  type: z.literal('move'),
+  character: CharacterId,
+  /** x position (0 = left edge, 1 = right edge), off-stage, or next to another character. */
+  to: MoveTarget,
+  gait: GaitId.default('walk'),
+  wait: z.boolean().default(true),
+});
+
+const Face = z.object({ type: z.literal('face'), character: CharacterId, toward: z.union([Toward, z.literal('front')]) });
 const SetExpression = z.object({ type: z.literal('expression'), character: CharacterId, expression: ExpressionId });
 const Pause = z.object({ type: z.literal('pause'), seconds: z.number().min(0.1).max(10) });
+const PartVisibility = z.object({ type: z.literal('part'), character: CharacterId, part: z.string(), visible: z.boolean() });
 
-export const Beat = z.discriminatedUnion('type', [Line, Action, SetExpression, Pause]);
+export const Beat = z.discriminatedUnion('type', [Line, Action, Move, Face, SetExpression, Pause, PartVisibility]);
 
 export const CastMember = z.object({
   character: CharacterId,
-  /** Horizontal position of the character's centre, 0 = left edge, 1 = right edge. */
-  x: z.number().min(0).max(1),
+  /** Horizontal position of the character's centre, 0 = left edge, 1 = right edge (outside = off-stage). */
+  x: z.number().min(-0.5).max(1.5),
   expression: ExpressionId.default('neutral'),
 });
 
 export const Scene = z
   .object({
     background: BackgroundId,
-    cast: z.array(CastMember).min(1).max(5),
+    cast: z.array(CastMember).min(1).max(6),
     beats: z.array(Beat).min(1),
   })
   .superRefine((s, ctx) => {
     const inScene = new Set(s.cast.map((c) => c.character));
     s.beats.forEach((b, i) => {
-      if ('character' in b && !inScene.has(b.character))
+      if ('character' in b && b.character !== NARRATOR && !inScene.has(b.character))
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'character'], message: `${b.character} är inte med i scenens cast.` });
-      if (b.type === 'line' && !CHARACTERS[b.character]?.speaks)
+      if (b.type === 'line' && b.character !== NARRATOR && !CHARACTERS[b.character]?.speaks)
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'character'], message: `${b.character} pratar inte. Använd en action (t.ex. "nod") i stället.` });
+      if ((b.type === 'action' || b.type === 'line') && b.toward && b.toward !== 'left' && b.toward !== 'right' && !inScene.has(b.toward))
+        ctx.addIssue({ code: 'custom', path: ['beats', i, 'toward'], message: `${b.toward} är inte med i scenen.` });
+      if (b.type === 'part' && !CHARACTERS[b.character]?.parts.some((p) => p.id === b.part))
+        ctx.addIssue({ code: 'custom', path: ['beats', i, 'part'], message: `${b.character} har ingen del "${b.part}".` });
+      if (b.type === 'move' && typeof b.to === 'object' && !inScene.has(b.to.character))
+        ctx.addIssue({ code: 'custom', path: ['beats', i, 'to'], message: `${b.to.character} är inte med i scenen.` });
     });
   });
 
@@ -81,6 +117,8 @@ export const Script = z.object({
       gapAfterLine: z.number().min(0).default(0.25),
       leadIn: z.number().min(0).default(0.5),
       tail: z.number().min(0).default(1.0),
+      /** Pause at a scene change. */
+      sceneGap: z.number().min(0).default(0.6),
     })
     .default({}),
   scenes: z.array(Scene).min(1),

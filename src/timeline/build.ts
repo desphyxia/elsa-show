@@ -1,9 +1,11 @@
 // Script + audio lengths -> timeline. No hand-placed frame numbers anywhere:
-// every start frame is derived from line durations, pauses and action lengths.
+// every start frame is derived from line durations, pauses, action lengths and
+// walking distances.
+import { CHARACTERS } from '../characters';
 import { mouthTrack } from '../lipsync';
-import { ACTION_DURATION, type Action } from '../motion';
+import { ACTION_DURATION, gaitSpeed, resolveGait, type Action, type Gait } from '../motion';
 import type { Expression, LipShape } from '../rig/types';
-import type { Script } from '../script/schema';
+import { NARRATOR, type Script } from '../script/schema';
 import type { CharTiming } from '../tts/types';
 
 export interface LineAudio {
@@ -20,23 +22,88 @@ export interface Timeline {
   durationInFrames: number;
   scenes: { from: number; durationInFrames: number; background: string; cast: { character: string; x: number }[] }[];
   audio: { src: string; from: number; durationInFrames: number; character: string; text: string }[];
-  speech: { character: string; from: number; mouth: LipShape[] }[];
-  actions: { character: string; action: Action; from: number; durationInFrames: number }[];
+  /** Mouth track and stressed-word accents (frames into the line). */
+  speech: { character: string; from: number; mouth: LipShape[]; accents: number[] }[];
+  actions: { character: string; action: Action; from: number; durationInFrames: number; dir: number }[];
+  moves: { character: string; from: number; durationInFrames: number; x0: number; x1: number; gait: Gait }[];
+  faces: { character: string; from: number; dir: number }[];
+  parts: { character: string; from: number; part: string; visible: boolean }[];
   expressions: { character: string; from: number; expression: Expression }[];
+}
+
+export const OFF_LEFT = -0.25;
+export const OFF_RIGHT = 1.25;
+
+/** Frames (into a line) where a stressed word starts: longer words and exclamations, at least 0.35 s apart. */
+export function accentsFor(timings: CharTiming[], fps: number): number[] {
+  const out: number[] = [];
+  let i = 0;
+  let last = -1;
+  while (i < timings.length) {
+    while (i < timings.length && !/\p{L}/u.test(timings[i].char)) i++;
+    const start = i;
+    while (i < timings.length && /\p{L}/u.test(timings[i].char)) i++;
+    if (start >= timings.length) break;
+    const len = i - start;
+    const shout = /[!?]/.test(timings[i]?.char ?? '');
+    const t = timings[start].start;
+    if ((len >= 4 || shout) && t - last >= 0.35) {
+      out.push(Math.round(t * fps));
+      last = t;
+    }
+  }
+  return out;
+}
+
+/** Half-width of each body type on the ground, in frame units (Sven's long body needs more room). */
+const FOOTPRINT = { human: 100, snowman: 80, reindeer: 185 } as const;
+const STAGE = 1.6; // keep in sync with render/motion-cache STAGE_SCALE
+
+/** Comfortable "standing next to" distance (stage fraction) for two characters. */
+export function defaultGap(a: string, b: string, width: number, height: number): number {
+  const px = (id: string) => {
+    const r = CHARACTERS[id];
+    return FOOTPRINT[r.motion.kind] * r.sceneScale * STAGE * (height / 1080);
+  };
+  return (px(a) + px(b)) / width + 0.01;
 }
 
 /** `audioFor(sceneIndex, beatIndex)` returns the synthesized audio of a line beat. */
 export function buildTimeline(script: Script, audioFor: (scene: number, beat: number) => LineAudio): Timeline {
-  const { fps, width, height, gapAfterLine, leadIn, tail } = script.settings;
+  const { fps, width, height, gapAfterLine, leadIn, tail, sceneGap } = script.settings;
   const sec = (s: number) => Math.round(s * fps);
-  const tl: Timeline = { title: script.title, fps, width, height, durationInFrames: 0, scenes: [], audio: [], speech: [], actions: [], expressions: [] };
+  const tl: Timeline = {
+    title: script.title, fps, width, height, durationInFrames: 0,
+    scenes: [], audio: [], speech: [], actions: [], moves: [], faces: [], parts: [], expressions: [],
+  };
   let cursor = sec(leadIn);
   script.scenes.forEach((scene, si) => {
+    if (si > 0) cursor += sec(sceneGap);
     const sceneFrom = si === 0 ? 0 : cursor;
+    // where everyone stands (updated by moves, used to aim gestures and resolve "next to")
+    const pos = new Map(scene.cast.map((c) => [c.character, c.x]));
     for (const c of scene.cast) tl.expressions.push({ character: c.character, from: sceneFrom, expression: c.expression });
-    const addAction = (character: string, action: Action, from: number) => {
-      const d = sec(ACTION_DURATION[action]);
-      tl.actions.push({ character, action, from, durationInFrames: d });
+    const dirTo = (self: string, toward?: string): number => {
+      const x = pos.get(self) ?? 0.5;
+      if (toward === 'left') return -1;
+      if (toward === 'right') return 1;
+      if (toward && pos.has(toward)) return Math.sign(pos.get(toward)! - x) || 1;
+      // default: the nearest other character on stage
+      let best = 0;
+      let bd = Infinity;
+      for (const [id, ox] of pos) {
+        if (id === self || ox < 0 || ox > 1) continue;
+        const d = Math.abs(ox - x);
+        if (d < bd) {
+          bd = d;
+          best = Math.sign(ox - x);
+        }
+      }
+      return best || 1;
+    };
+    const addAction = (character: string, action: Action, from: number, toward?: string, seconds?: number) => {
+      const d = sec(seconds ?? ACTION_DURATION[action]);
+      tl.actions.push({ character, action, from, durationInFrames: d, dir: dirTo(character, toward) });
       return d;
     };
     scene.beats.forEach((b, bi) => {
@@ -44,30 +111,57 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
         case 'line': {
           const a = audioFor(si, bi);
           const frames = Math.ceil(a.durationSec * fps);
-          if (b.expression) tl.expressions.push({ character: b.character, from: cursor, expression: b.expression });
-          if (b.action) addAction(b.character, b.action, cursor);
+          if (b.character !== NARRATOR) {
+            if (b.expression) tl.expressions.push({ character: b.character, from: cursor, expression: b.expression });
+            if (b.action) addAction(b.character, b.action, cursor, b.toward);
+            tl.speech.push({ character: b.character, from: cursor, mouth: mouthTrack(a.timings, fps, frames), accents: accentsFor(a.timings, fps) });
+          }
           tl.audio.push({ src: a.audio, from: cursor, durationInFrames: frames, character: b.character, text: b.text });
-          tl.speech.push({ character: b.character, from: cursor, mouth: mouthTrack(a.timings, fps, frames) });
           cursor += frames + sec(b.pauseAfter ?? gapAfterLine);
           break;
         }
         case 'action': {
           if (b.expression) tl.expressions.push({ character: b.character, from: cursor, expression: b.expression });
-          const d = addAction(b.character, b.action, cursor);
+          const d = addAction(b.character, b.action, cursor, b.toward, b.seconds);
           if (b.wait) cursor += d;
           break;
         }
+        case 'move': {
+          const rig = CHARACTERS[b.character];
+          const x0 = pos.get(b.character) ?? 0.5;
+          let x1: number;
+          if (typeof b.to === 'number') x1 = b.to;
+          else if (b.to === 'off-left') x1 = OFF_LEFT;
+          else if (b.to === 'off-right') x1 = OFF_RIGHT;
+          else {
+            const ox = pos.get(b.to.character) ?? 0.5;
+            const side = b.to.side === 'left' ? -1 : b.to.side === 'right' ? 1 : Math.sign(x0 - ox) || -1;
+            x1 = ox + side * (b.to.gap ?? defaultGap(b.character, b.to.character, width, height));
+          }
+          const gait = resolveGait(rig, b.gait);
+          const d = Math.max(sec(0.5), sec(Math.abs(x1 - x0) / gaitSpeed(rig, gait, b.gait)));
+          tl.moves.push({ character: b.character, from: cursor, durationInFrames: d, x0, x1, gait });
+          pos.set(b.character, x1);
+          if (b.wait) cursor += d;
+          break;
+        }
+        case 'face':
+          tl.faces.push({ character: b.character, from: cursor, dir: b.toward === 'front' ? 0 : dirTo(b.character, b.toward) });
+          break;
         case 'expression':
           tl.expressions.push({ character: b.character, from: cursor, expression: b.expression });
+          break;
+        case 'part':
+          tl.parts.push({ character: b.character, from: cursor, part: b.part, visible: b.visible });
           break;
         case 'pause':
           cursor += sec(b.seconds);
           break;
       }
     });
-    // let the last action finish before the scene ends
-    const lastActionEnd = Math.max(0, ...tl.actions.map((a) => a.from + a.durationInFrames));
-    cursor = Math.max(cursor, lastActionEnd);
+    // let the last action/move finish before the scene ends
+    const ends = [...tl.actions, ...tl.moves].filter((a) => a.from >= sceneFrom).map((a) => a.from + a.durationInFrames);
+    cursor = Math.max(cursor, ...ends);
     tl.scenes.push({ from: sceneFrom, durationInFrames: 0, background: scene.background, cast: scene.cast.map((c) => ({ character: c.character, x: c.x })) });
   });
   tl.durationInFrames = cursor + sec(tail);

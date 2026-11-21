@@ -41,6 +41,7 @@ export function expressionState(rig: CharacterRig, expr: Expression, pose: strin
   return {
     pose: mergePoses(rig.poses[pose], e.parts),
     mouth: e.mouth,
+    eyeShape: e.eyes,
     lid: e.lid,
     look: e.look,
     eyeScale: e.eyeScale ?? 1,
@@ -71,7 +72,8 @@ export function renderPartContent(rig: CharacterRig, p: Part, state: RigState, i
     return renderEye(
       p.spec,
       {
-        closed: !!state.blink,
+        closed: !!state.blink || state.eyeShape === 'closed',
+        happy: state.eyeShape === 'happy',
         lid: state.lid ?? 0,
         look: state.look ?? [0, 0],
         scale: state.eyeScale ?? 1,

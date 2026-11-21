@@ -43,17 +43,24 @@ To change a line, edit the text in the JSON and run the same command again. You 
 
 ```jsonc
 {
-  "title": "Prototyp: Det snöar!",
-  "settings": { "gapAfterLine": 0.8, "leadIn": 1.2, "tail": 2.0 },   // optional (seconds)
+  "title": "Rörelserulle",
+  "settings": { "gapAfterLine": 0.25, "leadIn": 0.5, "tail": 1.0, "sceneGap": 0.6 },   // optional (seconds)
   "scenes": [{
     "background": "snowy-hill",
-    "cast": [ { "character": "elsa", "x": 0.34, "expression": "glad" },   // x: 0 = left, 1 = right
-              { "character": "olof", "x": 0.66 } ],
+    "cast": [ { "character": "elsa", "x": -0.2, "expression": "glad" },   // x: 0 = left, 1 = right, outside = off-stage
+              { "character": "anna", "x": 0.7 } ],
     "beats": [
-      { "type": "line", "character": "olof", "text": "Hej Elsa!", "expression": "glad", "action": "wave", "pauseAfter": 0.5 },
-      { "type": "action", "character": "elsa", "action": "jump" },            // "wait": false = runs alongside the next beat
-      { "type": "expression", "character": "olof", "expression": "fundersam" },
-      { "type": "pause", "seconds": 1.5 }
+      { "type": "move", "character": "elsa", "to": 0.38 },                                  // walk in
+      { "type": "move", "character": "anna", "to": { "character": "elsa", "side": "right" }, "gait": "run" },
+      { "type": "line", "character": "anna", "text": "Elsa. Andas med mig. In…", "action": "holdHand", "toward": "elsa" },
+      { "type": "line", "character": "narrator", "text": "Och så andades de." },          // voice-over
+      { "type": "line", "character": "kristoffer", "text": "Jag luktar morot!", "voice": "sven-voice" },
+      { "type": "action", "character": "elsa", "action": "think", "seconds": 2.5, "wait": false },  // runs alongside the next beat
+      { "type": "face", "character": "elsa", "toward": "anna" },
+      { "type": "part", "character": "olof", "part": "nose", "visible": false },
+      { "type": "expression", "character": "elsa", "expression": "skrattar" },
+      { "type": "pause", "seconds": 1 },
+      { "type": "move", "character": "elsa", "to": "off-left" }
     ]
   }]
 }
@@ -61,14 +68,30 @@ To change a line, edit the text in the JSON and run the same command again. You 
 
 | Kind | Allowed values |
 |---|---|
-| characters | `elsa`, `anna`, `olof`, `kristoffer`, `sven` (Sven doesn't talk) |
+| characters | `elsa`, `anna`, `olof`, `kristoffer`, `sven` (Sven doesn't talk); `narrator` for voice-over lines |
 | backgrounds | `snowy-hill` (Snökullen) |
-| actions | `wave` (vinka), `jump` (hoppa), `surprised` (bli förvånad), `nod` (nicka) |
-| expressions | `neutral`, `glad`, `ledsen`, `forvanad`, `fundersam` |
+| gaits (`move`) | `walk`, `run`, `tiptoe`, `hop`, `slide`, `trot`, `gallop`. Each body type does its own version: Olof hops, Sven trots and gallops. |
+| actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag`. If a character can't do one, they do the closest thing instead. |
+| expressions | `neutral` `glad` `ledsen` `forvanad` `fundersam` `skrattar` `blyg` `stolt` `somnig` `frustrerad` |
 
-These always happen automatically: breathing, blinking, lip sync, a small head movement while talking, and listeners looking at whoever is speaking.
+Move targets:
+- a number (an x position)
+- `off-left` or `off-right`
+- `{ "character": …, "side": "left"|"right", "gap": … }`, where the default gap depends on both characters' widths
 
-Tempo ("Peppa tempo"): voices at normal speed, 0.25 s between lines and short actions that can run during a line.
+Gestures such as `point`, `hug`, `holdHand` and `highFive` aim at `toward`, or at the nearest character if `toward` is left out.
+
+These happen automatically:
+- breathing and blinking
+- lip sync, with head nods on stressed words
+- listeners looking at whoever is speaking and nodding along
+- turning toward the direction of travel; Sven mirrors when he walks right
+- follow-through on braids, the cape, Olof's twigs, and Sven's ears and tail
+- each character's own idle: Elsa clasps her hands, Anna bounces on her toes, Olof sways, Sven flicks his ears
+
+The action sheet (`npx tsx tools/action-sheet.ts && node tools/render-sheets.cjs actions`, output in `design/sheets/actions.png`) shows every character in every action.
+
+Tempo ("Peppa tempo"): voices at normal speed, 0.25 s between lines, and short actions that can run during a line.
 Lines are capped at 90 characters and 14 words. For calmer moments (godnatt), raise `gapAfterLine` or use `pause` beats.
 
 ## Voices

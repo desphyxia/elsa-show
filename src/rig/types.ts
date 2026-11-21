@@ -11,7 +11,7 @@ export const EXTRA_MOUTHS = ['smile', 'sad', 'surprised', 'thinking'] as const; 
 export type LipShape = (typeof MOUTH_SHAPES)[number];
 export type MouthShape = LipShape | (typeof EXTRA_MOUTHS)[number];
 
-export const EXPRESSIONS = ['neutral', 'glad', 'ledsen', 'forvanad', 'fundersam'] as const;
+export const EXPRESSIONS = ['neutral', 'glad', 'ledsen', 'forvanad', 'fundersam', 'skrattar', 'blyg', 'stolt', 'somnig', 'frustrerad'] as const;
 export type Expression = (typeof EXPRESSIONS)[number];
 
 export interface PartTransform {
@@ -80,7 +80,32 @@ export interface ExpressionSpec {
   lid: number; // 0 open .. 1 closed
   look: Vec2; // -1..1 gaze direction
   eyeScale?: number;
+  /** Eye shape override: 'happy' = laughing ^^ arcs. */
+  eyes?: EyeShape;
   parts: Record<string, PartTransform>; // usually brows
+}
+
+export type EyeShape = 'open' | 'happy' | 'closed';
+
+export type CharacterKind = 'human' | 'snowman' | 'reindeer';
+
+export interface SecondarySpec {
+  part: string;
+  /** Degrees of swing per unit of drive (frame units/s²). Sign sets the direction. */
+  gain: number;
+  axis: 'x' | 'y';
+  stiffness?: number; // default 70
+  damping?: number; // default 8
+}
+
+export interface MotionStyle {
+  /** Multiplier on gait speeds (Anna is quick, Elsa unhurried). */
+  speed: number;
+  stepRate: number; // steps per second when walking
+  bounce: number; // walk bob, frame units
+  armSwing: number; // degrees
+  /** Personal idle: extra stance + small recurring gesture. */
+  idle: 'clasped' | 'bouncy' | 'sway' | 'steady' | 'ears';
 }
 
 export interface CharacterRig {
@@ -106,6 +131,16 @@ export interface CharacterRig {
     /** Pose + joint that oscillates when waving; null = character can't wave (nods instead). */
     wave: { pose: string; joint: string } | null;
     armsUp: string | null; // pose used for jumps/surprise
+    kind: CharacterKind;
+    /** Parts that slide sideways when the character turns (frame units at a full turn). */
+    turn: Record<string, number>;
+    /** Parts that follow movement with a spring (braids, cape, ears, tail…). */
+    secondary: SecondarySpec[];
+    /** Parts lifted alternately when walking. Sven uses 4 legs (front pair first). */
+    feet: string[];
+    /** Drawn facing left in profile: mirror when facing right (Sven). */
+    mirrorWhenFacingRight: boolean;
+    style: MotionStyle;
   };
 }
 
@@ -116,6 +151,7 @@ export interface RigState {
   lid?: number;
   look?: Vec2;
   eyeScale?: number;
+  eyeShape?: EyeShape;
   /** Hide parts (e.g. Olof's nose falls off). */
   hidden?: string[];
 }

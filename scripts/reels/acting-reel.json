@@ -1,0 +1,131 @@
+{
+  "title": "Rörelserulle: fas 2",
+  "settings": { "sceneGap": 0.8 },
+  "scenes": [
+    {
+      "background": "snowy-hill",
+      "cast": [
+        { "character": "elsa", "x": -0.2, "expression": "glad" },
+        { "character": "anna", "x": 1.25, "expression": "glad" }
+      ],
+      "beats": [
+        { "type": "move", "character": "elsa", "to": 0.38 },
+        { "type": "line", "character": "elsa", "text": "God morgon, solen." },
+        { "type": "action", "character": "elsa", "action": "lookAround" },
+        { "type": "action", "character": "elsa", "action": "think", "seconds": 2.8, "wait": false },
+        { "type": "line", "character": "elsa", "text": "Jag kanske kan hjälpa. Med lite magi." },
+        { "type": "action", "character": "elsa", "action": "shiver", "expression": "ledsen", "wait": false },
+        { "type": "line", "character": "elsa", "text": "Förlåt, Olof. Min magi blir så konstig när jag är orolig." },
+        { "type": "move", "character": "anna", "to": { "character": "elsa", "side": "right" }, "gait": "run" },
+        { "type": "action", "character": "anna", "action": "holdHand", "toward": "elsa", "seconds": 4.5, "wait": false },
+        { "type": "action", "character": "elsa", "action": "holdHand", "toward": "anna", "seconds": 4.5, "wait": false },
+        { "type": "line", "character": "anna", "text": "Elsa. Andas med mig. In…" },
+        { "type": "action", "character": "anna", "action": "breathe", "wait": false },
+        { "type": "action", "character": "elsa", "action": "breathe" },
+        { "type": "line", "character": "elsa", "text": "Tack, Anna. Nu känns det bättre.", "expression": "glad" },
+        { "type": "action", "character": "anna", "action": "hug", "toward": "elsa", "wait": false },
+        { "type": "action", "character": "elsa", "action": "hug", "toward": "anna" },
+        { "type": "action", "character": "elsa", "action": "wave", "wait": false },
+        { "type": "action", "character": "anna", "action": "wave" },
+        { "type": "move", "character": "elsa", "to": "off-left", "wait": false },
+        { "type": "move", "character": "anna", "to": "off-right", "gait": "run" }
+      ]
+    },
+    {
+      "background": "snowy-hill",
+      "cast": [
+        { "character": "anna", "x": 1.25, "expression": "glad" },
+        { "character": "olof", "x": 0.3, "expression": "neutral" }
+      ],
+      "beats": [
+        { "type": "part", "character": "olof", "part": "nose", "visible": false },
+        { "type": "move", "character": "anna", "to": 0.64, "gait": "run" },
+        { "type": "line", "character": "anna", "text": "Ingen fara! Vi hittar den. Kom igen, vi kör!", "action": "clap" },
+        { "type": "action", "character": "anna", "action": "dig", "seconds": 2.6, "wait": false },
+        { "type": "line", "character": "anna", "text": "Inte här… inte här… En kotte!" },
+        { "type": "line", "character": "olof", "text": "Ser jag ut som en kotte?", "expression": "fundersam" },
+        { "type": "line", "character": "anna", "text": "Lite.", "expression": "blyg", "action": "shrug" },
+        { "type": "action", "character": "anna", "action": "dig", "expression": "glad" },
+        { "type": "line", "character": "anna", "text": "En vante!", "action": "point", "toward": "olof" },
+        { "type": "line", "character": "olof", "text": "Jag har inga händer. Jag har pinnar.", "expression": "stolt", "action": "wave" },
+        { "type": "action", "character": "anna", "action": "fallLaugh", "wait": false },
+        { "type": "action", "character": "olof", "action": "laugh" },
+        { "type": "pause", "seconds": 0.8 },
+        { "type": "move", "character": "anna", "to": "off-right", "gait": "run" }
+      ]
+    },
+    {
+      "background": "snowy-hill",
+      "cast": [{ "character": "olof", "x": 0.42, "expression": "somnig" }],
+      "beats": [
+        { "type": "part", "character": "olof", "part": "nose", "visible": false },
+        { "type": "line", "character": "narrator", "text": "Det här är Olof. Olof är en snögubbe. Och Olof sover fortfarande." },
+        { "type": "line", "character": "olof", "text": "Zzz… sommar… glass… Zzz…" },
+        { "type": "line", "character": "olof", "text": "Ah… ah… ATJO!", "action": "sneeze", "expression": "neutral" },
+        { "type": "line", "character": "olof", "text": "God morgon! Vilken underbar dag! Det luktar… det luktar…", "expression": "glad", "action": "sniff" },
+        { "type": "line", "character": "olof", "text": "…ingenting?", "expression": "fundersam" },
+        { "type": "line", "character": "olof", "text": "Den sitter INTE här!", "expression": "forvanad", "action": "surprised" },
+        { "type": "action", "character": "olof", "action": "lookAround" },
+        { "type": "part", "character": "olof", "part": "nose", "visible": true },
+        { "type": "line", "character": "olof", "text": "Jag luktar! Jag luktar gran! Och snö! Och… Sven!", "expression": "glad", "action": "jump" },
+        { "type": "move", "character": "olof", "to": 0.66, "gait": "hop" },
+        { "type": "action", "character": "olof", "action": "dance" },
+        { "type": "action", "character": "olof", "action": "headOff" },
+        { "type": "line", "character": "olof", "text": "Godnatt… näsa.", "expression": "somnig" }
+      ]
+    },
+    {
+      "background": "snowy-hill",
+      "cast": [
+        { "character": "kristoffer", "x": -0.2, "expression": "neutral" },
+        { "character": "anna", "x": 0.26, "expression": "glad" },
+        { "character": "sven", "x": 1.3, "expression": "glad" }
+      ],
+      "beats": [
+        { "type": "move", "character": "kristoffer", "to": 0.56 },
+        { "type": "line", "character": "kristoffer", "text": "Det där är min mössa. Jag har letat efter den i tre dagar.", "action": "point", "toward": "anna" },
+        { "type": "action", "character": "kristoffer", "action": "crossArms", "seconds": 2.2, "wait": false },
+        { "type": "line", "character": "kristoffer", "text": "Typiskt.", "expression": "frustrerad" },
+        { "type": "line", "character": "anna", "text": "Vad berättar de då?", "expression": "fundersam" },
+        { "type": "line", "character": "kristoffer", "text": "…Vart någon har gått.", "expression": "neutral", "action": "shrug" },
+        { "type": "action", "character": "kristoffer", "action": "think", "seconds": 3.2, "wait": false },
+        { "type": "line", "character": "kristoffer", "text": "Hm. Nysnö. Den har täckt alla spår." },
+        { "type": "move", "character": "sven", "to": { "character": "kristoffer", "side": "right" } },
+        { "type": "line", "character": "kristoffer", "text": "Vänta. Sven har fått vittring! Vad är det, Sven?", "expression": "forvanad" },
+        { "type": "face", "character": "kristoffer", "toward": "sven" },
+        { "type": "action", "character": "sven", "action": "sniff", "wait": false },
+        { "type": "line", "character": "kristoffer", "text": "Jag luktar morot!", "voice": "sven-voice", "expression": "glad" },
+        { "type": "face", "character": "kristoffer", "toward": "front" },
+        { "type": "line", "character": "kristoffer", "text": "Det här är faktiskt… ganska roligt.", "action": "laugh" },
+        { "type": "action", "character": "kristoffer", "action": "highFive", "toward": "anna", "wait": false },
+        { "type": "action", "character": "anna", "action": "highFive", "toward": "kristoffer" },
+        { "type": "move", "character": "kristoffer", "to": "off-right", "wait": false },
+        { "type": "move", "character": "sven", "to": "off-right", "gait": "trot" }
+      ]
+    },
+    {
+      "background": "snowy-hill",
+      "cast": [
+        { "character": "sven", "x": 1.3, "expression": "glad" },
+        { "character": "kristoffer", "x": 0.24, "expression": "neutral" }
+      ],
+      "beats": [
+        { "type": "move", "character": "sven", "to": 0.62, "gait": "trot", "wait": false },
+        { "type": "line", "character": "narrator", "text": "Sven nosade och nosade… hela vägen hem till Kristoffers stuga." },
+        { "type": "action", "character": "sven", "action": "sniff" },
+        { "type": "action", "character": "sven", "action": "munch", "seconds": 1.8 },
+        { "type": "line", "character": "kristoffer", "text": "Sven. Titta på mig.", "expression": "frustrerad" },
+        { "type": "expression", "character": "sven", "expression": "ledsen" },
+        { "type": "line", "character": "kristoffer", "text": "Jag har bara ätit mina egna morötter.", "voice": "sven-voice", "expression": "neutral" },
+        { "type": "line", "character": "kristoffer", "text": "Sju. Typiskt.", "action": "crossArms" },
+        { "type": "expression", "character": "sven", "expression": "glad" },
+        { "type": "action", "character": "sven", "action": "nod" },
+        { "type": "action", "character": "sven", "action": "prance", "seconds": 1.8 },
+        { "type": "action", "character": "sven", "action": "sitDown" },
+        { "type": "action", "character": "sven", "action": "laugh", "wait": false },
+        { "type": "action", "character": "kristoffer", "action": "laugh" },
+        { "type": "move", "character": "sven", "to": "off-left", "gait": "gallop" }
+      ]
+    }
+  ]
+}

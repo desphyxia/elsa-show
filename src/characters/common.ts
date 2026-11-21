@@ -1,4 +1,4 @@
-import type { Expression, ExpressionSpec, EyeSpec, Vec2 } from '../rig/types';
+import type { CharacterRig, Expression, ExpressionSpec, EyeSpec, MotionStyle, SecondarySpec, Vec2 } from '../rig/types';
 
 export const OUTLINE = { color: '#2B2D5C', width: 6 };
 
@@ -30,6 +30,37 @@ export function standardExpressions(k = 1): Record<Expression, ExpressionSpec> {
       lid: 0.18,
       look: [0.7, -0.7],
       parts: { 'brow-l': { dy: -9 * k, rot: -8 }, 'brow-r': { dy: 3 * k, rot: -6 } },
+    },
+    skrattar: {
+      mouth: 'smile',
+      lid: 0,
+      look: [0, 0],
+      eyes: 'happy',
+      parts: { 'brow-l': { dy: -7 * k }, 'brow-r': { dy: -7 * k } },
+    },
+    blyg: {
+      mouth: 'rest',
+      lid: 0.25,
+      look: [0.6, 0.7],
+      parts: { 'brow-l': { rot: -6, dy: -2 * k }, 'brow-r': { rot: 6, dy: -2 * k } },
+    },
+    stolt: {
+      mouth: 'rest',
+      lid: 0.35,
+      look: [0, -0.2],
+      parts: { 'brow-l': { dy: -3 * k }, 'brow-r': { dy: -3 * k }, head: { dy: -3 } },
+    },
+    somnig: {
+      mouth: 'rest',
+      lid: 0.6,
+      look: [0, 0.3],
+      parts: { 'brow-l': { dy: 2 * k }, 'brow-r': { dy: 2 * k } },
+    },
+    frustrerad: {
+      mouth: 'mbp',
+      lid: 0.15,
+      look: [0, 0],
+      parts: { 'brow-l': { rot: 12, dy: 2 * k }, 'brow-r': { rot: -12, dy: 2 * k } },
     },
   };
 }
@@ -99,4 +130,25 @@ export function armParts(o: {
       svg: `<rect x="${sx}" y="${o.top}" width="${o.w}" height="${o.upperLen}" rx="${o.w / 2}" fill="${o.sleeve}"/>`,
     },
   ];
+}
+
+/** Motion config shared by the human characters. */
+export function humanMotion(o: {
+  feet: string[];
+  style: MotionStyle;
+  secondary?: SecondarySpec[];
+  extraTurn?: Record<string, number>;
+}): CharacterRig['motion'] {
+  return {
+    breathe: 'body',
+    head: 'head',
+    wave: { pose: 'wave', joint: 'arm-r-lower' },
+    armsUp: 'armsUp',
+    kind: 'human',
+    turn: { 'eye-l': 14, 'eye-r': 14, 'brow-l': 14, 'brow-r': 14, mouth: 12, face: 10, 'hair-back': -8, ...o.extraTurn },
+    secondary: o.secondary ?? [],
+    feet: o.feet,
+    mirrorWhenFacingRight: false,
+    style: o.style,
+  };
 }

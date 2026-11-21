@@ -37,7 +37,23 @@ export const sven: CharacterRig = {
   speaks: false, // Sven doesn't talk: he snorts, nods and makes faces
   palette: P,
   sceneScale: 0.94,
-  motion: { breathe: 'body', head: 'head', wave: null, armsUp: null },
+  motion: {
+    breathe: 'body',
+    head: 'head',
+    wave: null,
+    armsUp: null,
+    kind: 'reindeer',
+    turn: { 'eye-l': 6, 'eye-r': 6, 'brow-l': 6, 'brow-r': 6, mouth: 5 },
+    secondary: [
+      { part: 'ear-l', gain: -0.05, axis: 'y' },
+      { part: 'ear-r', gain: 0.05, axis: 'y' },
+      { part: 'tail', gain: 0.08, axis: 'x' },
+      { part: 'tail', gain: -0.05, axis: 'y' },
+    ],
+    feet: ['leg-fr', 'leg-bl', 'leg-fl', 'leg-br'],
+    mirrorWhenFacingRight: true,
+    style: { speed: 1.0, stepRate: 3.0, bounce: 6, armSwing: 0, idle: 'ears' },
+  },
   parts: [
     {
       kind: 'static',
@@ -121,5 +137,17 @@ export const sven: CharacterRig = {
     nod: { head: { rot: 8 } },
     happy: { tail: { rot: -20 }, 'ear-l': { rot: -10 }, 'ear-r': { rot: 10 }, head: { rot: -4 } },
   },
-  expressions: standardExpressions(0.7),
+  expressions: (() => {
+    // Sven's ears carry his feelings
+    const e = standardExpressions(0.7);
+    const ears = (l: number) => ({ 'ear-l': { rot: l }, 'ear-r': { rot: -l } });
+    Object.assign(e.ledsen.parts, ears(-40));
+    Object.assign(e.blyg.parts, ears(-20));
+    Object.assign(e.somnig.parts, ears(-25));
+    Object.assign(e.glad.parts, ears(14));
+    Object.assign(e.skrattar.parts, ears(18));
+    Object.assign(e.forvanad.parts, ears(24));
+    Object.assign(e.stolt.parts, ears(10));
+    return e;
+  })(),
 };

@@ -98,7 +98,7 @@ test('schema rejects unknown things and non-speaking lines', () => {
   const bad = (beat: object, cast = [{ character: 'elsa', x: 0.5 }]) =>
     Script.safeParse({ title: 't', scenes: [{ background: 'snowy-hill', cast, beats: [beat] }] }).success;
   assert.equal(bad({ type: 'line', character: 'drake', text: 'Hej' }), false);
-  assert.equal(bad({ type: 'action', character: 'elsa', action: 'dance' }), false);
+  assert.equal(bad({ type: 'action', character: 'elsa', action: 'flyga' }), false);
   assert.equal(bad({ type: 'line', character: 'sven', text: 'Hej' }, [{ character: 'sven', x: 0.5 }]), false);
   assert.equal(bad({ type: 'line', character: 'olof', text: 'Hej' }), false); // not in cast
   assert.equal(bad({ type: 'line', character: 'elsa', text: 'a '.repeat(50) }), false); // too long
@@ -121,4 +121,52 @@ test('TTS glitch guard flags one stretched sound but allows intentional long sou
   assert.equal(isGlitchy(wiii), false);
   const ellipsis = take([['I', 0.1], ['n', 0.9], ['…', 0.3]]);
   assert.equal(isGlitchy(ellipsis), false);
+});
+
+test('moves: duration from distance and speed, positions follow, Sven mirrors when walking right', async () => {
+  const { motionTracks } = await import('../src/render/motion-cache');
+  const s = Script.parse({
+    title: 'moves',
+    scenes: [
+      {
+        background: 'snowy-hill',
+        cast: [{ character: 'elsa', x: -0.2 }, { character: 'sven', x: 0.8 }],
+        beats: [
+          { type: 'move', character: 'elsa', to: 0.4 },
+          { type: 'move', character: 'sven', to: { character: 'elsa', side: 'right' }, gait: 'run' },
+          { type: 'move', character: 'sven', to: 'off-right' },
+        ],
+      },
+    ],
+  });
+  const tl = buildTimeline(s, () => fakeAudio('x'));
+  const [m1, m2, m3] = tl.moves;
+  assert.equal(m2.from, m1.from + m1.durationInFrames); // moves wait by default
+  const { defaultGap } = await import('../src/timeline/build');
+  assert.ok(Math.abs(m2.x1 - (0.4 + defaultGap('sven', 'elsa', 1920, 1080))) < 1e-6); // next to Elsa, width-aware gap
+  assert.equal(m2.gait, 'gallop'); // Sven runs by galloping
+  const tr = motionTracks(tl);
+  const end = tl.durationInFrames - 1;
+  assert.ok(Math.abs(tr.get('elsa')!.x[end] - 0.4) < 1e-3);
+  assert.ok(tr.get('elsa')!.x[0] < 0); // starts off-stage
+  assert.equal(tr.get('sven')!.heading[m3.from + 5], 1); // walking right
+  assert.equal(tr.get('sven')!.heading[m2.from + 5], -1); // walking left
+  for (const f of [m1.from + 10, m2.from + 10, end]) assertWellFormed(renderFrame(tl, f), `move frame ${f}`);
+});
+
+test('every action renders for every character', async () => {
+  const { ACTIONS: all } = await import('../src/motion');
+  for (const id of Object.keys(CHARACTERS)) {
+    const beats = all.map((a) => ({ type: 'action', character: id, action: a }));
+    const tl = buildTimeline(Script.parse({ title: id, scenes: [{ background: 'snowy-hill', cast: [{ character: id, x: 0.5 }], beats }] }), () => fakeAudio('x'));
+    for (const a of tl.actions) assertWellFormed(renderFrame(tl, a.from + Math.floor(a.durationInFrames / 2)), `${id}/${a.action}`);
+  }
+});
+
+test('mirrorPose swaps sides and flips rotation', async () => {
+  const { mirrorPose } = await import('../src/motion');
+  const m = mirrorPose({ 'arm-r-upper': { rot: -80 }, 'brow-l': { rot: 5, dx: 2 }, 'leg-fl': { rot: 3 } });
+  assert.deepEqual(m['arm-l-upper'], { rot: 80, dx: -0 });
+  assert.equal(m['brow-r'].rot, -5);
+  assert.ok('leg-fl' in m); // Sven's legs are not left/right pairs
 });

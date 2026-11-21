@@ -1,5 +1,5 @@
 import type { CharacterRig } from '../rig/types';
-import { OUTLINE, armParts, humanEyes, standardExpressions } from './common';
+import { OUTLINE, armParts, humanEyes, humanMotion, standardExpressions } from './common';
 
 const P = {
   skin: '#FFE5D6',
@@ -32,7 +32,15 @@ export const elsa: CharacterRig = {
   speaks: true,
   palette: P,
   sceneScale: 0.82,
-  motion: { breathe: 'body', head: 'head', wave: { pose: 'wave', joint: 'arm-r-lower' }, armsUp: 'armsUp' },
+  motion: humanMotion({
+    feet: ['foot-l', 'foot-r'],
+    style: { speed: 0.9, stepRate: 2.2, bounce: 5, armSwing: 8, idle: 'clasped' },
+    secondary: [
+      { part: 'braid', gain: 0.06, axis: 'x' },
+      { part: 'cape', gain: 0.025, axis: 'x', stiffness: 40, damping: 6 },
+    ],
+    extraTurn: { braid: -6 },
+  }),
   parts: [
     { kind: 'static', id: 'hair-back', parent: 'head', pivot: [200, 300], svg: `<path fill="${P.hairBack}" d="M100 214 Q94 102 200 96 Q306 102 300 214 Q302 256 286 266 L114 266 Q98 256 100 214Z"/>` },
     { kind: 'static', id: 'cape', parent: 'body', pivot: [200, 300], svg: `<path fill="${P.cape}" d="M152 304 Q200 294 248 304 L304 540 Q200 562 96 540Z"/>` },

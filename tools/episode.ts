@@ -10,7 +10,7 @@ import { Script } from '../src/script/schema';
 import { buildTimeline, type LineAudio } from '../src/timeline/build';
 import { getLine, logUsage, pendingCharsBatch } from '../src/tts';
 import { MODEL_COST, loadEnv } from '../src/tts/elevenlabs';
-import { CAST_VOICES } from '../src/voices';
+import { CAST_VOICES, SVEN_VOICE } from '../src/voices';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CACHE = path.join(ROOT, 'cache');
@@ -42,12 +42,13 @@ console.log(`▶ ${script.title}  (${fake ? 'FAKE TTS' : 'ElevenLabs'})`);
 
 // 2. voices: budget check before any API call
 const lines = script.scenes.flatMap((s, si) => s.beats.map((b, bi) => ({ b, si, bi }))).filter((x) => x.b.type === 'line');
-const voiceOf = (character: string) => {
+const voiceOf = (character: string, special?: string) => {
+  if (special === 'sven-voice') return SVEN_VOICE;
   const v = CAST_VOICES[character];
   if (!v) throw new Error(`Ingen röst för ${character} i src/voices.ts`);
   return v;
 };
-const batch = lines.flatMap(({ b }) => (b.type === 'line' ? [{ text: b.text, voice: voiceOf(b.character) }] : []));
+const batch = lines.flatMap(({ b }) => (b.type === 'line' ? [{ text: b.text, voice: voiceOf(b.character, b.voice) }] : []));
 const toBill = pendingCharsBatch(CACHE, batch, fake);
 const credits = toBill * (MODEL_COST[batch[0]?.voice.model] ?? 1);
 console.log(`  ${lines.length} repliker · ${toBill} nya tecken att generera (~${credits} krediter)`);
@@ -61,7 +62,7 @@ const audio = new Map<string, LineAudio>();
 let billed = 0;
 for (const { b, si, bi } of lines) {
   if (b.type !== 'line') continue;
-  const r = await getLine(CACHE, b.text, voiceOf(b.character), fake);
+  const r = await getLine(CACHE, b.text, voiceOf(b.character, b.voice), fake);
   billed += r.charsBilled;
   if (r.retakes) console.log(`  (omtagning ×${r.retakes} p.g.a. onormalt tempo)`);
   audio.set(`${si}:${bi}`, r);

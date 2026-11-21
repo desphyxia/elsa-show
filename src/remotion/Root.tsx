@@ -13,7 +13,10 @@ const EMPTY: Timeline = {
   scenes: [{ from: 0, durationInFrames: 90, background: 'snowy-hill', cast: [{ character: 'elsa', x: 0.35 }, { character: 'olof', x: 0.65 }] }],
   audio: [],
   speech: [],
-  actions: [{ character: 'elsa', action: 'wave', from: 10, durationInFrames: 66 }],
+  actions: [{ character: 'elsa', action: 'wave', from: 10, durationInFrames: 42, dir: 1 }],
+  moves: [],
+  faces: [],
+  parts: [],
   expressions: [],
 };
 

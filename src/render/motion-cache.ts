@@ -1,0 +1,184 @@
+// Per-timeline precomputation of everything that depends on history:
+// positions along moves, smoothed turning, facing, and follow-through springs.
+// Computed once per timeline (Remotion renders frames out of order).
+import { CHARACTERS } from '../characters';
+import {
+  accel, actionFrame, gaitFrame, idleLayer, overridePose, springTrack, stance,
+  type ActionFrame, type Pose,
+} from '../motion';
+import { mergePoses } from '../rig/render';
+import type { CharacterRig } from '../rig/types';
+import type { Timeline } from '../timeline/build';
+
+/** Stage scale: character frame units -> 1080p pixels (times the rig's sceneScale). */
+export const STAGE_SCALE = 1.6;
+
+export function stageScale(rig: CharacterRig, tl: Timeline): number {
+  return rig.sceneScale * STAGE_SCALE * (tl.height / 1080);
+}
+
+export function sceneAt(tl: Timeline, frame: number) {
+  let s = tl.scenes[0];
+  for (const x of tl.scenes) if (frame >= x.from) s = x;
+  return s;
+}
+
+export interface Body {
+  pose: Pose;
+  lift: number;
+  rot: number;
+  sx: number;
+  sy: number;
+  pivot?: [number, number];
+  overrides: Partial<Pick<ActionFrame, 'expression' | 'mouth' | 'eyes' | 'lid' | 'turn' | 'look'>>;
+  particles: { x: number; y: number; r: number }[];
+  /** Direction of an active move (−1/+1) or 0. */
+  moveDir: number;
+}
+
+/** Body pose from stance + walking + actions + personal idle (no face, turn or springs yet). */
+export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: number): Body {
+  const t = frame / tl.fps;
+  let base: Pose = stance(rig);
+  let add: Pose = {};
+  const body: Body = { pose: {}, lift: 0, rot: 0, sx: 1, sy: 1, overrides: {}, particles: [], moveDir: 0 };
+  let busy = 0;
+  for (const m of tl.moves) {
+    if (m.character !== rig.id || frame < m.from || frame > m.from + m.durationInFrames) continue;
+    const dir = Math.sign(m.x1 - m.x0) || 1;
+    const g = gaitFrame(rig, m.gait, (frame - m.from) / tl.fps, m.durationInFrames / tl.fps, dir, seed * 31 + m.from);
+    base = overridePose(base, g.target, g.targetW);
+    add = mergePoses(add, g.add);
+    body.lift += g.lift;
+    body.rot += g.rot;
+    body.sx *= g.sx;
+    body.sy *= g.sy;
+    body.particles.push(...g.particles);
+    body.moveDir = dir;
+    busy = 1;
+  }
+  for (const a of tl.actions) {
+    if (a.character !== rig.id || frame < a.from || frame > a.from + a.durationInFrames) continue;
+    const f = actionFrame(rig, a.action, (frame - a.from) / tl.fps, { dur: a.durationInFrames / tl.fps, dir: a.dir, seed: seed * 17 + a.from });
+    base = overridePose(base, f.target, f.targetW);
+    add = mergePoses(add, f.add);
+    body.lift += f.lift;
+    body.rot += f.rot;
+    body.sx *= f.sx;
+    body.sy *= f.sy;
+    if (f.pivot) body.pivot = f.pivot;
+    if (f.particles) body.particles.push(...f.particles);
+    for (const k of ['expression', 'mouth', 'eyes', 'lid', 'turn', 'look'] as const) {
+      if (f[k] !== undefined) (body.overrides as Record<string, unknown>)[k] = f[k];
+    }
+    busy = Math.max(busy, f.targetW > 0 ? f.targetW : 0.6);
+  }
+  const idle = idleLayer(rig, t, seed, 1 - busy);
+  body.lift += idle.lift;
+  body.rot += idle.rot;
+  body.pose = mergePoses(base, add, idle.add);
+  return body;
+}
+
+export interface Track {
+  /** Stage x (0..1) per frame; NaN when not in the scene. */
+  x: Float32Array;
+  turn: Float32Array;
+  /** Facing for mirroring (−1/0/+1). */
+  heading: Int8Array;
+  springs: { part: string; rot: Float32Array }[];
+}
+
+function buildTracks(tl: Timeline): Map<string, Track> {
+  const ids = new Set(tl.scenes.flatMap((s) => s.cast.map((c) => c.character)));
+  const N = tl.durationInFrames;
+  const tracks = new Map<string, Track>();
+  // 1) positions and facing
+  for (const id of ids) {
+    const x = new Float32Array(N).fill(NaN);
+    const heading = new Int8Array(N);
+    const moves = tl.moves.filter((m) => m.character === id);
+    const faces = tl.faces.filter((f) => f.character === id);
+    const rig = CHARACTERS[id];
+    for (let f = 0; f < N; f++) {
+      const sc = sceneAt(tl, f);
+      const c = sc.cast.find((k) => k.character === id);
+      if (!c) continue;
+      let pos = c.x;
+      let head = 0;
+      let lastEvent = -1;
+      for (const m of moves) {
+        if (m.from < sc.from || m.from > f) continue;
+        const u = Math.min(1, (f - m.from) / m.durationInFrames);
+        // mostly constant speed, with soft starts and stops
+        const p = 0.7 * u + 0.3 * (u - Math.sin(2 * Math.PI * u) / (2 * Math.PI));
+        pos = m.x0 + (m.x1 - m.x0) * p;
+        const dir = Math.sign(m.x1 - m.x0);
+        if (u < 1) head = dir;
+        else if (rig.motion.mirrorWhenFacingRight) head = dir; // Sven keeps facing the way he went
+        else head = 0;
+        lastEvent = m.from;
+      }
+      for (const fc of faces) {
+        if (fc.from < sc.from || fc.from > f || fc.from < lastEvent) continue;
+        const moving = moves.some((m) => f >= m.from && f < m.from + m.durationInFrames);
+        if (!moving) head = fc.dir;
+      }
+      x[f] = pos;
+      heading[f] = head;
+    }
+    tracks.set(id, { x, turn: new Float32Array(N), heading, springs: [] });
+  }
+  // 2) smoothed turning: walking direction > explicit facing > toward whoever speaks
+  for (const [id, tr] of tracks) {
+    const k = 1 - Math.exp(-1 / tl.fps / 0.12);
+    let turn = 0;
+    for (let f = 0; f < N; f++) {
+      if (Number.isNaN(tr.x[f])) continue;
+      const moving = tl.moves.some((m) => m.character === id && f >= m.from && f < m.from + m.durationInFrames);
+      let target = tr.heading[f] * (moving ? 1 : 0.7);
+      if (!moving && tr.heading[f] === 0) {
+        const sp = tl.speech.find((s) => s.character !== id && f >= s.from && f < s.from + s.mouth.length);
+        const ox = sp ? tracks.get(sp.character)?.x[f] : undefined;
+        if (ox !== undefined && !Number.isNaN(ox)) target = Math.sign(ox - tr.x[f]) * 0.35;
+      }
+      turn += (target - turn) * k;
+      tr.turn[f] = turn;
+    }
+  }
+  // 3) follow-through springs, driven by acceleration in the character's own frame units
+  [...tracks.entries()].forEach(([id, tr]) => {
+    const rig = CHARACTERS[id];
+    if (!rig.motion.secondary.length) return;
+    const s = stageScale(rig, tl);
+    const xu = new Float32Array(N);
+    const yu = new Float32Array(N);
+    for (let f = 0; f < N; f++) {
+      xu[f] = Number.isNaN(tr.x[f]) ? xu[Math.max(0, f - 1)] : (tr.x[f] * tl.width) / s;
+      yu[f] = Number.isNaN(tr.x[f]) ? 0 : bodyAt(tl, rig, seedFor(tl, id), f).lift;
+    }
+    const ax = accel(xu, tl.fps);
+    const ay = accel(yu, tl.fps);
+    const mirror = (f: number) => (rig.motion.mirrorWhenFacingRight && tr.heading[f] > 0 ? -1 : 1);
+    for (let f = 0; f < N; f++) ax[f] *= mirror(f);
+    tr.springs = rig.motion.secondary.map((spec) => ({ part: spec.part, rot: springTrack(spec, ax, ay, tl.fps) }));
+  });
+  return tracks;
+}
+
+let cacheKey = '';
+let cacheVal: Map<string, Track> | null = null;
+
+/** Memoised per timeline (by content fingerprint, since Remotion may hand us fresh objects). */
+export function motionTracks(tl: Timeline): Map<string, Track> {
+  const key = `${tl.title}|${tl.durationInFrames}|${tl.moves.length}|${tl.actions.length}|${tl.speech.length}|${tl.faces.length}|${JSON.stringify(tl.moves).length}`;
+  if (cacheVal && key === cacheKey) return cacheVal;
+  cacheVal = buildTracks(tl);
+  cacheKey = key;
+  return cacheVal;
+}
+
+/** Seed per character: stable across scenes (index in the global cast list). */
+export function seedFor(tl: Timeline, id: string): number {
+  return [...new Set(tl.scenes.flatMap((s) => s.cast.map((c) => c.character)))].indexOf(id) + 1;
+}

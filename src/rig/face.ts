@@ -6,6 +6,8 @@ const n = (v: number) => Math.round(v * 100) / 100;
 
 export interface EyeState {
   closed: boolean;
+  /** Laughing ^^ arc instead of an open eye. */
+  happy?: boolean;
   lid: number; // 0..1
   look: Vec2; // -1..1
   scale: number;
@@ -25,6 +27,14 @@ export function renderEye(
       ? `<g transform="translate(${cx} ${cy}) scale(${st.scale}) translate(${-cx} ${-cy})">${inner}</g>`
       : inner;
 
+  if (st.happy && !st.closed) {
+    // laughing eye: an upward arc (^)
+    const w = rx * 0.9;
+    const yy = cy + ry * 0.2;
+    return wrap(
+      `<path d="M${n(cx - w)} ${n(yy)} Q${cx} ${n(cy - ry * 0.65)} ${n(cx + w)} ${n(yy)}" fill="none" stroke="${outline.color}" stroke-width="${ow + 1}" stroke-linecap="round"/>`
+    );
+  }
   if (st.closed || st.lid >= 0.98) {
     // closed eye: a soft downward arc (reads as calm / blinking)
     const w = rx * 0.95;

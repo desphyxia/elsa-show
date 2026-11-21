@@ -1,5 +1,5 @@
 import type { CharacterRig } from '../rig/types';
-import { OUTLINE, armParts, humanEyes, standardExpressions } from './common';
+import { OUTLINE, armParts, humanEyes, humanMotion, standardExpressions } from './common';
 
 const P = {
   skin: '#FFE5D6',
@@ -37,7 +37,17 @@ export const anna: CharacterRig = {
   speaks: true,
   palette: P,
   sceneScale: 0.78,
-  motion: { breathe: 'body', head: 'head', wave: { pose: 'wave', joint: 'arm-r-lower' }, armsUp: 'armsUp' },
+  motion: humanMotion({
+    feet: ['foot-l', 'foot-r'],
+    style: { speed: 1.15, stepRate: 2.6, bounce: 8, armSwing: 14, idle: 'bouncy' },
+    secondary: [
+      { part: 'braid-l', gain: 0.07, axis: 'x' },
+      { part: 'braid-r', gain: 0.07, axis: 'x' },
+      { part: 'braid-l', gain: -0.04, axis: 'y' },
+      { part: 'braid-r', gain: 0.04, axis: 'y' },
+    ],
+    extraTurn: { 'braid-l': -5, 'braid-r': -5 },
+  }),
   parts: [
     { kind: 'static', id: 'hair-back', parent: 'head', pivot: [200, 300], svg: `<path fill="${P.hairBack}" d="M100 214 Q94 102 200 96 Q306 102 300 214 Q300 250 290 262 L110 262 Q100 250 100 214Z"/>` },
     { kind: 'static', id: 'foot-l', pivot: [174, 540], svg: `<path fill="${P.boots}" d="M152 552 Q152 532 174 532 Q196 532 196 552 Q196 564 174 564 Q152 564 152 552Z"/>` },
