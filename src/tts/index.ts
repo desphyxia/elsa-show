@@ -120,7 +120,8 @@ export async function getLine(cacheRoot: string, text: string, voice: VoiceConfi
 
 function applyPost<T extends TtsLine>(cacheRoot: string, base: T, post: VoiceConfig['post'], fake: boolean): T {
   if (fake || !post || (!post.targetF0 && (!post.pitch || post.pitch === 1))) return base;
-  const tag = crypto.createHash('sha256').update(JSON.stringify(post)).digest('hex').slice(0, 8);
+  // v2: YIN pitch analysis (v1 autocorrelation had octave errors)
+  const tag = crypto.createHash('sha256').update(JSON.stringify({ ...post, v: 2 })).digest('hex').slice(0, 8);
   const rel = `tts/${base.key}-p${tag}.mp3`;
   const abs = path.join(cacheRoot, rel);
   if (!fs.existsSync(abs)) {

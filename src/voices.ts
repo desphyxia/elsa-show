@@ -5,7 +5,7 @@ import type { VoiceConfig, VoiceSettings } from './tts/types';
 export const DRAFT_MODEL = 'eleven_turbo_v2_5'; // supports Swedish, 0.5 credits/char
 const LANG = 'sv';
 
-/** Lively, clear delivery at normal speed ("Peppa tempo"). */
+/** Natural speed for everyone: no tempo adjustments on the voices (tempo comes from what happens on screen). */
 const BASE: VoiceSettings = { stability: 0.5, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 1.0 };
 
 export const VOICE_IDS: Record<string, string> = {
@@ -41,17 +41,18 @@ export function voice(
 }
 
 /** Kristoffer doing his silly "Sven voice": same voice, livelier delivery (chosen: "livlig"). */
-export const SVEN_VOICE = voice('Chris', { stability: 0.3, style: 0.5, speed: 1.05 });
+export const SVEN_VOICE = voice('Chris', { stability: 0.3, style: 0.5 });
 
 /** The cast (chosen after the voice tasting). */
 export const CAST_VOICES: Record<string, VoiceConfig> = {
   // Steadier delivery + pitch matched per line, so Elsa stays close to the sample that was chosen (~265 Hz)
   // and Anna doesn't drift between takes (free: pitch is applied to the cached recording).
-  elsa: voice('Jessica', { stability: 0.75, speed: 0.92 }, DRAFT_MODEL, { targetF0: 265, strength: 0.9, maxShift: 1.25 }),
+  // Lily at natural speed; pitch gently pulled toward her own median (~250 Hz) so she stays the same from line to line
+  elsa: voice('Lily', { stability: 0.75 }, DRAFT_MODEL, { targetF0: 250, strength: 0.75, maxShift: 1.2 }),
   anna: voice('Bella', { stability: 0.75 }, DRAFT_MODEL, { targetF0: 285, strength: 0.75 }),
-  olof: voice('Charlie', { speed: 1.05 }),
+  olof: voice('Charlie'),
   kristoffer: voice('Chris'),
-  narrator: voice('Will', { speed: 0.95 }),
+  narrator: voice('Will'),
 };
 
 export type Candidate = keyof typeof VOICE_IDS | { label: string; v: VoiceConfig };

@@ -20,35 +20,48 @@ function decodeMono16k(file: string): Float32Array {
   return out;
 }
 
-/** Median F0 in Hz over voiced frames (0 if none found). */
-export function medianF0(file: string): number {
+/**
+ * Median F0 in Hz over voiced frames (0 if none found), using YIN
+ * (cumulative mean normalised difference), which avoids the octave errors of plain autocorrelation.
+ */
+export function medianF0(file: string, fmin = 80, fmax = 500): number {
   const x = decodeMono16k(file);
   const sr = 16000;
-  const n = 640;
-  const lo = Math.floor(sr / 450);
-  const hi = Math.floor(sr / 80);
-  const w = new Float32Array(n);
+  const n = 1024;
+  const tmax = Math.floor(sr / fmin);
+  const tmin = Math.floor(sr / fmax);
+  const win = n - tmax;
+  const d = new Float64Array(tmax);
   const f0s: number[] = [];
-  for (let i = 0; i + n < x.length; i += n / 2) {
+  for (let i = 0; i + n + tmax < x.length; i += n / 2) {
     let rms = 0;
-    for (let j = 0; j < n; j++) {
-      w[j] = x[i + j] * (0.5 - 0.5 * Math.cos((2 * Math.PI * j) / (n - 1)));
-      rms += w[j] * w[j];
-    }
+    for (let j = 0; j < n; j++) rms += x[i + j] * x[i + j];
     if (Math.sqrt(rms / n) < 0.02) continue;
-    let ac0 = 0;
-    for (let j = 0; j < n; j++) ac0 += w[j] * w[j];
-    let best = -Infinity;
-    let bk = lo;
-    for (let k = lo; k <= hi; k++) {
-      let s = 0;
-      for (let j = 0; j + k < n; j++) s += w[j] * w[j + k];
-      if (s > best) {
-        best = s;
-        bk = k;
+    for (let t = 1; t < tmax; t++) {
+      let s2 = 0;
+      for (let j = 0; j < win; j++) {
+        const diff = x[i + j] - x[i + j + t];
+        s2 += diff * diff;
+      }
+      d[t] = s2;
+    }
+    // cumulative mean normalised difference
+    let run = 0;
+    let tau = -1;
+    const cm = new Float64Array(tmax);
+    cm[0] = 1;
+    for (let t = 1; t < tmax; t++) {
+      run += d[t];
+      cm[t] = run > 0 ? (d[t] * t) / run : 1;
+    }
+    for (let t = tmin; t < tmax; t++) {
+      if (cm[t] < 0.12) {
+        while (t + 1 < tmax && cm[t + 1] < cm[t]) t++;
+        tau = t;
+        break;
       }
     }
-    if (best > 0.4 * ac0) f0s.push(sr / bk);
+    if (tau > 0) f0s.push(sr / tau);
   }
   if (!f0s.length) return 0;
   f0s.sort((a, b) => a - b);

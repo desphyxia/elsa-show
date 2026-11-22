@@ -14,14 +14,18 @@ const OUT = path.join(ROOT, 'out/voices/compare');
 loadEnv(ROOT);
 
 const LINES: Record<string, string[]> = {
-  elsa: ['God morgon, solen.', 'Förlåt, Olof. Min magi blir så konstig när jag är orolig.', 'Tack, Anna. Nu känns det bättre.', 'Jag vet ett snabbare sätt.'],
+  elsa: ['Hej! Jag heter Elsa. Vill du se när jag gör en snöflinga?', 'God morgon, solen.', 'Förlåt, Olof. Min magi blir så konstig när jag är orolig.', 'Tack, Anna. Nu känns det bättre.', 'Jag vet ett snabbare sätt.'],
   anna: ['Ingen fara! Vi hittar den. Kom igen, vi kör!', 'Lite.', 'Ja! Gör snö-grejen!', 'Vilken dag.', 'Vad berättar de då?'],
 };
-const VARIANTS: Record<string, Record<string, VoiceConfig>> = {
+// optional filter: npx tsx tools/voice-compare.ts elsa:Lily
+const only = process.argv.slice(2);
+const VARIANTS_ALL: Record<string, Record<string, VoiceConfig>> = {
   elsa: {
     nu: voice('Jessica'),
     A: voice('Jessica', {}, undefined, { targetF0: 265, strength: 0.9, maxShift: 1.25 }),
     B: voice('Jessica', { stability: 0.75, speed: 0.92 }, undefined, { targetF0: 265, strength: 0.9, maxShift: 1.25 }),
+    Lily: voice('Lily', { stability: 0.75 }),
+    'Lily-matchad': voice('Lily', { stability: 0.75 }, undefined, { targetF0: 250, strength: 0.75, maxShift: 1.2 }),
   },
   anna: {
     nu: voice('Bella'),
@@ -30,6 +34,11 @@ const VARIANTS: Record<string, Record<string, VoiceConfig>> = {
   },
 };
 
+const VARIANTS: Record<string, Record<string, VoiceConfig>> = Object.fromEntries(
+  Object.entries(VARIANTS_ALL)
+    .map(([r, vs]) => [r, Object.fromEntries(Object.entries(vs).filter(([n]) => !only.length || only.includes(`${r}:${n}`)))])
+    .filter(([, vs]) => Object.keys(vs as object).length)
+);
 const jobs = Object.entries(VARIANTS).flatMap(([role, vs]) => Object.values(vs).flatMap((v) => LINES[role].map((text) => ({ text, voice: v }))));
 const pending = pendingCharsBatch(CACHE, jobs, false);
 console.log(`Compare: ${pending} new characters (~${pending * 0.5} credits)`);
