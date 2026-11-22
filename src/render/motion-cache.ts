@@ -1,7 +1,9 @@
 // Per-timeline precomputation of everything that depends on history:
 // positions along moves, smoothed turning, facing, and follow-through springs.
 // Computed once per timeline (Remotion renders frames out of order).
+import { BACKGROUNDS } from '../backgrounds';
 import { CHARACTERS } from '../characters';
+import { surfaceY } from '../fx';
 import {
   accel, actionFrame, gaitFrame, idleLayer, overridePose, scalePose, springTrack, stance, talkGesture,
   type ActionFrame, type Pose,
@@ -97,6 +99,8 @@ export interface Track {
   turn: Float32Array;
   /** Facing for mirroring (−1/0/+1). */
   heading: Int8Array;
+  /** Vertical offset (stage px, negative = up) when standing on an ice structure. */
+  yOff: Float32Array;
   springs: { part: string; rot: Float32Array }[];
 }
 
@@ -138,7 +142,21 @@ function buildTracks(tl: Timeline): Map<string, Track> {
       x[f] = pos;
       heading[f] = head;
     }
-    tracks.set(id, { x, turn: new Float32Array(N), heading, springs: [] });
+    // standing/sliding on Elsa's ice: follow the structure's surface
+    const yOff = new Float32Array(N);
+    for (let f = 0; f < N; f++) {
+      if (Number.isNaN(x[f])) continue;
+      const sc = sceneAt(tl, f);
+      let on: string | undefined;
+      for (const m of moves) if (m.from >= sc.from && m.from <= f) on = m.on;
+      if (!on) continue;
+      const fx = tl.fx.find((e) => e.id === on && e.from >= sc.from && e.from <= f);
+      if (!fx) continue;
+      const groundY = BACKGROUNDS[sc.background].ground * tl.height;
+      const y = surfaceY(fx, x[f] * tl.width, tl.width, tl.height, groundY);
+      if (y !== null) yOff[f] = y - groundY;
+    }
+    tracks.set(id, { x, turn: new Float32Array(N), heading, yOff, springs: [] });
   }
   // 2) smoothed turning: walking direction > explicit facing > toward whoever speaks
   for (const [id, tr] of tracks) {
@@ -166,7 +184,7 @@ function buildTracks(tl: Timeline): Map<string, Track> {
     const yu = new Float32Array(N);
     for (let f = 0; f < N; f++) {
       xu[f] = Number.isNaN(tr.x[f]) ? xu[Math.max(0, f - 1)] : (tr.x[f] * tl.width) / s;
-      yu[f] = Number.isNaN(tr.x[f]) ? 0 : bodyAt(tl, rig, seedFor(tl, id), f).lift;
+      yu[f] = Number.isNaN(tr.x[f]) ? 0 : bodyAt(tl, rig, seedFor(tl, id), f).lift + tr.yOff[f] / s;
     }
     const ax = accel(xu, tl.fps);
     const ay = accel(yu, tl.fps);
@@ -182,7 +200,7 @@ let cacheVal: Map<string, Track> | null = null;
 
 /** Memoised per timeline (by content fingerprint, since Remotion may hand us fresh objects). */
 export function motionTracks(tl: Timeline): Map<string, Track> {
-  const key = `${tl.title}|${tl.durationInFrames}|${tl.moves.length}|${tl.actions.length}|${tl.speech.length}|${tl.faces.length}|${JSON.stringify(tl.moves).length}`;
+  const key = `${tl.title}|${tl.durationInFrames}|${tl.moves.length}|${tl.actions.length}|${tl.speech.length}|${tl.faces.length}|${tl.fx.length}|${JSON.stringify(tl.moves).length}`;
   if (cacheVal && key === cacheKey) return cacheVal;
   cacheVal = buildTracks(tl);
   cacheKey = key;
@@ -192,4 +210,16 @@ export function motionTracks(tl: Timeline): Map<string, Track> {
 /** Seed per character: stable across scenes (index in the global cast list). */
 export function seedFor(tl: Timeline, id: string): number {
   return [...new Set(tl.scenes.flatMap((s) => s.cast.map((c) => c.character)))].indexOf(id) + 1;
+}
+
+/** Is the character visible at this frame, and how far into a magical appearance (0..1, 1 = fully there)? */
+export function presenceAt(tl: Timeline, id: string, frame: number): { visible: boolean; pop: number } {
+  let ev: Timeline['presence'][number] | undefined;
+  for (const p of tl.presence) if (p.character === id && p.from <= frame) ev = p;
+  if (!ev) return { visible: true, pop: 1 };
+  if (!ev.visible) return { visible: false, pop: 0 };
+  if (ev.style !== 'magic') return { visible: true, pop: 1 };
+  const u = Math.min(1, (frame - ev.from) / (0.45 * tl.fps));
+  const c = 1.7;
+  return { visible: true, pop: u >= 1 ? 1 : 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2 };
 }

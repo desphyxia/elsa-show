@@ -137,7 +137,12 @@ A prop is an SVG in its own frame with a `pivot` (usually its bottom centre). It
 - Tempo is brisk, like a preschool cartoon ("Peppa tempo"): voices at normal speed, about 0.25 s between lines, and short actions (a jump 0.8 s, a wave 1.4 s) that often run during a line. Calm scenes such as godnatt slow down on purpose.
 - Blinks happen every 3–5 s, with some randomness, but are deterministic per seed.
 - Idle breathing: the body scales by ±1.5% over about 3 s.
-- Magic (Elsa's snowflakes) is gentle: slow sparkles that drift and fade. It is never scary and never a storm aimed at someone.
+- **Magic** (`src/fx`) is bold and beautiful but gentle:
+  - Palette: ice blue `#CFEFFC`/`#9BD9F7`/`#5FA8D6`, white, and soft pink `#FF9FB3` sparkles.
+  - Snowflakes use a double stroke: a blue edge with a white core. Sparkles are four-pointed, with a thin navy outline.
+  - Everything eases. Glows only breathe slowly: no flashing, no strobing.
+  - The magic always comes from Elsa's hands, as a glowing stream, with a soft aura around her hands while she casts.
+  - Worried magic is wobbly and silly (a giant snowball rolling away), never scary, and never aimed at anyone.
 
 ## 13. Rig conventions (technical)
 

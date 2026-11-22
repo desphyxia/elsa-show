@@ -87,7 +87,7 @@ export interface ExpressionSpec {
 
 export type EyeShape = 'open' | 'happy' | 'closed';
 
-export type CharacterKind = 'human' | 'snowman' | 'reindeer';
+export type CharacterKind = 'human' | 'snowman' | 'reindeer' | 'critter';
 
 export interface SecondarySpec {
   part: string;

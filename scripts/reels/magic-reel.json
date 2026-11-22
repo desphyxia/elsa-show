@@ -1,0 +1,104 @@
+{
+  "title": "Magirulle: fas 3",
+  "settings": { "sceneGap": 0.6 },
+  "scenes": [
+    {
+      "background": "title-night",
+      "cast": [{ "character": "elsa", "x": 0.5, "expression": "glad" }],
+      "beats": [
+        { "type": "magic", "character": "elsa", "spell": "frostWriting", "text": "Elsas Vinterland", "at": 0.5, "height": 0.3, "toward": "right" },
+        { "type": "magic", "character": "elsa", "spell": "snowflakes", "toward": "right" },
+        { "type": "pause", "seconds": 0.6 }
+      ]
+    },
+    {
+      "background": "snowy-hill",
+      "cast": [
+        { "character": "anna", "x": 0.2, "expression": "glad" },
+        { "character": "elsa", "x": 0.42, "expression": "neutral" },
+        { "character": "snowhare", "x": 0.68, "hidden": true, "expression": "glad" }
+      ],
+      "beats": [
+        { "type": "line", "character": "elsa", "text": "Jag kanske kan hjälpa. Med lite magi." },
+        { "type": "line", "character": "anna", "text": "Ja! Gör snö-grejen!", "action": "clap" },
+        { "type": "line", "character": "elsa", "text": "Tänk om det blir fel? Tänk om vi aldrig hittar den?", "expression": "ledsen" },
+        { "type": "magic", "character": "elsa", "spell": "wobble", "toward": "right", "to": 1.35 },
+        { "type": "move", "character": "anna", "to": { "character": "elsa", "side": "left" } },
+        { "type": "action", "character": "anna", "action": "holdHand", "toward": "elsa", "seconds": 6.5, "wait": false },
+        { "type": "action", "character": "elsa", "action": "holdHand", "toward": "anna", "seconds": 6.5, "wait": false },
+        { "type": "line", "character": "anna", "text": "Elsa. Andas med mig. In…" },
+        { "type": "action", "character": "anna", "action": "breathe", "wait": false },
+        { "type": "action", "character": "elsa", "action": "breathe", "wait": false },
+        { "type": "pause", "seconds": 1.2 },
+        { "type": "line", "character": "anna", "text": "…och ut." },
+        { "type": "line", "character": "narrator", "text": "När Elsa är lugn blir hennes magi alldeles lugn och vacker." },
+        { "type": "line", "character": "elsa", "text": "Tack, Anna. Nu känns det bättre.", "expression": "glad" },
+        { "type": "magic", "character": "elsa", "spell": "snowCreature", "creature": "snowhare", "toward": "right" },
+        { "type": "line", "character": "elsa", "text": "Hej, lilla snöhare. Vill du hjälpa oss att leta?", "toward": "snowhare" },
+        { "type": "action", "character": "snowhare", "action": "nod" },
+        { "type": "magic", "character": "elsa", "spell": "frostWave", "from": 0.74, "to": 1.15, "toward": "right" },
+        { "type": "line", "character": "anna", "text": "Spår! Små, små spår!", "action": "point", "toward": "right", "expression": "forvanad" },
+        { "type": "line", "character": "narrator", "text": "Kan du se spåren? De glittrade hela vägen in i skogen." },
+        { "type": "move", "character": "snowhare", "to": "off-right", "gait": "hop", "wait": false },
+        { "type": "move", "character": "elsa", "to": "off-right", "wait": false },
+        { "type": "move", "character": "anna", "to": "off-right", "gait": "run" }
+      ]
+    },
+    {
+      "background": "snowy-hill",
+      "cast": [
+        { "character": "olof", "x": 0.08, "expression": "glad" },
+        { "character": "elsa", "x": 0.22, "expression": "glad" },
+        { "character": "sven", "x": -0.3, "expression": "glad" }
+      ],
+      "beats": [
+        { "type": "line", "character": "elsa", "text": "Jag har en idé." },
+        { "type": "magic", "character": "elsa", "spell": "iceBridge", "id": "bro", "from": 0.32, "to": 0.78, "toward": "right" },
+        { "type": "line", "character": "olof", "text": "En isbro! Är den hal?", "expression": "forvanad" },
+        { "type": "move", "character": "olof", "to": 0.92, "gait": "slide", "on": "bro", "wait": false },
+        { "type": "line", "character": "olof", "text": "Wiiiii! Den är hal!", "expression": "skrattar" },
+        { "type": "move", "character": "sven", "to": 1.35, "gait": "walk", "on": "bro", "wait": false },
+        { "type": "pause", "seconds": 1.0 },
+        { "type": "move", "character": "elsa", "to": 1.3, "on": "bro" }
+      ]
+    },
+    {
+      "background": "snowy-hill",
+      "cast": [
+        { "character": "elsa", "x": 0.86, "expression": "glad" },
+        { "character": "anna", "x": -0.4, "expression": "skrattar" },
+        { "character": "olof", "x": -0.4, "expression": "skrattar" },
+        { "character": "kristoffer", "x": -0.4, "expression": "neutral" },
+        { "character": "sven", "x": -0.45, "expression": "glad" }
+      ],
+      "beats": [
+        { "type": "line", "character": "elsa", "text": "Jag vet ett snabbare sätt." },
+        { "type": "magic", "character": "elsa", "spell": "iceSlide", "id": "kana", "from": -0.4, "to": 0.62, "height": 0.32, "toward": "left" },
+        { "type": "move", "character": "anna", "to": 0.7, "gait": "slide", "on": "kana", "wait": false },
+        { "type": "pause", "seconds": 0.6 },
+        { "type": "move", "character": "olof", "to": 0.54, "gait": "slide", "on": "kana", "wait": false },
+        { "type": "pause", "seconds": 0.6 },
+        { "type": "move", "character": "kristoffer", "to": 0.38, "gait": "slide", "on": "kana", "wait": false },
+        { "type": "pause", "seconds": 0.6 },
+        { "type": "move", "character": "sven", "to": 0.16, "gait": "slide", "on": "kana" },
+        { "type": "action", "character": "anna", "action": "fallLaugh", "wait": false },
+        { "type": "line", "character": "kristoffer", "text": "Det här är faktiskt… ganska roligt.", "action": "laugh" }
+      ]
+    },
+    {
+      "background": "snowy-hill-night",
+      "cast": [
+        { "character": "elsa", "x": 0.38, "expression": "glad" },
+        { "character": "olof", "x": 0.64, "expression": "somnig" }
+      ],
+      "beats": [
+        { "type": "line", "character": "narrator", "text": "När kvällen kom var alla trötta. Och väldigt glada." },
+        { "type": "magic", "character": "elsa", "spell": "nightLight", "at": 0.51, "height": 0.42, "toward": "right" },
+        { "type": "line", "character": "elsa", "text": "Godnatt, Olof.", "expression": "somnig" },
+        { "type": "line", "character": "olof", "text": "Godnatt… näsa." },
+        { "type": "line", "character": "narrator", "text": "Godnatt allihop. Sov gott." },
+        { "type": "pause", "seconds": 1.0 }
+      ]
+    }
+  ]
+}

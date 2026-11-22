@@ -2,6 +2,7 @@
 // every start frame is derived from line durations, pauses, action lengths and
 // walking distances.
 import { CHARACTERS } from '../characters';
+import { PERSISTS, SPELL_DURATION, SPELL_POSE, type FxEvent } from '../fx';
 import { mouthTrack } from '../lipsync';
 import { ACTION_DURATION, gaitSpeed, resolveGait, type Action, type Gait } from '../motion';
 import type { Expression, LipShape } from '../rig/types';
@@ -25,7 +26,11 @@ export interface Timeline {
   /** Mouth track and stressed-word accents (frames into the line). */
   speech: { character: string; from: number; mouth: LipShape[]; accents: number[] }[];
   actions: { character: string; action: Action; from: number; durationInFrames: number; dir: number }[];
-  moves: { character: string; from: number; durationInFrames: number; x0: number; x1: number; gait: Gait }[];
+  moves: { character: string; from: number; durationInFrames: number; x0: number; x1: number; gait: Gait; on?: string }[];
+  /** Magic effects (Elsa's spells). */
+  fx: FxEvent[];
+  /** Characters appearing (hidden cast members brought to life). */
+  presence: { character: string; from: number; visible: boolean; style: 'magic' | 'cut' }[];
   faces: { character: string; from: number; dir: number }[];
   parts: { character: string; from: number; part: string; visible: boolean }[];
   expressions: { character: string; from: number; expression: Expression }[];
@@ -56,7 +61,7 @@ export function accentsFor(timings: CharTiming[], fps: number): number[] {
 }
 
 /** Half-width of each body type on the ground, in frame units (Sven's long body needs more room). */
-const FOOTPRINT = { human: 100, snowman: 80, reindeer: 185 } as const;
+const FOOTPRINT = { human: 100, snowman: 80, reindeer: 185, critter: 90 } as const;
 const STAGE = 1.6; // keep in sync with render/motion-cache STAGE_SCALE
 
 /** Comfortable "standing next to" distance (stage fraction) for two characters. */
@@ -74,15 +79,18 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
   const sec = (s: number) => Math.round(s * fps);
   const tl: Timeline = {
     title: script.title, fps, width, height, durationInFrames: 0,
-    scenes: [], audio: [], speech: [], actions: [], moves: [], faces: [], parts: [], expressions: [],
+    scenes: [], audio: [], speech: [], actions: [], moves: [], faces: [], parts: [], expressions: [], fx: [], presence: [],
   };
   let cursor = sec(leadIn);
+  const fxByScene: FxEvent[][] = [];
   script.scenes.forEach((scene, si) => {
     if (si > 0) cursor += sec(sceneGap);
     const sceneFrom = si === 0 ? 0 : cursor;
     // where everyone stands (updated by moves, used to aim gestures and resolve "next to")
     const pos = new Map(scene.cast.map((c) => [c.character, c.x]));
     for (const c of scene.cast) tl.expressions.push({ character: c.character, from: sceneFrom, expression: c.expression });
+    for (const c of scene.cast) tl.presence.push({ character: c.character, from: sceneFrom, visible: !c.hidden, style: 'cut' });
+    const sceneFx: FxEvent[] = [];
     const dirTo = (self: string, toward?: string): number => {
       const x = pos.get(self) ?? 0.5;
       if (toward === 'left') return -1;
@@ -140,7 +148,7 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
           }
           const gait = resolveGait(rig, b.gait);
           const d = Math.max(sec(0.5), sec(Math.abs(x1 - x0) / gaitSpeed(rig, gait, b.gait)));
-          tl.moves.push({ character: b.character, from: cursor, durationInFrames: d, x0, x1, gait });
+          tl.moves.push({ character: b.character, from: cursor, durationInFrames: d, x0, x1, gait, on: b.on });
           pos.set(b.character, x1);
           if (b.wait) cursor += d;
           break;
@@ -157,11 +165,43 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
         case 'pause':
           cursor += sec(b.seconds);
           break;
+        case 'magic': {
+          const x = pos.get(b.character) ?? 0.5;
+          const dir = dirTo(b.character, b.toward);
+          const d = sec(b.seconds ?? SPELL_DURATION[b.spell]);
+          const target = b.at ?? (b.creature ? pos.get(b.creature) : undefined) ?? x + dir * 0.18;
+          const fx: FxEvent = {
+            id: b.id,
+            kind: b.spell,
+            caster: b.character,
+            from: cursor,
+            durationInFrames: d,
+            until: Number.MAX_SAFE_INTEGER, // set at the end of the scene
+            mood: b.spell === 'wobble' ? 'worried' : b.mood,
+            dir,
+            cx: x,
+            x0: b.from ?? (b.spell === 'frostWave' ? x : x + dir * 0.08),
+            x1: b.to ?? (b.spell === 'wobble' ? x + dir * 0.9 : b.spell === 'frostWave' ? x : target),
+            y: b.height ?? (b.spell === 'iceSlide' ? 0.45 : b.spell === 'frostWriting' ? 0.45 : 0.35),
+            text: b.text,
+            creature: b.creature,
+          };
+          if (b.spell === 'nightLight' || b.spell === 'frostWriting') fx.x1 = target;
+          sceneFx.push(fx);
+          tl.fx.push(fx);
+          // the caster's pose, timed to the spell
+          addAction(b.character, SPELL_POSE[b.spell], cursor, b.toward, Math.max(1, (d / fps) * 0.85));
+          if (b.spell === 'snowCreature' && b.creature)
+            tl.presence.push({ character: b.creature, from: cursor + Math.round(d * 0.72), visible: true, style: 'magic' });
+          if (b.wait) cursor += d;
+          break;
+        }
       }
     });
     // let the last action/move finish before the scene ends
-    const ends = [...tl.actions, ...tl.moves].filter((a) => a.from >= sceneFrom).map((a) => a.from + a.durationInFrames);
+    const ends = [...tl.actions, ...tl.moves, ...sceneFx].filter((a) => a.from >= sceneFrom).map((a) => a.from + a.durationInFrames);
     cursor = Math.max(cursor, ...ends);
+    fxByScene.push(sceneFx);
     tl.scenes.push({ from: sceneFrom, durationInFrames: 0, background: scene.background, cast: scene.cast.map((c) => ({ character: c.character, x: c.x })) });
   });
   tl.durationInFrames = cursor + sec(tail);
@@ -169,6 +209,8 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
   tl.scenes.forEach((s, i) => {
     const next = tl.scenes[i + 1]?.from ?? tl.durationInFrames;
     s.durationInFrames = next - s.from;
+    // persistent magic (bridge, slide, night light…) stays until the scene really ends
+    for (const f of fxByScene[i] ?? []) f.until = PERSISTS[f.kind] ? s.from + s.durationInFrames - 1 : f.from + f.durationInFrames + sec(2);
   });
   return tl;
 }

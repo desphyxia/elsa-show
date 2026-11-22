@@ -18,7 +18,7 @@ function assertWellFormed(svg: string, what: string) {
     const names = [...m[2].matchAll(/([^\s=]+)="/g)].map((x) => x[1]);
     assert.equal(new Set(names).size, names.length, `${what}: duplicate attribute in <${m[1]}${m[2]}>`);
   }
-  const opens = (svg.match(/<[a-zA-Z][^>]*[^/]>/g) ?? []).length + (svg.match(/<[a-zA-Z]+>/g) ?? []).length * 0;
+  const opens = (svg.match(/<[a-zA-Z][\w:-]*(\s[^>]*)?>/g) ?? []).filter((tag) => !tag.endsWith('/>')).length;
   const closes = (svg.match(/<\/[a-zA-Z]+>/g) ?? []).length;
   assert.equal(opens, closes, `${what}: unbalanced tags`);
 }
@@ -169,4 +169,35 @@ test('mirrorPose swaps sides and flips rotation', async () => {
   assert.deepEqual(m['arm-l-upper'], { rot: 80, dx: -0 });
   assert.equal(m['brow-r'].rot, -5);
   assert.ok('leg-fl' in m); // Sven's legs are not left/right pairs
+});
+
+test('every spell renders, the bridge carries walkers, and creatures appear by magic', async () => {
+  const { SPELLS } = await import('../src/fx');
+  const { motionTracks, presenceAt } = await import('../src/render/motion-cache');
+  const beats: object[] = SPELLS.map((spell) => ({
+    type: 'magic', character: 'elsa', spell, toward: 'right',
+    ...(spell === 'iceBridge' ? { id: 'bro', from: 0.4, to: 0.8 } : {}),
+    ...(spell === 'iceSlide' ? { id: 'kana', from: -0.3, to: 0.6 } : {}),
+    ...(spell === 'snowCreature' ? { creature: 'snowhare' } : {}),
+    ...(spell === 'frostWriting' ? { text: 'Hej', at: 0.5, height: 0.3 } : {}),
+    ...(spell === 'frostWave' ? { from: 0.5, to: 0.9 } : {}),
+  }));
+  beats.push({ type: 'move', character: 'olof', to: 0.95, gait: 'slide', on: 'bro' });
+  const tl = buildTimeline(
+    Script.parse({ title: 'magic', scenes: [{ background: 'snowy-hill', cast: [{ character: 'elsa', x: 0.25 }, { character: 'olof', x: 0.35 }, { character: 'snowhare', x: 0.7, hidden: true }], beats }] }),
+    () => fakeAudio('x'),
+  );
+  assert.equal(tl.fx.length, SPELLS.length);
+  for (const f of tl.fx) for (const u of [0.3, 0.8, 1.5]) assertWellFormed(renderFrame(tl, Math.min(tl.durationInFrames - 1, f.from + Math.round(f.durationInFrames * u))), `${f.kind}@${u}`);
+  // Elsa makes a casting pose for each spell
+  assert.ok(tl.actions.filter((a) => a.character === 'elsa').length >= SPELLS.length);
+  // the snow hare is hidden until the snowCreature spell brings it to life
+  const sc = tl.fx.find((f) => f.kind === 'snowCreature')!;
+  assert.equal(presenceAt(tl, 'snowhare', sc.from).visible, false);
+  assert.equal(presenceAt(tl, 'snowhare', sc.from + sc.durationInFrames).visible, true);
+  // Olof is lifted while crossing the middle of the bridge
+  const m = tl.moves.find((x) => x.on === 'bro')!;
+  const tr = motionTracks(tl).get('olof')!;
+  const mid = m.from + Math.round(m.durationInFrames * 0.45);
+  assert.ok(tr.yOff[mid] < -50, `expected Olof up on the bridge, got ${tr.yOff[mid]}`);
 });

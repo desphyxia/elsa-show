@@ -12,6 +12,7 @@ const SPEED: Record<Gait, number> = { walk: 0.2, run: 0.42, tiptoe: 0.1, hop: 0.
 /** Each body type has its own way of doing a gait. */
 export function resolveGait(rig: CharacterRig, gait: Gait): Gait {
   const k = rig.motion.kind;
+  if (k === 'critter') return gait === 'slide' ? 'slide' : 'hop';
   if (k === 'reindeer') return gait === 'run' || gait === 'gallop' ? 'gallop' : gait === 'slide' ? 'slide' : 'trot';
   if (k === 'snowman') return gait === 'slide' ? 'slide' : gait === 'tiptoe' ? 'tiptoe' : 'hop';
   return gait === 'trot' ? 'walk' : gait === 'gallop' ? 'run' : gait;

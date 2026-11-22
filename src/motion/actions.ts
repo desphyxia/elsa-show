@@ -9,6 +9,8 @@ export const ACTIONS = [
   'wave', 'jump', 'surprised', 'nod', 'point', 'clap', 'hug', 'holdHand', 'laugh', 'fallLaugh',
   'think', 'shrug', 'crossArms', 'dig', 'sniff', 'lookAround', 'shiver', 'dance', 'sneeze', 'breathe',
   'shakeHead', 'highFive', 'munch', 'prance', 'sitDown', 'headOff', 'tailWag',
+  // magic poses (usually triggered by a magic beat)
+  'blow', 'castForward', 'castSpin', 'shapeSnow', 'castWobble',
 ] as const;
 export type Action = (typeof ACTIONS)[number];
 
@@ -18,6 +20,7 @@ export const ACTION_DURATION: Record<Action, number> = {
   laugh: 1.4, fallLaugh: 2.2, think: 1.8, shrug: 1.0, crossArms: 1.8, dig: 1.6, sniff: 1.2,
   lookAround: 1.8, shiver: 1.2, dance: 2.0, sneeze: 1.4, breathe: 3.0, shakeHead: 0.9, highFive: 1.0,
   munch: 1.4, prance: 1.4, sitDown: 1.6, headOff: 2.4, tailWag: 1.2,
+  blow: 1.6, castForward: 2.2, castSpin: 2.0, shapeSnow: 2.0, castWobble: 2.8,
 };
 
 export interface ActionCtx {
@@ -54,10 +57,11 @@ const empty = (): ActionFrame => ({ target: {}, targetW: 0, add: {}, lift: 0, ro
 /** Fallbacks for things a body type can't do. */
 function resolve(rig: CharacterRig, a: Action): Action {
   const k = rig.motion.kind;
-  if (k === 'reindeer') {
+  if (k === 'reindeer' || k === 'critter') {
     const map: Partial<Record<Action, Action>> = {
       wave: 'nod', point: 'nod', clap: 'prance', hug: 'nod', holdHand: 'nod', think: 'sniff', shrug: 'shakeHead',
       crossArms: 'nod', dig: 'sniff', highFive: 'nod', fallLaugh: 'sitDown', headOff: 'laugh', dance: 'prance',
+      blow: 'nod', castForward: 'nod', castSpin: 'prance', shapeSnow: 'nod', castWobble: 'shakeHead',
     };
     return map[a] ?? a;
   }
@@ -338,6 +342,62 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
       out.add = { [head]: { dy: 190 * off, dx: 70 * roll, rot: 90 * roll } };
       out.expression = 'skrattar';
       out.mouth = Math.sin(TAU * 5 * t) > 0 ? 'smile' : 'a';
+      break;
+    }
+    case 'blow': {
+      // a hand by the mouth, palm up, blowing a snowflake away
+      const w = env(0.25);
+      out.target = side(arms(rig, 0, 0, 20, 150));
+      out.targetW = w;
+      out.add = { [head]: { rot: dir * -4 * w } };
+      out.mouth = u > 0.3 && u < 0.75 ? 'u' : undefined;
+      out.turn = dir * 0.3;
+      break;
+    }
+    case 'castForward':
+    case 'castWobble': {
+      // both arms reach toward the target; fingers wiggle the magic out
+      const w = env(0.3);
+      const wig = Math.sin(TAU * 3 * t) * 8;
+      const shake = a === 'castWobble' ? Math.sin(TAU * 11 * t) * 9 : 0;
+      out.target = side(arms(rig, -20, -75 + wig + shake, -78 + shake, -12 - wig));
+      out.targetW = w;
+      out.rot = dir * 5 * w;
+      out.turn = dir * 0.6;
+      if (a === 'castWobble') {
+        out.sx = 1 + 0.012 * Math.sin(TAU * 12 * t) * w;
+        out.add = { [head]: { rot: 3 * Math.sin(TAU * 7 * t) * w } };
+      }
+      break;
+    }
+    case 'castSpin': {
+      // a twirl (front view: the face sweeps round) with arms out, ending arms up
+      const w = env(0.25);
+      out.turn = Math.sin(TAU * 1.5 * u) * 0.95;
+      out.target = keyed(u, [
+        [0, arms(rig, 85, 0, -85, 0)],
+        [0.7, arms(rig, 85, 0, -85, 0)],
+        [0.9, arms(rig, 125, 25, -125, -25)],
+      ]);
+      out.targetW = w;
+      out.rot = 5 * Math.sin(TAU * 1.5 * u) * w;
+      out.lift = -10 * bump(u - 0.75, 0.25);
+      out.eyes = u > 0.15 && u < 0.7 ? 'happy' : undefined;
+      break;
+    }
+    case 'shapeSnow': {
+      // hands together in front, rolling snow… then opening to show what was made
+      const w = env(0.25);
+      const roll = Math.sin(TAU * 2.5 * t) * 12 * (u < 0.7 ? 1 : 0);
+      out.target = keyed(u, [
+        [0, arms(rig, -5, -78 + roll, 5, 78 + roll)],
+        [0.65, arms(rig, -5, -78 + roll, 5, 78 + roll)],
+        [0.8, arms(rig, 38, 48, -38, -48)],
+      ]);
+      out.targetW = w;
+      out.sy = 1 - 0.03 * w * (u < 0.7 ? 1 : 0);
+      out.add = { [head]: { dy: 4 * w * (u < 0.7 ? 1 : 0) } };
+      out.look = u < 0.7 ? [0, 1] : undefined;
       break;
     }
     case 'tailWag': {

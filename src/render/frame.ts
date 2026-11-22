@@ -6,7 +6,10 @@ import { blendPose, bump, clamp, easeInOut, isBlinking, lerp, talkLayer, type Po
 import { mergePoses, renderCharacter } from '../rig/render';
 import type { CharacterRig, Expression, RigState, Vec2 } from '../rig/types';
 import type { Timeline } from '../timeline/build';
-import { bodyAt, motionTracks, sceneAt, seedFor, stageScale } from './motion-cache';
+import { SPELL_POSE, type FxEvent } from '../fx';
+import { renderFx } from '../fx/render';
+import { apply, chainMatrix, handPoint, mul, rotate, scale, svgMatrix, translate, type Mat } from './geom';
+import { bodyAt, motionTracks, presenceAt, sceneAt, seedFor, stageScale } from './motion-cache';
 
 export { STAGE_SCALE } from './motion-cache';
 const EXPR_BLEND = 4; // frames
@@ -99,27 +102,49 @@ export function renderFrame(tl: Timeline, frame: number): string {
   const bg = BACKGROUNDS[scene.background];
   const t = frame / tl.fps;
   const groundY = bg.ground * tl.height;
+  const tracks = motionTracks(tl);
+  const placed = new Map<string, { M: Mat; pose: RigState['pose'] }>();
   const chars = scene.cast
     .map((c, i) => {
       const rig = CHARACTERS[c.character];
+      const pres = presenceAt(tl, rig.id, frame);
+      if (!pres.visible) return '';
       const { state, body, mirror, x } = characterFrame(tl, rig, frame);
       if (Number.isNaN(x)) return '';
       const s = stageScale(rig, tl);
       const cx = x * tl.width;
+      const yOff = tracks.get(rig.id)?.yOff[frame] ?? 0;
       const fx = rig.size[0] / 2;
       const [px, py] = body.pivot ?? [fx, rig.ground];
-      // place the frame so the feet sit on the ground line; mirror; then lift/rotate/squash around the pivot
-      const tf =
-        `translate(${(cx - fx * s).toFixed(2)} ${(groundY - rig.ground * s + body.lift * s).toFixed(2)}) scale(${s.toFixed(4)})` +
-        (mirror ? ` translate(${fx} 0) scale(-1 1) translate(${-fx} 0)` : '') +
-        ` translate(${px} ${py}) rotate(${body.rot.toFixed(3)}) scale(${body.sx.toFixed(4)} ${body.sy.toFixed(4)}) translate(${-px} ${-py})`;
-      const shadowW = rig.size[0] * 0.24 * s * (1 + Math.min(0, body.lift) / 300);
-      const shadow = `<ellipse cx="${cx.toFixed(1)}" cy="${(groundY + 2).toFixed(1)}" rx="${shadowW.toFixed(1)}" ry="${(12 * s).toFixed(1)}" fill="#2B2D5C" opacity="${(0.1 * (1 + Math.min(0, body.lift) / 200)).toFixed(3)}"/>`;
+      // place the frame so the feet sit on the ground (or on the ice); mirror; then lift/rotate/squash around the pivot
+      let M = mul(translate(cx - fx * s, groundY + yOff - rig.ground * s + body.lift * s), scale(s));
+      if (mirror) M = mul(M, mul(translate(fx, 0), mul(scale(-1, 1), translate(-fx, 0))));
+      const pop = pres.pop;
+      M = mul(M, mul(translate(px, py), mul(rotate(body.rot), mul(scale(body.sx * pop, body.sy * pop), translate(-px, -py)))));
+      placed.set(rig.id, { M, pose: state.pose });
+      const lift = Math.min(0, body.lift);
+      const shadowW = rig.size[0] * 0.24 * s * (1 + lift / 300) * pop;
+      const shadow = `<ellipse cx="${cx.toFixed(1)}" cy="${(groundY + yOff + 2).toFixed(1)}" rx="${shadowW.toFixed(1)}" ry="${(12 * s * pop).toFixed(1)}" fill="#2B2D5C" opacity="${(0.1 * (1 + lift / 200)).toFixed(3)}"/>`;
       const particles = body.particles.length
         ? `<g fill="#FFFFFF" stroke="#B9D3EA" stroke-width="2">${body.particles.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}"/>`).join('')}</g>`
         : '';
-      return shadow + `<g transform="${tf}">${renderCharacter(rig, state, `c${i}-`)}${particles}</g>`;
+      return shadow + `<g transform="${svgMatrix(M)}">${renderCharacter(rig, state, `c${i}-`)}${particles}</g>`;
     })
     .join('\n');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tl.width} ${tl.height}" width="${tl.width}" height="${tl.height}">${bg.render(t, tl.width, tl.height)}${chars}</svg>`;
+  // magic comes out of the caster's hands (both hands for two-handed spells)
+  const hand = (e: FxEvent): [number, number] | null => {
+    const p = placed.get(e.caster);
+    if (!p) return null;
+    const rig = CHARACTERS[e.caster];
+    const sides: ('l' | 'r')[] = SPELL_POSE[e.kind] === 'shapeSnow' ? ['l', 'r'] : [e.dir < 0 ? 'l' : 'r'];
+    const pts = sides
+      .map((sd) => handPoint(rig, sd))
+      .filter((h): h is NonNullable<typeof h> => !!h)
+      .map((h) => apply(mul(p.M, chainMatrix(rig, h.part, p.pose ?? {})), h.point));
+    if (!pts.length) return null;
+    return [pts.reduce((a, q) => a + q[0], 0) / pts.length, pts.reduce((a, q) => a + q[1], 0) / pts.length];
+  };
+  const fxList = tl.fx.filter((e) => e.from >= scene.from && e.from < scene.from + scene.durationInFrames);
+  const magic = renderFx(fxList, frame, { W: tl.width, H: tl.height, groundY, fps: tl.fps, hand });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tl.width} ${tl.height}" width="${tl.width}" height="${tl.height}">${bg.render(t, tl.width, tl.height)}${magic.back}${chars}${magic.front}</svg>`;
 }

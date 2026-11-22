@@ -15,6 +15,8 @@ const EMPTY: Timeline = {
   speech: [],
   actions: [{ character: 'elsa', action: 'wave', from: 10, durationInFrames: 42, dir: 1 }],
   moves: [],
+  fx: [],
+  presence: [],
   faces: [],
   parts: [],
   expressions: [],

@@ -73,6 +73,17 @@ To change a line, edit the text in the JSON and run the same command again. You 
 | gaits (`move`) | `walk`, `run`, `tiptoe`, `hop`, `slide`, `trot`, `gallop`. Each body type does its own version: Olof hops, Sven trots and gallops. |
 | actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag`. If a character can't do one, they do the closest thing instead. |
 | expressions | `neutral` `glad` `ledsen` `forvanad` `fundersam` `skrattar` `blyg` `stolt` `somnig` `frustrerad` |
+| magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble` |
+| backgrounds | `snowy-hill`, `snowy-hill-night` (evening, northern lights), `title-night` |
+
+Magic: `{ "type": "magic", "character": "elsa", "spell": "iceBridge", "id": "bro", "from": 0.32, "to": 0.78 }`.
+- Elsa automatically makes the matching casting pose, and the magic flows from her actual hands.
+- `mood: "worried"` makes it wobbly and silly; `wobble` is always worried, and its flurry balls up into a rolling snowball.
+- `frostWave` with `from`/`to` reveals glowing tracks.
+- `snowCreature` brings a hidden cast member to life (for example `{ "character": "snowhare", "x": 0.68, "hidden": true }`).
+- `nightLight` and `frostWriting` take `at`/`height`.
+- Name a bridge or slide with `id`, then walk or slide on it with `{ "type": "move", …, "on": "bro" }`.
+- See `scripts/reels/magic-reel.json`.
 
 Move targets:
 - a number (an x position)

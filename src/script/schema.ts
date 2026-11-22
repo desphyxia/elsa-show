@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import { BACKGROUNDS } from '../backgrounds';
 import { CHARACTERS } from '../characters';
+import { SPELLS } from '../fx';
 import { ACTIONS, GAITS } from '../motion';
 import { EXPRESSIONS } from '../rig/types';
 
@@ -66,6 +67,31 @@ const Move = z.object({
   /** x position (0 = left edge, 1 = right edge), off-stage, or next to another character. */
   to: MoveTarget,
   gait: GaitId.default('walk'),
+  /** Walk/slide on an ice structure made by a magic beat (its `id`): the character follows its surface. */
+  on: z.string().optional(),
+  wait: z.boolean().default(true),
+});
+
+const Magic = z.object({
+  type: z.literal('magic'),
+  /** The caster (Elsa). She makes the matching pose automatically. */
+  character: CharacterId,
+  spell: z.enum(SPELLS),
+  /** Name it to walk on it later (iceBridge, iceSlide) with move.on. */
+  id: z.string().optional(),
+  /** Magic follows feelings: worried magic is wobbly and silly (never scary). */
+  mood: z.enum(['calm', 'worried']).default('calm'),
+  toward: Toward.optional(),
+  /** Stage x where the effect starts/ends (bridge, slide, tracks for frostWave, where a snowball rolls). */
+  from: z.number().min(-0.5).max(1.5).optional(),
+  to: z.number().min(-0.5).max(1.5).optional(),
+  /** Stage x / height (0 = top, 1 = bottom) for a night light or frost writing, and the top of a slide. */
+  at: z.number().min(-0.5).max(1.5).optional(),
+  height: z.number().min(0).max(1).optional(),
+  text: z.string().max(40).optional(),
+  /** snowCreature: which hidden cast member comes alive (e.g. "snowhare"). */
+  creature: CharacterId.optional(),
+  seconds: z.number().min(0.5).max(10).optional(),
   wait: z.boolean().default(true),
 });
 
@@ -74,13 +100,15 @@ const SetExpression = z.object({ type: z.literal('expression'), character: Chara
 const Pause = z.object({ type: z.literal('pause'), seconds: z.number().min(0.1).max(10) });
 const PartVisibility = z.object({ type: z.literal('part'), character: CharacterId, part: z.string(), visible: z.boolean() });
 
-export const Beat = z.discriminatedUnion('type', [Line, Action, Move, Face, SetExpression, Pause, PartVisibility]);
+export const Beat = z.discriminatedUnion('type', [Line, Action, Move, Face, SetExpression, Pause, PartVisibility, Magic]);
 
 export const CastMember = z.object({
   character: CharacterId,
   /** Horizontal position of the character's centre, 0 = left edge, 1 = right edge (outside = off-stage). */
   x: z.number().min(-0.5).max(1.5),
   expression: ExpressionId.default('neutral'),
+  /** Not visible until something makes them appear (e.g. Elsa's snowCreature magic). */
+  hidden: z.boolean().default(false),
 });
 
 export const Scene = z
@@ -100,6 +128,15 @@ export const Scene = z
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'toward'], message: `${b.toward} är inte med i scenen.` });
       if (b.type === 'part' && !CHARACTERS[b.character]?.parts.some((p) => p.id === b.part))
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'part'], message: `${b.character} har ingen del "${b.part}".` });
+      if (b.type === 'magic') {
+        if (b.spell === 'snowCreature' && (!b.creature || !s.cast.some((c) => c.character === b.creature && c.hidden)))
+          ctx.addIssue({ code: 'custom', path: ['beats', i, 'creature'], message: 'snowCreature behöver en "creature" som finns i cast med hidden: true.' });
+        if ((b.spell === 'iceBridge' || b.spell === 'iceSlide') && (b.from === undefined || b.to === undefined))
+          ctx.addIssue({ code: 'custom', path: ['beats', i], message: `${b.spell} behöver "from" och "to".` });
+        if (b.spell === 'frostWriting' && !b.text) ctx.addIssue({ code: 'custom', path: ['beats', i, 'text'], message: 'frostWriting behöver "text".' });
+      }
+      if (b.type === 'move' && b.on && !s.beats.some((x, j) => j < i && x.type === 'magic' && x.id === b.on))
+        ctx.addIssue({ code: 'custom', path: ['beats', i, 'on'], message: `Ingen tidigare magi med id "${b.on}".` });
       if (b.type === 'move' && typeof b.to === 'object' && !inScene.has(b.to.character))
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'to'], message: `${b.to.character} är inte med i scenen.` });
     });

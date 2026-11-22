@@ -1,5 +1,5 @@
 // Background library. Each background renders a full-stage SVG fragment for time t.
-import { snowyHill } from './snowy-hill';
+import { snowyHill, snowyHillNight, titleNight } from './snowy-hill';
 
 export interface Background {
   id: string;
@@ -11,4 +11,6 @@ export interface Background {
 
 export const BACKGROUNDS: Record<string, Background> = {
   [snowyHill.id]: snowyHill,
+  [snowyHillNight.id]: snowyHillNight,
+  [titleNight.id]: titleNight,
 };
