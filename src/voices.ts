@@ -47,7 +47,7 @@ export const SVEN_VOICE = voice('Chris', { stability: 0.3, style: 0.5 });
 export const CAST_VOICES: Record<string, VoiceConfig> = {
   // No pitch or speed processing: shifting pitch moves the voice's formants and makes each line sound like a
   // different person. Consistency comes from a steadier stability setting instead.
-  elsa: voice('Lily', { stability: 0.75 }),
+  elsa: voice('Jessica'), // natural speed, unprocessed (chosen after trying Lily)
   anna: voice('Bella', { stability: 0.75 }),
   olof: voice('Charlie'),
   kristoffer: voice('Chris'),
