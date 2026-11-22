@@ -521,7 +521,7 @@
     {
      "type": "move",
      "character": "anna",
-     "to": 1.0,
+     "to": 0.88,
      "gait": "run",
      "wait": false
     },
@@ -694,7 +694,7 @@
     {
      "type": "move",
      "character": "kristoffer",
-     "to": 1.13,
+     "to": 1.0,
      "wait": false
     },
     {
@@ -704,7 +704,7 @@
     {
      "type": "move",
      "character": "sven",
-     "to": 1.32,
+     "to": 1.08,
      "gait": "trot",
      "wait": false
     },
@@ -765,19 +765,19 @@
     {
      "type": "move",
      "character": "kristoffer",
-     "to": 0.76,
+     "to": 0.74,
      "wait": false
     },
     {
      "type": "move",
      "character": "anna",
-     "to": 0.92,
+     "to": 0.88,
      "wait": false
     },
     {
      "type": "move",
      "character": "sven",
-     "to": 1.06,
+     "to": 1.04,
      "gait": "walk"
     },
     {
@@ -1042,7 +1042,7 @@
     {
      "type": "move",
      "character": "kristoffer",
-     "to": 0.1,
+     "to": 0.2,
      "gait": "run",
      "seconds": 3.0,
      "wait": false
@@ -1050,7 +1050,7 @@
     {
      "type": "move",
      "character": "anna",
-     "to": 0.86,
+     "to": 0.77,
      "gait": "run",
      "seconds": 1.8,
      "wait": false
@@ -1058,7 +1058,7 @@
     {
      "type": "move",
      "character": "olof",
-     "to": 0.98,
+     "to": 0.87,
      "gait": "hop",
      "seconds": 1.8,
      "wait": false
@@ -1066,7 +1066,7 @@
     {
      "type": "move",
      "character": "elsa",
-     "to": 1.08,
+     "to": 0.96,
      "gait": "run",
      "seconds": 1.8
     },
@@ -1286,7 +1286,7 @@
     {
      "type": "move",
      "character": "elsa",
-     "to": 0.76
+     "to": 0.75
     },
     {
      "type": "line",
@@ -1568,8 +1568,20 @@
     {
      "type": "move",
      "character": "olof",
-     "to": 1.0,
+     "to": 0.97,
      "gait": "hop",
+     "wait": false
+    },
+    {
+     "type": "move",
+     "character": "sven",
+     "to": 0.27,
+     "wait": false
+    },
+    {
+     "type": "move",
+     "character": "kristoffer",
+     "to": 0.38,
      "wait": false
     },
     {
@@ -1858,7 +1870,7 @@
    "cast": [
     {
      "character": "snowhare",
-     "x": 1.06,
+     "x": 0.95,
      "expression": "glad"
     },
     {
@@ -1959,7 +1971,7 @@
     {
      "type": "move",
      "character": "sven",
-     "to": -0.02,
+     "to": -0.3,
      "gait": "walk",
      "wait": false
     },
@@ -2083,7 +2095,7 @@
      "to": 1.0,
      "gait": "tiptoe",
      "on": "bro",
-     "seconds": 4.6,
+     "seconds": 5.4,
      "wait": false
     },
     {
@@ -2093,7 +2105,7 @@
     },
     {
      "type": "pause",
-     "seconds": 4.7
+     "seconds": 5.5
     },
     {
      "type": "expression",
@@ -2169,17 +2181,17 @@
    "cast": [
     {
      "character": "harunge1",
-     "x": 0.9,
+     "x": 0.84,
      "expression": "glad"
     },
     {
      "character": "harunge2",
-     "x": 1.05,
+     "x": 0.95,
      "expression": "glad"
     },
     {
      "character": "harunge3",
-     "x": 1.14,
+     "x": 1.01,
      "expression": "glad"
     },
     {
@@ -2251,7 +2263,7 @@
      "type": "prop",
      "id": "harsnogubbe",
      "prop": "hare-snowman",
-     "x": 0.98
+     "x": 0.9
     },
     {
      "type": "camera",
@@ -2286,7 +2298,7 @@
     {
      "type": "move",
      "character": "anna",
-     "to": 0.42,
+     "to": 0.52,
      "gait": "tiptoe",
      "seconds": 2.6,
      "wait": false
@@ -2294,7 +2306,7 @@
     {
      "type": "move",
      "character": "olof",
-     "to": 0.53,
+     "to": 0.62,
      "gait": "tiptoe",
      "seconds": 2.8,
      "wait": false
@@ -2302,7 +2314,7 @@
     {
      "type": "move",
      "character": "elsa",
-     "to": 0.32,
+     "to": 0.44,
      "gait": "tiptoe",
      "seconds": 2.6,
      "wait": false
@@ -2310,14 +2322,14 @@
     {
      "type": "move",
      "character": "kristoffer",
-     "to": 0.2,
+     "to": 0.35,
      "seconds": 2.6,
      "wait": false
     },
     {
      "type": "move",
      "character": "sven",
-     "to": 0.05,
+     "to": 0.23,
      "gait": "tiptoe",
      "seconds": 2.8,
      "wait": false
@@ -2373,14 +2385,14 @@
     {
      "type": "move",
      "character": "harunge1",
-     "to": 0.94,
+     "to": 0.87,
      "gait": "hop",
      "wait": false
     },
     {
      "type": "move",
      "character": "harunge2",
-     "to": 1.02,
+     "to": 0.94,
      "gait": "hop",
      "wait": false
     },
@@ -2408,7 +2420,7 @@
     {
      "type": "move",
      "character": "elsa",
-     "to": 0.78,
+     "to": 0.73,
      "gait": "tiptoe"
     },
     {
@@ -2478,7 +2490,7 @@
     {
      "type": "move",
      "character": "olof",
-     "to": 0.89
+     "to": 0.81
     },
     {
      "type": "face",
@@ -2527,13 +2539,13 @@
     {
      "type": "move",
      "character": "anna",
-     "to": 0.33,
+     "to": 0.44,
      "wait": false
     },
     {
      "type": "move",
      "character": "sven",
-     "to": 0.56,
+     "to": 0.6,
      "gait": "walk"
     },
     {
@@ -2544,7 +2556,7 @@
     {
      "type": "prop",
      "id": "julmorot",
-     "x": 0.68,
+     "x": 0.67,
      "height": 0,
      "rot": 0
     },

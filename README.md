@@ -98,7 +98,7 @@ Places, camera and props:
 - **Wide places** let the camera pan: `forest` is 1.7 screens wide, and characters' x positions go up to the place's width.
 - **Terrain:** on `hill`, characters stand on the hilltop and follow the slope.
 - **Transitions:** each scene opens with a snowflake transition (`"transition": "snowflake" | "fade" | "cut"`).
-- **Camera:** the camera frames everyone automatically and follows walkers. `{ "type": "camera", "shot": "close", "on": "sven" }` eases in to a close-up, and `"auto"` hands framing back.
+- **Camera:** the camera frames everyone automatically and follows walkers. It never crops the scene much: it pushes in at most 15 % (`MAX_ZOOM` in `src/render/camera.ts`), and everyone on stage stays in the picture. `group`, `medium` and `close` (`{ "type": "camera", "shot": "close", "on": "sven" }`) lean the framing toward that character; `auto` leans toward whoever is talking when not everyone fits; `wide` shows the whole screen width; `follow` tracks a walker.
 - **Props:**
   - Place one: `{ "type": "prop", "id": "korg", "prop": "carrot-basket", "x": 0.5 }`.
   - Hold one: `{ "type": "prop", "id": "julmorot", "prop": "christmas-carrot", "attach": { "character": "sven", "part": "head", "at": [222, 322] } }`.

@@ -214,7 +214,7 @@ test('places, terrain, props and camera shots', async () => {
       scenes: [
         {
           background: 'hill',
-          cast: [{ character: 'elsa', x: 0.2 }, { character: 'sven', x: 1.2 }],
+          cast: [{ character: 'elsa', x: 0.2 }, { character: 'sven', x: 0.85 }],
           beats: [
             { type: 'prop', id: 'm', prop: 'christmas-carrot', x: 0.3 },
             { type: 'camera', shot: 'close', on: 'elsa' },
@@ -233,9 +233,18 @@ test('places, terrain, props and camera shots', async () => {
   assert.ok(tr.yOff[0] < -300, 'Elsa stands up on the hilltop');
   const m = tl.moves[0];
   assert.ok(Math.abs(tr.yOff[m.from + m.durationInFrames]) < 5, 'and walks down to the valley floor');
+  const { cameraAt, MAX_ZOOM } = await import('../src/render/camera');
   const cam = cameraTrack(tl);
   const close = tl.cameras[0].from + 50;
-  assert.ok(cam[close].zoom > 1.5, `close-up zooms in (got ${cam[close].zoom})`);
+  // the camera never crops much: never past MAX_ZOOM, and a close-up on Elsa still shows Sven
+  assert.ok(cam.every((c) => c.zoom <= MAX_ZOOM + 1e-9));
+  const inView = (id: string, f: number) => {
+    const x = motionTracks(tl).get(id)!.x[f] * tl.width;
+    const c = cameraAt(tl, tl.fx, f, 0.9 * tl.height);
+    return Math.abs(x - c.cx) < tl.width / (2 * c.zoom);
+  };
+  assert.ok(inView('elsa', close) && inView('sven', close), 'everyone on stage stays in the picture');
+  assert.ok(cam[close].cx < tl.width * 0.95, 'the close-up leans toward Elsa');
   assert.ok(cam[tl.cameras[1].from + 60].zoom < 1.1, 'wide zooms out');
   assert.equal(tl.props.length, 1);
   assert.equal(tl.scenes[1].transition, 'snowflake');

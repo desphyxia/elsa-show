@@ -3,6 +3,8 @@
 //  - script shots: wide, group, medium, close, follow
 //  - Elsa's magic adds a gentle push-in toward her, then pulls back to reveal the result
 // Everything eases; there are no cuts inside a scene.
+// The camera never crops the scene much: everyone on stage stays in the picture, and it
+// pushes in at most MAX_ZOOM. Shots on someone just lean the framing toward them.
 import { BACKGROUNDS, groundAt, stageWidth } from '../backgrounds';
 import { CHARACTERS } from '../characters';
 import type { FxEvent } from '../fx';
@@ -21,6 +23,9 @@ import type { Shot } from './shots';
 export { SHOTS, type Shot } from './shots';
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** The furthest the camera ever pushes in (1 = the whole screen-wide stage). */
+export const MAX_ZOOM = 1.15;
 
 /** Where a character is on stage this frame (px): feet, top of head, face centre, half width. */
 function bodyBox(tl: Timeline, id: string, frame: number) {
@@ -78,28 +83,42 @@ function targetFor(tl: Timeline, frame: number): Camera {
     const cy = Math.max((minY + maxY) / 2, maxY + 0.07 * H - H / (2 * zoom));
     return { zoom, cx, cy };
   };
+  // everyone on stage stays in the picture: the closest framing that still shows them all
+  const all = frameGroup(visible, MAX_ZOOM);
+  const lean = (focus: typeof visible, zoom: number): Camera => {
+    // lean toward the subject, as far as possible without cropping anyone; if not everyone
+    // fits on the screen, keep the subject in the picture and as much of the rest as possible
+    const fx = focus.length ? focus.reduce((a, v) => a + v.b.x, 0) / focus.length : all.cx;
+    const half = W / (2 * zoom) - 0.04 * W;
+    const span = (vs: typeof visible): [number, number] =>
+      vs.length ? [Math.max(...vs.map((v) => v.b.x + v.b.half)) - half, Math.min(...vs.map((v) => v.b.x - v.b.half)) + half] : [fx, fx];
+    const [lo, hi] = span(visible);
+    if (lo <= hi) return { zoom, cx: clamp(fx, lo, hi), cy: all.cy };
+    const [flo, fhi] = span(focus);
+    return { zoom, cx: flo <= fhi ? clamp(all.cx, flo, fhi) : fx, cy: all.cy };
+  };
+  // who the shot is about: the script's subject, else whoever is talking
+  const speaking = visible.filter((v) => tl.speech.some((s) => s.character === v.id && frame >= s.from && frame < s.from + s.mouth.length));
   const one = pick[0]?.b;
   switch (shot.shot) {
     case 'wide':
       return { zoom: 1, cx: visible.length ? visible.reduce((a, v) => a + v.b.x, 0) / visible.length : stageW / 2, cy: H / 2 };
     case 'group':
-      return frameGroup(pick, 1.7);
     case 'medium':
-      if (!one) break;
-      return { zoom: clamp((0.8 * H) / (one.feet - one.top), 1, 2.2), cx: one.x, cy: (one.top + one.feet) / 2 - 0.04 * H };
-    case 'close':
-      if (!one) break;
-      return { zoom: clamp((0.42 * H) / one.faceH, 1.4, 3), cx: one.x, cy: one.face + 0.04 * H };
+    case 'close': {
+      if (!pick.length) break;
+      return lean(pick, all.zoom);
+    }
     case 'follow': {
       if (!one) break;
       // lead the walker: aim where they will be in ~0.4 s, so they stay in the picture
       const tr = motionTracks(tl).get(pick[0].id)!;
       const ahead = tr.x[Math.min(tl.durationInFrames - 1, frame + Math.round(0.4 * tl.fps))];
       const lead = Number.isNaN(ahead) ? one.x : ahead * W + (ahead * W - one.x) * 0.6;
-      return { zoom: 1.15, cx: lead, cy: Math.max(H / 2, groundY + 0.07 * H - H / 2.3) };
+      return { zoom: 1, cx: lead, cy: H / 2 };
     }
   }
-  return frameGroup(visible, 1.15);
+  return lean(speaking, all.zoom);
 }
 
 function clampToStage(c: Camera, W: number, H: number, stageW: number): Camera {
@@ -173,15 +192,15 @@ export function cameraAt(tl: Timeline, fxList: FxEvent[], frame: number, groundY
     const dur = e.durationInFrames / tl.fps;
     const w = Math.min(easeInOut(clamp(t / 0.9)), 1 - easeInOut(clamp((t - dur * 0.65) / (dur * 0.35 + 0.8))));
     if (w <= 0) continue;
-    zoom = Math.max(zoom, base.zoom * (1 + PUSH[e.kind] * w));
+    zoom = Math.min(MAX_ZOOM, Math.max(zoom, base.zoom * (1 + 0.5 * PUSH[e.kind] * w)));
     if (w > wMax) {
       wMax = w;
       fx = (e.kind === 'frostWave' ? e.cx : (e.cx * 2 + e.x1) / 3) * W;
       fy = groundY - 0.32 * H;
     }
   }
-  let cx = lerp(base.cx, fx, wMax * 0.8);
-  let cy = lerp(base.cy, fy, wMax * 0.6);
+  let cx = lerp(base.cx, fx, wMax * 0.35);
+  let cy = lerp(base.cy, fy, wMax * 0.3);
   // keep frost writing and night lights in the frame
   for (const e of fxList) {
     if ((e.kind !== 'frostWriting' && e.kind !== 'nightLight') || frame < e.from || frame > e.until) continue;
