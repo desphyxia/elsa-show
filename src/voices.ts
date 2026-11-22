@@ -45,11 +45,10 @@ export const SVEN_VOICE = voice('Chris', { stability: 0.3, style: 0.5 });
 
 /** The cast (chosen after the voice tasting). */
 export const CAST_VOICES: Record<string, VoiceConfig> = {
-  // Steadier delivery + pitch matched per line, so Elsa stays close to the sample that was chosen (~265 Hz)
-  // and Anna doesn't drift between takes (free: pitch is applied to the cached recording).
-  // Lily at natural speed; pitch gently pulled toward her own median (~250 Hz) so she stays the same from line to line
-  elsa: voice('Lily', { stability: 0.75 }, DRAFT_MODEL, { targetF0: 250, strength: 0.75, maxShift: 1.2 }),
-  anna: voice('Bella', { stability: 0.75 }, DRAFT_MODEL, { targetF0: 285, strength: 0.75 }),
+  // No pitch or speed processing: shifting pitch moves the voice's formants and makes each line sound like a
+  // different person. Consistency comes from a steadier stability setting instead.
+  elsa: voice('Lily', { stability: 0.75 }),
+  anna: voice('Bella', { stability: 0.75 }),
   olof: voice('Charlie'),
   kristoffer: voice('Chris'),
   narrator: voice('Will'),
