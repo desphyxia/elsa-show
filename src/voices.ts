@@ -41,7 +41,7 @@ export function voice(
 }
 
 /** Kristoffer doing his silly "Sven voice": same voice, livelier delivery (chosen: "livlig"). */
-export const SVEN_VOICE = voice('Chris', { stability: 0.3, style: 0.5 });
+export const SVEN_VOICE = voice('Chris', { stability: 0.3, style: 0.5, speed: 1.05 }); // chosen: the slightly faster version
 
 /** The cast (chosen after the voice tasting). */
 export const CAST_VOICES: Record<string, VoiceConfig> = {
@@ -49,7 +49,7 @@ export const CAST_VOICES: Record<string, VoiceConfig> = {
   // different person. Consistency comes from a steadier stability setting instead.
   elsa: voice('Jessica'), // natural speed, unprocessed (chosen after trying Lily)
   anna: voice('Bella', { stability: 0.75 }),
-  olof: voice('Charlie'),
+  olof: voice('Charlie', { speed: 1.05 }), // chosen: the slightly faster version
   kristoffer: voice('Chris'),
   narrator: voice('Will'),
 };
