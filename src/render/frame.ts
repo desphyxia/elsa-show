@@ -31,6 +31,8 @@ function expressionAt(tl: Timeline, character: string, frame: number): { prev: E
       from = e.from;
     }
   }
+  // a scene's opening expression is there from its first frame (no blend in from the last scene)
+  if (from === sceneAt(tl, frame).from) return { prev: cur, cur, w: 1 };
   return { prev, cur, w: easeInOut(clamp((frame - from) / EXPR_BLEND)) };
 }
 
@@ -70,7 +72,7 @@ export function characterFrame(tl: Timeline, rig: CharacterRig, frame: number) {
   }
   // listening: look at the speaker and nod along now and then
   const other = tl.speech.find((s) => s.character !== rig.id && frame >= s.from && frame < s.from + s.mouth.length);
-  if (!sp && other) {
+  if (!sp && other && ex.cur !== 'sover') {
     let n = 0;
     other.accents.forEach((a, i) => {
       if ((i + seed) % 2 === 0) n += bump((frame - other.from - a) / tl.fps - 0.12, 0.3);

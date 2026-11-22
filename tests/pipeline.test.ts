@@ -329,3 +329,34 @@ test('chorus lines, fixed-length moves, and riding the worried snowball into a d
   assert.ok(Math.abs(tr.x[after] - 1.1) < 1e-3);
   assertWellFormed(renderFrame(tl, after), 'drift');
 });
+
+test('a sleeping character keeps their eyes shut (no blinking) and does not turn to speakers', async () => {
+  const { characterFrame } = await import('../src/render/frame');
+  const { motionTracks } = await import('../src/render/motion-cache');
+  const s = Script.parse({
+    title: 'sleep',
+    scenes: [{
+      background: 'snowy-hill',
+      cast: [{ character: 'olof', x: 0.6, expression: 'sover' }, { character: 'anna', x: 0.3 }],
+      beats: [
+        { type: 'line', character: 'anna', text: 'Ska vi väcka honom?' },
+        { type: 'pause', seconds: 4 },
+        { type: 'expression', character: 'olof', expression: 'glad' },
+        { type: 'pause', seconds: 4 },
+      ],
+    }],
+  });
+  const tl = buildTimeline(s, () => fakeAudio('Ska vi väcka honom?'));
+  const wake = tl.expressions.find((e) => e.character === 'olof' && e.expression === 'glad')!.from;
+  const olof = CHARACTERS.olof;
+  for (let f = 0; f < wake; f++) {
+    const { state } = characterFrame(tl, olof, f);
+    assert.equal(state.eyeShape, 'closed', `frame ${f}`);
+    assert.ok(!state.blink, `blinked while asleep at frame ${f}`);
+  }
+  assert.ok(Math.max(...motionTracks(tl).get('olof')!.turn.slice(0, wake).map(Math.abs)) < 1e-6);
+  // awake again: blinks come back
+  let blinks = 0;
+  for (let f = wake + 30; f < tl.durationInFrames; f++) if (characterFrame(tl, olof, f).state.blink) blinks++;
+  assert.ok(blinks > 0);
+});

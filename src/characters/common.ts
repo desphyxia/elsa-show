@@ -56,6 +56,14 @@ export function standardExpressions(k = 1): Record<Expression, ExpressionSpec> {
       look: [0, 0.3],
       parts: { 'brow-l': { dy: 2 * k }, 'brow-r': { dy: 2 * k } },
     },
+    // asleep: eyes shut (no blinking), face relaxed
+    sover: {
+      mouth: 'rest',
+      lid: 1,
+      look: [0, 0],
+      eyes: 'closed',
+      parts: { 'brow-l': { dy: 3 * k }, 'brow-r': { dy: 3 * k } },
+    },
     frustrerad: {
       mouth: 'mbp',
       lid: 0.15,

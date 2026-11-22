@@ -24,6 +24,7 @@ const EXPR_LABEL: Record<Expression, string> = {
   blyg: 'blyg',
   stolt: 'stolt',
   somnig: 'sömnig',
+  sover: 'sover',
   frustrerad: 'frustrerad',
 };
 const DESIGN_POSE: Record<string, string> = { elsa: 'magic', anna: 'wave', olof: 'hello', kristoffer: 'idle', sven: 'happy' };

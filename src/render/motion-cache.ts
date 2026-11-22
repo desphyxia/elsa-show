@@ -206,11 +206,15 @@ function buildTracks(tl: Timeline): Map<string, Track> {
   for (const [id, tr] of tracks) {
     const k = 1 - Math.exp(-1 / tl.fps / 0.12);
     let turn = 0;
+    const exprs = tl.expressions.filter((e) => e.character === id);
+    let ei = -1;
     for (let f = 0; f < N; f++) {
+      while (ei + 1 < exprs.length && exprs[ei + 1].from <= f) ei++;
       if (Number.isNaN(tr.x[f])) continue;
+      const asleep = ei >= 0 && exprs[ei].expression === 'sover';
       const moving = tl.moves.some((m) => m.character === id && f >= m.from && f < m.from + m.durationInFrames);
       let target = tr.heading[f] * (moving ? 1 : 0.7);
-      if (!moving && tr.heading[f] === 0) {
+      if (!moving && tr.heading[f] === 0 && !asleep) {
         const sp = tl.speech.find((s) => s.character !== id && f >= s.from && f < s.from + s.mouth.length);
         const ox = sp ? tracks.get(sp.character)?.x[f] : undefined;
         if (ox !== undefined && !Number.isNaN(ox)) target = Math.sign(ox - tr.x[f]) * 0.35;

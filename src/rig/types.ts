@@ -11,7 +11,7 @@ export const EXTRA_MOUTHS = ['smile', 'sad', 'surprised', 'thinking'] as const; 
 export type LipShape = (typeof MOUTH_SHAPES)[number];
 export type MouthShape = LipShape | (typeof EXTRA_MOUTHS)[number];
 
-export const EXPRESSIONS = ['neutral', 'glad', 'ledsen', 'forvanad', 'fundersam', 'skrattar', 'blyg', 'stolt', 'somnig', 'frustrerad'] as const;
+export const EXPRESSIONS = ['neutral', 'glad', 'ledsen', 'forvanad', 'fundersam', 'skrattar', 'blyg', 'stolt', 'somnig', 'sover', 'frustrerad'] as const;
 export type Expression = (typeof EXPRESSIONS)[number];
 
 export interface PartTransform {

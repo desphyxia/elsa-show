@@ -144,6 +144,7 @@ export const sven: CharacterRig = {
     Object.assign(e.ledsen.parts, ears(-40));
     Object.assign(e.blyg.parts, ears(-20));
     Object.assign(e.somnig.parts, ears(-25));
+    Object.assign(e.sover.parts, ears(-30));
     Object.assign(e.glad.parts, ears(14));
     Object.assign(e.skrattar.parts, ears(18));
     Object.assign(e.forvanad.parts, ears(24));
