@@ -52,7 +52,7 @@ export const sven: CharacterRig = {
     ],
     feet: ['leg-fr', 'leg-bl', 'leg-fl', 'leg-br'],
     mirrorWhenFacingRight: true,
-    style: { speed: 1.0, stepRate: 3.0, bounce: 6, armSwing: 0, idle: 'ears' },
+    style: { speed: 1.0, stepRate: 3.0, bounce: 8, armSwing: 0, idle: 'ears', expressiveness: 1.2, gesture: 0 },
   },
   parts: [
     {

@@ -106,6 +106,10 @@ export interface MotionStyle {
   armSwing: number; // degrees
   /** Personal idle: extra stance + small recurring gesture. */
   idle: 'clasped' | 'bouncy' | 'sway' | 'steady' | 'ears';
+  /** Scales how big actions are (lean, lift, squash, head motion). 1 = as authored. */
+  expressiveness: number;
+  /** How much the character gestures with the arms while talking (0 = never). */
+  gesture: number;
 }
 
 export interface CharacterRig {

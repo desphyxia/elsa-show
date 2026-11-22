@@ -35,7 +35,7 @@ export const kristoffer: CharacterRig = {
   sceneScale: 0.94,
   motion: humanMotion({
     feet: ['leg-l', 'leg-r'],
-    style: { speed: 1.0, stepRate: 2.0, bounce: 4, armSwing: 10, idle: 'steady' },
+    style: { speed: 1.0, stepRate: 2.0, bounce: 6, armSwing: 20, idle: 'steady', expressiveness: 1.15, gesture: 0.6 },
     extraTurn: { 'eye-l': 12, 'eye-r': 12, 'brow-l': 12, 'brow-r': 12, mouth: 10, face: 8, 'hair-back': -6 },
   }),
   parts: [
@@ -105,8 +105,8 @@ export const kristoffer: CharacterRig = {
         custom: { rest: `<path d="M182 250 Q204 262 222 244" fill="none" stroke-width="5"/>` },
       },
     },
-    ...armParts({ side: 'l', x: 154, top: 288, upperLen: 52, lowerLen: 60, w: 32, sleeve: P.sweater, hand: P.gloves, handR: 17, parent: 'body' }),
-    ...armParts({ side: 'r', x: 246, top: 288, upperLen: 52, lowerLen: 60, w: 32, sleeve: P.sweater, hand: P.gloves, handR: 17, parent: 'body' }),
+    ...armParts({ side: 'l', x: 154, top: 288, upperLen: 64, lowerLen: 72, w: 32, sleeve: P.sweater, hand: P.gloves, handR: 17, parent: 'body' }),
+    ...armParts({ side: 'r', x: 246, top: 288, upperLen: 64, lowerLen: 72, w: 32, sleeve: P.sweater, hand: P.gloves, handR: 17, parent: 'body' }),
   ],
   poses: {
     idle: { 'arm-l-upper': { rot: 8 }, 'arm-r-upper': { rot: -8 } },

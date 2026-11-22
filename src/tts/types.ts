@@ -13,8 +13,12 @@ export interface VoiceConfig {
   model: string;
   language: string; // ISO 639-1, e.g. "sv"
   settings: VoiceSettings;
-  /** Optional post-processing of the generated audio (free: no extra credits). */
-  post?: { pitch?: number };
+  /**
+   * Optional post-processing of the generated audio (free: no extra credits).
+   * pitch: fixed factor. targetF0: pull each take toward this median pitch (Hz) so the
+   * character sounds the same from line to line; `strength` (0..1) and `maxShift` limit it.
+   */
+  post?: { pitch?: number; targetF0?: number; strength?: number; maxShift?: number };
 }
 
 export interface CharTiming {

@@ -337,6 +337,94 @@
           "rot": -6
         }
       }
+    },
+    "skrattar": {
+      "mouth": "smile",
+      "lid": 0,
+      "look": [
+        0,
+        0
+      ],
+      "eyes": "happy",
+      "parts": {
+        "brow-l": {
+          "dy": -5.6000000000000005
+        },
+        "brow-r": {
+          "dy": -5.6000000000000005
+        }
+      }
+    },
+    "blyg": {
+      "mouth": "rest",
+      "lid": 0.25,
+      "look": [
+        0.6,
+        0.7
+      ],
+      "parts": {
+        "brow-l": {
+          "rot": -6,
+          "dy": -1.6
+        },
+        "brow-r": {
+          "rot": 6,
+          "dy": -1.6
+        }
+      }
+    },
+    "stolt": {
+      "mouth": "rest",
+      "lid": 0.35,
+      "look": [
+        0,
+        -0.2
+      ],
+      "parts": {
+        "brow-l": {
+          "dy": -2.4000000000000004
+        },
+        "brow-r": {
+          "dy": -2.4000000000000004
+        },
+        "head": {
+          "dy": -3
+        }
+      }
+    },
+    "somnig": {
+      "mouth": "rest",
+      "lid": 0.6,
+      "look": [
+        0,
+        0.3
+      ],
+      "parts": {
+        "brow-l": {
+          "dy": 1.6
+        },
+        "brow-r": {
+          "dy": 1.6
+        }
+      }
+    },
+    "frustrerad": {
+      "mouth": "mbp",
+      "lid": 0.15,
+      "look": [
+        0,
+        0
+      ],
+      "parts": {
+        "brow-l": {
+          "rot": 12,
+          "dy": 1.6
+        },
+        "brow-r": {
+          "rot": -12,
+          "dy": 1.6
+        }
+      }
     }
   },
   "palette": {

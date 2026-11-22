@@ -225,7 +225,7 @@
       "parent": "arm-l-upper",
       "pivot": [
         163,
-        338
+        350
       ],
       "files": [
         "parts/arm-l-lower.svg"
@@ -249,7 +249,7 @@
       "parent": "arm-r-upper",
       "pivot": [
         237,
-        338
+        350
       ],
       "files": [
         "parts/arm-r-lower.svg"
@@ -388,6 +388,94 @@
         "brow-r": {
           "dy": 3,
           "rot": -6
+        }
+      }
+    },
+    "skrattar": {
+      "mouth": "smile",
+      "lid": 0,
+      "look": [
+        0,
+        0
+      ],
+      "eyes": "happy",
+      "parts": {
+        "brow-l": {
+          "dy": -7
+        },
+        "brow-r": {
+          "dy": -7
+        }
+      }
+    },
+    "blyg": {
+      "mouth": "rest",
+      "lid": 0.25,
+      "look": [
+        0.6,
+        0.7
+      ],
+      "parts": {
+        "brow-l": {
+          "rot": -6,
+          "dy": -2
+        },
+        "brow-r": {
+          "rot": 6,
+          "dy": -2
+        }
+      }
+    },
+    "stolt": {
+      "mouth": "rest",
+      "lid": 0.35,
+      "look": [
+        0,
+        -0.2
+      ],
+      "parts": {
+        "brow-l": {
+          "dy": -3
+        },
+        "brow-r": {
+          "dy": -3
+        },
+        "head": {
+          "dy": -3
+        }
+      }
+    },
+    "somnig": {
+      "mouth": "rest",
+      "lid": 0.6,
+      "look": [
+        0,
+        0.3
+      ],
+      "parts": {
+        "brow-l": {
+          "dy": 2
+        },
+        "brow-r": {
+          "dy": 2
+        }
+      }
+    },
+    "frustrerad": {
+      "mouth": "mbp",
+      "lid": 0.15,
+      "look": [
+        0,
+        0
+      ],
+      "parts": {
+        "brow-l": {
+          "rot": 12,
+          "dy": 2
+        },
+        "brow-r": {
+          "rot": -12,
+          "dy": 2
         }
       }
     }

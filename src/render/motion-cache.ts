@@ -3,7 +3,7 @@
 // Computed once per timeline (Remotion renders frames out of order).
 import { CHARACTERS } from '../characters';
 import {
-  accel, actionFrame, gaitFrame, idleLayer, overridePose, springTrack, stance,
+  accel, actionFrame, gaitFrame, idleLayer, overridePose, scalePose, springTrack, stance, talkGesture,
   type ActionFrame, type Pose,
 } from '../motion';
 import { mergePoses } from '../rig/render';
@@ -43,6 +43,16 @@ export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: num
   let add: Pose = {};
   const body: Body = { pose: {}, lift: 0, rot: 0, sx: 1, sy: 1, overrides: {}, particles: [], moveDir: 0 };
   let busy = 0;
+  const e = rig.motion.style.expressiveness;
+  // gestures while talking (underneath moves and actions, which win)
+  for (const sp of tl.speech) {
+    if (sp.character !== rig.id || frame < sp.from || frame >= sp.from + sp.mouth.length) continue;
+    const g = talkGesture(rig, frame - sp.from, sp.mouth.length, sp.accents, tl.fps, seed * 101 + sp.from);
+    base = overridePose(base, g.target, g.w);
+    body.rot += g.lean * e;
+    body.lift += g.lift * e;
+    busy = Math.max(busy, g.w * 0.6);
+  }
   for (const m of tl.moves) {
     if (m.character !== rig.id || frame < m.from || frame > m.from + m.durationInFrames) continue;
     const dir = Math.sign(m.x1 - m.x0) || 1;
@@ -61,11 +71,12 @@ export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: num
     if (a.character !== rig.id || frame < a.from || frame > a.from + a.durationInFrames) continue;
     const f = actionFrame(rig, a.action, (frame - a.from) / tl.fps, { dur: a.durationInFrames / tl.fps, dir: a.dir, seed: seed * 17 + a.from });
     base = overridePose(base, f.target, f.targetW);
-    add = mergePoses(add, f.add);
-    body.lift += f.lift;
-    body.rot += f.rot;
-    body.sx *= f.sx;
-    body.sy *= f.sy;
+    // expressive characters do everything a bit bigger
+    add = mergePoses(add, scalePose(f.add, e));
+    body.lift += f.lift * e;
+    body.rot += f.rot * e;
+    body.sx *= 1 + (f.sx - 1) * e;
+    body.sy *= 1 + (f.sy - 1) * e;
     if (f.pivot) body.pivot = f.pivot;
     if (f.particles) body.particles.push(...f.particles);
     for (const k of ['expression', 'mouth', 'eyes', 'lid', 'turn', 'look'] as const) {

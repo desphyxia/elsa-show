@@ -34,7 +34,7 @@ export const elsa: CharacterRig = {
   sceneScale: 0.82,
   motion: humanMotion({
     feet: ['foot-l', 'foot-r'],
-    style: { speed: 0.9, stepRate: 2.2, bounce: 5, armSwing: 8, idle: 'clasped' },
+    style: { speed: 0.9, stepRate: 2.2, bounce: 7, armSwing: 18, idle: 'clasped', expressiveness: 1.25, gesture: 0.8 },
     secondary: [
       { part: 'braid', gain: 0.06, axis: 'x' },
       { part: 'cape', gain: 0.025, axis: 'x', stiffness: 40, damping: 6 },
@@ -91,8 +91,8 @@ export const elsa: CharacterRig = {
     { kind: 'static', id: 'brow-l', parent: 'head', pivot: [160, 187], svg: `<path d="M144 190 Q160 183 176 188" fill="none" stroke="${P.brow}" stroke-width="7"/>` },
     { kind: 'static', id: 'brow-r', parent: 'head', pivot: [240, 187], svg: `<path d="M224 188 Q240 183 256 190" fill="none" stroke="${P.brow}" stroke-width="7"/>` },
     { kind: 'mouth', id: 'mouth', parent: 'head', pivot: [200, 275], spec: { c: [200, 268], w: 34, fill: P.mouth, tongue: P.tongue } },
-    ...armParts({ side: 'l', x: 163, top: 306, upperLen: 46, lowerLen: 48, w: 28, sleeve: P.sleeve, hand: P.skin, handR: 15, parent: 'body' }),
-    ...armParts({ side: 'r', x: 237, top: 306, upperLen: 46, lowerLen: 48, w: 28, sleeve: P.sleeve, hand: P.skin, handR: 15, parent: 'body' }),
+    ...armParts({ side: 'l', x: 163, top: 306, upperLen: 58, lowerLen: 62, w: 28, sleeve: P.sleeve, hand: P.skin, handR: 15, parent: 'body' }),
+    ...armParts({ side: 'r', x: 237, top: 306, upperLen: 58, lowerLen: 62, w: 28, sleeve: P.sleeve, hand: P.skin, handR: 15, parent: 'body' }),
   ],
   poses: {
     idle: { 'arm-l-upper': { rot: 10 }, 'arm-r-upper': { rot: -10 }, 'arm-l-lower': { rot: -6 }, 'arm-r-lower': { rot: 6 } },

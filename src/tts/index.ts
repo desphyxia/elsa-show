@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseBuffer } from 'music-metadata';
 import { pitchShift } from '../audio/ffmpeg';
+import { medianF0 } from '../audio/pitch';
 import { synthesizeWithTimestamps } from './elevenlabs';
 import { estimateDuration, fakeTimings, silentWav } from './fake';
 import type { CharTiming, TtsLine, VoiceConfig } from './types';
@@ -118,11 +119,24 @@ export async function getLine(cacheRoot: string, text: string, voice: VoiceConfi
 }
 
 function applyPost<T extends TtsLine>(cacheRoot: string, base: T, post: VoiceConfig['post'], fake: boolean): T {
-  if (!post?.pitch || post.pitch === 1 || fake) return base;
+  if (fake || !post || (!post.targetF0 && (!post.pitch || post.pitch === 1))) return base;
   const tag = crypto.createHash('sha256').update(JSON.stringify(post)).digest('hex').slice(0, 8);
   const rel = `tts/${base.key}-p${tag}.mp3`;
   const abs = path.join(cacheRoot, rel);
-  if (!fs.existsSync(abs)) pitchShift(path.join(cacheRoot, base.audio), abs, post.pitch);
+  if (!fs.existsSync(abs)) {
+    const src = path.join(cacheRoot, base.audio);
+    let factor = post.pitch ?? 1;
+    if (post.targetF0) {
+      const f0 = medianF0(src);
+      if (f0 > 0) {
+        const max = post.maxShift ?? 1.15;
+        const pull = Math.pow(post.targetF0 / f0, post.strength ?? 0.6);
+        factor *= Math.min(max, Math.max(1 / max, pull));
+      }
+    }
+    if (Math.abs(factor - 1) < 0.01) fs.copyFileSync(src, abs);
+    else pitchShift(src, abs, factor);
+  }
   return { ...base, audio: rel };
 }
 

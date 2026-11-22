@@ -39,7 +39,7 @@ export const anna: CharacterRig = {
   sceneScale: 0.78,
   motion: humanMotion({
     feet: ['foot-l', 'foot-r'],
-    style: { speed: 1.15, stepRate: 2.6, bounce: 8, armSwing: 14, idle: 'bouncy' },
+    style: { speed: 1.15, stepRate: 2.6, bounce: 12, armSwing: 30, idle: 'bouncy', expressiveness: 1.5, gesture: 1 },
     secondary: [
       { part: 'braid-l', gain: 0.07, axis: 'x' },
       { part: 'braid-r', gain: 0.07, axis: 'x' },
@@ -105,8 +105,8 @@ export const anna: CharacterRig = {
     { kind: 'static', id: 'brow-l', parent: 'head', pivot: [157, 181], svg: `<path d="M140 186 Q156 174 174 182" fill="none" stroke="${P.brow}" stroke-width="7"/>` },
     { kind: 'static', id: 'brow-r', parent: 'head', pivot: [243, 181], svg: `<path d="M226 182 Q244 174 260 186" fill="none" stroke="${P.brow}" stroke-width="7"/>` },
     { kind: 'mouth', id: 'mouth', parent: 'head', pivot: [200, 276], spec: { c: [200, 268], w: 44, fill: P.mouth, tongue: P.tongue } },
-    ...armParts({ side: 'l', x: 163, top: 306, upperLen: 46, lowerLen: 48, w: 28, sleeve: P.dress, hand: P.skin, handR: 15, parent: 'body' }),
-    ...armParts({ side: 'r', x: 237, top: 306, upperLen: 46, lowerLen: 48, w: 28, sleeve: P.dress, hand: P.skin, handR: 15, parent: 'body' }),
+    ...armParts({ side: 'l', x: 163, top: 306, upperLen: 58, lowerLen: 62, w: 28, sleeve: P.dress, hand: P.skin, handR: 15, parent: 'body' }),
+    ...armParts({ side: 'r', x: 237, top: 306, upperLen: 58, lowerLen: 62, w: 28, sleeve: P.dress, hand: P.skin, handR: 15, parent: 'body' }),
   ],
   poses: {
     idle: { 'arm-l-upper': { rot: 10 }, 'arm-r-upper': { rot: -10 }, 'arm-l-lower': { rot: -6 }, 'arm-r-lower': { rot: 6 } },

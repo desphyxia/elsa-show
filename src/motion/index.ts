@@ -1,7 +1,7 @@
 // Motion library: pure functions of time -> pose layers. Everything eases;
 // nothing snaps or flashes (style guide §12).
 import type { CharacterRig } from '../rig/types';
-import { arms, bump, rand, TAU, type Pose } from './core';
+import { arms, blendPose, bump, clamp, easeInOut, rand, TAU, type Pose } from './core';
 
 export * from './core';
 export * from './actions';
@@ -55,7 +55,10 @@ export function idleLayer(rig: CharacterRig, t: number, seed: number, calm = 1):
       out.rot = 3 * Math.sin((TAU * t) / 2.6 + ph) * calm;
       break;
     case 'steady':
-      out.rot = 1.2 * Math.sin((TAU * t) / 7 + ph) * calm;
+      out.rot = 2 * Math.sin((TAU * t) / 6 + ph) * calm;
+      break;
+    case 'clasped':
+      out.rot = 1.5 * Math.sin((TAU * t) / 6.5 + ph) * calm;
       break;
     case 'ears': {
       // Sven flicks an ear and swishes his tail now and then
@@ -76,4 +79,56 @@ export function talkLayer(rig: CharacterRig, frameInLine: number, accents: numbe
   let n = 0;
   for (const a of accents) n += bump((frameInLine - a) / fps, 0.28);
   return { [rig.motion.head]: { rot: 3 * n * strength, dy: 1.5 * n * strength } };
+}
+
+/** Arm gestures for talking (human terms; retargeted per body type). */
+function gestureSet(rig: CharacterRig): Pose[] {
+  return [
+    arms(rig, 42, 55, -42, -55), // open palms
+    arms(rig, 0, 0, -35, -105), // right hand up, explaining
+    arms(rig, 35, 105, 0, 0), // left hand up
+    arms(rig, 0, 0, 25, 125), // hand to chest ("jag")
+    arms(rig, 85, 45, -85, -45), // both arms up (excited)
+    arms(rig, 20, -50, -60, -25), // reaching out
+  ];
+}
+
+export interface TalkGesture {
+  target: Pose;
+  w: number;
+  lean: number;
+  lift: number;
+}
+
+/**
+ * Gestures while talking: on each stressed word the speaker moves into a new gesture,
+ * holds it until the next one, and relaxes at the end of the line. Deterministic per line.
+ */
+export function talkGesture(rig: CharacterRig, frameInLine: number, lineFrames: number, accents: number[], fps: number, seed: number): TalkGesture {
+  const none: TalkGesture = { target: {}, w: 0, lean: 0, lift: 0 };
+  const strength = rig.motion.style.gesture;
+  if (!strength || !accents.length) return none;
+  let i = -1;
+  for (let k = 0; k < accents.length; k++) if (accents[k] <= frameInLine) i = k;
+  if (i < 0) return none;
+  const G = gestureSet(rig);
+  const pick = (k: number) => {
+    const a = Math.floor(rand(seed, k) * G.length);
+    const b = k > 0 ? Math.floor(rand(seed, k - 1) * G.length) : -1;
+    return a === b ? (a + 1) % G.length : a;
+  };
+  const since = (frameInLine - accents[i]) / fps;
+  const held = i > 0 && (accents[i] - accents[i - 1]) / fps < 1.2;
+  const k = easeInOut(clamp(since / 0.22));
+  const cur = G[pick(i)];
+  const target = held ? blendPose(G[pick(i - 1)], cur, k) : cur;
+  let w = held ? 1 : k;
+  w *= 1 - easeInOut(clamp((since - 1.0) / 0.3)); // relax if no new stress for a while
+  w *= clamp((lineFrames - frameInLine) / (0.25 * fps)); // and at the end of the line
+  return {
+    target,
+    w: w * Math.min(1, strength),
+    lean: 2.5 * bump(since, 0.45) * (i % 2 ? 1 : -1) * strength,
+    lift: -5 * bump(since, 0.25) * strength,
+  };
 }

@@ -45,7 +45,7 @@ export const olof: CharacterRig = {
     ],
     feet: ['leg-l', 'leg-r'],
     mirrorWhenFacingRight: false,
-    style: { speed: 1.0, stepRate: 2.6, bounce: 10, armSwing: 12, idle: 'sway' },
+    style: { speed: 1.0, stepRate: 2.6, bounce: 12, armSwing: 16, idle: 'sway', expressiveness: 1.3, gesture: 1 },
   },
   parts: [
     { kind: 'static', id: 'leg-l', parent: 'base', pivot: [174, 540], svg: `<ellipse cx="174" cy="550" rx="24" ry="15" fill="${P.snow}"/>` },
