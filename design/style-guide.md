@@ -143,6 +143,13 @@ A prop is an SVG in its own frame with a `pivot` (usually its bottom centre). It
   - Everything eases. Glows only breathe slowly: no flashing, no strobing.
   - The magic always comes from Elsa's hands, as a glowing stream, with a soft aura around her hands while she casts.
   - Worried magic is wobbly and silly (a giant snowball rolling away), never scary, and never aimed at anyone.
+- **When Elsa casts, the whole scene takes part** (`src/render/camera.ts`, `src/fx/render.ts`):
+  - The camera eases in toward her, holds, then pulls back to reveal the result. There are no cuts.
+  - The edges of the picture dim toward deep blue and a soft bloom and slowly turning rays come from the magic. This is stronger at night; in daylight the magic gets a cool tint instead of white haze.
+  - Falling snow is drawn in toward her hands, and glowing ribbons spiral around her.
+  - Frost spreads from her feet, and ice crystals sprout around what she builds.
+  - Big soft-focus snowflakes drift in front of the lens, and sparkles linger in the air afterwards.
+  - Her braid and cape lift in a magical wind, and she floats a little.
 
 ## 13. Rig conventions (technical)
 

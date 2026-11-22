@@ -82,6 +82,16 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
   const sven = rig.motion.kind === 'reindeer';
   const env = (fade = 0.2) => envelope(t, dur, Math.min(fade, dur / 3));
   const side = (p: Pose) => (dir < 0 ? mirrorPose(p) : p);
+  /** Magical wind while casting: braid and cape lift, she floats a little. Only parts the rig has are used. */
+  const windAndFloat = (w: number, float: number) => {
+    out.add = mergePoses(out.add, {
+      braid: { rot: (-dir * 16 + 6 * Math.sin(TAU * 1.3 * t)) * w },
+      cape: { rot: (-dir * 6 + 2 * Math.sin(TAU * 1.1 * t)) * w },
+      'braid-l': { rot: 10 * Math.sin(TAU * 1.3 * t) * w },
+      'braid-r': { rot: -10 * Math.sin(TAU * 1.3 * t) * w },
+    });
+    out.lift += -float * w * (1 + 0.15 * Math.sin(TAU * 0.9 * t));
+  };
   switch (a) {
     case 'wave': {
       const w = env(0.25);
@@ -364,6 +374,7 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
       out.targetW = w;
       out.rot = dir * 5 * w;
       out.turn = dir * 0.6;
+      if (a === 'castForward') windAndFloat(w, 16);
       if (a === 'castWobble') {
         out.sx = 1 + 0.012 * Math.sin(TAU * 12 * t) * w;
         out.add = { [head]: { rot: 3 * Math.sin(TAU * 7 * t) * w } };
@@ -383,6 +394,7 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
       out.rot = 5 * Math.sin(TAU * 1.5 * u) * w;
       out.lift = -10 * bump(u - 0.75, 0.25);
       out.eyes = u > 0.15 && u < 0.7 ? 'happy' : undefined;
+      windAndFloat(w, 20);
       break;
     }
     case 'shapeSnow': {
@@ -398,6 +410,7 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
       out.sy = 1 - 0.03 * w * (u < 0.7 ? 1 : 0);
       out.add = { [head]: { dy: 4 * w * (u < 0.7 ? 1 : 0) } };
       out.look = u < 0.7 ? [0, 1] : undefined;
+      windAndFloat(w, 12);
       break;
     }
     case 'tailWag': {

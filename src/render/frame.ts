@@ -8,6 +8,8 @@ import type { CharacterRig, Expression, RigState, Vec2 } from '../rig/types';
 import type { Timeline } from '../timeline/build';
 import { SPELL_POSE, type FxEvent } from '../fx';
 import { renderFx } from '../fx/render';
+import { rand } from '../motion/core';
+import { cameraAt, cameraTransform } from './camera';
 import { apply, chainMatrix, handPoint, mul, rotate, scale, svgMatrix, translate, type Mat } from './geom';
 import { bodyAt, motionTracks, presenceAt, sceneAt, seedFor, stageScale } from './motion-cache';
 
@@ -145,6 +147,45 @@ export function renderFrame(tl: Timeline, frame: number): string {
     return [pts.reduce((a, q) => a + q[0], 0) / pts.length, pts.reduce((a, q) => a + q[1], 0) / pts.length];
   };
   const fxList = tl.fx.filter((e) => e.from >= scene.from && e.from < scene.from + scene.durationInFrames);
-  const magic = renderFx(fxList, frame, { W: tl.width, H: tl.height, groundY, fps: tl.fps, hand });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tl.width} ${tl.height}" width="${tl.width}" height="${tl.height}">${bg.render(t, tl.width, tl.height)}${magic.back}${chars}${magic.front}</svg>`;
+  const W = tl.width;
+  const H = tl.height;
+  const magic = renderFx(fxList, frame, { W, H, groundY, fps: tl.fps, hand, light: bg.magicLight ?? 0.7 });
+  const cam = cameraAt(fxList, frame, tl.fps, W, H, groundY);
+  const defs =
+    `<defs><filter id="fxglow" filterUnits="userSpaceOnUse" x="-400" y="-400" width="${W + 800}" height="${H + 800}">` +
+    `<feGaussianBlur in="SourceGraphic" stdDeviation="${(6 * H) / 1080}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` +
+    `<filter id="bokeh" filterUnits="userSpaceOnUse" x="-400" y="-400" width="${W + 800}" height="${H + 800}"><feGaussianBlur stdDeviation="${(9 * H) / 1080}"/></filter></defs>`;
+  const world =
+    `<g transform="${cameraTransform(cam, W, H)}">${bg.render(t, W, H)}${magic.back}${chars}` +
+    (magic.front ? `<g filter="url(#fxglow)">${magic.front}</g>` : '') +
+    `${magic.light}</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${defs}${world}${screenOverlay(magic.glow, cam, t, W, H)}</svg>`;
+}
+
+/**
+ * Screen-space atmosphere while magic is strong: the edges dim a little toward a deep
+ * blue so the magic shines, and big soft-focus snowflakes drift past in front of the lens.
+ */
+function screenOverlay(glow: ReturnType<typeof renderFx>['glow'], cam: ReturnType<typeof cameraAt>, t: number, W: number, H: number): string {
+  if (!glow || glow.m < 0.01) return '';
+  const m = glow.m;
+  const sx = (glow.x - cam.cx) * cam.zoom + W / 2;
+  const sy = (glow.y - cam.cy) * cam.zoom + H / 2;
+  const edge = glow.worried ? '#4A5068' : '#1A2350';
+  let out =
+    `<defs><radialGradient id="vig" gradientUnits="userSpaceOnUse" cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(0.95 * W).toFixed(0)}">` +
+    `<stop offset="0.25" stop-color="${edge}" stop-opacity="0"/><stop offset="1" stop-color="${edge}" stop-opacity="${glow.worried ? 0.35 : 0.5}"/></radialGradient></defs>` +
+    `<rect width="${W}" height="${H}" fill="url(#vig)" opacity="${m.toFixed(3)}"/>`;
+  if (!glow.worried) {
+    let bokeh = '';
+    for (let i = 0; i < 8; i++) {
+      const speed = (40 + 50 * rand(91, i)) * (H / 1080);
+      const x = ((rand(92, i) * (W + 600) + t * speed) % (W + 600)) - 300;
+      const y = rand(93, i) * H + 30 * Math.sin(t * 0.5 + i);
+      const r = (50 + 80 * rand(94, i)) * (H / 1080);
+      bokeh += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(0)}" fill="#FFFFFF"/>`;
+    }
+    out += `<g filter="url(#bokeh)" opacity="${(0.28 * m).toFixed(3)}">${bokeh}</g>`;
+  }
+  return out;
 }

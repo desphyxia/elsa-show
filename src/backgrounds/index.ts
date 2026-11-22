@@ -6,6 +6,8 @@ export interface Background {
   name: string; // Swedish display name
   /** Stage ground line as a fraction of the stage height (where feet stand). */
   ground: number;
+  /** How strongly magic light shows here (night 1, bright day lower, so it doesn't haze out). */
+  magicLight?: number;
   render: (t: number, w: number, h: number) => string;
 }
 

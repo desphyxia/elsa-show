@@ -8,13 +8,13 @@ export type Mood = 'calm' | 'worried';
 
 /** Default lengths in seconds. */
 export const SPELL_DURATION: Record<Spell, number> = {
-  snowflakes: 1.8,
-  frostWave: 2.4,
-  iceBridge: 2.6,
-  iceSlide: 3.0,
-  snowCreature: 2.2,
-  nightLight: 2.2,
-  frostWriting: 3.2,
+  snowflakes: 2.0,
+  frostWave: 2.8,
+  iceBridge: 3.2,
+  iceSlide: 3.4,
+  snowCreature: 2.8,
+  nightLight: 2.6,
+  frostWriting: 3.6,
   wobble: 3.6,
 };
 

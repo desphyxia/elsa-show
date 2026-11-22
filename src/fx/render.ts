@@ -9,6 +9,8 @@ export interface FxEnv {
   H: number;
   groundY: number;
   fps: number;
+  /** How strongly magic light shows in this place (1 = night). */
+  light: number;
   /** Stage position of the caster's hand(s) at this frame, if known. */
   hand: (fx: FxEvent) => [number, number] | null;
 }
@@ -47,54 +49,238 @@ export function sparkle(x: number, y: number, r: number, o = 1, color = '#FFFFFF
 
 const sparkleColor = (i: number) => (i % 3 === 0 ? PINK : i % 3 === 1 ? '#FFFFFF' : ICE_MID);
 
-interface Layers {
+export interface Layers {
+  /** Behind the characters: ice structures, frost on the ground. */
   back: string;
+  /** In front of the characters: flying snow, sparkles, ribbons (gets a glow filter). */
   front: string;
+  /** Light the magic throws on the scene (screen-blended, world space). */
+  light: string;
+  /** Strongest magic light this frame: drives the vignette and foreground snow. */
+  glow: { x: number; y: number; m: number; worried: boolean } | null;
 }
 
 export function renderFx(list: FxEvent[], frame: number, env: FxEnv): Layers {
-  const out: Layers = { back: '', front: '' };
+  const out: Layers = { back: '', front: '', light: '', glow: null };
   for (const fx of list) {
     if (frame < fx.from || frame > fx.until) continue;
     const t = (frame - fx.from) / env.fps;
     const dur = fx.durationInFrames / env.fps;
-    if (!PERSISTS[fx.kind] && t > dur + 2) continue;
-    const r = DRAW[fx.kind](fx, t, dur, env);
-    out.back += r.back;
-    out.front += (fx.mood === 'calm' ? aura(fx, t, dur, env) : '') + r.front;
+    const r = !PERSISTS[fx.kind] && t > dur + 2 ? { back: '', front: '' } : DRAW[fx.kind](fx, t, dur, env);
+    const m = intensity(fx, t, dur) * env.light;
+    const src = lightSource(fx, t, dur, env);
+    out.back += footFrost(fx, t, dur, env) + r.back;
+    out.front += gather(fx, t, dur, env) + orbit(fx, t, dur, env, intensity(fx, t, dur)) + r.front + linger(fx, t, dur, env);
+    if (m > 0.01) {
+      out.light += castLight(fx, t, src, m, env);
+      if (!out.glow || m > out.glow.m) out.glow = { x: src[0], y: src[1], m, worried: fx.mood === 'worried' };
+    }
   }
   return out;
 }
 
-type Draw = (fx: FxEvent, t: number, dur: number, env: FxEnv) => Layers;
+type Draw = (fx: FxEvent, t: number, dur: number, env: FxEnv) => { back: string; front: string };
 
-/** A soft glow around the caster's hands while the spell is being cast (steady, no flicker). */
-function aura(fx: FxEvent, t: number, dur: number, env: FxEnv): string {
-  const h = env.hand(fx);
-  if (!h) return '';
-  const k = env.H / 1080;
-  const o = clamp(Math.min(t / 0.3, (dur * 0.85 - t) / 0.4));
-  if (o <= 0) return '';
-  const id = `au${fx.from}`;
-  return (
-    `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="0.4" stop-color="${ICE_MID}" stop-opacity="0.45"/><stop offset="1" stop-color="${ICE_MID}" stop-opacity="0"/></radialGradient></defs>` +
-    `<circle cx="${n(h[0])}" cy="${n(h[1])}" r="${n(70 * k * (0.9 + 0.1 * Math.sin(t * 3)))}" fill="url(#${id})" opacity="${o.toFixed(2)}"/>`
-  );
+/** How strongly the magic fills the scene: rises as the spell starts, holds, fades after. */
+export function intensity(fx: FxEvent, t: number, dur: number): number {
+  if (t < 0) return 0;
+  const k = fx.kind === 'snowflakes' ? 0.6 : fx.kind === 'frostWriting' ? 0.7 : 1;
+  return k * clamp(Math.min(t / 0.5, (dur * 0.9 + 0.8 - t) / 1.2));
 }
 
-/** A ribbon of sparkles flowing from the hand to where the magic is building. */
-function stream(fx: FxEvent, t: number, from: [number, number] | null, to: [number, number], env: FxEnv, o = 1, count = 14): string {
+/** Where the light comes from: the hands while casting, moving to where the magic lands. */
+function lightSource(fx: FxEvent, t: number, dur: number, env: FxEnv): [number, number] {
+  const h = origin(fx, env);
+  const tg = target(fx, t, dur, env);
+  const w = easeInOut(clamp((t - dur * 0.3) / (dur * 0.5)));
+  return [lerp(h[0], tg[0], w), lerp(h[1], tg[1], w)];
+}
+
+/** Where each spell's magic lands. */
+function target(fx: FxEvent, t: number, dur: number, env: FxEnv): [number, number] {
+  const k = env.H / 1080;
+  const W = env.W;
+  switch (fx.kind) {
+    case 'iceBridge': {
+      const x = lerp(fx.x0, fx.x1, clamp(t / (dur * 0.8))) * W;
+      return [x, (surfaceY(fx, x, W, env.H, env.groundY) ?? env.groundY) - 30 * k];
+    }
+    case 'iceSlide': {
+      const x = lerp(fx.x0, fx.x1, easeInOut(clamp(t / (dur * 0.85)))) * W;
+      return [x, (surfaceY(fx, x, W, env.H, env.groundY) ?? env.groundY) - 30 * k];
+    }
+    case 'snowCreature':
+      return [fx.x1 * W, env.groundY - 70 * k];
+    case 'nightLight':
+    case 'frostWriting':
+      return [fx.x1 * W, fx.y * env.H];
+    case 'frostWave':
+      return [fx.cx * W, env.groundY];
+    default:
+      return [fx.cx * W + fx.dir * 220 * k, env.groundY - 0.32 * env.H];
+  }
+}
+
+/** Light on the scene: a soft bloom and slowly turning rays from the source (screen blend). */
+function castLight(fx: FxEvent, t: number, src: [number, number], m: number, env: FxEnv): string {
+  const k = env.H / 1080;
+  const id = `lt${fx.from}`;
+  const worried = fx.mood === 'worried';
+  const R = (worried ? 260 : 520) * k;
+  let out =
+    `<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${n(src[0])}" cy="${n(src[1])}" r="${n(R)}">` +
+    `<stop offset="0" stop-color="#FFFFFF" stop-opacity="${worried ? 0.35 : 0.75}"/><stop offset="0.35" stop-color="${ICE_MID}" stop-opacity="0.35"/><stop offset="1" stop-color="${ICE_MID}" stop-opacity="0"/></radialGradient></defs>` +
+    `<circle cx="${n(src[0])}" cy="${n(src[1])}" r="${n(R)}" fill="url(#${id})" opacity="${(0.8 * m).toFixed(3)}" style="mix-blend-mode:screen"/>`;
+  // in daylight, a cool blue tint around the magic reads better than white light
+  if (env.light < 0.9)
+    out += `<circle cx="${n(src[0])}" cy="${n(src[1])}" r="${n(R * 0.8)}" fill="${ICE_MID}" opacity="${(0.12 * m).toFixed(3)}" style="mix-blend-mode:multiply"/>`;
+  if (!worried) {
+    // soft light rays, turning slowly
+    const L = 0.75 * env.H;
+    let rays = '';
+    for (let i = 0; i < 12; i++) {
+      const a = ((i / 12) * 360 + t * 8) * (Math.PI / 180);
+      const spread = (0.05 + 0.03 * Math.sin(i * 1.7)) as number;
+      const x1 = src[0] + L * Math.cos(a - spread);
+      const y1 = src[1] + L * Math.sin(a - spread);
+      const x2 = src[0] + L * Math.cos(a + spread);
+      const y2 = src[1] + L * Math.sin(a + spread);
+      rays += `<path d="M${n(src[0])} ${n(src[1])}L${n(x1)} ${n(y1)}L${n(x2)} ${n(y2)}Z"/>`;
+    }
+    out +=
+      `<defs><radialGradient id="${id}r" gradientUnits="userSpaceOnUse" cx="${n(src[0])}" cy="${n(src[1])}" r="${n(L)}"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>` +
+      `<g fill="url(#${id}r)" opacity="${(0.55 * m).toFixed(3)}" style="mix-blend-mode:screen">${rays}</g>`;
+  }
+  return out;
+}
+
+/** Snow from all over the scene is drawn in toward the hands as the magic gathers. */
+function gather(fx: FxEvent, t: number, dur: number, env: FxEnv): string {
+  if (fx.mood === 'worried' || fx.kind === 'snowflakes') return '';
+  const k = env.H / 1080;
+  const h = origin(fx, env);
+  const win = Math.min(1.4, dur * 0.5);
+  if (t > win + 0.3) return '';
+  let out = '';
+  for (let i = 0; i < 40; i++) {
+    const start = rand(fx.from + 20, i) * win * 0.6;
+    const u = clamp((t - start) / (win * 0.6));
+    if (u <= 0 || u >= 1) continue;
+    const sx = rand(fx.from + 21, i) * env.W;
+    const sy = rand(fx.from + 22, i) * env.groundY * 0.9;
+    const e = easeInOut(u);
+    const sw = (1 - e) * 60 * k * Math.sin(u * 7 + i);
+    const x = lerp(sx, h[0], e) + sw;
+    const y = lerp(sy, h[1], e) - sw * 0.5;
+    const o = Math.sin(Math.PI * u);
+    out += i % 3 ? flake(x, y, (8 + 8 * (1 - e)) * k, u * 400, o) : sparkle(x, y, 7 * k, o, sparkleColor(i));
+  }
+  return out;
+}
+
+/** Glowing ribbons that spiral around the caster while a big spell is cast. */
+function orbit(fx: FxEvent, t: number, dur: number, env: FxEnv, m: number): string {
+  if (fx.mood === 'worried' || fx.kind === 'snowflakes' || m < 0.02) return '';
+  const k = env.H / 1080;
+  const cxp = fx.cx * env.W;
+  const cyp = env.groundY - 0.25 * env.H;
+  const o = clamp(Math.min(t / 0.5, (dur * 0.75 - t) / 0.6));
+  if (o <= 0) return '';
+  let out = '';
+  for (let r = 0; r < 3; r++) {
+    const rx = (150 + 40 * r) * k;
+    const ry = (50 + 14 * r) * k;
+    const yOff = (-90 + 90 * r) * k;
+    const ph = t * (2.2 - 0.4 * r) * Math.PI + r * 2;
+    // a ribbon = an arc of the ellipse (the front half reads as "around" her)
+    const pts: string[] = [];
+    for (let i = 0; i <= 24; i++) {
+      const a = ph + (i / 24) * Math.PI * 1.1;
+      pts.push(`${n(cxp + rx * Math.cos(a))} ${n(cyp + yOff + ry * Math.sin(a))}`);
+    }
+    const d = 'M' + pts.join('L');
+    out +=
+      `<path d="${d}" fill="none" stroke="${ICE_MID}" stroke-width="${n(20 * k)}" stroke-linecap="round" opacity="${(0.35 * o).toFixed(2)}"/>` +
+      `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${n(6 * k)}" stroke-linecap="round" opacity="${(0.9 * o).toFixed(2)}"/>`;
+    const a = ph + Math.PI * 1.1;
+    out += sparkle(cxp + rx * Math.cos(a), cyp + yOff + ry * Math.sin(a), 12 * k, o, sparkleColor(r));
+  }
+  return out;
+}
+
+/** Frost spreading out over the snow from the caster's feet. */
+function footFrost(fx: FxEvent, t: number, dur: number, env: FxEnv): string {
+  if (fx.mood === 'worried' || fx.kind === 'frostWriting') return '';
+  const k = env.H / 1080;
+  const cxp = fx.cx * env.W;
+  const R = 260 * k * easeOut(clamp(t / 1.4));
+  const o = 1 - clamp((t - dur - 2) / 1.5);
+  if (o <= 0 || R <= 0) return '';
+  let out = '';
+  for (let i = 0; i < 26; i++) {
+    const a = rand(fx.from + 30, i) * 2 - 1;
+    const px = cxp + a * 260 * k;
+    if (Math.abs(px - cxp) > R) continue;
+    const py = env.groundY + (4 + rand(fx.from + 31, i) * 50) * k;
+    const g = clamp((R - Math.abs(px - cxp)) / (80 * k));
+    out += flake(px, py, (10 + 10 * rand(fx.from + 32, i)) * k * g, i * 37, 0.85 * g * o, '#FFFFFF', ICE_MID);
+  }
+  return out;
+}
+
+/** Sparkles that hang in the air for a few seconds after a spell, slowly drifting up. */
+function linger(fx: FxEvent, t: number, dur: number, env: FxEnv): string {
+  if (fx.mood === 'worried') return '';
+  const a = t - dur * 0.8;
+  if (a < 0 || a > 5) return '';
+  const k = env.H / 1080;
+  const [tx, ty] = target(fx, dur, dur, env);
+  let out = '';
+  for (let i = 0; i < 22; i++) {
+    const x = tx + (rand(fx.from + 40, i) - 0.5) * 520 * k + 20 * k * Math.sin(a * 0.8 + i);
+    const y = ty + (rand(fx.from + 41, i) - 0.7) * 300 * k - a * 26 * k;
+    const o = clamp(a / 0.6) * (1 - clamp((a - 3.5) / 1.5)) * (0.6 + 0.3 * Math.sin(a * 1.3 + i));
+    out += sparkle(x, y, (5 + 6 * rand(fx.from + 42, i)) * k, o, sparkleColor(i));
+  }
+  return out;
+}
+
+/** Ice crystals sprouting from the ground (at the ends of what Elsa builds). */
+export function crystals(x: number, y: number, k: number, g: number, seed: number, scaleBy = 1): string {
+  if (g <= 0) return '';
+  let out = '';
+  for (let i = 0; i < 5; i++) {
+    const ang = (rand(seed, i) - 0.5) * 60;
+    const h = (40 + 60 * rand(seed + 1, i)) * k * g * scaleBy;
+    const w = (12 + 8 * rand(seed + 2, i)) * k * scaleBy;
+    const dx = (rand(seed + 3, i) - 0.5) * 60 * k * scaleBy;
+    out +=
+      `<g transform="translate(${n(x + dx)} ${n(y)}) rotate(${n(ang)})">` +
+      `<path d="M${n(-w / 2)} 0L${n(-w / 2)} ${n(-h * 0.75)}L0 ${n(-h)}L${n(w / 2)} ${n(-h * 0.75)}L${n(w / 2)} 0Z" fill="${ICE}" stroke="${NAVY}" stroke-width="${n(3 * k)}" stroke-linejoin="round"/>` +
+      `<path d="M${n(-w * 0.15)} ${n(-h * 0.1)}L${n(-w * 0.15)} ${n(-h * 0.7)}" stroke="#FFFFFF" stroke-width="${n(3 * k)}" stroke-linecap="round"/></g>`;
+  }
+  return out;
+}
+
+/** Luminous ribbons of light flowing from the hand to where the magic is building, with sparkles riding along. */
+function stream(fx: FxEvent, t: number, from: [number, number] | null, to: [number, number], env: FxEnv, o = 1, count = 10): string {
   if (!from || o <= 0) return '';
   const k = env.H / 1080;
-  const c: [number, number] = [(from[0] + to[0]) / 2, Math.min(from[1], to[1]) - 140 * k];
   let out = '';
-  for (let i = 0; i < count; i++) {
-    const u = (t * 1.1 + i / count) % 1;
-    const x = (1 - u) ** 2 * from[0] + 2 * (1 - u) * u * c[0] + u * u * to[0];
-    const y = (1 - u) ** 2 * from[1] + 2 * (1 - u) * u * c[1] + u * u * to[1] + 10 * k * Math.sin(u * 9 + i);
-    const size = (7 + 9 * Math.sin(Math.PI * u)) * k;
-    const oo = o * Math.sin(Math.PI * u);
-    out += i % 3 === 0 ? flake(x, y, size * 1.3, u * 300 + i * 40, oo) : sparkle(x, y, size, oo, sparkleColor(i));
+  for (let r = 0; r < 3; r++) {
+    const lift = (120 + 70 * r + 30 * Math.sin(t * 2 + r)) * k;
+    const c: [number, number] = [(from[0] + to[0]) / 2 + (r - 1) * 60 * k, Math.min(from[1], to[1]) - lift];
+    const d = `M${n(from[0])} ${n(from[1])}Q${n(c[0])} ${n(c[1])} ${n(to[0])} ${n(to[1])}`;
+    const L = Math.hypot(to[0] - from[0], to[1] - from[1]) * 1.25;
+    out +=
+      `<path d="${d}" fill="none" stroke="${ICE_MID}" stroke-width="${n(22 * k)}" stroke-linecap="round" opacity="${(0.28 * o).toFixed(2)}"/>` +
+      `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${n(6 * k)}" stroke-linecap="round" stroke-dasharray="${n(L * 0.3)} ${n(L * 0.15)}" stroke-dashoffset="${n(-t * 700 * k - r * 90)}" opacity="${(0.95 * o).toFixed(2)}"/>`;
+    for (let i = 0; i < count / 2; i++) {
+      const u = (t * 1.1 + i / (count / 2) + r * 0.13) % 1;
+      const x = (1 - u) ** 2 * from[0] + 2 * (1 - u) * u * c[0] + u * u * to[0];
+      const y = (1 - u) ** 2 * from[1] + 2 * (1 - u) * u * c[1] + u * u * to[1];
+      out += sparkle(x, y, (7 + 8 * Math.sin(Math.PI * u)) * k, o * Math.sin(Math.PI * u), sparkleColor(i + r));
+    }
   }
   return out;
 }
@@ -149,6 +335,11 @@ const frostWave: Draw = (fx, t, dur, env) => {
     const g = clamp((R - reach) / (120 * k));
     back += flake(px, py, (14 + 14 * rand(fx.from + 5, i)) * k * g, 30 * i, 0.9 * g, '#FFFFFF', ICE_MID);
   }
+  for (let c = 0; c < 3; c++) {
+    const px = cx + (c - 1) * 0.16 * env.W;
+    const g = easeOutBack(clamp((R - Math.abs(px - cx)) / (200 * k)));
+    back += crystals(px, env.groundY + 30 * k, k, g, fx.from + 80 + c * 7, 0.8);
+  }
   // hidden tracks that light up as the wave passes over them
   if (fx.x0 !== fx.x1) {
     const a = fx.x0 * env.W;
@@ -194,6 +385,7 @@ const iceBridge: Draw = (fx, t, dur, env) => {
   let front = '';
   let tip: [number, number] | null = null;
   const sweep = (t * 0.22) % 1.4; // slow shimmer moving across
+  back += `<defs><linearGradient id="ice${fx.from}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="${ICE}"/><stop offset="1" stop-color="${ICE_MID}"/></linearGradient></defs>`;
   // supports at the ends
   for (const [x, s] of [[a, 1], [b, -1]] as const) {
     back += `<path d="M${n(x - 10 * k)} ${n(env.groundY + 6 * k)} Q${n(x + s * 30 * k)} ${n(env.groundY - 30 * k)} ${n(x + s * 60 * k)} ${n(env.groundY + 6 * k)}Z" fill="${ICE_MID}" stroke="${NAVY}" stroke-width="${n(4 * k)}" opacity="${clamp(t / 0.4).toFixed(2)}"/>`;
@@ -212,7 +404,8 @@ const iceBridge: Draw = (fx, t, dur, env) => {
     const shine = clamp(1 - Math.abs(u - sweep) * 5);
     back +=
       `<g transform="translate(${n(x)} ${n(y + h / 2)}) rotate(${n(ang)}) scale(${s.toFixed(3)})">` +
-      `<rect x="${n(-w / 2)}" y="${n(-h / 2)}" width="${n(w)}" height="${n(h)}" rx="${n(8 * k)}" fill="${ICE}" stroke="${NAVY}" stroke-width="${n(4 * k)}"/>` +
+      `<rect x="${n(-w / 2)}" y="${n(-h / 2)}" width="${n(w)}" height="${n(h)}" rx="${n(8 * k)}" fill="url(#ice${fx.from})" stroke="${NAVY}" stroke-width="${n(4 * k)}"/>` +
+      `<path d="M${n(-w / 2 + 6 * k)} ${n(h / 2 - 6 * k)}L${n(-w / 2 + 18 * k)} ${n(-h / 2 + 18 * k)}" stroke="#FFFFFF" stroke-width="${n(3 * k)}" stroke-linecap="round" opacity="0.7"/>` +
       `<path d="M${n(-w / 2 + 8 * k)} ${n(-h / 2 + 9 * k)}H${n(w / 2 - 10 * k)}" stroke="#FFFFFF" stroke-width="${n(6 * k)}" stroke-linecap="round" opacity="${(0.7 + 0.3 * shine).toFixed(2)}"/>` +
       // a post with an ice ball on every other block
       (i % 2 === 0
@@ -226,6 +419,8 @@ const iceBridge: Draw = (fx, t, dur, env) => {
         front += sparkle(x + (rand(fx.from + i, j) - 0.5) * 50 * k, y - (10 + 40 * age) * k - j * 8 * k, (5 + 3 * j) * k, 1 - age / 0.6, sparkleColor(i + j));
     }
   }
+  const cg = easeOutBack(clamp((t - dur * 0.75) / 0.6));
+  back += crystals(a, env.groundY + 8 * k, k, cg, fx.from + 50) + crystals(b, env.groundY + 8 * k, k, cg, fx.from + 60);
   if (tip) front += stream(fx, t, env.hand(fx), tip, env, clamp((dur * 0.85 - t) / 0.4));
   return { back, front };
 };
@@ -259,6 +454,7 @@ const iceSlide: Draw = (fx, t, dur, env) => {
     `<path d="${d}" fill="none" stroke="${ICE}" stroke-width="${n(44 * k)}" stroke-linecap="round" stroke-linejoin="round"/>` +
     `<path d="${dHi}" fill="none" stroke="#FFFFFF" stroke-width="${n(8 * k)}" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>`;
   let front = '';
+  back += crystals(b, env.groundY + 8 * k, k, easeOutBack(clamp((t - dur * 0.85) / 0.6)), fx.from + 70, 1.2);
   if (p < 1) {
     const [tx, ty] = pts[pts.length - 1];
     for (let j = 0; j < 8; j++) front += sparkle(tx + (rand(fx.from, j + Math.floor(t * 8)) - 0.5) * 80 * k, ty - (rand(fx.from + 1, j) * 60) * k, (9 + 7 * rand(fx.from + 2, j)) * k, 0.95, sparkleColor(j));

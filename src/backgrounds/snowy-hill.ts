@@ -75,6 +75,7 @@ function makeSnowyHill(night: boolean): Background {
     id: night ? 'snowy-hill-night' : 'snowy-hill',
     name: night ? 'Snökullen på kvällen' : 'Snökullen',
     ground: 0.9,
+    magicLight: night ? 1 : 0.5,
     render(t, w, h) {
       const sx = w / 1920;
       const sy = h / 1080;
@@ -120,6 +121,7 @@ export const titleNight: Background = {
   id: 'title-night',
   name: 'Titelruta',
   ground: 0.9,
+  magicLight: 1,
   render(t, w, h) {
     return `<g transform="scale(${w / 1920} ${h / 1080})">
 <defs><radialGradient id="bg-title" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="#3A4A8C"/><stop offset="1" stop-color="#1A2350"/></radialGradient></defs>
