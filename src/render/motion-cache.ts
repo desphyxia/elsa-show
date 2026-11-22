@@ -3,7 +3,7 @@
 // Computed once per timeline (Remotion renders frames out of order).
 import { BACKGROUNDS, groundAt } from '../backgrounds';
 import { CHARACTERS } from '../characters';
-import { surfaceY } from '../fx';
+import { DRIFT_SINK, surfaceY, wobbleBall } from '../fx';
 import {
   accel, actionFrame, gaitFrame, idleLayer, overridePose, scalePose, springTrack, stance, talkGesture,
   type ActionFrame, type Pose,
@@ -142,21 +142,41 @@ function buildTracks(tl: Timeline): Map<string, Track> {
       x[f] = pos;
       heading[f] = head;
     }
-    // follow the terrain (hills) — and Elsa's ice when walking/sliding on it
+    // follow the terrain (hills) — and Elsa's ice when walking/sliding on it, or her giant
+    // snowball when riding it (the rider's x then follows the ball, into the snowdrift).
+    // Stepping back onto plain ground is eased, so nobody pops out of a drift in one frame.
     const yOff = new Float32Array(N);
+    const ease = 1 - Math.exp(-1 / tl.fps / 0.12);
+    let lastScene = -1;
+    let y = 0;
     for (let f = 0; f < N; f++) {
-      if (Number.isNaN(x[f])) continue;
+      if (Number.isNaN(x[f])) {
+        lastScene = -1;
+        continue;
+      }
       const sc = sceneAt(tl, f);
       const bg = BACKGROUNDS[sc.background];
       const baseY = bg.ground * tl.height;
-      yOff[f] = (groundAt(bg, x[f]) - bg.ground) * tl.height;
+      let target = (groundAt(bg, x[f]) - bg.ground) * tl.height;
+      let onSurface = false;
       let on: string | undefined;
       for (const m of moves) if (m.from >= sc.from && m.from <= f) on = m.on;
-      if (!on) continue;
-      const fx = tl.fx.find((e) => e.id === on && e.from >= sc.from && e.from <= f);
-      if (!fx) continue;
-      const y = surfaceY(fx, x[f] * tl.width, tl.width, tl.height, baseY);
-      if (y !== null) yOff[f] = y - baseY;
+      const fx = on ? tl.fx.find((e) => e.id === on && e.from >= sc.from && e.from <= f) : undefined;
+      if (fx?.kind === 'wobble') {
+        const b = wobbleBall(fx, (f - fx.from) / tl.fps, fx.durationInFrames / tl.fps, tl.width, tl.height, baseY);
+        x[f] = b.x / tl.width;
+        target = b.y - b.R - baseY + DRIFT_SINK * (tl.height / 1080) * b.drift;
+        onSurface = true;
+      } else if (fx) {
+        const sy = surfaceY(fx, x[f] * tl.width, tl.width, tl.height, baseY);
+        if (sy !== null) {
+          target = sy - baseY;
+          onSurface = true;
+        }
+      }
+      y = onSurface || lastScene !== sc.from ? target : y + (target - y) * ease;
+      yOff[f] = y;
+      lastScene = sc.from;
     }
     tracks.set(id, { x, turn: new Float32Array(N), heading, yOff, springs: [] });
   }

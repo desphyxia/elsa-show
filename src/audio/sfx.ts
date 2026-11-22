@@ -174,6 +174,30 @@ export function creak(seed: number, dur = 0.5): Float32Array {
 /** A sustained magical shimmer bed (under big spells). */
 export const shimmer = (seed: number, dur: number) => mix(sparkle(seed, dur, 24), scale(whoosh(seed + 1, dur, true), 0.25));
 
+/** A gentle, cartoon snore: a soft rumbling breath in, then a little whistle out. ~2.6 s. */
+export function snore(seed: number): Float32Array {
+  const inn = noiseBurst(seed, 1.3, (t) => Math.sin(Math.PI * Math.min(1, t / 1.3)) ** 2 * (0.6 + 0.4 * Math.sin(2 * Math.PI * 24 * t)), (x) => {
+    lowpass(x, 520);
+    bandpass(x, 260, 0.8);
+  });
+  const rumble = partials(72, 1.3, [[1, 1, 0.9], [2, 0.4, 0.7]], 0.4);
+  for (let i = 0; i < rumble.length; i++) rumble[i] *= Math.sin(Math.PI * Math.min(1, i / rumble.length)) * (0.7 + 0.3 * Math.sin((2 * Math.PI * 22 * i) / SR));
+  const n = Math.ceil(2.6 * SR);
+  const out = new Float32Array(n);
+  const a = mix(scale(inn, 1.6), scale(rumble, 0.25));
+  out.set(a.subarray(0, Math.min(a.length, n)));
+  // the whistle out: a soft falling sine
+  const w0 = Math.floor(1.45 * SR);
+  let ph = 0;
+  for (let i = 0; w0 + i < n; i++) {
+    const t = i / SR;
+    const hz = 1100 - 350 * Math.min(1, t / 0.9);
+    ph += (2 * Math.PI * hz) / SR;
+    out[w0 + i] += 0.07 * Math.sin(ph) * Math.sin(Math.PI * Math.min(1, t / 1.0)) ** 2;
+  }
+  return out;
+}
+
 export function makeSfx(name: Sfx, seed: number, opts: { dur?: number; size?: number } = {}): Float32Array {
   switch (name) {
     case 'crunch': return crunch(seed, opts.size ?? 1);
@@ -198,6 +222,7 @@ export function makeSfx(name: Sfx, seed: number, opts: { dur?: number; size?: nu
     case 'scoop': return scoop(seed);
     case 'creak': return creak(seed, opts.dur ?? 0.5);
     case 'shimmer': return shimmer(seed, opts.dur ?? 1.5);
+    case 'snore': return snore(seed);
   }
 }
 

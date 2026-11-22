@@ -200,6 +200,7 @@ export function buildSoundtrack(tl: Timeline): Stereo {
         add('wobble', e.from, 0.45, id, { dur: dur * 0.42 });
         add('boing', at(0.42), 0.45, id);
         add('roll', at(0.55), 0.6, id, { dur: dur * 0.45 });
+        add('pomf', at(1), 0.75, id, { size: 1.6 }); // PUFF! into the snowdrift
         break;
     }
   }

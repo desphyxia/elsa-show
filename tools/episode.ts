@@ -52,7 +52,11 @@ const voiceOf = (character: string, special?: string) => {
   if (!v) throw new Error(`Ingen röst för ${character} i src/voices.ts`);
   return v;
 };
-const batch = lines.flatMap(({ b }) => (b.type === 'line' ? [{ text: b.text, voice: voiceOf(b.character, b.voice) }] : []));
+/** Everyone who says a line: the speaker, plus any chorus (each in their own voice). */
+const speakersOf = (b: { character: string; chorus?: string[] }) => [b.character, ...(b.chorus ?? []).filter((c) => c !== b.character)];
+const batch = lines.flatMap(({ b }) =>
+  b.type === 'line' ? speakersOf(b).map((who) => ({ text: b.text, voice: voiceOf(who, who === b.character ? b.voice : undefined) })) : [],
+);
 const toBill = pendingCharsBatch(CACHE, batch, fake);
 const credits = toBill * (MODEL_COST[batch[0]?.voice.model] ?? 1);
 console.log(`  ${lines.length} repliker · ${toBill} nya tecken att generera (~${credits} krediter)`);
@@ -66,17 +70,19 @@ const audio = new Map<string, LineAudio>();
 let billed = 0;
 for (const { b, si, bi } of lines) {
   if (b.type !== 'line') continue;
-  const r = await getLine(CACHE, b.text, voiceOf(b.character, b.voice), fake);
-  billed += r.charsBilled;
-  if (r.retakes && r.charsBilled) console.log(`  (omtagning ×${r.retakes}: en utdragen ljudglitch spelades in igen)`);
-  audio.set(`${si}:${bi}`, r);
-  console.log(`  ${r.cached ? 'cache' : 'ny   '} ${b.character.padEnd(10)} ${r.durationSec.toFixed(2)}s  ${b.text}`);
+  for (const who of speakersOf(b)) {
+    const r = await getLine(CACHE, b.text, voiceOf(who, who === b.character ? b.voice : undefined), fake);
+    billed += r.charsBilled;
+    if (r.retakes && r.charsBilled) console.log(`  (omtagning ×${r.retakes}: en utdragen ljudglitch spelades in igen)`);
+    audio.set(`${si}:${bi}:${who}`, r);
+    console.log(`  ${r.cached ? 'cache' : 'ny   '} ${who.padEnd(10)} ${r.durationSec.toFixed(2)}s  ${b.text}`);
+  }
 }
 logUsage(CACHE, { kind: 'episode', script: scriptPath, fake, charsBilled: billed, credits: billed * 0.5 });
 console.log(`  Förbrukat denna körning: ${billed} tecken`);
 
 // 4. timeline
-const timeline = buildTimeline(script, (si, bi) => audio.get(`${si}:${bi}`)!);
+const timeline = buildTimeline(script, (si, bi, who) => audio.get(`${si}:${bi}:${who}`)!);
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 // 4b. soundtrack: music + effects + place sound, cached by the timeline's content
 if (!flag('--no-sound')) {

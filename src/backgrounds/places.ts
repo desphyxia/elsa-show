@@ -23,6 +23,7 @@ function snowyHill(p: Pal, id: string, name: string): Background {
     id,
     name,
     ground: 0.9,
+    width: 1.25,
     magicLight: p.night ? 1 : 0.5,
     layers: [
       skyLayer(p, `${id}-sky`, [1580, 180]),
@@ -32,15 +33,15 @@ function snowyHill(p: Pal, id: string, name: string): Background {
           `<path d="M-200 640 Q300 520 640 600 Q980 500 1300 590 Q1620 520 2400 600 V1300 H-200Z" fill="${p.far}" ${line(p)}/>` +
           cottage(p, 1610, 600, 0.9) + pine(p, 1470, 650, 0.75) + pine(p, 1790, 650, 0.95) + pine(p, 1880, 670, 0.7),
       },
-      { depth: 0.6, draw: () => pine(p, 250, 700, 1.0) + pine(p, 110, 720, 0.8) + pine(p, 2080, 720, 0.9) },
+      { depth: 0.6, draw: () => pine(p, 250, 700, 1.0) + pine(p, 110, 720, 0.8) + pine(p, 2080, 720, 0.9) + pine(p, 2330, 700, 1.05) },
       {
         depth: 1,
         draw: (t, span) =>
-          `<path d="M-200 760 Q480 680 980 740 Q1460 690 2400 750 V1300 H-200Z" fill="${p.snow}" ${line(p)}/>` +
-          `<path d="M200 860 Q600 830 900 870 M1150 900 Q1450 870 1750 905" fill="none" stroke="${p.snowShade}" stroke-width="8" stroke-linecap="round"/>` +
+          `<path d="M-200 760 Q480 680 980 740 Q1460 690 2400 750 Q2700 720 2900 760 V1300 H-200Z" fill="${p.snow}" ${line(p)}/>` +
+          `<path d="M200 860 Q600 830 900 870 M1150 900 Q1450 870 1750 905 M1950 880 Q2150 860 2350 885" fill="none" stroke="${p.snowShade}" stroke-width="8" stroke-linecap="round"/>` +
           snowfall(t, span, p.night ? 20 : 36, p.night ? 0.8 : 0.9),
       },
-      { depth: 1.3, front: true, draw: () => mound(p, -60, 1110, 520, 110) + mound(p, 1990, 1110, 460, 95) },
+      { depth: 1.3, front: true, draw: () => mound(p, -60, 1110, 520, 110) + mound(p, 2420, 1110, 460, 95) },
       frontSnow(p),
     ],
   };
@@ -210,19 +211,20 @@ function bigSpruce(): Background {
     id: 'big-spruce',
     name: 'Stora granen',
     ground: 0.9,
+    width: 1.3,
     magicLight: 0.55,
     layers: [
       skyLayer(p, 'spruce-sky', [300, 170]),
       { depth: 0.3, draw: (_t, span) => hills(p, span, 660, 30, p.far, 41) + pineRow(p, span, 680, 180, 0.5, 0.8, 42) },
-      { depth: 0.7, draw: () => giant(1020, 860) + pine(p, 260, 820, 1.2) + pine(p, 1720, 830, 1.3) },
+      { depth: 0.7, draw: () => giant(1480, 860) + pine(p, 260, 820, 1.2) + pine(p, 760, 840, 0.9) + pine(p, 2280, 830, 1.3) },
       {
         depth: 1,
         draw: (t, span) =>
           hills(p, span, 850, 10, p.snow, 43, 700) +
-          `<ellipse cx="760" cy="905" rx="34" ry="12" fill="#6B8DA8" opacity="0.5"/><ellipse cx="1290" cy="915" rx="30" ry="11" fill="#6B8DA8" opacity="0.5"/>` +
+          `<ellipse cx="560" cy="905" rx="34" ry="12" fill="#6B8DA8" opacity="0.5"/><ellipse cx="1090" cy="915" rx="30" ry="11" fill="#6B8DA8" opacity="0.5"/><ellipse cx="2060" cy="910" rx="32" ry="11" fill="#6B8DA8" opacity="0.5"/>` +
           snowfall(t, span, 30, 0.9),
       },
-      { depth: 1.3, front: true, draw: () => mound(p, -60, 1110, 540, 110) + mound(p, 1990, 1110, 500, 100) },
+      { depth: 1.3, front: true, draw: () => mound(p, -60, 1110, 540, 110) + mound(p, 2560, 1110, 500, 100) },
       frontSnow(p),
     ],
   };

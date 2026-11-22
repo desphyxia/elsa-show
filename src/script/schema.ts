@@ -26,7 +26,7 @@ export const Toward = z.union([z.enum(['left', 'right']), CharacterId]);
 
 /** Tempo for 4-year-olds: short lines. Longer lines are an error, not a warning. */
 export const MAX_LINE_CHARS = 90;
-export const MAX_LINE_WORDS = 14;
+export const MAX_LINE_WORDS = 15;
 
 const Line = z.object({
   type: z.literal('line'),
@@ -39,6 +39,8 @@ const Line = z.object({
     .refine((t) => t.trim().split(/\s+/).length <= MAX_LINE_WORDS, `Max ${MAX_LINE_WORDS} ord per replik.`),
   /** Kristoffer talking for Sven in his silly voice. */
   voice: z.enum(['sven-voice']).optional(),
+  /** Others who say the same line at the same time ("ALLA: SVEN!"). Each speaks in their own voice. */
+  chorus: z.array(CharacterId).max(6).optional(),
   expression: ExpressionId.optional(),
   action: ActionId.optional(),
   toward: Toward.optional(),
@@ -73,6 +75,8 @@ const Move = z.object({
   gait: GaitId.default('walk'),
   /** Walk/slide on an ice structure made by a magic beat (its `id`): the character follows its surface. */
   on: z.string().optional(),
+  /** Take exactly this long (default: from the distance and the gait's speed). */
+  seconds: z.number().min(0.3).max(20).optional(),
   wait: z.boolean().default(true),
 });
 
@@ -163,7 +167,7 @@ export const Scene = z
     background: BackgroundId,
     /** How this scene begins: a snowflake that grows and opens up (default), a soft fade, or a cut. */
     transition: z.enum(['snowflake', 'fade', 'cut']).default('snowflake'),
-    cast: z.array(CastMember).min(1).max(8),
+    cast: z.array(CastMember).min(1).max(10),
     beats: z.array(Beat).min(1),
   })
   .superRefine((s, ctx) => {
@@ -173,6 +177,11 @@ export const Scene = z
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'character'], message: `${b.character} är inte med i scenens cast.` });
       if (b.type === 'line' && b.character !== NARRATOR && !CHARACTERS[b.character]?.speaks)
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'character'], message: `${b.character} pratar inte. Använd en action (t.ex. "nod") i stället.` });
+      if (b.type === 'line')
+        for (const c of b.chorus ?? []) {
+          if (!inScene.has(c)) ctx.addIssue({ code: 'custom', path: ['beats', i, 'chorus'], message: `${c} är inte med i scenens cast.` });
+          else if (!CHARACTERS[c]?.speaks) ctx.addIssue({ code: 'custom', path: ['beats', i, 'chorus'], message: `${c} pratar inte.` });
+        }
       if ((b.type === 'action' || b.type === 'line') && b.toward && b.toward !== 'left' && b.toward !== 'right' && !inScene.has(b.toward))
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'toward'], message: `${b.toward} är inte med i scenen.` });
       if (b.type === 'part' && !CHARACTERS[b.character]?.parts.some((p) => p.id === b.part))
@@ -186,6 +195,8 @@ export const Scene = z
       }
       if (b.type === 'move' && b.on && !s.beats.some((x, j) => j < i && x.type === 'magic' && x.id === b.on))
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'on'], message: `Ingen tidigare magi med id "${b.on}".` });
+      if (b.type === 'magic' && b.spell === 'wobble' && b.id && b.to === undefined)
+        ctx.addIssue({ code: 'custom', path: ['beats', i, 'to'], message: 'En snöboll som någon ska åka på behöver "to" (dit den rullar).' });
       if (b.type === 'camera') {
         const on = b.on === undefined ? [] : Array.isArray(b.on) ? b.on : [b.on];
         for (const c of on) if (!inScene.has(c)) ctx.addIssue({ code: 'custom', path: ['beats', i, 'on'], message: `${c} är inte med i scenen.` });

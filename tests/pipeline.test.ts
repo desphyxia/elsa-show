@@ -288,3 +288,44 @@ test('soundtrack: deterministic, dips under dialogue, footsteps and magic make s
   const before = rms(0.5, tl.moves[0].from / 30 + 0.4);
   assert.ok(during < before, 'music dips under the dialogue');
 });
+
+test('chorus lines, fixed-length moves, and riding the worried snowball into a drift', async () => {
+  const { motionTracks } = await import('../src/render/motion-cache');
+  const { CHORUS_VOLUME } = await import('../src/timeline/build');
+  const s = Script.parse({
+    title: 'phase6',
+    scenes: [{
+      background: 'forest',
+      cast: [{ character: 'elsa', x: 0.4 }, { character: 'anna', x: 0.25 }, { character: 'olof', x: 0.51 }],
+      beats: [
+        { type: 'line', character: 'anna', text: 'Wiii!', chorus: ['elsa', 'olof'] },
+        { type: 'move', character: 'anna', to: 0.3, seconds: 2 },
+        { type: 'magic', character: 'elsa', spell: 'wobble', id: 'boll', toward: 'right', to: 1.1, seconds: 5, wait: false },
+        { type: 'pause', seconds: 1.75 },
+        { type: 'move', character: 'olof', to: 1.1, on: 'boll', gait: 'run', seconds: 3.25 },
+        { type: 'pause', seconds: 1 },
+      ],
+    }],
+  });
+  const lens: Record<string, number> = { anna: 1, elsa: 1.4, olof: 1.2 };
+  const tl = buildTimeline(s, (_si, _bi, who) => ({ ...fakeAudio('Wiii!'), durationSec: lens[who] }));
+  // one voice per singer, turned down, and everyone's mouth moves
+  const chorus = tl.audio.filter((a) => a.text === 'Wiii!');
+  assert.deepEqual(chorus.map((a) => a.character).sort(), ['anna', 'elsa', 'olof']);
+  assert.ok(chorus.every((a) => a.volume === CHORUS_VOLUME && a.from === chorus[0].from));
+  assert.equal(new Set(tl.speech.map((x) => x.character)).size, 3);
+  // the next beat waits for the longest voice
+  const mv = tl.moves.find((m) => m.character === 'anna')!;
+  assert.ok(mv.from >= chorus[0].from + Math.ceil(1.4 * tl.fps));
+  assert.equal(mv.durationInFrames, 2 * tl.fps);
+  // Olof rides on top of the ball while it rolls, then sinks into the snowdrift where it stopped
+  const fx = tl.fx.find((f) => f.kind === 'wobble')!;
+  const tr = motionTracks(tl).get('olof')!;
+  const rolling = fx.from + Math.round(fx.durationInFrames * 0.75);
+  assert.ok(tr.yOff[rolling] < -150, `expected Olof on top of the snowball, got ${tr.yOff[rolling]}`);
+  assert.ok(tr.x[rolling] > 0.55 && tr.x[rolling] < 1.1);
+  const after = fx.from + fx.durationInFrames + Math.round(0.6 * tl.fps);
+  assert.ok(tr.yOff[after] > 50, `expected Olof sunk into the drift, got ${tr.yOff[after]}`);
+  assert.ok(Math.abs(tr.x[after] - 1.1) < 1e-3);
+  assertWellFormed(renderFrame(tl, after), 'drift');
+});

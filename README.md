@@ -55,12 +55,13 @@ To change a line, edit the text in the JSON and run the same command again. You 
       { "type": "line", "character": "anna", "text": "Elsa. Andas med mig. In…", "action": "holdHand", "toward": "elsa" },
       { "type": "line", "character": "narrator", "text": "Och så andades de." },          // voice-over
       { "type": "line", "character": "kristoffer", "text": "Jag luktar morot!", "voice": "sven-voice" },
+      { "type": "line", "character": "anna", "text": "SVEN!", "chorus": ["elsa", "olof", "kristoffer"] },  // ALLA: everyone at once, each in their own voice
       { "type": "action", "character": "elsa", "action": "think", "seconds": 2.5, "wait": false },  // runs alongside the next beat
       { "type": "face", "character": "elsa", "toward": "anna" },
       { "type": "part", "character": "olof", "part": "nose", "visible": false },
       { "type": "expression", "character": "elsa", "expression": "skrattar" },
       { "type": "pause", "seconds": 1 },
-      { "type": "move", "character": "elsa", "to": "off-left" }
+      { "type": "move", "character": "elsa", "to": "off-left", "seconds": 2 }        // seconds: fixed length (default: from distance and gait)
     ]
   }]
 }
@@ -86,6 +87,7 @@ Magic: `{ "type": "magic", "character": "elsa", "spell": "iceBridge", "id": "bro
 - `snowCreature` brings a hidden cast member to life (for example `{ "character": "snowhare", "x": 0.68, "hidden": true }`).
 - `nightLight` and `frostWriting` take `at`/`height`.
 - Name a bridge or slide with `id`, then walk or slide on it with `{ "type": "move", …, "on": "bro" }`.
+- Ride the worried snowball the same way: give the `wobble` an `id` and a `to`, stand the rider just in front of Elsa (about 0.11 to her side), and start a move with `"on"` when the ball forms (after about 35 % of the spell). The rider is lifted onto the ball, rolls along on top, and lands in a snowdrift with only their head sticking up. Their next move without `on` climbs out.
 - See `scripts/reels/magic-reel.json`.
 
 Places, camera and props:
@@ -108,6 +110,7 @@ Sound, made in code (free; `src/audio`):
 - **The mix:** sounds come from where the character stands, and music and place sound dip under dialogue (about 19 dB below the voices).
 - **Caching:** the soundtrack is cached by the timeline's content. `--no-sound` gives voices only.
 - **The intro:** `npm run episode -- scripts/intro.json`.
+- **Episode 1:** `npm run episode -- scripts/ep01.json` (intro, title card and all 11 scenes of "Var är Olofs morot?", about 6½ minutes).
 
 Move targets:
 - a number (an x position)
@@ -127,7 +130,7 @@ These happen automatically:
 The action sheet (`npx tsx tools/action-sheet.ts && node tools/render-sheets.cjs actions`, output in `design/sheets/actions.png`) shows every character in every action.
 
 Tempo ("Peppa tempo"): voices at normal speed, 0.25 s between lines, and short actions that can run during a line.
-Lines are capped at 90 characters and 14 words. For calmer moments (godnatt), raise `gapAfterLine` or use `pause` beats.
+Lines are capped at 90 characters and 15 words. For calmer moments (godnatt), raise `gapAfterLine` or use `pause` beats.
 
 ## Voices
 

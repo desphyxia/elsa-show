@@ -1,6 +1,7 @@
 // Elsa's magic: procedural, deterministic SVG effects (style guide §3, §12:
 // ice blue, white and soft pink; eased; no flashing).
 import type { Action } from '../motion';
+import { clamp, easeInOut, lerp } from '../motion/core';
 
 export const SPELLS = ['snowflakes', 'frostWave', 'iceBridge', 'iceSlide', 'snowCreature', 'nightLight', 'frostWriting', 'wobble'] as const;
 export type Spell = (typeof SPELLS)[number];
@@ -77,3 +78,43 @@ export function surfaceY(fx: FxEvent, xPx: number, W: number, H: number, groundY
   }
   return null;
 }
+
+const easeOutBack = (u: number) => {
+  const c = 1.7;
+  return u <= 0 ? 0 : u >= 1 ? 1 : 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2;
+};
+
+export interface Snowball {
+  /** Centre (px) and radius; R = 0 before it forms and after it has become a drift. */
+  x: number;
+  y: number;
+  R: number;
+  /** Rolling angle (degrees). */
+  rot: number;
+  /** 0 → 1 as it rolls into a snowdrift at the end (`x` is then the drift's centre). */
+  drift: number;
+  /** Where the ball forms (px): stand a rider here. */
+  x0: number;
+}
+
+/** Full size of the worried giant snowball, px at 1080p. */
+export const SNOWBALL_R = 125;
+
+/**
+ * The worried giant snowball (shared by the drawing and by anyone riding it): it forms in front of
+ * the caster, grows, rolls (speeding up) to `x1`, and ends in a soft snowdrift. `t`/`dur` in seconds.
+ */
+export function wobbleBall(fx: FxEvent, t: number, dur: number, W: number, H: number, groundY: number): Snowball {
+  const k = H / 1080;
+  const x0 = fx.cx * W + fx.dir * 210 * k;
+  const grow = t < dur * 0.35 ? 0 : easeOutBack(clamp((t - dur * 0.35) / (dur * 0.18)));
+  const uc = clamp((t - dur * 0.55) / (dur * 0.45));
+  const x = lerp(x0, fx.x1 * W, uc * uc);
+  const drift = easeInOut(clamp((t - dur) / 0.35));
+  const R = SNOWBALL_R * k * grow * (1 - drift);
+  const y = groundY - R - 6 * k * Math.abs(Math.sin(uc * 9)) * (1 - drift);
+  return { x, y, R, rot: ((x - x0) / (SNOWBALL_R * k)) * (180 / Math.PI), drift, x0 };
+}
+
+/** How far a rider sinks into the snowdrift (px at 1080p): only Olof's head sticks up. */
+export const DRIFT_SINK = 95;

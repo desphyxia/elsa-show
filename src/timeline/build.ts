@@ -43,7 +43,7 @@ export interface Timeline {
   soundtrack?: string;
   /** Props per scene, with their changes over time. */
   props: { id: string; prop: string; scene: number; events: PropState[] }[];
-  audio: { src: string; from: number; durationInFrames: number; character: string; text: string }[];
+  audio: { src: string; from: number; durationInFrames: number; character: string; text: string; volume?: number }[];
   /** Mouth track and stressed-word accents (frames into the line). */
   speech: { character: string; from: number; mouth: LipShape[]; accents: number[] }[];
   actions: { character: string; action: Action; from: number; durationInFrames: number; dir: number }[];
@@ -109,8 +109,14 @@ export function defaultGap(a: string, b: string, width: number, height: number):
   return (px(a) + px(b)) / width + 0.01;
 }
 
-/** `audioFor(sceneIndex, beatIndex)` returns the synthesized audio of a line beat. */
-export function buildTimeline(script: Script, audioFor: (scene: number, beat: number) => LineAudio): Timeline {
+/** Volume of each voice in a chorus line, so the sum stays clear of clipping. */
+export const CHORUS_VOLUME = 0.5;
+
+/**
+ * `audioFor(sceneIndex, beatIndex, speaker)` returns the synthesized audio of a line beat
+ * (for chorus lines it is asked once per speaker).
+ */
+export function buildTimeline(script: Script, audioFor: (scene: number, beat: number, speaker: string) => LineAudio): Timeline {
   const { fps, width, height, gapAfterLine, leadIn, tail, sceneGap } = script.settings;
   const sec = (s: number) => Math.round(s * fps);
   const tl: Timeline = {
@@ -155,15 +161,23 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
     scene.beats.forEach((b, bi) => {
       switch (b.type) {
         case 'line': {
-          const a = audioFor(si, bi);
-          const frames = Math.ceil(a.durationSec * fps);
-          if (b.character !== NARRATOR) {
-            if (b.expression) tl.expressions.push({ character: b.character, from: cursor, expression: b.expression });
-            if (b.action) addAction(b.character, b.action, cursor, b.toward);
-            tl.speech.push({ character: b.character, from: cursor, mouth: mouthTrack(a.timings, fps, frames), accents: accentsFor(a.timings, fps) });
+          const speakers = [b.character, ...(b.chorus ?? []).filter((c) => c !== b.character)];
+          let longest = 0;
+          for (const who of speakers) {
+            const a = audioFor(si, bi, who);
+            const frames = Math.ceil(a.durationSec * fps);
+            longest = Math.max(longest, frames);
+            if (who !== NARRATOR) {
+              if (b.expression) tl.expressions.push({ character: who, from: cursor, expression: b.expression });
+              if (b.action) addAction(who, b.action, cursor, b.toward);
+              tl.speech.push({ character: who, from: cursor, mouth: mouthTrack(a.timings, fps, frames), accents: accentsFor(a.timings, fps) });
+            }
+            tl.audio.push({
+              src: a.audio, from: cursor, durationInFrames: frames, character: who, text: b.text,
+              ...(speakers.length > 1 ? { volume: CHORUS_VOLUME } : {}),
+            });
           }
-          tl.audio.push({ src: a.audio, from: cursor, durationInFrames: frames, character: b.character, text: b.text });
-          cursor += frames + sec(b.pauseAfter ?? gapAfterLine);
+          cursor += longest + sec(b.pauseAfter ?? gapAfterLine);
           break;
         }
         case 'action': {
@@ -185,7 +199,7 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
             x1 = ox + side * (b.to.gap ?? defaultGap(b.character, b.to.character, width, height));
           }
           const gait = resolveGait(rig, b.gait);
-          const d = Math.max(sec(0.5), sec(Math.abs(x1 - x0) / gaitSpeed(rig, gait, b.gait)));
+          const d = b.seconds !== undefined ? sec(b.seconds) : Math.max(sec(0.5), sec(Math.abs(x1 - x0) / gaitSpeed(rig, gait, b.gait)));
           tl.moves.push({ character: b.character, from: cursor, durationInFrames: d, x0, x1, gait, on: b.on });
           pos.set(b.character, x1);
           if (b.wait) cursor += d;
@@ -227,6 +241,8 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
             ...(b.layer ? { layer: b.layer } : {}),
           };
           if (b.attach) next.attach = { ...b.attach, at: [b.attach.at[0], b.attach.at[1]] };
+          // given a place on the ground: it is put down there (no longer held)
+          else if (!b.drop && (b.x !== undefined || b.height !== undefined)) next.attach = undefined;
           if (b.drop && base.attach) {
             next.x = pos.get(base.attach.character) ?? next.x;
             next.y = 0;

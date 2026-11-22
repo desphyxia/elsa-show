@@ -17,7 +17,7 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline }) => {
       {timeline.soundtrack ? <Audio src={staticFile(timeline.soundtrack)} /> : null}
       {timeline.audio.map((a, i) => (
         <Sequence key={i} from={a.from} durationInFrames={a.durationInFrames} layout="none">
-          <Audio src={staticFile(a.src)} />
+          <Audio src={staticFile(a.src)} volume={a.volume ?? 1} />
         </Sequence>
       ))}
     </AbsoluteFill>

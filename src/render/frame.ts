@@ -181,7 +181,7 @@ export function renderFrame(tl: Timeline, frame: number): string {
     `<feGaussianBlur in="SourceGraphic" stdDeviation="${(6 * H) / 1080}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` +
     `<filter id="bokeh" filterUnits="userSpaceOnUse" x="-400" y="-400" width="${W + 800}" height="${H + 800}"><feGaussianBlur stdDeviation="${(9 * H) / 1080}"/></filter></defs>`;
   const world =
-    `<g transform="${cameraTransform(cam, W, H)}">${magic.back}${propsBack}${chars}${propsFront}` +
+    `<g transform="${cameraTransform(cam, W, H)}">${magic.back}${propsBack}${chars}${propsFront}${magic.cover}` +
     (magic.front ? `<g filter="url(#fxglow)">${magic.front}</g>` : '') +
     `${magic.light}</g>`;
   return (

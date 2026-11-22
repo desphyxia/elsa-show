@@ -2,7 +2,7 @@
 // characters; flying snowflakes and sparkles go in front. Everything is a pure
 // function of time, so frames can be rendered in any order.
 import { clamp, easeInOut, lerp, rand } from '../motion/core';
-import { PERSISTS, surfaceY, type FxEvent } from './index';
+import { PERSISTS, SNOWBALL_R, surfaceY, wobbleBall, type FxEvent } from './index';
 
 export interface FxEnv {
   W: number;
@@ -54,6 +54,8 @@ export interface Layers {
   back: string;
   /** In front of the characters: flying snow, sparkles, ribbons (gets a glow filter). */
   front: string;
+  /** Solid things in front of the characters, without glow (the snowdrift someone lands in). */
+  cover: string;
   /** Light the magic throws on the scene (screen-blended, world space). */
   light: string;
   /** Strongest magic light this frame: drives the vignette and foreground snow. */
@@ -61,16 +63,17 @@ export interface Layers {
 }
 
 export function renderFx(list: FxEvent[], frame: number, env: FxEnv): Layers {
-  const out: Layers = { back: '', front: '', light: '', glow: null };
+  const out: Layers = { back: '', front: '', cover: '', light: '', glow: null };
   for (const fx of list) {
     if (frame < fx.from || frame > fx.until) continue;
     const t = (frame - fx.from) / env.fps;
     const dur = fx.durationInFrames / env.fps;
-    const r = !PERSISTS[fx.kind] && t > dur + 2 ? { back: '', front: '' } : DRAW[fx.kind](fx, t, dur, env);
+    const r: { back: string; front: string; cover?: string } = !PERSISTS[fx.kind] && t > dur + 2 ? { back: '', front: '' } : DRAW[fx.kind](fx, t, dur, env);
     const m = intensity(fx, t, dur) * env.light;
     const src = lightSource(fx, t, dur, env);
     out.back += footFrost(fx, t, dur, env) + r.back;
     out.front += gather(fx, t, dur, env) + orbit(fx, t, dur, env, intensity(fx, t, dur)) + r.front + linger(fx, t, dur, env);
+    out.cover += r.cover ?? '';
     if (m > 0.01) {
       out.light += castLight(fx, t, src, m, env);
       if (!out.glow || m > out.glow.m) out.glow = { x: src[0], y: src[1], m, worried: fx.mood === 'worried' };
@@ -79,7 +82,7 @@ export function renderFx(list: FxEvent[], frame: number, env: FxEnv): Layers {
   return out;
 }
 
-type Draw = (fx: FxEvent, t: number, dur: number, env: FxEnv) => { back: string; front: string };
+type Draw = (fx: FxEvent, t: number, dur: number, env: FxEnv) => { back: string; front: string; cover?: string };
 
 /** How strongly the magic fills the scene: rises as the spell starts, holds, fades after. */
 export function intensity(fx: FxEvent, t: number, dur: number): number {
@@ -538,12 +541,14 @@ const frostWriting: Draw = (fx, t, dur, env) => {
 };
 
 const wobble: Draw = (fx, t, dur, env) => {
-  // worried magic: an erratic flurry that balls up into a giant snowball and rolls away (silly, never scary)
+  // worried magic: an erratic flurry that balls up into a giant snowball, rolls away and ends in a
+  // snowdrift (silly, never scary). Geometry shared with riders via wobbleBall().
   const k = env.H / 1080;
-  const [hx] = origin(fx, env);
-  const C: [number, number] = [hx + fx.dir * 150 * k, env.groundY - 140 * k];
+  const ball = wobbleBall(fx, t, dur, env.W, env.H, env.groundY);
+  const C: [number, number] = [ball.x0, env.groundY - 140 * k];
   let back = '';
   let front = '';
+  let cover = '';
   const ua = clamp(t / (dur * 0.42));
   if (t < dur * 0.5) {
     for (let i = 0; i < 40; i++) {
@@ -556,24 +561,46 @@ const wobble: Draw = (fx, t, dur, env) => {
       front += i % 4 === 0 ? sparkle(x, y, 10 * k, o, sparkleColor(i)) : flake(x, y, (11 + 10 * rand(fx.from + 3, i)) * k, th * 80, o);
     }
   }
-  const grow = easeOutBack(clamp((t - dur * 0.35) / (dur * 0.18)));
-  if (grow > 0) {
-    const R = 125 * k * grow;
-    const xb = C[0];
-    const xEnd = fx.x1 * env.W;
-    const uc = clamp((t - dur * 0.55) / (dur * 0.45));
-    const x = lerp(xb, xEnd, uc * uc);
-    const rot = ((x - xb) / Math.max(R, 1)) * (180 / Math.PI);
-    const y = env.groundY - R - 6 * k * Math.abs(Math.sin(uc * 9));
+  if (ball.R > 0.5) {
+    const { x, y, R, rot } = ball;
     back +=
       `<g transform="translate(${n(x)} ${n(y)})">` +
       `<circle r="${n(R)}" fill="#FFFFFF" stroke="${NAVY}" stroke-width="${n(6 * k)}"/>` +
       `<path d="M${n(R * 0.45)} ${n(-R * 0.75)} Q${n(R * 1.05)} 0 ${n(R * 0.3)} ${n(R * 0.88)} Q${n(R * 0.8)} 0 ${n(R * 0.45)} ${n(-R * 0.75)}Z" fill="#DCEBF7"/>` +
       `<g transform="rotate(${n(rot)})" fill="none" stroke="#C9DCEB" stroke-width="${n(5 * k)}" stroke-linecap="round">` +
       `<path d="M${n(-R * 0.5)} ${n(-R * 0.3)} q${n(R * 0.2)} ${n(-R * 0.15)} ${n(R * 0.35)} 0"/><path d="M${n(-R * 0.1)} ${n(R * 0.45)} q${n(R * 0.2)} ${n(R * 0.1)} ${n(R * 0.35)} ${n(-R * 0.05)}"/><path d="M${n(R * 0.2)} ${n(-R * 0.55)} q${n(R * 0.12)} ${n(R * 0.1)} ${n(R * 0.25)} ${n(R * 0.02)}"/></g></g>`;
+    const uc = clamp((t - dur * 0.55) / (dur * 0.45));
     if (uc > 0 && uc < 1) for (let j = 0; j < 4; j++) front += flake(x - fx.dir * (R + 10 * k * j), env.groundY - 10 * k - 20 * k * rand(fx.from + 9, j + Math.floor(t * 12)), 7 * k, t * 300, 0.8);
   }
-  return { back, front };
+  if (ball.drift > 0) {
+    // the snowdrift: a soft white mound, drawn in front of whoever landed in it
+    const R0 = SNOWBALL_R * k;
+    const h = R0 * 1.25 * ball.drift;
+    const hw = R0 * (1.2 + 0.7 * ball.drift);
+    const x = ball.x;
+    const g = env.groundY + 8 * k;
+    // snow below the ground line too (white, no outline), so whoever sank in is hidden up to the neck
+    cover += `<path d="M${n(x - hw)} ${n(g - 2 * k)} H${n(x + hw)} L${n(x + hw * 0.9)} ${n(g + 130 * k)} H${n(x - hw * 0.9)}Z" fill="#FFFFFF" stroke="none"/>`;
+    cover +=
+      `<path d="M${n(x - hw)} ${n(g)} C${n(x - hw * 0.8)} ${n(g - h * 0.55)} ${n(x - hw * 0.55)} ${n(g - h * 0.95)} ${n(x - hw * 0.2)} ${n(g - h)} ` +
+      `C${n(x + hw * 0.05)} ${n(g - h * 1.04)} ${n(x + hw * 0.1)} ${n(g - h * 0.86)} ${n(x + hw * 0.3)} ${n(g - h * 0.9)} ` +
+      `C${n(x + hw * 0.6)} ${n(g - h * 0.95)} ${n(x + hw * 0.85)} ${n(g - h * 0.5)} ${n(x + hw)} ${n(g)}Z" fill="#FFFFFF" stroke="${NAVY}" stroke-width="${n(6 * k)}" stroke-linejoin="round"/>` +
+      `<path d="M${n(x + hw * 0.2)} ${n(g - h * 0.55)} q${n(hw * 0.25)} ${n(-h * 0.08)} ${n(hw * 0.45)} ${n(h * 0.2)}" fill="none" stroke="#C9DCEB" stroke-width="${n(6 * k)}" stroke-linecap="round"/>` +
+      `<path d="M${n(x - hw * 0.65)} ${n(g - h * 0.35)} q${n(hw * 0.15)} ${n(-h * 0.12)} ${n(hw * 0.3)} ${n(-h * 0.06)}" fill="none" stroke="#C9DCEB" stroke-width="${n(5 * k)}" stroke-linecap="round"/>`;
+    // PUFF: a burst of snow when the ball hits the drift
+    const tp = t - dur;
+    if (tp > 0 && tp < 1.2) {
+      const o = 1 - easeInOut(clamp((tp - 0.4) / 0.8));
+      for (let i = 0; i < 22; i++) {
+        const a = Math.PI * (0.05 + 0.9 * rand(fx.from + 21, i));
+        const sp = (120 + 220 * rand(fx.from + 22, i)) * k;
+        const px = x + Math.cos(a) * sp * Math.min(1, tp * 2.2) * (i % 2 ? 1 : -1);
+        const py = g - h * 0.6 - Math.sin(a) * sp * Math.min(1, tp * 2.2) + 260 * k * tp * tp;
+        front += flake(px, py, (9 + 8 * rand(fx.from + 23, i)) * k, tp * 200 + i * 30, o);
+      }
+    }
+  }
+  return { back, front, cover };
 };
 
 const DRAW: Record<FxEvent['kind'], Draw> = { snowflakes, frostWave, iceBridge, iceSlide, snowCreature, nightLight, frostWriting, wobble };
