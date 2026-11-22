@@ -14,6 +14,7 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#F4FBFF' }}>
       <div style={{ width: '100%', height: '100%' }} dangerouslySetInnerHTML={{ __html: svg }} />
+      {timeline.soundtrack ? <Audio src={staticFile(timeline.soundtrack)} /> : null}
       {timeline.audio.map((a, i) => (
         <Sequence key={i} from={a.from} durationInFrames={a.durationInFrames} layout="none">
           <Audio src={staticFile(a.src)} />

@@ -178,3 +178,9 @@ A prop is an SVG in its own frame with a `pivot` (usually its bottom centre). It
 - Generated output, one folder per character, `assets/characters/<id>/`:
   - `parts/*.svg`: every part and every eye or mouth variant as its own SVG.
   - `rig.json`: pivots, parents, draw order, poses and expressions.
+
+## 14. Sound
+
+- **Music:** original, in F major. Glockenspiel, music box, celesta, plucked bass, a soft pad, sleigh bells and shaker. Bright and gentle by day, a slow music-box version of the theme at night.
+- **Effects:** soft and cosy: crunching snow, a muffled "pomf" for landings, glassy clinks and chimes for magic. Nothing harsh, sudden or scary. The "boing" for worried magic is silly, not loud.
+- **Mix:** dialogue always wins. Music dips under speech to about 19 dB below the voices, and the place sound is quiet. Nothing peaks above about −4.5 dBFS.

@@ -1,0 +1,37 @@
+{
+  "title": "Elsas Vinterland: intro",
+  "settings": { "leadIn": 0.2, "tail": 0.6 },
+  "scenes": [
+    {
+      "background": "title-night",
+      "transition": "cut",
+      "cast": [
+        { "character": "elsa", "x": 0.5, "expression": "glad" },
+        { "character": "anna", "x": -0.25, "expression": "glad" },
+        { "character": "olof", "x": 1.25, "expression": "glad" },
+        { "character": "kristoffer", "x": -0.35, "expression": "glad" },
+        { "character": "sven", "x": 1.4, "expression": "glad" }
+      ],
+      "beats": [
+        { "type": "music", "cue": "theme" },
+        { "type": "camera", "shot": "wide" },
+        { "type": "magic", "character": "elsa", "spell": "frostWriting", "text": "Elsas Vinterland", "at": 0.5, "height": 0.15, "toward": "right" },
+        { "type": "magic", "character": "elsa", "spell": "snowflakes", "toward": "right", "wait": false },
+        { "type": "move", "character": "anna", "to": 0.32, "gait": "run", "wait": false },
+        { "type": "pause", "seconds": 0.9 },
+        { "type": "action", "character": "anna", "action": "jump", "wait": false },
+        { "type": "move", "character": "olof", "to": 0.66, "gait": "hop" },
+        { "type": "action", "character": "olof", "action": "wave", "wait": false },
+        { "type": "move", "character": "kristoffer", "to": 0.17, "wait": false },
+        { "type": "move", "character": "sven", "to": 0.85, "gait": "trot" },
+        { "type": "sfx", "sound": "snort", "character": "sven" },
+        { "type": "action", "character": "sven", "action": "prance", "wait": false },
+        { "type": "action", "character": "elsa", "action": "wave", "wait": false },
+        { "type": "action", "character": "anna", "action": "wave", "wait": false },
+        { "type": "action", "character": "kristoffer", "action": "wave", "wait": false },
+        { "type": "action", "character": "olof", "action": "dance" },
+        { "type": "pause", "seconds": 1.4 }
+      ]
+    }
+  ]
+}

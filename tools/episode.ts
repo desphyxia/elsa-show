@@ -2,10 +2,14 @@
 //   npm run episode -- scripts/proto.json [--fake] [--yes] [--out out/x.mp4]
 //   --fake  silent audio with estimated lengths (no credits used)
 //   --yes   allow runs that would bill more than 2000 characters
+//   --no-sound  skip music and sound effects (voices only)
 import fs from 'node:fs';
 import path from 'node:path';
 import { bundle } from '@remotion/bundler';
 import { renderMedia, selectComposition } from '@remotion/renderer';
+import crypto from 'node:crypto';
+import { buildSoundtrack } from '../src/audio/soundtrack';
+import { toWav } from '../src/audio/synth/core';
 import { Script } from '../src/script/schema';
 import { buildTimeline, type LineAudio } from '../src/timeline/build';
 import { getLine, logUsage, pendingCharsBatch } from '../src/tts';
@@ -74,6 +78,19 @@ console.log(`  Förbrukat denna körning: ${billed} tecken`);
 // 4. timeline
 const timeline = buildTimeline(script, (si, bi) => audio.get(`${si}:${bi}`)!);
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
+// 4b. soundtrack: music + effects + place sound, cached by the timeline's content
+if (!flag('--no-sound')) {
+  const t0 = Date.now();
+  const key = crypto.createHash('sha256').update(JSON.stringify({ v: 1, timeline })).digest('hex').slice(0, 20);
+  const rel = `sound/${key}.wav`;
+  const abs = path.join(CACHE, rel);
+  if (!fs.existsSync(abs)) {
+    fs.mkdirSync(path.dirname(abs), { recursive: true });
+    fs.writeFileSync(abs, toWav(buildSoundtrack(timeline)));
+  }
+  timeline.soundtrack = rel;
+  console.log(`  Ljud: musik, effekter och miljöljud (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
+}
 fs.writeFileSync(outFile.replace(/\.mp4$/, '.timeline.json'), JSON.stringify(timeline));
 console.log(`  Tidslinje: ${timeline.durationInFrames} frames = ${(timeline.durationInFrames / timeline.fps).toFixed(1)} s`);
 

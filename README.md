@@ -100,6 +100,15 @@ Places, camera and props:
   - Move, drop or hide: use `x`/`height`/`tween`, `drop: true` or `hide: true`.
 - **Example:** `scripts/reels/world-reel.json`. Overview sheets: `design/sheets/places.png` and `design/sheets/props.png`.
 
+Sound, made in code (free; `src/audio`):
+- **Music:** cues are `theme` (the intro jingle), `morning`, `mystery`, `magic` and `lullaby`, all original and in F major. Change music with `{ "type": "music", "cue": "mystery" }`; it plays until the next music beat. Without music beats, a cue is chosen per place.
+- **Effects, automatically:** footsteps for every gait (Sven's hooves jingle his collar bell), sounds for actions (munching, sniffing, landings in the snow, claps), magic (chimes, a glassy clink per bridge block, swishes) and scene transitions.
+- **Place sound:** wind, the trickling stream, birds in the forest, the crackle at the evening cabin.
+- **Extra effects** when the script wants them: `{ "type": "sfx", "sound": "snort", "character": "sven" }`. Available sounds are in `src/audio/sfx-names.ts`.
+- **The mix:** sounds come from where the character stands, and music and place sound dip under dialogue (about 19 dB below the voices).
+- **Caching:** the soundtrack is cached by the timeline's content. `--no-sound` gives voices only.
+- **The intro:** `npm run episode -- scripts/intro.json`.
+
 Move targets:
 - a number (an x position)
 - `off-left` or `off-right`

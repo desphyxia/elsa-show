@@ -1,174 +1,749 @@
 {
   "title": "Världsrulle: fas 4",
-  "settings": { "sceneGap": 0.5 },
+  "settings": {
+    "sceneGap": 0.5
+  },
   "scenes": [
     {
       "background": "title-night",
       "transition": "cut",
-      "cast": [{ "character": "elsa", "x": 0.5, "expression": "glad" }],
+      "cast": [
+        {
+          "character": "elsa",
+          "x": 0.5,
+          "expression": "glad"
+        }
+      ],
       "beats": [
-        { "type": "magic", "character": "elsa", "spell": "frostWriting", "text": "Elsas Vinterland", "at": 0.5, "height": 0.3, "toward": "right" },
-        { "type": "pause", "seconds": 0.8 }
+        {
+          "type": "music",
+          "cue": "theme"
+        },
+        {
+          "type": "magic",
+          "character": "elsa",
+          "spell": "frostWriting",
+          "text": "Elsas Vinterland",
+          "at": 0.5,
+          "height": 0.3,
+          "toward": "right"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.8
+        }
       ]
     },
     {
       "background": "snowy-hill",
       "cast": [
-        { "character": "olof", "x": 0.62, "expression": "somnig" },
-        { "character": "anna", "x": -0.2, "expression": "glad" },
-        { "character": "elsa", "x": -0.3, "expression": "glad" }
+        {
+          "character": "olof",
+          "x": 0.62,
+          "expression": "somnig"
+        },
+        {
+          "character": "anna",
+          "x": -0.2,
+          "expression": "glad"
+        },
+        {
+          "character": "elsa",
+          "x": -0.3,
+          "expression": "glad"
+        }
       ],
       "beats": [
-        { "type": "part", "character": "olof", "part": "nose", "visible": false },
-        { "type": "camera", "shot": "wide" },
-        { "type": "line", "character": "narrator", "text": "Det är morgon på Snökullen. Allt är vitt och glittrigt." },
-        { "type": "camera", "shot": "auto" },
-        { "type": "move", "character": "anna", "to": 0.3, "gait": "run", "wait": false },
-        { "type": "line", "character": "anna", "text": "God morgon, Snökullen!", "action": "jump" },
-        { "type": "move", "character": "elsa", "to": 0.16, "wait": false },
-        { "type": "line", "character": "elsa", "text": "God morgon, solen." },
-        { "type": "camera", "shot": "medium", "on": "olof" },
-        { "type": "line", "character": "narrator", "text": "Det här är Olof. Olof är en snögubbe. Och Olof sover fortfarande." },
-        { "type": "line", "character": "olof", "text": "Zzz… sommar… glass… Zzz…" }
+        {
+          "type": "music",
+          "cue": "morning"
+        },
+        {
+          "type": "part",
+          "character": "olof",
+          "part": "nose",
+          "visible": false
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Det är morgon på Snökullen. Allt är vitt och glittrigt."
+        },
+        {
+          "type": "camera",
+          "shot": "auto"
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.3,
+          "gait": "run",
+          "wait": false
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "God morgon, Snökullen!",
+          "action": "jump"
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.16,
+          "wait": false
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "God morgon, solen."
+        },
+        {
+          "type": "camera",
+          "shot": "medium",
+          "on": "olof"
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Det här är Olof. Olof är en snögubbe. Och Olof sover fortfarande."
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Zzz… sommar… glass… Zzz…"
+        }
       ]
     },
     {
       "background": "cabin",
       "cast": [
-        { "character": "kristoffer", "x": 1.0, "expression": "neutral" },
-        { "character": "sven", "x": 1.5, "expression": "glad" }
+        {
+          "character": "kristoffer",
+          "x": 1.0,
+          "expression": "neutral"
+        },
+        {
+          "character": "sven",
+          "x": 1.5,
+          "expression": "glad"
+        }
       ],
       "beats": [
-        { "type": "prop", "id": "korg", "prop": "carrot-basket", "x": 0.5 },
-        { "type": "camera", "shot": "wide" },
-        { "type": "move", "character": "sven", "to": 0.64, "gait": "trot", "wait": false },
-        { "type": "line", "character": "narrator", "text": "Sven nosade och nosade… hela vägen hem till Kristoffers stuga." },
-        { "type": "action", "character": "sven", "action": "munch", "seconds": 1.8 },
-        { "type": "camera", "shot": "group", "on": ["kristoffer", "sven"] },
-        { "type": "line", "character": "kristoffer", "text": "Sven. Titta på mig.", "expression": "frustrerad" },
-        { "type": "camera", "shot": "close", "on": "sven" },
-        { "type": "expression", "character": "sven", "expression": "ledsen" },
-        { "type": "line", "character": "kristoffer", "text": "Jag har bara ätit mina egna morötter.", "voice": "sven-voice" },
-        { "type": "camera", "shot": "group", "on": ["kristoffer", "sven"] },
-        { "type": "expression", "character": "sven", "expression": "stolt" },
-        { "type": "action", "character": "sven", "action": "sniff" },
-        { "type": "prop", "id": "julmorot", "prop": "christmas-carrot", "attach": { "character": "sven", "part": "head", "at": [222, 322], "rot": -8 } },
-        { "type": "line", "character": "kristoffer", "text": "Den där sparar du till julafton, va?", "expression": "glad" },
-        { "type": "action", "character": "sven", "action": "nod" }
+        {
+          "type": "music",
+          "cue": "mystery"
+        },
+        {
+          "type": "prop",
+          "id": "korg",
+          "prop": "carrot-basket",
+          "x": 0.5
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.64,
+          "gait": "trot",
+          "wait": false
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Sven nosade och nosade… hela vägen hem till Kristoffers stuga."
+        },
+        {
+          "type": "action",
+          "character": "sven",
+          "action": "munch",
+          "seconds": 1.8
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "kristoffer",
+            "sven"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Sven. Titta på mig.",
+          "expression": "frustrerad"
+        },
+        {
+          "type": "camera",
+          "shot": "close",
+          "on": "sven"
+        },
+        {
+          "type": "expression",
+          "character": "sven",
+          "expression": "ledsen"
+        },
+        {
+          "type": "sfx",
+          "sound": "snort",
+          "character": "sven"
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Jag har bara ätit mina egna morötter.",
+          "voice": "sven-voice"
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "kristoffer",
+            "sven"
+          ]
+        },
+        {
+          "type": "expression",
+          "character": "sven",
+          "expression": "stolt"
+        },
+        {
+          "type": "action",
+          "character": "sven",
+          "action": "sniff"
+        },
+        {
+          "type": "prop",
+          "id": "julmorot",
+          "prop": "christmas-carrot",
+          "attach": {
+            "character": "sven",
+            "part": "head",
+            "at": [
+              222,
+              322
+            ],
+            "rot": -8
+          }
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Den där sparar du till julafton, va?",
+          "expression": "glad"
+        },
+        {
+          "type": "action",
+          "character": "sven",
+          "action": "nod"
+        }
       ]
     },
     {
       "background": "forest",
       "cast": [
-        { "character": "snowhare", "x": 0.35, "expression": "glad" },
-        { "character": "anna", "x": 0.22, "expression": "glad" },
-        { "character": "elsa", "x": 0.1, "expression": "glad" },
-        { "character": "olof", "x": -0.05, "expression": "glad" }
+        {
+          "character": "snowhare",
+          "x": 0.35,
+          "expression": "glad"
+        },
+        {
+          "character": "anna",
+          "x": 0.22,
+          "expression": "glad"
+        },
+        {
+          "character": "elsa",
+          "x": 0.1,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": -0.05,
+          "expression": "glad"
+        }
       ],
       "beats": [
-        { "type": "part", "character": "olof", "part": "nose", "visible": false },
-        { "type": "magic", "character": "elsa", "spell": "frostWave", "from": 0.45, "to": 1.75, "toward": "right" },
-        { "type": "camera", "shot": "follow", "on": "anna" },
-        { "type": "move", "character": "snowhare", "to": 1.62, "gait": "hop", "wait": false },
-        { "type": "move", "character": "anna", "to": 1.48, "gait": "run", "wait": false },
-        { "type": "move", "character": "elsa", "to": 1.32, "wait": false },
-        { "type": "move", "character": "olof", "to": 1.18, "gait": "hop", "wait": false },
-        { "type": "line", "character": "narrator", "text": "Kan du se spåren? De glittrade hela vägen in i skogen." },
-        { "type": "line", "character": "anna", "text": "Spår! Små, små spår!" },
-        { "type": "pause", "seconds": 2.5 }
+        {
+          "type": "music",
+          "cue": "magic"
+        },
+        {
+          "type": "part",
+          "character": "olof",
+          "part": "nose",
+          "visible": false
+        },
+        {
+          "type": "magic",
+          "character": "elsa",
+          "spell": "frostWave",
+          "from": 0.45,
+          "to": 1.75,
+          "toward": "right"
+        },
+        {
+          "type": "camera",
+          "shot": "follow",
+          "on": "anna"
+        },
+        {
+          "type": "move",
+          "character": "snowhare",
+          "to": 1.62,
+          "gait": "hop",
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 1.48,
+          "gait": "run",
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 1.32,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 1.18,
+          "gait": "hop",
+          "wait": false
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Kan du se spåren? De glittrade hela vägen in i skogen."
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Spår! Små, små spår!"
+        },
+        {
+          "type": "pause",
+          "seconds": 2.5
+        }
       ]
     },
     {
       "background": "stream",
       "cast": [
-        { "character": "elsa", "x": 0.3, "expression": "glad" },
-        { "character": "olof", "x": 0.16, "expression": "glad" }
+        {
+          "character": "elsa",
+          "x": 0.3,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": 0.16,
+          "expression": "glad"
+        }
       ],
       "beats": [
-        { "type": "part", "character": "olof", "part": "nose", "visible": false },
-        { "type": "camera", "shot": "wide" },
-        { "type": "line", "character": "elsa", "text": "Jag har en idé." },
-        { "type": "magic", "character": "elsa", "spell": "iceBridge", "id": "bro", "from": 0.42, "to": 0.8, "toward": "right" },
-        { "type": "line", "character": "olof", "text": "En isbro! Är den hal?", "expression": "forvanad" },
-        { "type": "move", "character": "olof", "to": 1.0, "gait": "slide", "on": "bro", "wait": false },
-        { "type": "line", "character": "olof", "text": "Wiiiii! Den är hal!", "expression": "skrattar" },
-        { "type": "move", "character": "elsa", "to": 0.88, "on": "bro" }
+        {
+          "type": "music",
+          "cue": "morning"
+        },
+        {
+          "type": "part",
+          "character": "olof",
+          "part": "nose",
+          "visible": false
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Jag har en idé."
+        },
+        {
+          "type": "magic",
+          "character": "elsa",
+          "spell": "iceBridge",
+          "id": "bro",
+          "from": 0.42,
+          "to": 0.8,
+          "toward": "right"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "En isbro! Är den hal?",
+          "expression": "forvanad"
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 1.0,
+          "gait": "slide",
+          "on": "bro",
+          "wait": false
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Wiiiii! Den är hal!",
+          "expression": "skrattar"
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.88,
+          "on": "bro"
+        }
       ]
     },
     {
       "background": "big-spruce",
       "cast": [
-        { "character": "harunge1", "x": 0.45, "expression": "glad" },
-        { "character": "harunge2", "x": 0.6, "expression": "glad" },
-        { "character": "harunge3", "x": 0.68, "expression": "glad" },
-        { "character": "anna", "x": -0.2, "expression": "glad" },
-        { "character": "olof", "x": -0.3, "expression": "glad" },
-        { "character": "elsa", "x": -0.4, "expression": "glad" }
+        {
+          "character": "harunge1",
+          "x": 0.45,
+          "expression": "glad"
+        },
+        {
+          "character": "harunge2",
+          "x": 0.6,
+          "expression": "glad"
+        },
+        {
+          "character": "harunge3",
+          "x": 0.68,
+          "expression": "glad"
+        },
+        {
+          "character": "anna",
+          "x": -0.2,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": -0.3,
+          "expression": "glad"
+        },
+        {
+          "character": "elsa",
+          "x": -0.4,
+          "expression": "glad"
+        }
       ],
       "beats": [
-        { "type": "part", "character": "olof", "part": "nose", "visible": false },
-        { "type": "prop", "id": "harsnogubbe", "prop": "hare-snowman", "x": 0.53 },
-        { "type": "camera", "shot": "group", "on": ["harunge1", "harunge2", "harunge3"] },
-        { "type": "action", "character": "harunge2", "action": "prance" },
-        { "type": "camera", "shot": "auto" },
-        { "type": "move", "character": "anna", "to": 0.12, "gait": "tiptoe", "wait": false },
-        { "type": "move", "character": "olof", "to": 0.26, "wait": false },
-        { "type": "move", "character": "elsa", "to": 0.36 },
-        { "type": "line", "character": "anna", "text": "Titta!", "action": "point", "toward": "right" },
-        { "type": "camera", "shot": "close", "on": "olof" },
-        { "type": "line", "character": "olof", "text": "Min näsa! Den sitter på en annan snögubbe!", "expression": "forvanad", "action": "surprised" },
-        { "type": "expression", "character": "harunge1", "expression": "blyg" },
-        { "type": "expression", "character": "harunge2", "expression": "blyg" },
-        { "type": "expression", "character": "harunge3", "expression": "blyg" },
-        { "type": "camera", "shot": "auto" },
-        { "type": "line", "character": "elsa", "text": "Hej. Var inte rädda. Har ni byggt en snögubbe?", "expression": "glad" },
-        { "type": "expression", "character": "harunge1", "expression": "glad" },
-        { "type": "action", "character": "harunge1", "action": "nod", "wait": false },
-        { "type": "action", "character": "harunge3", "action": "nod" }
+        {
+          "type": "music",
+          "cue": "magic"
+        },
+        {
+          "type": "part",
+          "character": "olof",
+          "part": "nose",
+          "visible": false
+        },
+        {
+          "type": "prop",
+          "id": "harsnogubbe",
+          "prop": "hare-snowman",
+          "x": 0.53
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "harunge1",
+            "harunge2",
+            "harunge3"
+          ]
+        },
+        {
+          "type": "action",
+          "character": "harunge2",
+          "action": "prance"
+        },
+        {
+          "type": "camera",
+          "shot": "auto"
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.12,
+          "gait": "tiptoe",
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 0.26,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.36
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Titta!",
+          "action": "point",
+          "toward": "right"
+        },
+        {
+          "type": "camera",
+          "shot": "close",
+          "on": "olof"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Min näsa! Den sitter på en annan snögubbe!",
+          "expression": "forvanad",
+          "action": "surprised"
+        },
+        {
+          "type": "expression",
+          "character": "harunge1",
+          "expression": "blyg"
+        },
+        {
+          "type": "expression",
+          "character": "harunge2",
+          "expression": "blyg"
+        },
+        {
+          "type": "expression",
+          "character": "harunge3",
+          "expression": "blyg"
+        },
+        {
+          "type": "camera",
+          "shot": "auto"
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Hej. Var inte rädda. Har ni byggt en snögubbe?",
+          "expression": "glad"
+        },
+        {
+          "type": "expression",
+          "character": "harunge1",
+          "expression": "glad"
+        },
+        {
+          "type": "action",
+          "character": "harunge1",
+          "action": "nod",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "harunge3",
+          "action": "nod"
+        }
       ]
     },
     {
       "background": "hill",
       "cast": [
-        { "character": "anna", "x": 0.14, "expression": "fundersam" },
-        { "character": "elsa", "x": 0.3, "expression": "glad" },
-        { "character": "olof", "x": 0.03, "expression": "glad" },
-        { "character": "kristoffer", "x": -0.12, "expression": "neutral" }
+        {
+          "character": "anna",
+          "x": 0.14,
+          "expression": "fundersam"
+        },
+        {
+          "character": "elsa",
+          "x": 0.3,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": 0.03,
+          "expression": "glad"
+        },
+        {
+          "character": "kristoffer",
+          "x": -0.12,
+          "expression": "neutral"
+        }
       ],
       "beats": [
-        { "type": "camera", "shot": "group", "on": ["anna", "elsa", "olof"] },
-        { "type": "line", "character": "anna", "text": "Men… hur kommer vi hem nu? Det är jättelångt." },
-        { "type": "line", "character": "elsa", "text": "Jag vet ett snabbare sätt." },
-        { "type": "camera", "shot": "auto" },
-        { "type": "magic", "character": "elsa", "spell": "iceSlide", "id": "kana", "from": 0.42, "to": 1.32, "height": 0.545, "toward": "right" },
-        { "type": "camera", "shot": "follow", "on": "anna" },
-        { "type": "move", "character": "anna", "to": 1.4, "gait": "slide", "on": "kana", "wait": false },
-        { "type": "pause", "seconds": 0.5 },
-        { "type": "move", "character": "olof", "to": 1.28, "gait": "slide", "on": "kana", "wait": false },
-        { "type": "pause", "seconds": 0.5 },
-        { "type": "move", "character": "elsa", "to": 1.16, "gait": "slide", "on": "kana", "wait": false },
-        { "type": "pause", "seconds": 0.5 },
-        { "type": "move", "character": "kristoffer", "to": 1.02, "gait": "slide", "on": "kana" },
-        { "type": "camera", "shot": "medium", "on": "kristoffer" },
-        { "type": "line", "character": "kristoffer", "text": "Det här är faktiskt… ganska roligt.", "action": "laugh" }
+        {
+          "type": "music",
+          "cue": "morning"
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "anna",
+            "elsa",
+            "olof"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Men… hur kommer vi hem nu? Det är jättelångt."
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Jag vet ett snabbare sätt."
+        },
+        {
+          "type": "camera",
+          "shot": "auto"
+        },
+        {
+          "type": "magic",
+          "character": "elsa",
+          "spell": "iceSlide",
+          "id": "kana",
+          "from": 0.42,
+          "to": 1.32,
+          "height": 0.545,
+          "toward": "right"
+        },
+        {
+          "type": "camera",
+          "shot": "follow",
+          "on": "anna"
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 1.4,
+          "gait": "slide",
+          "on": "kana",
+          "wait": false
+        },
+        {
+          "type": "pause",
+          "seconds": 0.5
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 1.28,
+          "gait": "slide",
+          "on": "kana",
+          "wait": false
+        },
+        {
+          "type": "pause",
+          "seconds": 0.5
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 1.16,
+          "gait": "slide",
+          "on": "kana",
+          "wait": false
+        },
+        {
+          "type": "pause",
+          "seconds": 0.5
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 1.02,
+          "gait": "slide",
+          "on": "kana"
+        },
+        {
+          "type": "camera",
+          "shot": "medium",
+          "on": "kristoffer"
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Det här är faktiskt… ganska roligt.",
+          "action": "laugh"
+        }
       ]
     },
     {
       "background": "cabin-night",
       "cast": [
-        { "character": "elsa", "x": 0.72, "expression": "glad" },
-        { "character": "olof", "x": 0.94, "expression": "somnig" }
+        {
+          "character": "elsa",
+          "x": 0.72,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": 0.94,
+          "expression": "somnig"
+        }
       ],
       "beats": [
-        { "type": "camera", "shot": "wide" },
-        { "type": "line", "character": "narrator", "text": "När kvällen kom var alla trötta. Och väldigt glada." },
-        { "type": "magic", "character": "elsa", "spell": "nightLight", "at": 0.82, "height": 0.42, "toward": "right" },
-        { "type": "line", "character": "elsa", "text": "Godnatt, Olof.", "expression": "somnig" },
-        { "type": "camera", "shot": "close", "on": "olof" },
-        { "type": "line", "character": "olof", "text": "Godnatt… näsa." },
-        { "type": "camera", "shot": "wide" },
-        { "type": "line", "character": "narrator", "text": "Godnatt allihop. Sov gott." },
-        { "type": "pause", "seconds": 1.2 }
+        {
+          "type": "music",
+          "cue": "lullaby"
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "När kvällen kom var alla trötta. Och väldigt glada."
+        },
+        {
+          "type": "magic",
+          "character": "elsa",
+          "spell": "nightLight",
+          "at": 0.82,
+          "height": 0.42,
+          "toward": "right"
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Godnatt, Olof.",
+          "expression": "somnig"
+        },
+        {
+          "type": "camera",
+          "shot": "close",
+          "on": "olof"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Godnatt… näsa."
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Godnatt allihop. Sov gott."
+        },
+        {
+          "type": "pause",
+          "seconds": 1.2
+        }
       ]
     }
   ]

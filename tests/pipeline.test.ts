@@ -251,3 +251,40 @@ test('every prop passes the style check, and the check catches off-style props',
   const rules = new Set(bad.map((i) => i.rule));
   for (const r of ['elements', 'safety', 'palette', 'outline', 'size']) assert.ok(rules.has(r), `expected a ${r} issue`);
 });
+
+test('soundtrack: deterministic, dips under dialogue, footsteps and magic make sound', async () => {
+  const { buildSoundtrack, peak } = await import('../src/audio/soundtrack');
+  const s = Script.parse({
+    title: 'sound',
+    scenes: [
+      {
+        background: 'snowy-hill',
+        cast: [{ character: 'elsa', x: 0.2 }, { character: 'sven', x: 0.8 }],
+        beats: [
+          { type: 'music', cue: 'morning' },
+          { type: 'move', character: 'elsa', to: 0.4 },
+          { type: 'line', character: 'elsa', text: 'Hej Sven, vad gör du?' },
+          { type: 'sfx', sound: 'snort', character: 'sven' },
+          { type: 'magic', character: 'elsa', spell: 'snowflakes', toward: 'right' },
+        ],
+      },
+    ],
+  });
+  const tl = buildTimeline(s, () => fakeAudio('Hej Sven, vad gör du?'));
+  const a = buildSoundtrack(tl);
+  const b = buildSoundtrack(tl);
+  assert.equal(a.length, b.length);
+  for (let i = 0; i < a.length; i += 997) assert.equal(a.l[i], b.l[i]);
+  assert.ok(peak(a) > 0.05 && peak(a) < 0.95, `peak ${peak(a)}`);
+  const rms = (from: number, to: number) => {
+    let sum = 0;
+    const i0 = Math.round(from * 44100);
+    const i1 = Math.round(to * 44100);
+    for (let i = i0; i < i1; i++) sum += a.l[i] * a.l[i];
+    return Math.sqrt(sum / (i1 - i0));
+  };
+  const line = tl.audio[0];
+  const during = rms(line.from / 30 + 0.2, (line.from + line.durationInFrames) / 30 - 0.1);
+  const before = rms(0.5, tl.moves[0].from / 30 + 0.4);
+  assert.ok(during < before, 'music dips under the dialogue');
+});

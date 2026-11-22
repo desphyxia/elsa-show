@@ -4,6 +4,8 @@
 import { BACKGROUNDS, stageWidth } from '../backgrounds';
 import { CHARACTERS } from '../characters';
 import type { Shot } from '../render/shots';
+import type { Cue } from '../audio/cues';
+import type { Sfx } from '../audio/sfx-names';
 import { PERSISTS, SPELL_DURATION, SPELL_POSE, type FxEvent } from '../fx';
 import { mouthTrack } from '../lipsync';
 import { ACTION_DURATION, gaitSpeed, resolveGait, type Action, type Gait } from '../motion';
@@ -33,6 +35,12 @@ export interface Timeline {
   }[];
   /** Camera shots asked for by the script (otherwise the camera frames everyone automatically). */
   cameras: { from: number; shot: Shot; on: string[] }[];
+  /** Music changes asked for by the script (otherwise chosen per place). */
+  music: { from: number; cue: Cue }[];
+  /** Sound effects asked for by the script (most effects are added automatically). */
+  sfx: { from: number; sound: Sfx; character?: string; volume: number }[];
+  /** Mixed music + effects + place sound (path in the public dir), added by the episode tool. */
+  soundtrack?: string;
   /** Props per scene, with their changes over time. */
   props: { id: string; prop: string; scene: number; events: PropState[] }[];
   audio: { src: string; from: number; durationInFrames: number; character: string; text: string }[];
@@ -107,7 +115,7 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
   const sec = (s: number) => Math.round(s * fps);
   const tl: Timeline = {
     title: script.title, fps, width, height, durationInFrames: 0,
-    scenes: [], audio: [], speech: [], actions: [], moves: [], faces: [], parts: [], expressions: [], fx: [], presence: [], cameras: [], props: [],
+    scenes: [], audio: [], speech: [], actions: [], moves: [], faces: [], parts: [], expressions: [], fx: [], presence: [], cameras: [], props: [], music: [], sfx: [],
   };
   let cursor = sec(leadIn);
   const fxByScene: FxEvent[][] = [];
@@ -194,6 +202,12 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
           break;
         case 'pause':
           cursor += sec(b.seconds);
+          break;
+        case 'music':
+          tl.music.push({ from: cursor, cue: b.cue });
+          break;
+        case 'sfx':
+          tl.sfx.push({ from: cursor, sound: b.sound, character: b.character, volume: b.volume ?? 1 });
           break;
         case 'camera':
           tl.cameras.push({ from: cursor, shot: b.shot, on: b.on === undefined ? [] : Array.isArray(b.on) ? b.on : [b.on] });

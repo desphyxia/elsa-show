@@ -19,6 +19,8 @@ const EMPTY: Timeline = {
   presence: [],
   cameras: [],
   props: [],
+  music: [],
+  sfx: [],
   faces: [],
   parts: [],
   expressions: [],

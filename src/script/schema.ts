@@ -3,6 +3,8 @@
 import { z } from 'zod';
 import { BACKGROUNDS } from '../backgrounds';
 import { CHARACTERS } from '../characters';
+import { CUES } from '../audio/cues';
+import { SFX } from '../audio/sfx-names';
 import { SPELLS } from '../fx';
 import { PROPS } from '../props';
 import { SHOTS } from '../render/shots';
@@ -131,7 +133,21 @@ const PropBeat = z.object({
   tween: z.number().min(0).max(10).optional(),
 });
 
-export const Beat = z.discriminatedUnion('type', [Line, Action, Move, Face, SetExpression, Pause, PartVisibility, Magic, CameraBeat, PropBeat]);
+const MusicBeat = z.object({
+  type: z.literal('music'),
+  /** theme (intro jingle), morning, mystery, magic, lullaby, or none (silence). Plays until the next music beat. */
+  cue: z.enum(CUES),
+});
+
+const SfxBeat = z.object({
+  type: z.literal('sfx'),
+  sound: z.enum(SFX),
+  /** Who makes it (the sound comes from where they stand). */
+  character: CharacterId.optional(),
+  volume: z.number().min(0).max(2).optional(),
+});
+
+export const Beat = z.discriminatedUnion('type', [Line, Action, Move, Face, SetExpression, Pause, PartVisibility, Magic, CameraBeat, PropBeat, MusicBeat, SfxBeat]);
 
 export const CastMember = z.object({
   character: CharacterId,
@@ -153,7 +169,7 @@ export const Scene = z
   .superRefine((s, ctx) => {
     const inScene = new Set(s.cast.map((c) => c.character));
     s.beats.forEach((b, i) => {
-      if ('character' in b && b.character !== NARRATOR && !inScene.has(b.character))
+      if ('character' in b && b.character && b.character !== NARRATOR && !inScene.has(b.character))
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'character'], message: `${b.character} är inte med i scenens cast.` });
       if (b.type === 'line' && b.character !== NARRATOR && !CHARACTERS[b.character]?.speaks)
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'character'], message: `${b.character} pratar inte. Använd en action (t.ex. "nod") i stället.` });
