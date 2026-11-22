@@ -8,7 +8,7 @@ import { arms, bump, envelope, keyed, keyedN, mirrorPose, scalePose, snowSpray, 
 export const ACTIONS = [
   'wave', 'jump', 'surprised', 'nod', 'point', 'clap', 'hug', 'holdHand', 'laugh', 'fallLaugh',
   'think', 'shrug', 'crossArms', 'dig', 'sniff', 'lookAround', 'shiver', 'dance', 'sneeze', 'breathe',
-  'shakeHead', 'highFive', 'munch', 'prance', 'sitDown', 'headOff', 'tailWag',
+  'shakeHead', 'highFive', 'munch', 'prance', 'sitDown', 'headOff', 'tailWag', 'crossEyes',
   // magic poses (usually triggered by a magic beat)
   'blow', 'castForward', 'castSpin', 'shapeSnow', 'castWobble',
 ] as const;
@@ -19,7 +19,7 @@ export const ACTION_DURATION: Record<Action, number> = {
   wave: 1.4, jump: 0.8, surprised: 0.9, nod: 0.6, point: 1.2, clap: 1.2, hug: 1.6, holdHand: 1.6,
   laugh: 1.4, fallLaugh: 2.2, think: 1.8, shrug: 1.0, crossArms: 1.8, dig: 1.6, sniff: 1.2,
   lookAround: 1.8, shiver: 1.2, dance: 2.0, sneeze: 1.4, breathe: 3.0, shakeHead: 0.9, highFive: 1.0,
-  munch: 1.4, prance: 1.4, sitDown: 1.6, headOff: 2.4, tailWag: 1.2,
+  munch: 1.4, prance: 1.4, sitDown: 1.6, headOff: 2.4, tailWag: 1.2, crossEyes: 1.8,
   blow: 1.6, castForward: 2.2, castSpin: 2.0, shapeSnow: 2.0, castWobble: 2.8,
 };
 
@@ -49,6 +49,8 @@ export interface ActionFrame {
   /** Override where the character is turned (−1..1). */
   turn?: number;
   look?: [number, number];
+  /** 0..1: cross-eyed. */
+  cross?: number;
   particles?: { x: number; y: number; r: number }[];
 }
 
@@ -250,6 +252,14 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
         out.add = { [head]: { dy: 4 * sn * w, rot: 2 * sn * w } };
       }
       out.eyes = sn > 0.7 ? 'closed' : undefined;
+      break;
+    }
+    case 'crossEyes': {
+      // looking at your own nose: eyes cross, head tips down a little, a slow blink at the end
+      const w = env(0.25);
+      out.cross = w;
+      out.add = { [head]: { rot: 3 * w, dy: 3 * w } };
+      out.eyes = u > 0.9 ? 'closed' : undefined;
       break;
     }
     case 'lookAround': {

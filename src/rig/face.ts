@@ -11,6 +11,8 @@ export interface EyeState {
   lid: number; // 0..1
   look: Vec2; // -1..1
   scale: number;
+  /** 0..1: both eyes look in at the nose (Olof looking at his own nose). */
+  cross?: number;
 }
 
 export function renderEye(
@@ -22,10 +24,14 @@ export function renderEye(
   const [cx, cy] = spec.c;
   const { rx, ry } = spec;
   const ow = Math.max(4, outline.width - 1);
-  const wrap = (inner: string) =>
-    st.scale !== 1
-      ? `<g transform="translate(${cx} ${cy}) scale(${st.scale}) translate(${-cx} ${-cy})">${inner}</g>`
-      : inner;
+  // cross-eyed coal eyes: the solid coals can't roll inside, so the whole eye slides and tilts toward the nose
+  const cc = spec.style === 'human' ? 0 : (st.cross ?? 0);
+  const inward = spec.side === 'l' ? 1 : -1;
+  const wrap = (inner: string) => {
+    let out = st.scale !== 1 ? `<g transform="translate(${cx} ${cy}) scale(${st.scale}) translate(${-cx} ${-cy})">${inner}</g>` : inner;
+    if (cc > 0.001) out = `<g transform="translate(${n(inward * rx * 0.85 * cc)} ${n(ry * 0.45 * cc)}) rotate(${n(inward * 16 * cc)} ${cx} ${cy}) translate(${cx} ${cy}) scale(${n(1 - 0.18 * cc)} ${n(1 - 0.08 * cc)}) translate(${-cx} ${-cy})">${out}</g>`;
+    return out;
+  };
 
   if (st.happy && !st.closed) {
     // laughing eye: an upward arc (^)
@@ -48,8 +54,9 @@ export function renderEye(
   const clip = `<clipPath id="${clipId}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath>`;
   let body = '';
   if (spec.style === 'human') {
-    const lx = st.look[0] * rx * 0.3;
-    const ly = st.look[1] * ry * 0.22;
+    const c = st.cross ?? 0;
+    const lx = (st.look[0] * (1 - c) + (spec.side === 'l' ? 1 : -1) * c) * rx * 0.3;
+    const ly = (st.look[1] * (1 - c) + 0.5 * c) * ry * 0.22;
     const iris = spec.iris!;
     const pupil = spec.pupil!;
         body =
@@ -62,12 +69,15 @@ export function renderEye(
       `</g>`;
   } else {
     // coal eye: solid dark oval with a highlight; the whole coal shifts with gaze
-    const lx = st.look[0] * 3;
-    const ly = st.look[1] * 3;
+    const lx = st.look[0] * 3 * (1 - cc);
+    const ly = st.look[1] * 3 * (1 - cc);
+    // highlight moves to the inner side as the eyes cross
+    const hx = rx * 0.36 * (spec.side === 'r' ? 1 - 2 * cc : 1);
+    const hy = -ry * 0.38 * (1 - 1.6 * cc); // and down, toward the nose
     body =
       `<g stroke="none" transform="translate(${n(lx)} ${n(ly)})">` +
       `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${outline.color}"/>` +
-      `<circle cx="${n(cx + rx * 0.36)}" cy="${n(cy - ry * 0.38)}" r="${n(rx * 0.36)}" fill="#FFFFFF"/>` +
+      `<circle cx="${n(cx + hx)}" cy="${n(cy + hy)}" r="${n(rx * 0.36)}" fill="#FFFFFF"/>` +
       `</g>`;
   }
   let lid = '';

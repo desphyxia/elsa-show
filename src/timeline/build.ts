@@ -47,7 +47,7 @@ export interface Timeline {
   /** Mouth track and stressed-word accents (frames into the line). */
   speech: { character: string; from: number; mouth: LipShape[]; accents: number[] }[];
   actions: { character: string; action: Action; from: number; durationInFrames: number; dir: number }[];
-  moves: { character: string; from: number; durationInFrames: number; x0: number; x1: number; gait: Gait; on?: string }[];
+  moves: { character: string; from: number; durationInFrames: number; x0: number; x1: number; gait: Gait; on?: string; pose?: MovePose }[];
   /** Magic effects (Elsa's spells). */
   fx: FxEvent[];
   /** Characters appearing (hidden cast members brought to life). */
@@ -56,6 +56,9 @@ export interface Timeline {
   parts: { character: string; from: number; part: string; visible: boolean }[];
   expressions: { character: string; from: number; expression: Expression }[];
 }
+
+/** Riding styles for a move. */
+export type MovePose = 'armsUp' | 'backwards' | 'onBack';
 
 export interface PropState {
   from: number;
@@ -200,7 +203,7 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
           }
           const gait = resolveGait(rig, b.gait);
           const d = b.seconds !== undefined ? sec(b.seconds) : Math.max(sec(0.5), sec(Math.abs(x1 - x0) / gaitSpeed(rig, gait, b.gait)));
-          tl.moves.push({ character: b.character, from: cursor, durationInFrames: d, x0, x1, gait, on: b.on });
+          tl.moves.push({ character: b.character, from: cursor, durationInFrames: d, x0, x1, gait, on: b.on, ...(b.pose ? { pose: b.pose } : {}) });
           pos.set(b.character, x1);
           if (b.wait) cursor += d;
           break;

@@ -77,6 +77,7 @@ export function renderPartContent(rig: CharacterRig, p: Part, state: RigState, i
         lid: state.lid ?? 0,
         look: state.look ?? [0, 0],
         scale: state.eyeScale ?? 1,
+        cross: state.cross ?? 0,
       },
       rig.outline,
       `${idPrefix}${rig.id}-${p.id}-clip`

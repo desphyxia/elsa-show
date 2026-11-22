@@ -82,6 +82,7 @@ export function characterFrame(tl: Timeline, rig: CharacterRig, frame: number) {
   }
   if (body.moveDir && look[0] === 0) look = [body.moveDir * 0.6, 0];
   state.look = ov.look ?? look;
+  state.cross = ov.cross;
 
   // turning: features slide toward where the character faces
   const mirror = rig.motion.mirrorWhenFacingRight && tr.heading[frame] > 0;

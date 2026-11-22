@@ -156,6 +156,8 @@ export interface RigState {
   look?: Vec2;
   eyeScale?: number;
   eyeShape?: EyeShape;
+  /** 0..1: cross-eyed (looking at one's own nose). */
+  cross?: number;
   /** Hide parts (e.g. Olof's nose falls off). */
   hidden?: string[];
 }

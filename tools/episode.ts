@@ -3,7 +3,10 @@
 //   --fake  silent audio with estimated lengths (no credits used)
 //   --yes   allow runs that would bill more than 2000 characters
 //   --no-sound  skip music and sound effects (voices only)
+//   --draft     half resolution, about twice as fast (for checking timing and staging) -> out/<name>-draft.mp4
+//   --scene N   render only scene N (0 = the first), e.g. to check a fix -> out/<name>-scene-N.mp4
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { bundle } from '@remotion/bundler';
 import { renderMedia, selectComposition } from '@remotion/renderer';
@@ -23,7 +26,7 @@ const CHAR_LIMIT = 2000;
 const args = process.argv.slice(2);
 const flag = (f: string) => args.includes(f);
 const opt = (f: string) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
-const scriptPath = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--out');
+const scriptPath = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--out' && args[i - 1] !== '--scene');
 if (!scriptPath) {
   console.error('usage: npm run episode -- <script.json> [--fake] [--yes] [--out file.mp4]');
   process.exit(1);
@@ -41,7 +44,10 @@ if (!parsed.success) {
 }
 const script = parsed.data;
 const name = path.basename(scriptPath, '.json');
-const outFile = path.resolve(opt('--out') ?? path.join(ROOT, 'out', `${name}.mp4`));
+const draft = flag('--draft');
+const sceneOnly = opt('--scene') !== undefined ? Number(opt('--scene')) : undefined;
+const suffix = `${sceneOnly !== undefined ? `-scene-${sceneOnly}` : ''}${draft ? '-draft' : ''}`;
+const outFile = path.resolve(opt('--out') ?? path.join(ROOT, 'out', `${name}${suffix}.mp4`));
 console.log(`▶ ${script.title}  (${fake ? 'FAKE TTS' : 'ElevenLabs'})`);
 
 // 2. voices: budget check before any API call
@@ -108,11 +114,26 @@ const browserExecutable =
 const serveUrl = await bundle({ entryPoint: path.join(ROOT, 'src/remotion/index.ts'), publicDir: CACHE });
 const inputProps = { timeline };
 const composition = await selectComposition({ serveUrl, id: 'Episode', inputProps, browserExecutable, logLevel: 'error' });
+let frameRange: [number, number] | undefined;
+if (sceneOnly !== undefined) {
+  const sc = timeline.scenes[sceneOnly];
+  if (!sc) {
+    console.error(`Det finns ingen scen ${sceneOnly} (0–${timeline.scenes.length - 1}).`);
+    process.exit(1);
+  }
+  frameRange = [sc.from, sc.from + sc.durationInFrames - 1];
+}
 let lastPct = -10;
 await renderMedia({
   composition,
   serveUrl,
   codec: 'h264',
+  // drawing the SVG frames is the slow part: use every core; a leaner encode keeps the file small
+  concurrency: os.cpus().length,
+  crf: draft ? 24 : 20,
+  x264Preset: 'fast',
+  ...(draft ? { scale: 0.5 } : {}),
+  ...(frameRange ? { frameRange } : {}),
   outputLocation: outFile,
   inputProps,
   browserExecutable,

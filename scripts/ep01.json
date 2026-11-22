@@ -441,8 +441,8 @@
     {
      "type": "action",
      "character": "olof",
-     "action": "think",
-     "seconds": 1.0
+     "action": "crossEyes",
+     "seconds": 2.0
     },
     {
      "type": "line",
@@ -2884,6 +2884,7 @@
      "to": 1.46,
      "gait": "slide",
      "on": "kana",
+     "pose": "armsUp",
      "wait": false
     },
     {
@@ -2896,6 +2897,7 @@
      "to": 1.34,
      "gait": "slide",
      "on": "kana",
+     "pose": "backwards",
      "wait": false
     },
     {
@@ -2922,6 +2924,7 @@
      "to": 1.22,
      "gait": "slide",
      "on": "kana",
+     "pose": "armsUp",
      "wait": false
     },
     {
@@ -2934,6 +2937,7 @@
      "to": 1.08,
      "gait": "slide",
      "on": "kana",
+     "pose": "onBack",
      "wait": false
     },
     {
@@ -3148,15 +3152,26 @@
      "on": "olof"
     },
     {
-     "type": "expression",
+     "type": "action",
      "character": "olof",
-     "expression": "somnig"
+     "action": "crossEyes",
+     "seconds": 2.2,
+     "wait": false
+    },
+    {
+     "type": "pause",
+     "seconds": 0.5
     },
     {
      "type": "line",
      "character": "olof",
      "text": "Godnatt… näsa.",
      "pauseAfter": 0.8
+    },
+    {
+     "type": "expression",
+     "character": "olof",
+     "expression": "somnig"
     },
     {
      "type": "camera",

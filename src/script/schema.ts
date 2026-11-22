@@ -75,6 +75,10 @@ const Move = z.object({
   gait: GaitId.default('walk'),
   /** Walk/slide on an ice structure made by a magic beat (its `id`): the character follows its surface. */
   on: z.string().optional(),
+  /**
+   * How to ride along (fun on slides): arms in the air, backwards, or (Sven) on his back with his legs up.
+   */
+  pose: z.enum(['armsUp', 'backwards', 'onBack']).optional(),
   /** Take exactly this long (default: from the distance and the gait's speed). */
   seconds: z.number().min(0.3).max(20).optional(),
   wait: z.boolean().default(true),

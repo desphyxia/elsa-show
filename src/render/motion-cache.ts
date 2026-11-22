@@ -5,7 +5,7 @@ import { BACKGROUNDS, groundAt } from '../backgrounds';
 import { CHARACTERS } from '../characters';
 import { DRIFT_SINK, surfaceY, wobbleBall } from '../fx';
 import {
-  accel, actionFrame, gaitFrame, idleLayer, overridePose, scalePose, springTrack, stance, talkGesture,
+  accel, actionFrame, arms, gaitFrame, idleLayer, overridePose, scalePose, springTrack, stance, talkGesture,
   type ActionFrame, type Pose,
 } from '../motion';
 import { mergePoses } from '../rig/render';
@@ -32,7 +32,7 @@ export interface Body {
   sx: number;
   sy: number;
   pivot?: [number, number];
-  overrides: Partial<Pick<ActionFrame, 'expression' | 'mouth' | 'eyes' | 'lid' | 'turn' | 'look'>>;
+  overrides: Partial<Pick<ActionFrame, 'expression' | 'mouth' | 'eyes' | 'lid' | 'turn' | 'look' | 'cross'>>;
   particles: { x: number; y: number; r: number }[];
   /** Direction of an active move (−1/+1) or 0. */
   moveDir: number;
@@ -66,7 +66,29 @@ export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: num
     body.sx *= g.sx;
     body.sy *= g.sy;
     body.particles.push(...g.particles);
-    body.moveDir = dir;
+    body.moveDir = m.pose === 'backwards' ? -dir : dir;
+    if (m.pose) {
+      // riding styles, eased in and out over the first/last 0.35 s of the move
+      const tm = (frame - m.from) / tl.fps;
+      const w = Math.max(0, Math.min(1, tm / 0.35, (m.durationInFrames / tl.fps - tm) / 0.6));
+      const ww = w * w * (3 - 2 * w);
+      if (m.pose === 'onBack' && rig.motion.kind === 'reindeer') {
+        // roll onto his back, legs up and kicking happily, head up to see where he's going
+        const k = Math.sin(2 * Math.PI * 2.2 * tm);
+        body.rot += 180 * ww;
+        body.pivot = [rig.size[0] * 0.62, rig.ground - 96];
+        body.lift -= 50 * ww;
+        add = mergePoses(add, {
+          'leg-fl': { rot: (25 + 12 * k) * ww }, 'leg-fr': { rot: (40 - 12 * k) * ww },
+          'leg-bl': { rot: (-25 - 12 * k) * ww }, 'leg-br': { rot: (-40 + 12 * k) * ww },
+          neck: { rot: -45 * ww }, [rig.motion.head]: { rot: -140 * ww },
+        });
+      } else if (m.pose === 'armsUp' || m.pose === 'onBack') {
+        // arms straight up in the air, with a happy little wave
+        const wv = 8 * Math.sin(2 * Math.PI * 1.6 * tm);
+        base = overridePose(base, arms(rig, 142 + wv, -8, -142 + wv, 8), ww);
+      }
+    }
     busy = 1;
   }
   for (const a of tl.actions) {
@@ -81,7 +103,7 @@ export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: num
     body.sy *= 1 + (f.sy - 1) * e;
     if (f.pivot) body.pivot = f.pivot;
     if (f.particles) body.particles.push(...f.particles);
-    for (const k of ['expression', 'mouth', 'eyes', 'lid', 'turn', 'look'] as const) {
+    for (const k of ['expression', 'mouth', 'eyes', 'lid', 'turn', 'look', 'cross'] as const) {
       if (f[k] !== undefined) (body.overrides as Record<string, unknown>)[k] = f[k];
     }
     busy = Math.max(busy, f.targetW > 0 ? f.targetW : 0.6);
@@ -128,7 +150,7 @@ function buildTracks(tl: Timeline): Map<string, Track> {
         // mostly constant speed, with soft starts and stops
         const p = 0.7 * u + 0.3 * (u - Math.sin(2 * Math.PI * u) / (2 * Math.PI));
         pos = m.x0 + (m.x1 - m.x0) * p;
-        const dir = Math.sign(m.x1 - m.x0);
+        const dir = Math.sign(m.x1 - m.x0) * (m.pose === 'backwards' ? -1 : 1);
         if (u < 1) head = dir;
         else if (rig.motion.mirrorWhenFacingRight) head = dir; // Sven keeps facing the way he went
         else head = 0;

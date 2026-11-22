@@ -21,7 +21,10 @@ The characters are rigged SVG puppets controlled by a JSON script. That gives th
    ```bash
    npm run episode -- scripts/proto.json          # real voices (ElevenLabs)
    npm run episode -- scripts/proto.json --fake   # silent audio, no credits
+   npm run episode -- scripts/ep01.json --draft   # half resolution, about twice as fast, for checking
+   npm run episode -- scripts/ep01.json --scene 7 # just one scene (0 = the first), e.g. after a fix
    ```
+   A full 6½-minute episode takes about 15 minutes to render on 4 cores (drawing the frames is the slow part); a draft about 6.
    The run then does everything by itself:
    1. It validates the script against the library: only existing characters, backgrounds, actions and expressions; short lines; only speaking characters get lines.
    2. It generates the voices. Each line is cached under a hash of text + voice + model + settings, so **only changed lines are generated again**.
@@ -72,7 +75,7 @@ To change a line, edit the text in the JSON and run the same command again. You 
 | characters | `elsa`, `anna`, `olof`, `kristoffer`, `sven` (Sven doesn't talk); `narrator` for voice-over lines |
 | backgrounds | `snowy-hill` (Snökullen) |
 | gaits (`move`) | `walk`, `run`, `tiptoe`, `hop`, `slide`, `trot`, `gallop`. Each body type does its own version: Olof hops, Sven trots and gallops. |
-| actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag`. If a character can't do one, they do the closest thing instead. |
+| actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag` `crossEyes` (looking at your own nose). If a character can't do one, they do the closest thing instead. |
 | expressions | `neutral` `glad` `ledsen` `forvanad` `fundersam` `skrattar` `blyg` `stolt` `somnig` `frustrerad` |
 | magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble` |
 | places (`background`) | `snowy-hill`, `snowy-hill-night`, `cabin` (Kristoffers stuga), `cabin-night` (Kvällsstugan), `forest` (Granskogen, wide), `stream` (Bäcken), `big-spruce` (Stora granen), `hill` (Backen: hilltop + slope), `title-night` |
@@ -116,6 +119,8 @@ Move targets:
 - a number (an x position)
 - `off-left` or `off-right`
 - `{ "character": …, "side": "left"|"right", "gap": … }`, where the default gap depends on both characters' widths
+
+Riding styles (`"pose"` on a move, best on slides): `armsUp` (arms in the air), `backwards`, and `onBack` (Sven rolls onto his back with his legs up).
 
 Gestures such as `point`, `hug`, `holdHand` and `highFive` aim at `toward`, or at the nearest character if `toward` is left out.
 
