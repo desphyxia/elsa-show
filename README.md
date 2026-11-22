@@ -74,7 +74,10 @@ To change a line, edit the text in the JSON and run the same command again. You 
 | actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag`. If a character can't do one, they do the closest thing instead. |
 | expressions | `neutral` `glad` `ledsen` `forvanad` `fundersam` `skrattar` `blyg` `stolt` `somnig` `frustrerad` |
 | magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble` |
-| backgrounds | `snowy-hill`, `snowy-hill-night` (evening, northern lights), `title-night` |
+| places (`background`) | `snowy-hill`, `snowy-hill-night`, `cabin` (Kristoffers stuga), `cabin-night` (Kvällsstugan), `forest` (Granskogen, wide), `stream` (Bäcken), `big-spruce` (Stora granen), `hill` (Backen: hilltop + slope), `title-night` |
+| camera shots (`camera` beat) | `auto` (frames everyone), `wide`, `group` (+`on: [..]`), `medium`/`close`/`follow` (+`on: "anna"`) |
+| props (`prop` beat) | `carrot`, `christmas-carrot`, `carrot-basket`, `pine-cone`, `mitten`, `hat`, `sled`, `lantern`, `cocoa`, `hare-snowman`, `drake-med-paraply`, plus any you add (see `docs/prop-generator.md`) |
+| more characters | `snowhare` (made by magic), `harunge1`–`harunge3` (the hare kids) |
 
 Magic: `{ "type": "magic", "character": "elsa", "spell": "iceBridge", "id": "bro", "from": 0.32, "to": 0.78 }`.
 - Elsa automatically makes the matching casting pose, and the magic flows from her actual hands.
@@ -84,6 +87,18 @@ Magic: `{ "type": "magic", "character": "elsa", "spell": "iceBridge", "id": "bro
 - `nightLight` and `frostWriting` take `at`/`height`.
 - Name a bridge or slide with `id`, then walk or slide on it with `{ "type": "move", …, "on": "bro" }`.
 - See `scripts/reels/magic-reel.json`.
+
+Places, camera and props:
+- **Places** have layers that move with parallax when the camera moves, including foreground details in front of the characters.
+- **Wide places** let the camera pan: `forest` is 1.7 screens wide, and characters' x positions go up to the place's width.
+- **Terrain:** on `hill`, characters stand on the hilltop and follow the slope.
+- **Transitions:** each scene opens with a snowflake transition (`"transition": "snowflake" | "fade" | "cut"`).
+- **Camera:** the camera frames everyone automatically and follows walkers. `{ "type": "camera", "shot": "close", "on": "sven" }` eases in to a close-up, and `"auto"` hands framing back.
+- **Props:**
+  - Place one: `{ "type": "prop", "id": "korg", "prop": "carrot-basket", "x": 0.5 }`.
+  - Hold one: `{ "type": "prop", "id": "julmorot", "prop": "christmas-carrot", "attach": { "character": "sven", "part": "head", "at": [222, 322] } }`.
+  - Move, drop or hide: use `x`/`height`/`tween`, `drop: true` or `hide: true`.
+- **Example:** `scripts/reels/world-reel.json`. Overview sheets: `design/sheets/places.png` and `design/sheets/props.png`.
 
 Move targets:
 - a number (an x position)

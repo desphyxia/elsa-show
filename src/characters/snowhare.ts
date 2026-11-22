@@ -3,7 +3,7 @@ import { OUTLINE, standardExpressions } from './common';
 
 // The snow hare: a little creature Elsa shapes out of glittering snow. Profile facing left
 // (like Sven), face turned toward us. Doesn't talk.
-const P = {
+const PAL = {
   snow: '#FFFFFF',
   shade: '#DCEBF7',
   ice: '#BFE6F7',
@@ -14,16 +14,17 @@ const P = {
   coal: '#2B2D5C',
 };
 
-export const snowhare: CharacterRig = {
-  id: 'snowhare',
-  name: 'Snöharen',
+function makeHare(id: string, name: string, sceneScale: number, P: typeof PAL, sparkles: boolean): CharacterRig {
+  return {
+  id,
+  name,
   size: [300, 300],
   ground: 286,
   faceBox: [40, 30, 140, 190],
   outline: OUTLINE,
   speaks: false,
   palette: P,
-  sceneScale: 0.42,
+  sceneScale,
   motion: {
     breathe: 'body',
     head: 'head',
@@ -57,7 +58,7 @@ export const snowhare: CharacterRig = {
       svg:
         `<ellipse cx="178" cy="222" rx="70" ry="54" fill="${P.snow}"/>` +
         `<path stroke="none" fill="${P.shade}" d="M206 178 Q252 210 236 252 Q216 274 180 276 Q232 240 206 178Z"/>` +
-        `<g stroke="none" fill="${P.sparkle}"><circle cx="160" cy="205" r="3"/><circle cx="196" cy="236" r="2.5"/><circle cx="214" cy="200" r="2"/></g>`,
+        (sparkles ? `<g stroke="none" fill="${P.sparkle}"><circle cx="160" cy="205" r="3"/><circle cx="196" cy="236" r="2.5"/><circle cx="214" cy="200" r="2"/></g>` : ''),
     },
     {
       kind: 'static',
@@ -125,3 +126,13 @@ export const snowhare: CharacterRig = {
     return e;
   })(),
 };
+}
+
+/** Elsa's magic snow hare (glittery). */
+export const snowhare = makeHare('snowhare', 'Snöharen', 0.42, PAL, true);
+
+// The three hare kids under the big spruce: real winter hares (white with grey ear tips), smaller.
+const KID = { ...PAL, shade: '#E2E4EA', earInner: '#C9CCD6', ice: '#E2E4EA' };
+export const harunge1 = makeHare('harunge1', 'Harunge 1', 0.3, KID, false);
+export const harunge2 = makeHare('harunge2', 'Harunge 2', 0.26, KID, false);
+export const harunge3 = makeHare('harunge3', 'Harunge 3', 0.32, KID, false);

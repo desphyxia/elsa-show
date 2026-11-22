@@ -1,7 +1,7 @@
 // Per-timeline precomputation of everything that depends on history:
 // positions along moves, smoothed turning, facing, and follow-through springs.
 // Computed once per timeline (Remotion renders frames out of order).
-import { BACKGROUNDS } from '../backgrounds';
+import { BACKGROUNDS, groundAt } from '../backgrounds';
 import { CHARACTERS } from '../characters';
 import { surfaceY } from '../fx';
 import {
@@ -142,19 +142,21 @@ function buildTracks(tl: Timeline): Map<string, Track> {
       x[f] = pos;
       heading[f] = head;
     }
-    // standing/sliding on Elsa's ice: follow the structure's surface
+    // follow the terrain (hills) — and Elsa's ice when walking/sliding on it
     const yOff = new Float32Array(N);
     for (let f = 0; f < N; f++) {
       if (Number.isNaN(x[f])) continue;
       const sc = sceneAt(tl, f);
+      const bg = BACKGROUNDS[sc.background];
+      const baseY = bg.ground * tl.height;
+      yOff[f] = (groundAt(bg, x[f]) - bg.ground) * tl.height;
       let on: string | undefined;
       for (const m of moves) if (m.from >= sc.from && m.from <= f) on = m.on;
       if (!on) continue;
       const fx = tl.fx.find((e) => e.id === on && e.from >= sc.from && e.from <= f);
       if (!fx) continue;
-      const groundY = BACKGROUNDS[sc.background].ground * tl.height;
-      const y = surfaceY(fx, x[f] * tl.width, tl.width, tl.height, groundY);
-      if (y !== null) yOff[f] = y - groundY;
+      const y = surfaceY(fx, x[f] * tl.width, tl.width, tl.height, baseY);
+      if (y !== null) yOff[f] = y - baseY;
     }
     tracks.set(id, { x, turn: new Float32Array(N), heading, yOff, springs: [] });
   }

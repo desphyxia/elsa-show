@@ -125,6 +125,22 @@ New colours must sit within this family: soft, mid-saturated and slightly warm. 
 - No busy textures behind faces. The area where characters stand (bottom 40%) is kept quiet.
 - Same perspective everywhere: a flat side view with a horizon at about 60–70% of the height.
 
+### Places (implemented)
+
+Places are built from a shared kit (`src/backgrounds/kit.ts`) and drawn in layers:
+
+| Layer | Depth |
+|---|---|
+| sky | 0.02 |
+| far land | ≈0.3 |
+| middle | ≈0.6 |
+| the characters' ground | 1 |
+| foreground framing (mounds, a branch, trunks) and front snowfall | >1, in front of the characters |
+
+- Houses are drawn big enough for the chibi characters: Kristoffer's cabin is taller than they are.
+- Night versions use the night palette: deep blue sky, still stars, slow northern lights, and warm window glow on the snow.
+- Snowflake transitions use white (`#F4FBFF`) and ice blue. They are soft, take 0.9 s and never flash.
+
 ## 11. Props (including generated ones)
 
 Props follow the same rules: navy 6 px outline, round shapes, one flat shade tone, palette above, and light from the upper left.

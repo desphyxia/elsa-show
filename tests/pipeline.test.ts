@@ -47,14 +47,15 @@ const lineText = (si: number, bi: number) => {
   return b.type === 'line' ? b.text : '';
 };
 
-test('every character, mouth, eye state and expression renders well-formed SVG', () => {
+test('every character, mouth, eye state and expression renders well-formed SVG', async () => {
   for (const rig of Object.values(CHARACTERS)) {
     for (const m of [...MOUTH_SHAPES, ...EXTRA_MOUTHS]) assertWellFormed(renderCharacter(rig, { mouth: m }), `${rig.id}/${m}`);
     for (const e of EXPRESSIONS) assertWellFormed(renderCharacter(rig, expressionState(rig, e)), `${rig.id}/${e}`);
     assertWellFormed(renderCharacter(rig, { blink: true }), `${rig.id}/blink`);
     for (const pose of Object.keys(rig.poses)) assertWellFormed(renderCharacter(rig, { pose: rig.poses[pose] }), `${rig.id}/${pose}`);
   }
-  for (const bg of Object.values(BACKGROUNDS)) assertWellFormed(bg.render(3.3, 1920, 1080), bg.id);
+  const { renderFlat } = await import('../src/backgrounds');
+  for (const bg of Object.values(BACKGROUNDS)) assertWellFormed(renderFlat(bg, 3.3, 1920, 1080), bg.id);
 });
 
 test('lip sync maps Swedish letters to mouth shapes', () => {
@@ -200,4 +201,53 @@ test('every spell renders, the bridge carries walkers, and creatures appear by m
   const tr = motionTracks(tl).get('olof')!;
   const mid = m.from + Math.round(m.durationInFrames * 0.45);
   assert.ok(tr.yOff[mid] < -50, `expected Olof up on the bridge, got ${tr.yOff[mid]}`);
+});
+
+test('places, terrain, props and camera shots', async () => {
+  const { motionTracks } = await import('../src/render/motion-cache');
+  const { cameraTrack } = await import('../src/render/camera');
+  const { PROPS } = await import('../src/props');
+  for (const id of Object.keys(PROPS)) assertWellFormed(PROPS[id].svg, `prop ${id}`);
+  const tl = buildTimeline(
+    Script.parse({
+      title: 'world',
+      scenes: [
+        {
+          background: 'hill',
+          cast: [{ character: 'elsa', x: 0.2 }, { character: 'sven', x: 1.2 }],
+          beats: [
+            { type: 'prop', id: 'm', prop: 'christmas-carrot', x: 0.3 },
+            { type: 'camera', shot: 'close', on: 'elsa' },
+            { type: 'pause', seconds: 2 },
+            { type: 'prop', id: 'm', attach: { character: 'sven', part: 'head', at: [214, 318] } },
+            { type: 'camera', shot: 'wide' },
+            { type: 'move', character: 'elsa', to: 1.25 },
+          ],
+        },
+        { background: 'stream', transition: 'snowflake', cast: [{ character: 'olof', x: 0.3 }], beats: [{ type: 'pause', seconds: 1 }] },
+      ],
+    }),
+    () => fakeAudio('x'),
+  );
+  const tr = motionTracks(tl).get('elsa')!;
+  assert.ok(tr.yOff[0] < -300, 'Elsa stands up on the hilltop');
+  const m = tl.moves[0];
+  assert.ok(Math.abs(tr.yOff[m.from + m.durationInFrames]) < 5, 'and walks down to the valley floor');
+  const cam = cameraTrack(tl);
+  const close = tl.cameras[0].from + 50;
+  assert.ok(cam[close].zoom > 1.5, `close-up zooms in (got ${cam[close].zoom})`);
+  assert.ok(cam[tl.cameras[1].from + 60].zoom < 1.1, 'wide zooms out');
+  assert.equal(tl.props.length, 1);
+  assert.equal(tl.scenes[1].transition, 'snowflake');
+  for (const f of [0, close, tl.cameras[1].from + 5, m.from + 20, tl.scenes[1].from - 3, tl.scenes[1].from + 2, tl.durationInFrames - 1])
+    assertWellFormed(renderFrame(tl, f), `world frame ${f}`);
+});
+
+test('every prop passes the style check, and the check catches off-style props', async () => {
+  const { PROPS } = await import('../src/props');
+  const { lintPropSvg } = await import('../src/props/lint');
+  for (const p of Object.values(PROPS)) assert.deepEqual(lintPropSvg(p.svg), [], `prop ${p.id}`);
+  const bad = lintPropSvg('<image href="http://x/y.png"/><circle r="9000" fill="#00FF00" stroke="black"/>');
+  const rules = new Set(bad.map((i) => i.rule));
+  for (const r of ['elements', 'safety', 'palette', 'outline', 'size']) assert.ok(rules.has(r), `expected a ${r} issue`);
 });

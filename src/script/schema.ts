@@ -4,6 +4,8 @@ import { z } from 'zod';
 import { BACKGROUNDS } from '../backgrounds';
 import { CHARACTERS } from '../characters';
 import { SPELLS } from '../fx';
+import { PROPS } from '../props';
+import { SHOTS } from '../render/shots';
 import { ACTIONS, GAITS } from '../motion';
 import { EXPRESSIONS } from '../rig/types';
 
@@ -56,7 +58,7 @@ const Action = z.object({
 });
 
 const MoveTarget = z.union([
-  z.number().min(-0.5).max(1.5),
+  z.number().min(-0.5).max(3),
   z.enum(['off-left', 'off-right']),
   z.object({ character: CharacterId, side: z.enum(['left', 'right']).optional(), gap: z.number().min(0).max(0.5).optional() }),
 ]);
@@ -83,10 +85,10 @@ const Magic = z.object({
   mood: z.enum(['calm', 'worried']).default('calm'),
   toward: Toward.optional(),
   /** Stage x where the effect starts/ends (bridge, slide, tracks for frostWave, where a snowball rolls). */
-  from: z.number().min(-0.5).max(1.5).optional(),
-  to: z.number().min(-0.5).max(1.5).optional(),
+  from: z.number().min(-0.5).max(3).optional(),
+  to: z.number().min(-0.5).max(3).optional(),
   /** Stage x / height (0 = top, 1 = bottom) for a night light or frost writing, and the top of a slide. */
-  at: z.number().min(-0.5).max(1.5).optional(),
+  at: z.number().min(-0.5).max(3).optional(),
   height: z.number().min(0).max(1).optional(),
   text: z.string().max(40).optional(),
   /** snowCreature: which hidden cast member comes alive (e.g. "snowhare"). */
@@ -100,12 +102,41 @@ const SetExpression = z.object({ type: z.literal('expression'), character: Chara
 const Pause = z.object({ type: z.literal('pause'), seconds: z.number().min(0.1).max(10) });
 const PartVisibility = z.object({ type: z.literal('part'), character: CharacterId, part: z.string(), visible: z.boolean() });
 
-export const Beat = z.discriminatedUnion('type', [Line, Action, Move, Face, SetExpression, Pause, PartVisibility, Magic]);
+const CameraBeat = z.object({
+  type: z.literal('camera'),
+  /** auto (frames everyone), wide, group, medium (one character), close (a face), follow (a walker). */
+  shot: z.enum(SHOTS),
+  on: z.union([CharacterId, z.array(CharacterId)]).optional(),
+});
+
+const PropBeat = z.object({
+  type: z.literal('prop'),
+  /** Your name for this prop instance, e.g. "korg" (re-use it to move/attach/hide it). */
+  id: z.string(),
+  /** Which prop (needed the first time an id is used). */
+  prop: oneOf(Object.keys(PROPS), 'rekvisita').optional(),
+  /** Stage x, height above the ground (fraction of the stage height), size and tilt. */
+  x: z.number().min(-0.5).max(3).optional(),
+  height: z.number().min(-0.2).max(1).optional(),
+  scale: z.number().min(0.1).max(5).optional(),
+  rot: z.number().optional(),
+  /** Behind (default) or in front of the characters. */
+  layer: z.enum(['back', 'front']).optional(),
+  /** Hold it in/at a body part, e.g. { character: "sven", part: "head", at: [214, 318] } (frame units). */
+  attach: z.object({ character: CharacterId, part: z.string(), at: z.tuple([z.number(), z.number()]), rot: z.number().optional() }).optional(),
+  /** Let go: the prop drops to the ground where it is. */
+  drop: z.boolean().optional(),
+  hide: z.boolean().optional(),
+  /** Glide to the new place/size over this many seconds. */
+  tween: z.number().min(0).max(10).optional(),
+});
+
+export const Beat = z.discriminatedUnion('type', [Line, Action, Move, Face, SetExpression, Pause, PartVisibility, Magic, CameraBeat, PropBeat]);
 
 export const CastMember = z.object({
   character: CharacterId,
   /** Horizontal position of the character's centre, 0 = left edge, 1 = right edge (outside = off-stage). */
-  x: z.number().min(-0.5).max(1.5),
+  x: z.number().min(-0.5).max(3),
   expression: ExpressionId.default('neutral'),
   /** Not visible until something makes them appear (e.g. Elsa's snowCreature magic). */
   hidden: z.boolean().default(false),
@@ -114,7 +145,9 @@ export const CastMember = z.object({
 export const Scene = z
   .object({
     background: BackgroundId,
-    cast: z.array(CastMember).min(1).max(6),
+    /** How this scene begins: a snowflake that grows and opens up (default), a soft fade, or a cut. */
+    transition: z.enum(['snowflake', 'fade', 'cut']).default('snowflake'),
+    cast: z.array(CastMember).min(1).max(8),
     beats: z.array(Beat).min(1),
   })
   .superRefine((s, ctx) => {
@@ -137,6 +170,21 @@ export const Scene = z
       }
       if (b.type === 'move' && b.on && !s.beats.some((x, j) => j < i && x.type === 'magic' && x.id === b.on))
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'on'], message: `Ingen tidigare magi med id "${b.on}".` });
+      if (b.type === 'camera') {
+        const on = b.on === undefined ? [] : Array.isArray(b.on) ? b.on : [b.on];
+        for (const c of on) if (!inScene.has(c)) ctx.addIssue({ code: 'custom', path: ['beats', i, 'on'], message: `${c} är inte med i scenen.` });
+        if ((b.shot === 'medium' || b.shot === 'close' || b.shot === 'follow') && on.length !== 1)
+          ctx.addIssue({ code: 'custom', path: ['beats', i, 'on'], message: `${b.shot} behöver en figur i "on".` });
+      }
+      if (b.type === 'prop') {
+        const first = !s.beats.some((x, j) => j < i && x.type === 'prop' && x.id === b.id);
+        if (first && !b.prop) ctx.addIssue({ code: 'custom', path: ['beats', i, 'prop'], message: `Första gången "${b.id}" används behövs "prop".` });
+        if (b.attach) {
+          if (!inScene.has(b.attach.character)) ctx.addIssue({ code: 'custom', path: ['beats', i, 'attach'], message: `${b.attach.character} är inte med i scenen.` });
+          else if (!CHARACTERS[b.attach.character].parts.some((q) => q.id === b.attach!.part))
+            ctx.addIssue({ code: 'custom', path: ['beats', i, 'attach', 'part'], message: `${b.attach.character} har ingen del "${b.attach.part}".` });
+        }
+      }
       if (b.type === 'move' && typeof b.to === 'object' && !inScene.has(b.to.character))
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'to'], message: `${b.to.character} är inte med i scenen.` });
     });

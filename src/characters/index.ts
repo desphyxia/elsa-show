@@ -3,8 +3,8 @@ import { anna } from './anna';
 import { elsa } from './elsa';
 import { kristoffer } from './kristoffer';
 import { olof } from './olof';
-import { snowhare } from './snowhare';
+import { harunge1, harunge2, harunge3, snowhare } from './snowhare';
 import { sven } from './sven';
 
-export const CHARACTERS: Record<string, CharacterRig> = { elsa, anna, olof, kristoffer, sven, snowhare };
+export const CHARACTERS: Record<string, CharacterRig> = { elsa, anna, olof, kristoffer, sven, snowhare, harunge1, harunge2, harunge3 };
 export type CharacterId = keyof typeof CHARACTERS;

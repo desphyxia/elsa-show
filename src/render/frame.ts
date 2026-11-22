@@ -1,6 +1,9 @@
 // Timeline + frame -> full SVG for that frame. Pure and deterministic; used by
 // the Remotion composition and by Node previews/tests.
-import { BACKGROUNDS } from '../backgrounds';
+import { BACKGROUNDS, groundAt, renderLayers } from '../backgrounds';
+import { PROPS } from '../props';
+import type { PropState } from '../timeline/build';
+import { flake } from '../fx/render';
 import { CHARACTERS } from '../characters';
 import { blendPose, bump, clamp, easeInOut, isBlinking, lerp, talkLayer, type Pose } from '../motion';
 import { mergePoses, renderCharacter } from '../rig/render';
@@ -150,16 +153,46 @@ export function renderFrame(tl: Timeline, frame: number): string {
   const W = tl.width;
   const H = tl.height;
   const magic = renderFx(fxList, frame, { W, H, groundY, fps: tl.fps, hand, light: bg.magicLight ?? 0.7 });
-  const cam = cameraAt(fxList, frame, tl.fps, W, H, groundY);
+  const cam = cameraAt(tl, fxList, frame, groundY);
+  // props: on the ground (behind or in front of the characters) or held by a body part
+  let propsBack = '';
+  let propsFront = '';
+  const sceneIndex = tl.scenes.indexOf(scene);
+  for (const pr of tl.props) {
+    if (pr.scene !== sceneIndex) continue;
+    const st = propStateAt(pr.events, frame);
+    if (!st || !st.visible) continue;
+    let M: Mat;
+    if (st.attach) {
+      const holder = placed.get(st.attach.character);
+      if (!holder) continue;
+      const rig = CHARACTERS[st.attach.character];
+      M = mul(mul(holder.M, chainMatrix(rig, st.attach.part, holder.pose ?? {})), mul(translate(st.attach.at[0], st.attach.at[1]), mul(rotate(st.attach.rot ?? st.rot), scale(st.scale))));
+    } else {
+      const k = 1.28 * (H / 1080) * st.scale;
+      M = mul(translate(st.x * W, groundAt(bg, st.x) * H - st.y * H), mul(rotate(st.rot), scale(k)));
+    }
+    const g = `<g transform="${svgMatrix(M)}">${PROPS[pr.prop].svg}</g>`;
+    if (st.attach || st.layer === 'front') propsFront += g;
+    else propsBack += g;
+  }
   const defs =
     `<defs><filter id="fxglow" filterUnits="userSpaceOnUse" x="-400" y="-400" width="${W + 800}" height="${H + 800}">` +
     `<feGaussianBlur in="SourceGraphic" stdDeviation="${(6 * H) / 1080}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` +
     `<filter id="bokeh" filterUnits="userSpaceOnUse" x="-400" y="-400" width="${W + 800}" height="${H + 800}"><feGaussianBlur stdDeviation="${(9 * H) / 1080}"/></filter></defs>`;
   const world =
-    `<g transform="${cameraTransform(cam, W, H)}">${bg.render(t, W, H)}${magic.back}${chars}` +
+    `<g transform="${cameraTransform(cam, W, H)}">${magic.back}${propsBack}${chars}${propsFront}` +
     (magic.front ? `<g filter="url(#fxglow)">${magic.front}</g>` : '') +
     `${magic.light}</g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${defs}${world}${screenOverlay(magic.glow, cam, t, W, H)}</svg>`;
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${defs}` +
+    renderLayers(bg, t, W, H, cam, 'back') +
+    world +
+    renderLayers(bg, t, W, H, cam, 'front') +
+    screenOverlay(magic.glow, cam, t, W, H) +
+    transitionOverlay(tl, frame, W, H) +
+    `</svg>`
+  );
 }
 
 /**
@@ -188,4 +221,38 @@ function screenOverlay(glow: ReturnType<typeof renderFx>['glow'], cam: ReturnTyp
     out += `<g filter="url(#bokeh)" opacity="${(0.28 * m).toFixed(3)}">${bokeh}</g>`;
   }
   return out;
+}
+
+/** A prop's state at a frame, gliding between states when the script asks for a tween. */
+export function propStateAt(events: PropState[], frame: number): PropState | null {
+  let i = -1;
+  for (let k = 0; k < events.length; k++) if (events[k].from <= frame) i = k;
+  if (i < 0) return null;
+  const cur = events[i];
+  const prev = events[i - 1];
+  if (!prev || !cur.tween || frame >= cur.from + cur.tween || cur.attach || prev.attach) return cur;
+  const u = easeInOut((frame - cur.from) / cur.tween);
+  return { ...cur, x: lerp(prev.x, cur.x, u), y: lerp(prev.y, cur.y, u), scale: lerp(prev.scale, cur.scale, u), rot: lerp(prev.rot, cur.rot, u) };
+}
+
+/**
+ * Soft scene transitions: a snowflake grows from the middle, covers the picture,
+ * and opens up again on the next place (or a gentle fade through snow-white).
+ */
+function transitionOverlay(tl: Timeline, frame: number, W: number, H: number): string {
+  const T = Math.round(0.45 * tl.fps);
+  for (let i = 1; i < tl.scenes.length; i++) {
+    const sc = tl.scenes[i];
+    const d = frame - sc.from;
+    if (sc.transition === 'cut' || d < -T || d >= T) continue;
+    const p = (d + T) / (2 * T);
+    const c = Math.sin(Math.PI * p);
+    if (sc.transition === 'fade') return `<rect width="${W}" height="${H}" fill="#F4FBFF" opacity="${c.toFixed(3)}"/>`;
+    const R = c * 0.62 * Math.hypot(W, H);
+    return (
+      `<circle cx="${W / 2}" cy="${H / 2}" r="${(R * 0.86).toFixed(1)}" fill="#F4FBFF"/>` +
+      flake(W / 2, H / 2, R, p * 120, 1, '#FFFFFF', '#9BD9F7')
+    );
+  }
+  return '';
 }

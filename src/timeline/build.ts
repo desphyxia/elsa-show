@@ -1,7 +1,9 @@
 // Script + audio lengths -> timeline. No hand-placed frame numbers anywhere:
 // every start frame is derived from line durations, pauses, action lengths and
 // walking distances.
+import { BACKGROUNDS, stageWidth } from '../backgrounds';
 import { CHARACTERS } from '../characters';
+import type { Shot } from '../render/shots';
 import { PERSISTS, SPELL_DURATION, SPELL_POSE, type FxEvent } from '../fx';
 import { mouthTrack } from '../lipsync';
 import { ACTION_DURATION, gaitSpeed, resolveGait, type Action, type Gait } from '../motion';
@@ -21,7 +23,18 @@ export interface Timeline {
   width: number;
   height: number;
   durationInFrames: number;
-  scenes: { from: number; durationInFrames: number; background: string; cast: { character: string; x: number }[] }[];
+  scenes: {
+    from: number;
+    durationInFrames: number;
+    background: string;
+    cast: { character: string; x: number }[];
+    /** How this scene begins. */
+    transition: 'snowflake' | 'fade' | 'cut';
+  }[];
+  /** Camera shots asked for by the script (otherwise the camera frames everyone automatically). */
+  cameras: { from: number; shot: Shot; on: string[] }[];
+  /** Props per scene, with their changes over time. */
+  props: { id: string; prop: string; scene: number; events: PropState[] }[];
   audio: { src: string; from: number; durationInFrames: number; character: string; text: string }[];
   /** Mouth track and stressed-word accents (frames into the line). */
   speech: { character: string; from: number; mouth: LipShape[]; accents: number[] }[];
@@ -36,8 +49,23 @@ export interface Timeline {
   expressions: { character: string; from: number; expression: Expression }[];
 }
 
+export interface PropState {
+  from: number;
+  x: number;
+  /** Height above the ground (fraction of stage height). */
+  y: number;
+  scale: number;
+  rot: number;
+  layer: 'back' | 'front';
+  visible: boolean;
+  attach?: { character: string; part: string; at: [number, number]; rot?: number };
+  /** Frames to glide from the previous state. */
+  tween: number;
+}
+
 export const OFF_LEFT = -0.25;
-export const OFF_RIGHT = 1.25;
+/** Off-stage right depends on how wide the place is. */
+export const offRight = (width: number) => width + 0.25;
 
 /** Frames (into a line) where a stressed word starts: longer words and exclamations, at least 0.35 s apart. */
 export function accentsFor(timings: CharTiming[], fps: number): number[] {
@@ -79,7 +107,7 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
   const sec = (s: number) => Math.round(s * fps);
   const tl: Timeline = {
     title: script.title, fps, width, height, durationInFrames: 0,
-    scenes: [], audio: [], speech: [], actions: [], moves: [], faces: [], parts: [], expressions: [], fx: [], presence: [],
+    scenes: [], audio: [], speech: [], actions: [], moves: [], faces: [], parts: [], expressions: [], fx: [], presence: [], cameras: [], props: [],
   };
   let cursor = sec(leadIn);
   const fxByScene: FxEvent[][] = [];
@@ -91,6 +119,8 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
     for (const c of scene.cast) tl.expressions.push({ character: c.character, from: sceneFrom, expression: c.expression });
     for (const c of scene.cast) tl.presence.push({ character: c.character, from: sceneFrom, visible: !c.hidden, style: 'cut' });
     const sceneFx: FxEvent[] = [];
+    const stageW = stageWidth(BACKGROUNDS[scene.background]);
+    const propState = new Map<string, { prop: string; cur: PropState; events: PropState[] }>();
     const dirTo = (self: string, toward?: string): number => {
       const x = pos.get(self) ?? 0.5;
       if (toward === 'left') return -1;
@@ -140,7 +170,7 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
           let x1: number;
           if (typeof b.to === 'number') x1 = b.to;
           else if (b.to === 'off-left') x1 = OFF_LEFT;
-          else if (b.to === 'off-right') x1 = OFF_RIGHT;
+          else if (b.to === 'off-right') x1 = offRight(stageW);
           else {
             const ox = pos.get(b.to.character) ?? 0.5;
             const side = b.to.side === 'left' ? -1 : b.to.side === 'right' ? 1 : Math.sign(x0 - ox) || -1;
@@ -165,6 +195,36 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
         case 'pause':
           cursor += sec(b.seconds);
           break;
+        case 'camera':
+          tl.cameras.push({ from: cursor, shot: b.shot, on: b.on === undefined ? [] : Array.isArray(b.on) ? b.on : [b.on] });
+          break;
+        case 'prop': {
+          const prev = propState.get(b.id);
+          const base: PropState = prev?.cur ?? { from: cursor, x: 0.5, y: 0, scale: 1, rot: 0, layer: 'back', visible: true, tween: 0 };
+          const next: PropState = {
+            ...base,
+            from: cursor,
+            tween: sec(b.tween ?? 0),
+            visible: !b.hide,
+            ...(b.x !== undefined ? { x: b.x } : {}),
+            ...(b.height !== undefined ? { y: b.height } : {}),
+            ...(b.scale !== undefined ? { scale: b.scale } : {}),
+            ...(b.rot !== undefined ? { rot: b.rot } : {}),
+            ...(b.layer ? { layer: b.layer } : {}),
+          };
+          if (b.attach) next.attach = { ...b.attach, at: [b.attach.at[0], b.attach.at[1]] };
+          if (b.drop && base.attach) {
+            next.x = pos.get(base.attach.character) ?? next.x;
+            next.y = 0;
+            next.rot = 0;
+            next.attach = undefined;
+          }
+          const entry = prev ?? { prop: b.prop!, cur: next, events: [] };
+          entry.cur = next;
+          entry.events.push(next);
+          propState.set(b.id, entry);
+          break;
+        }
         case 'magic': {
           const x = pos.get(b.character) ?? 0.5;
           const dir = dirTo(b.character, b.toward);
@@ -202,7 +262,8 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
     const ends = [...tl.actions, ...tl.moves, ...sceneFx].filter((a) => a.from >= sceneFrom).map((a) => a.from + a.durationInFrames);
     cursor = Math.max(cursor, ...ends);
     fxByScene.push(sceneFx);
-    tl.scenes.push({ from: sceneFrom, durationInFrames: 0, background: scene.background, cast: scene.cast.map((c) => ({ character: c.character, x: c.x })) });
+    for (const [id, e] of propState) tl.props.push({ id, prop: e.prop, scene: si, events: e.events });
+    tl.scenes.push({ from: sceneFrom, durationInFrames: 0, background: scene.background, cast: scene.cast.map((c) => ({ character: c.character, x: c.x })), transition: scene.transition });
   });
   tl.durationInFrames = cursor + sec(tail);
   tl.expressions.sort((a, b) => a.from - b.from);
