@@ -35,7 +35,9 @@ scene.cycles.samples = int(opt('--samples', '16' if style == 'toon' else '64'))
 places3d.snowy_hill(k)
 olof3d.build(k, at=(0, 0, 0))
 ELSA = (-0.85, 0.25, 0)
-elsa3d.build(k, at=ELSA)
+# Elsa looks at the camera (the audience) in the look test
+_cams = {'elsa': (-0.55, -1.55, 1.08), 'olof': (0.32, -1.45, 0.8)}
+elsa3d.build(k, at=ELSA, look_at=_cams.get(shot, (0.25, -4.3, 0.55)))
 
 # light and camera per look
 if style == 'toon':

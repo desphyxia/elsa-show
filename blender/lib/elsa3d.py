@@ -33,7 +33,7 @@ def smooth_interp(pts, x):
     return pts[-1][1]
 
 
-def build(k, at=(0, 0, 0), look=(0.12, 0.0), magic=True):
+def build(k, at=(0, 0, 0), look_at=None, magic=True):
     D = Design(U, at)
     o = D.o
     head_c = D.p(200, 212)
@@ -62,7 +62,14 @@ def build(k, at=(0, 0, 0), look=(0.12, 0.0), magic=True):
     for X in (160, 240):
         p, n = on_head(X, 226, -0.03)
         q = facing(n)
-        k.eye('elsa.eye', p, eye_r, q, P['iris'], look=look)
+        # both irises aim at the same point (no squint): find where that point is in this eye's own space
+        target = Vector(look_at) if look_at is not None else head_c + Vector((0.6, -3.0, -0.1))
+        loc = q.inverted() @ (target - p)
+        u = Vector((loc.x / eye_r.x, loc.y / eye_r.y, loc.z / eye_r.z)).normalized()
+        gaze = Vector((u.x, u.z))
+        if gaze.length > 0.45:
+            gaze *= 0.45 / gaze.length
+        k.eye('elsa.eye', p, eye_r, q, P['iris'], look=(gaze.x, gaze.y))
         # upper lid line, drawn on the eyeball's own top edge: thicker toward the outer corner, with a flick
         side = -1 if X < 200 else 1
         pts = []
