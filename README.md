@@ -172,6 +172,12 @@ assets/characters/        generated parts (SVG) + rig.json per character
 tools/                    episode, voices, rig/sheet builders, preview
 ```
 
+## 3D (in progress)
+
+A 3D version made in Blender from the same scripts: see `docs/3d-plan.md`. The code is in `blender/`
+(`blender/lib/kit.py` for shapes, materials and looks; `olof3d.py`, `places3d.py`), and
+`blender/look_test.py` renders the look examples to `out/3d/`.
+
 ## Extending (later steps)
 
 - **New background:** add a file in `src/backgrounds/` and register it in `index.ts`. It's then allowed in scripts automatically.

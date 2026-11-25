@@ -1,0 +1,67 @@
+"""3D look test: Olof on Snökullen in one of four looks.
+
+  blender -b --factory-startup -P blender/look_test.py -- clay [--size 1280x720] [--samples 64] [--out out/3d]
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+
+import bpy  # noqa: E402
+
+import olof3d  # noqa: E402
+import places3d  # noqa: E402
+from kit import STYLES, Kit  # noqa: E402
+
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+style = argv[0] if argv and argv[0] in STYLES else 'clay'
+
+
+def opt(name, default):
+    return argv[argv.index(name) + 1] if name in argv else default
+
+
+w, h = (int(v) for v in opt('--size', '1280x720').split('x'))
+shot = opt('--shot', 'wide')  # wide (Olof on the hill) or close (his face)
+out_dir = os.path.abspath(opt('--out', os.path.join(os.path.dirname(__file__), '..', 'out', '3d')))
+os.makedirs(out_dir, exist_ok=True)
+
+k = Kit(style)
+scene = k.reset()
+scene.render.resolution_x, scene.render.resolution_y = w, h
+scene.cycles.samples = int(opt('--samples', '16' if style == 'toon' else '64'))
+
+places3d.snowy_hill(k)
+olof3d.build(k, at=(0, 0, 0))
+
+# light and camera per look
+if style == 'toon':
+    k.sky('#EAF6FD', '#8CC8EE')
+    # a soft blue contact shadow so he stands on the snow
+    k.ellipsoid('shadow', (0.02, 0.02, 0.0), (0.2, 0.16, 0.004), k.mat('shadow', '#C9DCEB', 'glow', strength=1.0), outline=False)
+    k.camera((0.6, -3.3, 0.5), (0.05, 0.0, 0.66), lens=40)
+elif style == 'clay':
+    k.sky('#D3E8F8', '#2F80D2', strength=0.8)
+    k.sun((-0.6, -0.55, 0.55), strength=3.0, color='#FFE9CC', angle=10)
+    k.area((2.0, -2.0, 1.6), (0, 0, 0.5), power=120, size=3, color='#DDE9FF')
+    k.camera((0.6, -3.3, 0.5), (0.05, 0.0, 0.66), lens=50, fstop=1.2)  # miniature: very shallow focus
+elif style == 'film':
+    k.sky('#DCEEFB', '#2A7DD4', strength=0.9)
+    k.sun((-0.55, -0.45, 0.42), strength=5.0, color='#FFE2BA', angle=2)
+    k.area((1.2, 1.4, 1.5), (0, 0, 0.6), power=180, size=1.5, color='#BFDFFF')  # cool rim light from behind
+    k.camera((0.6, -3.3, 0.5), (0.05, 0.0, 0.66), lens=45, fstop=8.0)
+else:  # paper
+    k.sky('#DAECF8', '#3A88D4', strength=0.85)
+    k.sun((-0.5, -0.6, 0.6), strength=4.0, color='#FFF0D8', angle=0.5)
+    k.camera((0.6, -3.3, 0.5), (0.05, 0.0, 0.66), lens=42)
+
+if shot == 'close':
+    cam = scene.camera
+    cam.location = (0.32, -1.45, 0.8)
+    from mathutils import Vector
+    cam.rotation_quaternion = (Vector((0.02, 0, 0.7)) - cam.location).to_track_quat('-Z', 'Y')
+    if cam.data.dof.use_dof:
+        cam.data.dof.focus_distance = (Vector((0.02, -0.2, 0.7)) - cam.location).length
+scene.render.filepath = os.path.join(out_dir, f'look-{style}{"-close" if shot == "close" else ""}.png')
+bpy.ops.render.render(write_still=True)
+print('WROTE', scene.render.filepath)
