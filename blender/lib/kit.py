@@ -517,6 +517,7 @@ def _kit_extras():
         # distance from the gaze axis (object -Y), shifted by `look`
         mx = nt.nodes.new('ShaderNodeMath'); mx.operation = 'SUBTRACT'; mx.inputs[1].default_value = look[0]
         mz = nt.nodes.new('ShaderNodeMath'); mz.operation = 'SUBTRACT'; mz.inputs[1].default_value = look[1]
+        mx.name, mz.name = 'lookX', 'lookZ'  # the gaze: set later to make the eye look somewhere
         nt.links.new(sep.outputs['X'], mx.inputs[0])
         nt.links.new(sep.outputs['Z'], mz.inputs[0])
         comb = nt.nodes.new('ShaderNodeCombineXYZ')
