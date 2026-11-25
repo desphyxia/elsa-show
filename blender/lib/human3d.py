@@ -18,7 +18,7 @@ import bpy
 from mathutils import Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
-from kit import Design, on_ellipsoid
+from kit import Design, on_ellipsoid, world_bvh
 from rig import Rig, origin_to_center, parent_keep
 
 # ---------------------------------------------------------------------- expressions (as in the 2D show)
@@ -151,38 +151,42 @@ def make_mouth(k, H, name, head, head_c, surf, U, mv, face, inside_default='#4A1
     from mathutils import Matrix
     mcx, mcy, mw = mv['c'][0], mv['c'][1], mv['w']
 
+    NR = 9  # points along each lip
+
     def rim(shape):
         wf, opn, up, corner, xoff, rnd = MOUTHS[shape]
         hw = mw / 2 * wf
         pts = []
         if rnd:
             cy = mcy + opn * 0.35
-            for i in range(5):
-                t = math.pi * (1 - i / 4)
+            for i in range(NR):
+                t = math.pi * (1 - i / (NR - 1))
                 pts.append((mcx + xoff + hw * math.cos(t), cy - opn / 2 * math.sin(t)))
-            for i in range(5):
-                t = -math.pi * (i / 4)
+            for i in range(NR):
+                t = -math.pi * (i / (NR - 1))
                 pts.append((mcx + xoff + hw * math.cos(t) * (1 - 0.001 * i), cy - opn / 2 * math.sin(t)))
         else:
             yc = mcy - corner
-            for i in range(5):
-                u = -1 + i / 2
+            for i in range(NR):
+                u = -1 + 2 * i / (NR - 1)
                 pts.append((mcx + xoff + hw * u, yc + (mcy + up - yc) * (1 - u * u)))
-            for i in range(5):
-                u = 1 - i / 2
-                pts.append((mcx + xoff + hw * u * 0.98, yc + (mcy + opn - yc) * (1 - u * u) + 0.4))
+            for i in range(NR):
+                u = 1 - 2 * i / (NR - 1)
+                pts.append((mcx + xoff + hw * u * 0.96, yc + (mcy + opn - yc) * (1 - u * u) + 1.6))  # corners kept apart: a robust cut
         return pts
+
+    _, n0 = surf(mcx, mcy, 0.0)  # one depth direction for the whole cutter: it never folds over itself
 
     def cutter_verts(shape):
         vs = []
         for X, Y in rim(shape):
-            p, n = surf(X, Y, 0.0)
-            vs.append(p + n * 0.03)
-            vs.append(p - n * 0.035)
+            p, _ = surf(X, Y, 0.0)
+            vs.append(p + n0 * 0.03)
+            vs.append(p - n0 * 0.035)
         return vs
 
     base = cutter_verts('rest')
-    nr = 10
+    nr = 2 * NR
     faces = []
     for i in range(nr):
         a, b = 2 * i, 2 * ((i + 1) % nr)
@@ -229,12 +233,24 @@ def make_mouth(k, H, name, head, head_c, surf, U, mv, face, inside_default='#4A1
         bpy.context.view_layer.objects.active = head
         bpy.ops.object.modifier_move_to_index(modifier=m.name, index=len(head.modifiers) - 1)
     H.cutter = cut
+    # check every mouth shape cuts cleanly; if one doesn't, use the faster, more forgiving solver
+    keys = cut.data.shape_keys.key_blocks
+    for kb in keys[1:]:
+        for other in keys[1:]:
+            other.value = 1.0 if other == kb else 0.0
+        bpy.context.view_layer.update()
+        if len(head.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices) == 0:
+            print(f'[{name}] mouth shape {kb.name!r} did not cut cleanly: using the FLOAT solver')
+            bo.solver = 'FLOAT'
+            break
+    for kb in keys[1:]:
+        kb.value = 0.0
     # inside the mouth: a dark mouth bag, upper teeth and a tongue
-    p, n = surf(mcx, mcy + 4, -0.03)
-    p, n = surf(mcx, mcy + 2.5, -0.009)
-    H.teeth = face(k.ellipsoid(f'{name}.teeth', p, (mw * U * 0.42, 0.007, 0.0065), k.mat(f'{name}.teeth', '#FFFFFF', 'matte'), rot=facing(n), outline=False))
-    p, n = surf(mcx, mcy + 12, -0.014)
-    H.tongue = face(k.ellipsoid(f'{name}.tongue', p, (mw * U * 0.36, 0.012, 0.009), k.mat(f'{name}.tongue', mv.get('tongue', '#FF8FA3'), 'matte'), rot=facing(n), outline=False))
+    # upper teeth right behind the upper lip (a curved row following the face), the tongue lower and deeper
+    p, _ = surf(mcx, mcy + 3, 0.0)
+    H.teeth = face(k.ellipsoid(f'{name}.teeth', p - n0 * 0.006, (mw * U * 0.44, 0.008, 0.0085), k.mat(f'{name}.teeth', '#FFFFFF', 'matte'), rot=facing(n0), outline=False))
+    p, _ = surf(mcx, mcy + 13, 0.0)
+    H.tongue = face(k.ellipsoid(f'{name}.tongue', p - n0 * 0.014, (mw * U * 0.36, 0.012, 0.009), k.mat(f'{name}.tongue', mv.get('tongue', '#FF8FA3'), 'matte'), rot=facing(n0), outline=False))
 
 
     return H
@@ -376,7 +392,7 @@ def build_human(k, spec, at=(0, 0, 0), look_at=None):
     for poly in head.data.polygons:
         poly.use_smooth = k.style != 'paper'
     k._finish(head, skin)
-    bvh = BVHTree.FromObject(head, bpy.context.evaluated_depsgraph_get())
+    bvh = world_bvh(head)
     bpy.context.view_layer.update()
     rig.attach(head, 'head')
     H.head = head

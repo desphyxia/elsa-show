@@ -58,7 +58,9 @@ info = characters3d.INFO[who]
 h = info['height']
 cam_far = Vector((0.0, -2.7 * h, h * 0.55))
 C = characters3d.build(who, k, at=(0, 0, 0), look_at=cam_far)
-cam = k.camera(cam_far, (0, 0, h * 0.5), lens=75)
+cx = info.get('cx', 0.0)
+cam_far = cam_far + Vector((cx, 0, 0))
+cam = k.camera(cam_far, (cx, 0, h * 0.5), lens=75)
 
 
 def render(name, w, hgt):
@@ -77,10 +79,10 @@ if mode in ('turn', 'all'):
     C.rig.pose({})
 
 if mode in ('faces', 'all') and hasattr(C, 'mouth'):
-    fz = info['face_z']
-    cam.location = Vector((0.0, -info['face_dist'], fz + 0.02))
-    cam.rotation_quaternion = (Vector((0, 0, fz)) - cam.location).to_track_quat('-Z', 'Y')
-    C.look_at(cam.location + (cam.location - Vector((0, 0, fz))).normalized() * 8)  # a far-away gaze: eyes parallel
+    fz, fx = info['face_z'], info.get('face_x', 0.0)
+    cam.location = Vector((fx, -info['face_dist'], fz + 0.02))
+    cam.rotation_quaternion = (Vector((fx, 0, fz)) - cam.location).to_track_quat('-Z', 'Y')
+    C.look_at(cam.location + (cam.location - Vector((fx, 0, fz))).normalized() * 8)  # a far-away gaze: eyes parallel
     for name in EXPRESSIONS:
         C.expression(name)
         render(f'expr-{name}', int(opt('--face', '420')), int(opt('--face', '420')))
@@ -98,11 +100,11 @@ if mode in ('faces', 'all') and hasattr(C, 'mouth'):
 
 if mode in ('poses', 'all') and hasattr(C, 'rig'):
     cam.location = cam_far
-    cam.rotation_quaternion = (Vector((0, 0, h * 0.5)) - cam_far).to_track_quat('-Z', 'Y')
+    cam.rotation_quaternion = (Vector((cx, 0, h * 0.5)) - cam_far).to_track_quat('-Z', 'Y')
     C.look_at(cam_far + Vector((0, -8, 0)))
-    poses = getattr(__import__(f'{who}3d'), 'POSES', POSES) if who in ('olof',) else POSES
+    poses = getattr(__import__(f'{who}3d'), 'POSES', POSES) if who in ('olof', 'sven') else (__import__('hare3d').POSES if who in ('snowhare', 'harunge') else POSES)
     for name, pose in poses.items():
-        C.rig.pose(pose)
+        (C.pose if hasattr(C, 'pose') else C.rig.pose)(pose)
         C.expression('glad')
         render(f'pose-{name}', 560, 700)
     C.rig.pose({})

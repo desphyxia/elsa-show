@@ -10,7 +10,7 @@ import bpy
 from mathutils import Quaternion, Vector
 
 import human3d
-from kit import Design, on_ellipsoid
+from kit import Design, on_ellipsoid, world_bvh
 
 U = 0.0025  # metres per design unit -> Olof is about 1.04 m tall
 P = {
@@ -276,7 +276,7 @@ def rig_olof(k, objs, D, head_ob, head_c, look_at=None):
     # the mouth for talking: a real opening in the snow (dark coal inside, pink tongue)
     head_r = Vector((84 * U, 80 * U, 78 * U))
     from mathutils.bvhtree import BVHTree
-    bvh = BVHTree.FromObject(head_ob, bpy.context.evaluated_depsgraph_get())
+    bvh = world_bvh(head_ob)
 
     def surf(X, Y, lift=0.0):
         origin = Vector((o.x + D.x(X), head_c.y - 1.0, o.z + D.z(Y)))

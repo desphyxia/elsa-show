@@ -640,3 +640,17 @@ def _kit_extras():
 
 
 _kit_extras()
+
+
+def world_bvh(ob):
+    """A ray-cast tree of an object's evaluated surface in WORLD space (BVHTree.FromObject is local)."""
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = ob.evaluated_get(dg)
+    me = ev.to_mesh()
+    verts = [ev.matrix_world @ v.co for v in me.vertices]
+    polys = [tuple(p.vertices) for p in me.polygons]
+    tree = BVHTree.FromPolygons(verts, polys)
+    ev.to_mesh_clear()
+    return tree

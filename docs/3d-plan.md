@@ -51,6 +51,21 @@ Feedback: things must be real objects, not flat painted-on shapes.
   trim; a see-through icy cape; her magic snowflake really lights her.
 - Spruces: drooping branch layers carrying lumps of snow.
 
+## Phase 2: characters (status)
+
+All characters are built, rigged and have working faces (`blender/lib/*3d.py`):
+
+| Character | Rig | Face |
+|---|---|---|
+| Elsa, Anna, Kristoffer | spine, neck, head, arms, hands with thumb + 3 fingers, legs, feet; braids on bones | eyes with upper and lower lids (blink, close, happy squint), look-at, brows, a real mouth opening with teeth and tongue: 10 mouth shapes, 11 expressions |
+| Olof | body, torso, head (can come off), stick arms, hair, feet | coal eyes (squint, close, cross with a moving catchlight), brows, pebble smile at rest, real open mouth when talking, nose can be hidden |
+| Sven | body, neck, head, four legs (thigh + shin), ears, tail | eyes, lids, brows, mouth on the muzzle; ears droop and perk with feelings |
+| Snow hare, hare kids | body, head, long ears, tail, feet | coal eyes with catchlight, lids, 'w' mouth; ears droop and perk |
+
+Sheets: `blender -b --factory-startup -P blender/sheets3d.py -- <who> [turn|faces|poses|all]`
+(who: elsa, anna, kristoffer, olof, sven, snowhare, harunge) and `blender/lineup3d.py` for the whole cast.
+Checks: `blender -b --factory-startup -P blender/tests3d.py`.
+
 ## Running it
 
 ```bash
