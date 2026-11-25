@@ -245,13 +245,58 @@ def make_mouth(k, H, name, head, head_c, surf, U, mv, face, inside_default='#4A1
             break
     for kb in keys[1:]:
         kb.value = 0.0
-    # inside the mouth: a dark mouth bag, upper teeth and a tongue
-    # upper teeth right behind the upper lip (a curved row following the face), the tongue lower and deeper
-    p, _ = surf(mcx, mcy + 3, 0.0)
-    H.teeth = face(k.ellipsoid(f'{name}.teeth', p - n0 * 0.006, (mw * U * 0.44, 0.008, 0.0085), k.mat(f'{name}.teeth', '#FFFFFF', 'matte'), rot=facing(n0), outline=False))
-    p, _ = surf(mcx, mcy + 13, 0.0)
-    H.tongue = face(k.ellipsoid(f'{name}.tongue', p - n0 * 0.014, (mw * U * 0.36, 0.012, 0.009), k.mat(f'{name}.tongue', mv.get('tongue', '#FF8FA3'), 'matte'), rot=facing(n0), outline=False))
+    # Inside the mouth, shaped per mouth shape so nothing ever pokes out past the lips:
+    # - upper teeth: a curved band hanging from the upper lip, following it (one shape key per mouth shape)
+    # - tongue: a soft mound resting at the bottom of the opening, sized to it (placed per mouth shape)
+    to_local = Matrix.Translation(-head_c)
 
+    def teeth_verts(shape):
+        wf, opn, up, corner, xoff, rnd = MOUTHS[shape]
+        upper = rim(shape)[:NR][1:-1]  # the upper lip, without its corners
+        th = min(7.0, opn * 0.3)  # tooth height (design units): never more than a third of the opening
+        vs = []
+        for i, (X, Y) in enumerate(upper):
+            u = -1 + 2 * i / max(1, len(upper) - 1)
+            h = th * (1 - 0.55 * u ** 4)  # shorter toward the corners: soft, rounded ends
+            a = surf(X, Y + 0.6, 0.0)[0] - n0 * 0.006
+            b = surf(X, Y + 0.6 + h, 0.0)[0] - n0 * 0.006
+            vs += [to_local @ a, to_local @ b]
+        return vs
+
+    tv = teeth_verts('smile')
+    nseg = len(tv) // 2
+    tfaces = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(nseg - 1)]
+    tme = bpy.data.meshes.new(f'{name}.teeth')
+    tme.from_pydata([tuple(v) for v in tv], [], tfaces)
+    tme.update()
+    teeth = bpy.data.objects.new(f'{name}.teeth', tme)
+    bpy.context.collection.objects.link(teeth)
+    teeth.location = head_c
+    k._finish(teeth, k.mat(f'{name}.teeth', '#FFFFFF', 'matte'), outline=False)
+    tsol = teeth.modifiers.new('thick', 'SOLIDIFY')
+    tsol.thickness = 0.004
+    teeth.shape_key_add(name='Basis')
+    for shape in MOUTHS:
+        kb = teeth.shape_key_add(name=shape)
+        for i, v in enumerate(teeth_verts(shape)):
+            kb.data[i].co = v
+    H.teeth = face(teeth)
+
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1, location=head_c)
+    tongue = bpy.context.object
+    tongue.name = f'{name}.tongue'
+    tongue.rotation_mode = 'QUATERNION'
+    tongue.rotation_quaternion = facing(n0)
+    k._finish(tongue, k.mat(f'{name}.tongue', mv.get('tongue', '#FF8FA3'), 'matte'), outline=False)
+    H.tongue = face(tongue)
+    H.tongue_at = {}
+    for shape in MOUTHS:
+        wf, opn, up, corner, xoff, rnd = MOUTHS[shape]
+        hw = mw / 2 * wf
+        low = (mcy + opn * 0.35 + opn / 2) if rnd else (mcy + opn)  # the lower lip's middle
+        p, _ = surf(mcx + xoff, low - min(opn * 0.28, 6.0), 0.0)
+        H.tongue_at[shape] = (tongue.location.copy() + (p - n0 * 0.016) - head_c,
+                              Vector((hw * U * 0.62, min(opn * 0.3, 7.0) * U * 0.9, 0.014)))
 
     return H
 
@@ -292,12 +337,15 @@ class Human:
             e['upper'].rotation_axis_angle = (math.radians(up), 1, 0, 0)
             e['lower'].rotation_axis_angle = (math.radians(lo), 1, 0, 0)
 
-    def mouth(self, shape):
-        keys = self.cutter.data.shape_keys.key_blocks
-        for kb in keys[1:]:
-            kb.value = 1.0 if kb.name == shape else 0.0
-        self.teeth.scale = (1, 1, 1) if shape in SHOW_TEETH else (0.001, 0.001, 0.001)
-        self.tongue.scale = (1, 1, 1) if shape in SHOW_TONGUE else (0.001, 0.001, 0.001)
+    def mouth(self, shape, teeth=True):
+        for ob in (self.cutter, self.teeth):
+            for kb in ob.data.shape_keys.key_blocks[1:]:
+                kb.value = 1.0 if kb.name == shape else 0.0
+        self.teeth.hide_render = not (teeth and shape in SHOW_TEETH)
+        self.tongue.hide_render = shape not in SHOW_TONGUE
+        loc, size = self.tongue_at[shape]
+        self.tongue.location = loc
+        self.tongue.scale = (size.x, size.z, size.y)  # (across, depth, height) in the tongue's own axes
 
     def expression(self, name, mouth=None):
         ex = EXPRESSIONS[name]

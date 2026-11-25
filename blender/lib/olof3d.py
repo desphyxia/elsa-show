@@ -180,11 +180,8 @@ class Olof:
             pb.hide_render = not pebbles
         self.head.modifiers['mouth'].show_render = not pebbles
         self.head.modifiers['mouth'].show_viewport = not pebbles
-        keys = self.cutter.data.shape_keys.key_blocks
-        for kb in keys[1:]:
-            kb.value = 1.0 if kb.name == shape else 0.0
-        self.teeth.scale = (0.001, 0.001, 0.001)
-        self.tongue.scale = (1, 1, 1) if (shape in human3d.SHOW_TONGUE and not pebbles) else (0.001, 0.001, 0.001)
+        human3d.Human.mouth(self, shape, teeth=False)  # a snowman has no teeth
+        self.tongue.hide_render = pebbles or self.tongue.hide_render
 
     def expression(self, name, mouth=None):
         ex = human3d.EXPRESSIONS[name]
