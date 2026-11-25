@@ -47,61 +47,131 @@ def build(k, at=(0, 0, 0), look_at=None, magic=True):
         return p - head_c
 
     # ------------------------------------------------------------------ head, face
-    skin = k.skin('elsa.skin', P['skin'], kind='skin', blush=[(rel(X, 262, 0), 0.06) for X in (138, 262)])
-    k.ellipsoid('elsa.head', head_c, head_r, skin)
-    # ears, tucked under the hair
-    for s in (-1, 1):
-        k.ellipsoid('elsa.ear', head_c + Vector((s * head_r.x * 0.97, 0.01, -0.03)), (0.025, 0.018, 0.038), skin, outline=False)
-    # nose: a small soft bump
-    p, n = on_head(200, 250, -0.004)
-    k.ellipsoid('elsa.nose', p, (0.02, 0.016, 0.017), skin, rot=facing(n), outline=False)
+    # Not an egg: a shaped child's head. Round cranium, soft cheeks, a small chin, a gentle forehead,
+    # a slimmer jaw and a flatter face. Features are placed on that real surface (ray cast), not on an ellipsoid.
+    skin = k.skin('elsa.skin', P['skin'], kind='skin', blush=[(rel(X, 260, 0), 0.055) for X in (140, 260)])
+    segs = (12, 8) if k.style == 'paper' else (96, 64)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segs[0], ring_count=segs[1], radius=1, location=head_c)
+    head = bpy.context.object
+    head.name = 'elsa.head'
 
-    # eyes: real eyeballs, set into the face; the iris looks a little toward the camera
+    def bump(d, cx, cz, w):
+        return math.exp(-((d.x - cx) ** 2 + (d.z - cz) ** 2) / w)
+
+    for v in head.data.vertices:
+        d = v.co.normalized()
+        front = max(0.0, -d.y)
+        low = max(0.0, -d.z)
+        p = Vector((d.x * head_r.x, d.y * head_r.y, d.z * head_r.z))
+        p.x *= 1 - 0.16 * low ** 1.4                      # slimmer jaw and lower cheeks
+        p.y *= 1 - 0.08 * front ** 2                      # flatter face, not a bulging egg
+        out = 0.0
+        out += 0.022 * front * (bump(d, -0.5, -0.32, 0.05) + bump(d, 0.5, -0.32, 0.05))  # soft round cheeks
+        out += 0.016 * front * bump(d, 0.0, -0.72, 0.03)   # a small chin
+        out += 0.010 * front * bump(d, 0.0, 0.42, 0.12)    # a gentle forehead
+        out -= 0.012 * (bump(d, -0.9, 0.25, 0.04) + bump(d, 0.9, 0.25, 0.04))  # temples
+        out -= 0.02 * front * bump(d, 0.0, -0.95, 0.02)    # under the chin
+        v.co = p + d * out
+    for poly in head.data.polygons:
+        poly.use_smooth = k.style != 'paper'
+    k._finish(head, skin)
+    from mathutils.bvhtree import BVHTree
+    bvh = BVHTree.FromObject(head, bpy.context.evaluated_depsgraph_get())
+
+    def surf(X, Y, lift=0.0):
+        """Where the design point (X, Y) is on the real face (seen from the front), and the normal there."""
+        origin = Vector((o.x + D.x(X), head_c.y - 1.0, o.z + D.z(Y)))
+        hit, nrm, _, _ = bvh.ray_cast(origin, Vector((0, 1, 0)))
+        if hit is None:
+            return on_head(X, Y, lift)
+        return hit + nrm * lift, nrm
+
+    def srel(X, Y, lift=0.0):
+        return surf(X, Y, lift)[0] - head_c
+
+    # a neck, and ears tucked under the hair
+    k.lathe('elsa.neck', D.p(200, 300), Vector((0, 0, 0.09)), [(0, 0.05), (1, 0.046)], skin, outline=False)
+    for sgn in (-1, 1):
+        k.ellipsoid('elsa.ear', head_c + Vector((sgn * head_r.x * 0.9, 0.01, -0.04)), (0.024, 0.017, 0.036), skin, outline=False)
+    # a button nose, a little wider at the bottom
+    p, n = surf(200, 252, -0.004)
+    k.ellipsoid('elsa.nose', p, (0.024, 0.02, 0.02), skin, rot=facing(n), outline=False)
+    k.ellipsoid('elsa.nosetip', p + n * 0.004 + Vector((0, 0, -0.006)), (0.02, 0.016, 0.014), skin, rot=facing(n), outline=False)
+
+    # eyes: real eyeballs set into the face, under skin eyelids, both looking at the same point
     lash = k.mat('elsa.lash', P['lash'], 'gloss')
     eye_r = Vector((24 * U, 16 * U, 30 * U))
+    target = Vector(look_at) if look_at is not None else head_c + Vector((0.6, -3.0, -0.1))
     for X in (160, 240):
-        p, n = on_head(X, 226, -0.03)
+        p, n = surf(X, 226, -0.028)
         q = facing(n)
-        # both irises aim at the same point (no squint): find where that point is in this eye's own space
-        target = Vector(look_at) if look_at is not None else head_c + Vector((0.6, -3.0, -0.1))
         loc = q.inverted() @ (target - p)
         u = Vector((loc.x / eye_r.x, loc.y / eye_r.y, loc.z / eye_r.z)).normalized()
         gaze = Vector((u.x, u.z))
         if gaze.length > 0.45:
             gaze *= 0.45 / gaze.length
         k.eye('elsa.eye', p, eye_r, q, P['iris'], look=(gaze.x, gaze.y))
-        # upper lid line, drawn on the eyeball's own top edge: thicker toward the outer corner, with a flick
+        # the upper eyelid: a skin shell over the top of the eye, its edge arching over the iris
+        c_, t_ = 0.62, 0.3  # open, friendly eyes: the lid only covers the very top
+        lid_r = eye_r * 1.09
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=1, location=p)
+        lid = bpy.context.object
+        lid.name = 'elsa.lid'
+        import bmesh
+        bm = bmesh.new()
+        bm.from_mesh(lid.data)
+        bmesh.ops.delete(bm, geom=[vv for vv in bm.verts if vv.co.z < c_ - t_ * vv.co.y], context='VERTS')
+        bm.to_mesh(lid.data)
+        bm.free()
+        lid.scale = lid_r
+        lid.rotation_mode = 'QUATERNION'
+        lid.rotation_quaternion = q
+        bpy.context.view_layer.objects.active = lid
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+        k._finish(lid, skin, outline=False)
+        sol = lid.modifiers.new('thick', 'SOLIDIFY')
+        sol.thickness = 0.003
+        # the lash line along the lid's edge, thicker toward the outer corner, with a flick
         side = -1 if X < 200 else 1
         pts = []
-        for i in range(9):
-            a = math.radians(15 + 150 * i / 8)
-            sx = math.cos(a) * 0.93
-            sz = math.sin(a) * 0.93
-            local = Vector((eye_r.x * sx, -eye_r.y * math.sqrt(max(0.0, 1 - sx * sx - sz * sz)) - 0.002, eye_r.z * sz))
-            pts.append(p + q @ local)
+        for i in range(11):
+            x = -0.93 + 1.86 * i / 10
+            a2 = 1 + t_ * t_
+            b2 = -2 * c_ * t_
+            c2 = c_ * c_ + x * x - 1
+            disc = max(0.0, b2 * b2 - 4 * a2 * c2)
+            y = (-b2 - math.sqrt(disc)) / (2 * a2)
+            z = c_ - t_ * y
+            pts.append(p + q @ Vector((x * lid_r.x, y * lid_r.y - 0.001, z * lid_r.z)))
         if side < 0:
-            pts.reverse()  # run from the inner to the outer corner
-        k.tube('elsa.lash', pts, 0.0048, lash, taper=[0.3, 0.6, 0.8, 0.9, 1, 1.05, 1.1, 1.2, 1.25], outline=False)
+            pts.reverse()
+        k.tube('elsa.lash', pts, 0.0042, lash, taper=[0.3, 0.55, 0.75, 0.9, 1, 1, 1.05, 1.1, 1.2, 1.3, 1.35], outline=False)
         tip = pts[-1]
-        k.tube('elsa.lashflick', [tip, tip + q @ Vector((side * 0.02, -0.004, 0.012))], 0.0052, lash, taper=[1, 0.25], outline=False)
+        k.tube('elsa.lashflick', [tip, tip + q @ Vector((side * 0.02, -0.004, 0.012))], 0.005, lash, taper=[1, 0.25], outline=False)
     # brows
     brow = k.mat('elsa.brow', P['brow'], 'matte')
-    for pts in (((144, 190), (160, 183), (176, 188)), ((224, 188), (240, 183), (256, 190))):
-        k.tube('elsa.brow', [head_c + rel(X, Y, 0.012) for X, Y in pts], 0.0085, brow, taper=[0.7, 1, 0.6], outline=False)
+    for pts in (((140, 190), (158, 178), (178, 181)), ((222, 181), (242, 178), (260, 190))):  # soft arches, never frowning
+        k.tube('elsa.brow', [head_c + srel(X, Y, 0.006) for X, Y in pts], 0.0085, brow, taper=[0.7, 1, 0.6], outline=False)
 
-    # mouth: a shallow open smile pressed into the face, with a tongue
+    # mouth: an open smile pressed into the face, with a glimpse of teeth and a tongue
     mouth = k.mat('elsa.mouth', P['mouth'], 'matte')
     tongue = k.mat('elsa.tongue', P['tongue'], 'matte')
-    upper = [(183, 264), (191, 266.5), (200, 267.5), (209, 266.5), (217, 264)]
-    lower = [(214, 271), (207, 278), (200, 280), (193, 278), (186, 271)]
-    rim = [head_c + rel(X, Y, 0.0005) for X, Y in upper + lower]
-    centre = head_c + rel(200, 272, -0.011)
+    teeth = k.mat('elsa.teeth', '#FFFFFF', 'matte')
+    upper = [(178, 266), (188, 268.5), (200, 269.5), (212, 268.5), (222, 266)]
+    lower = [(218, 273), (210, 282), (200, 285), (190, 282), (182, 273)]
+    rim = [head_c + srel(X, Y, 0.0005) for X, Y in upper + lower]
+    centre = head_c + srel(200, 276, -0.016)
     verts = [tuple(v) for v in rim] + [tuple(centre)]
-    c = len(verts) - 1
-    faces = [(i, (i + 1) % len(rim), c) for i in range(len(rim))]
+    cc = len(verts) - 1
+    faces = [(i, (i + 1) % len(rim), cc) for i in range(len(rim))]
     k.mesh_from('elsa.mouth', verts, faces, mouth, outline=False)
-    p, n = on_head(200, 276, -0.006)
-    k.ellipsoid('elsa.tongue', p, (0.016, 0.008, 0.007), tongue, rot=facing(n), outline=False)
+    p, n = surf(200, 271, -0.006)
+    k.ellipsoid('elsa.teeth', p, (0.022, 0.006, 0.0055), teeth, rot=facing(n), outline=False)
+    p, n = surf(200, 281, -0.008)
+    k.ellipsoid('elsa.tongue', p, (0.018, 0.009, 0.008), tongue, rot=facing(n), outline=False)
+    # a soft lower lip
+    k.tube('elsa.lip', [head_c + srel(X, Y, 0.001) for X, Y in ((184, 276), (192, 284), (200, 286.5), (208, 284), (216, 276))], 0.0035,
+           k.mat('elsa.lipcol', '#E58C8C', 'matte'), taper=[0.3, 0.9, 1, 0.9, 0.3], outline=False)
 
     # ------------------------------------------------------------------ hair: a cap with volume and a swept fringe
     hair = k.mat('elsa.hair', P['hair'], 'fabric')
@@ -165,6 +235,11 @@ def build(k, at=(0, 0, 0), look_at=None, magic=True):
         pts = [head_dir(az, el, rad * 0.55) for az, el in path]
         tp = [0.6] + [1.0] * (len(pts) - 3) + [0.8, 0.35]
         k.tube('elsa.fringe', pts, rad, hair, taper=tp)
+
+    # fuller hair at the sides, over the ears and down to the jaw line
+    for sgn in (-1, 1):
+        for el, sz in ((22, 1.0), (2, 0.9), (-18, 0.75)):
+            k.ellipsoid('elsa.sidehair', head_dir(sgn * 96, el, 0.012), (0.045 * sz, 0.07 * sz, 0.075 * sz), hair, outline=True)
 
     # braid over her right shoulder (our left): tight twisted segments, a pink tie and a soft tuft
     braid = hair

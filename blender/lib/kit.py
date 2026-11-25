@@ -94,10 +94,14 @@ class Kit:
             p.inputs['Subsurface Radius'].default_value = (0.4, 0.55, 0.8)
             p.inputs['Subsurface Scale'].default_value = 0.05
         if kind == 'skin' and st != 'paper':
-            p.inputs['Subsurface Weight'].default_value = 0.3
-            p.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.2)
-            p.inputs['Subsurface Scale'].default_value = 0.02
-            p.inputs['Roughness'].default_value = min(rough, 0.5)
+            # matte, warm skin: a little light under the surface, a soft velvety sheen, no wet shine
+            p.inputs['Subsurface Weight'].default_value = 0.12
+            p.inputs['Subsurface Radius'].default_value = (1.0, 0.4, 0.25)
+            p.inputs['Subsurface Scale'].default_value = 0.01
+            p.inputs['Roughness'].default_value = 0.62
+            p.inputs['Specular IOR Level'].default_value = 0.3
+            p.inputs['Sheen Weight'].default_value = 0.3
+            p.inputs['Sheen Roughness'].default_value = 0.6
         if kind == 'ice' and st != 'paper':
             p.inputs['Transmission Weight'].default_value = 0.55 if st == 'film' else 0.3
             p.inputs['Roughness'].default_value = 0.25
