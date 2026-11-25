@@ -64,14 +64,14 @@ def build(k, at=(0, 0, 0), arms_up=True, nose=True):
     # the carrot: tapered, slightly bent, with growth rings, pushed into the snow
     if nose:
         p, n = on_head(200, 285, -0.012)
-        d = (n * 1.0 + Vector((0.6, 0, -0.18))).normalized()  # forward and to the side, so its roundness shows
+        d = Vector((0, -1, -0.12)).normalized()  # straight out from the middle of his face, drooping a touch
         carrot = k.mat('carrot', P['carrot'], 'matte')
         prof = [(0.0, 0.031), (0.08, 0.032), (0.3, 0.026), (0.55, 0.018), (0.8, 0.009), (0.95, 0.004), (1.0, 0.0015)]
 
         def rings(t, a):
             return 1 - 0.14 * max(0.0, math.sin(t * math.pi * 8)) ** 8 + 0.04 * math.sin(a * 3 + t * 7)
 
-        k.lathe('olof.nose', p, d * 0.14, prof, carrot, bend=(0.012, -0.018), ring=rings, seg=12 if k.style == 'paper' else 48)
+        k.lathe('olof.nose', p, d * 0.14, prof, carrot, ring=rings, seg=12 if k.style == 'paper' else 48)
 
     # scarf: a knitted ring at the neck and an end hanging in front, striped, with a fringe
     scarf = k.skin('olof.scarf', P['scarf'], knit=True)
