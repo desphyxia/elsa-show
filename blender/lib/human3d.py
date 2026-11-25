@@ -13,6 +13,7 @@ The character-specific parts (hair, clothes) come from callbacks in the characte
 """
 import math
 
+import bmesh
 import bpy
 from mathutils import Quaternion, Vector
 from mathutils.bvhtree import BVHTree
@@ -26,15 +27,15 @@ from rig import Rig, origin_to_center, parent_keep
 # look: gaze offset (x, z); scale: eye size; mouth: the resting mouth shape for the expression.
 EXPRESSIONS = {
     'neutral':    dict(mouth='rest', lid=0.0, lower=0.0, brow=(0, 0), look=(0, 0), scale=1.0),
-    'glad':       dict(mouth='smile', lid=0.0, lower=0.15, brow=(-5, 0), look=(0, 0), scale=1.0),
+    'glad':       dict(mouth='smile', lid=0.0, lower=0.35, brow=(-5, 0), look=(0, 0), scale=1.0),
     'ledsen':     dict(mouth='sad', lid=0.32, lower=0.0, brow=(-2, -16), look=(0, -0.25), scale=1.0),
     'forvanad':   dict(mouth='surprised', lid=0.0, lower=0.0, brow=(-12, 0), look=(0, 0), scale=1.1),
     'fundersam':  dict(mouth='thinking', lid=0.18, lower=0.0, brow=(-9, -8), look=(0.25, 0.25), scale=1.0, asym=(3, -6)),
-    'skrattar':   dict(mouth='smile', lid=0.72, lower=0.55, brow=(-7, 0), look=(0, 0), scale=1.0),
+    'skrattar':   dict(mouth='smile', lid=0.22, lower=1.0, brow=(-8, 0), look=(0, 0), scale=1.0),
     'blyg':       dict(mouth='rest', lid=0.25, lower=0.1, brow=(-2, -6), look=(0.2, -0.25), scale=1.0),
     'stolt':      dict(mouth='rest', lid=0.35, lower=0.1, brow=(-3, 0), look=(0, 0.08), scale=1.0),
     'somnig':     dict(mouth='rest', lid=0.6, lower=0.1, brow=(2, 0), look=(0, -0.1), scale=1.0),
-    'sover':      dict(mouth='rest', lid=1.0, lower=0.2, brow=(3, 0), look=(0, 0), scale=1.0),
+    'sover':      dict(mouth='rest', lid=1.0, lower=0.45, brow=(3, 0), look=(0, 0), scale=1.0),
     'frustrerad': dict(mouth='mbp', lid=0.15, lower=0.1, brow=(2, 12), look=(0, 0), scale=1.0),
 }
 
@@ -57,6 +58,186 @@ SHOW_TONGUE = {'a', 'o', 'surprised', 'smile'}
 
 def facing(n):
     return Vector(n).to_track_quat('-Y', 'Z')
+
+
+def make_eyes(k, H, name, ev, surf, U, face, skin):
+    """Real eyeballs facing forward, with skin eyelids (upper and lower) and a lash line. Fills H.eyes."""
+    lash = k.mat(f'{name}.lash', ev.get('lash', '#2B2D5C'), 'gloss')
+    eye_r = Vector((ev['r'][0] * U, ev['r'][1] * U, ev['r'][2] * U))
+    c_, t_ = ev.get('lid_edge', (0.62, 0.3))
+    for X, Y in ev['pos']:
+        p, n = surf(X, Y, -ev.get('sink', 0.028))
+        # eyes face forward (like real eyes), not out from the curve of the head: level lids, no squint
+        q = facing((n + Vector((0, -ev.get('forward', 2.0), 0))).normalized())
+        eye = k.eye(f'{name}.eye', p, eye_r, q, ev['iris'])
+        face(eye)
+        # eyelids: two halves of a shell just outside the eyeball, living in the eye's own (round) space,
+        # so turning them always follows the eye's surface (eyes are ovals; a lid outside would poke out)
+        def lid_half(upper):
+            # a half-shell just outside the eyeball, built so its edge is an exact smooth curve:
+            # the upper lid's edge is level; the lower lid's edge rises in the middle (a smiling crescent)
+            R, NX, NP = 1.08, 40, 24
+            verts, faces = [], []
+            for i in range(NX + 1):
+                bt = -math.pi / 2 * 0.98 + math.pi * 0.98 * i / NX
+                x = R * math.sin(bt)
+                rho = R * math.cos(bt)
+                ez = 0.0 if upper else 0.3 * max(0.0, 1 - (x / R) ** 2)
+                ps = math.asin(max(-0.99, min(0.99, ez / max(rho, 1e-6))))
+                for j in range(NP + 1):
+                    psi = ps + (math.pi if upper else -math.pi) * j / NP
+                    verts.append((x, -rho * math.cos(psi), rho * math.sin(psi)))
+            for i in range(NX):
+                for j in range(NP):
+                    a = i * (NP + 1) + j
+                    faces.append((a, a + NP + 1, a + NP + 2, a + 1) if upper else (a, a + 1, a + NP + 2, a + NP + 1))
+            me = bpy.data.meshes.new(f'{name}.lid')
+            me.from_pydata(verts, [], faces)
+            me.update()
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            bm.to_mesh(me)
+            bm.free()
+            ob = bpy.data.objects.new(f'{name}.{"lid" if upper else "lowlid"}', me)
+            bpy.context.collection.objects.link(ob)
+            k._finish(ob, skin, outline=False)
+            sol = ob.modifiers.new('thick', 'SOLIDIFY')
+            sol.thickness = 0.05
+            ob.parent = eye
+            ob.matrix_parent_inverse.identity()
+            ob.location = (0, 0, 0)
+            ob.rotation_mode = 'AXIS_ANGLE'
+            H.parts.append(ob)
+            return ob
+
+        upper = lid_half(True)
+        lower = lid_half(False)
+        # the lash line along the upper lid's edge (thicker toward the outer corner) and a flick
+        side = -1 if X < 200 else 1
+        pts = [Vector((math.cos(a) * 1.1, -math.sin(a) * 1.1, 0.0)) for a in [math.radians(8 + 164 * i / 12) for i in range(13)]]
+        if side < 0:
+            pts.reverse()
+        lw = ev.get('lash_r', 0.0042) / ((eye_r.x + eye_r.z) / 2)
+        ln = k.tube(f'{name}.lash', pts, lw, lash, taper=[0.3, 0.45, 0.6, 0.75, 0.85, 0.95, 1, 1, 1.05, 1.1, 1.2, 1.3, 1.35], outline=False)
+        tip = pts[-1]
+        fl = k.tube(f'{name}.lashflick', [tip, tip + Vector((side * 0.28, -0.05, 0.2))], lw * 1.2, lash, taper=[1, 0.25], outline=False)
+        for ob in (ln, fl):
+            ob.parent = upper
+            ob.matrix_parent_inverse.identity()
+        H.eyes.append({'ob': eye, 'radii': eye_r.copy(), 'upper': upper, 'lower': lower,
+                       'open': ev.get('open', 50), 'low_open': ev.get('low_open', 58)})
+
+
+    return H
+
+
+def make_brows(k, H, name, bv, surf, face):
+    """Brows that lift, frown and tilt. Fills H.brows."""
+    brow_mat = k.mat(f'{name}.brow', bv['color'], 'matte')
+    for pts in bv['pts']:
+        b = k.tube(f'{name}.brow', [surf(X, Y, 0.006)[0] for X, Y in pts], bv.get('r', 0.0085), brow_mat, taper=bv.get('taper', [0.7, 1, 0.6]), outline=False)
+        origin_to_center(b)
+        face(b)
+        H.brows.append({'ob': b, 'rest': b.location.copy()})
+
+
+    return H
+
+
+def make_mouth(k, H, name, head, head_c, surf, U, mv, face, inside_default='#4A1626'):
+    """A real mouth: an animated cutter carves an opening (dark inside) into the head; teeth and tongue inside.
+    Sets H.cutter, H.teeth, H.tongue. `surf(X, Y, lift)` gives a point and normal on the face."""
+    from mathutils import Matrix
+    mcx, mcy, mw = mv['c'][0], mv['c'][1], mv['w']
+
+    def rim(shape):
+        wf, opn, up, corner, xoff, rnd = MOUTHS[shape]
+        hw = mw / 2 * wf
+        pts = []
+        if rnd:
+            cy = mcy + opn * 0.35
+            for i in range(5):
+                t = math.pi * (1 - i / 4)
+                pts.append((mcx + xoff + hw * math.cos(t), cy - opn / 2 * math.sin(t)))
+            for i in range(5):
+                t = -math.pi * (i / 4)
+                pts.append((mcx + xoff + hw * math.cos(t) * (1 - 0.001 * i), cy - opn / 2 * math.sin(t)))
+        else:
+            yc = mcy - corner
+            for i in range(5):
+                u = -1 + i / 2
+                pts.append((mcx + xoff + hw * u, yc + (mcy + up - yc) * (1 - u * u)))
+            for i in range(5):
+                u = 1 - i / 2
+                pts.append((mcx + xoff + hw * u * 0.98, yc + (mcy + opn - yc) * (1 - u * u) + 0.4))
+        return pts
+
+    def cutter_verts(shape):
+        vs = []
+        for X, Y in rim(shape):
+            p, n = surf(X, Y, 0.0)
+            vs.append(p + n * 0.03)
+            vs.append(p - n * 0.035)
+        return vs
+
+    base = cutter_verts('rest')
+    nr = 10
+    faces = []
+    for i in range(nr):
+        a, b = 2 * i, 2 * ((i + 1) % nr)
+        faces.append((a, b, b + 1, a + 1))
+    faces.append(tuple(2 * i for i in range(nr))[::-1])
+    faces.append(tuple(2 * i + 1 for i in range(nr)))
+    me = bpy.data.meshes.new(f'{name}.mouthcut')
+    me.from_pydata([tuple(v) for v in base], [], faces)
+    me.update()
+    # a clean closed solid with outward faces, so the cut is exact
+    bmc = bmesh.new()
+    bmc.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bmc, faces=bmc.faces)
+    bmc.to_mesh(me)
+    bmc.free()
+    cut = bpy.data.objects.new(f'{name}.mouthcut', me)
+    bpy.context.collection.objects.link(cut)
+    cut.shape_key_add(name='Basis')
+    for shape in MOUTHS:
+        if shape == 'rest':
+            continue
+        kb = cut.shape_key_add(name=shape)
+        for i, v in enumerate(cutter_verts(shape)):
+            kb.data[i].co = v
+    cut.hide_render = True
+    cut.display_type = 'WIRE'
+    # the cutter is in world space around the head: re-centre on the head
+    T = Matrix.Translation(-head_c)
+    me.transform(T)
+    for kb in cut.data.shape_keys.key_blocks:
+        for d in kb.data:
+            d.co = T @ d.co
+    cut.location = head_c
+    parent_keep(cut, head)
+    # the walls of the hollow the cutter leaves get the dark inside-of-the-mouth colour
+    inside = k.mat(f'{name}.mouthin', mv.get('inside', inside_default), 'matte')
+    cut.data.materials.append(inside)
+    bo = head.modifiers.new('mouth', 'BOOLEAN')
+    bo.operation = 'DIFFERENCE'
+    bo.object = cut
+    bo.solver = 'EXACT'
+    bo.material_mode = 'TRANSFER'
+    for m in [m for m in head.modifiers if m.type == 'SOLIDIFY']:
+        bpy.context.view_layer.objects.active = head
+        bpy.ops.object.modifier_move_to_index(modifier=m.name, index=len(head.modifiers) - 1)
+    H.cutter = cut
+    # inside the mouth: a dark mouth bag, upper teeth and a tongue
+    p, n = surf(mcx, mcy + 4, -0.03)
+    p, n = surf(mcx, mcy + 2.5, -0.009)
+    H.teeth = face(k.ellipsoid(f'{name}.teeth', p, (mw * U * 0.42, 0.007, 0.0065), k.mat(f'{name}.teeth', '#FFFFFF', 'matte'), rot=facing(n), outline=False))
+    p, n = surf(mcx, mcy + 12, -0.014)
+    H.tongue = face(k.ellipsoid(f'{name}.tongue', p, (mw * U * 0.36, 0.012, 0.009), k.mat(f'{name}.tongue', mv.get('tongue', '#FF8FA3'), 'matte'), rot=facing(n), outline=False))
+
+
+    return H
 
 
 class Ctx:
@@ -90,8 +271,8 @@ class Human:
         """upper: 0 open .. 1 shut; lower: 0 rest .. 1 raised (a happy squint)."""
         for e in self.eyes:
             # the upper lid's edge sits at `open` degrees above the eye's middle and closes to 12 degrees below it
-            up = -e['open'] + upper * (e['open'] + 12)
-            lo = e['low_open'] - lower * (e['low_open'] - 14)
+            up = -e['open'] + upper * (e['open'] + 36)  # fully shut, the lid meets the lower lid
+            lo = e['low_open'] - lower * (e['low_open'] + 2)
             e['upper'].rotation_axis_angle = (math.radians(up), 1, 0, 0)
             e['lower'].rotation_axis_angle = (math.radians(lo), 1, 0, 0)
 
@@ -242,154 +423,10 @@ def build_human(k, spec, at=(0, 0, 0), look_at=None):
         p, n = surf(X, Y, -0.0006)
         face(k.ellipsoid(f'{name}.freckle', p, (0.0045, 0.0012, 0.0045), k.mat(f'{name}.freckle', spec['freckle'], 'matte'), rot=facing(n), outline=False))
 
-    # ------------------------------------------------------------------ eyes and lids
-    ev = spec['eyes']
-    lash = k.mat(f'{name}.lash', ev.get('lash', '#2B2D5C'), 'gloss')
-    eye_r = Vector((ev['r'][0] * U, ev['r'][1] * U, ev['r'][2] * U))
-    c_, t_ = ev.get('lid_edge', (0.62, 0.3))
-    import bmesh
-    for X, Y in ev['pos']:
-        p, n = surf(X, Y, -ev.get('sink', 0.028))
-        # eyes face forward (like real eyes), not out from the curve of the head: level lids, no squint
-        q = facing((n + Vector((0, -ev.get('forward', 2.0), 0))).normalized())
-        eye = k.eye(f'{name}.eye', p, eye_r, q, ev['iris'])
-        face(eye)
-        # eyelids: two halves of a shell just outside the eyeball, living in the eye's own (round) space,
-        # so turning them always follows the eye's surface (eyes are ovals; a lid outside would poke out)
-        def lid_half(upper):
-            bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=1.08, location=(0, 0, 0))
-            ob = bpy.context.object
-            ob.name = f'{name}.{"lid" if upper else "lowlid"}'
-            bm = bmesh.new()
-            bm.from_mesh(ob.data)
-            bmesh.ops.delete(bm, geom=[vv for vv in bm.verts if (vv.co.z < -1e-4 if upper else vv.co.z > 1e-4)], context='VERTS')
-            bm.to_mesh(ob.data)
-            bm.free()
-            k._finish(ob, skin, outline=False)
-            sol = ob.modifiers.new('thick', 'SOLIDIFY')
-            sol.thickness = 0.05
-            ob.parent = eye
-            ob.matrix_parent_inverse.identity()
-            ob.location = (0, 0, 0)
-            ob.rotation_mode = 'AXIS_ANGLE'
-            H.parts.append(ob)
-            return ob
+    make_eyes(k, H, name, spec['eyes'], surf, U, face, skin)
+    make_brows(k, H, name, spec['brows'], surf, face)
 
-        upper = lid_half(True)
-        lower = lid_half(False)
-        # the lash line along the upper lid's edge (thicker toward the outer corner) and a flick
-        side = -1 if X < 200 else 1
-        pts = [Vector((math.cos(a) * 1.1, -math.sin(a) * 1.1, 0.0)) for a in [math.radians(8 + 164 * i / 12) for i in range(13)]]
-        if side < 0:
-            pts.reverse()
-        lw = ev.get('lash_r', 0.0042) / ((eye_r.x + eye_r.z) / 2)
-        ln = k.tube(f'{name}.lash', pts, lw, lash, taper=[0.3, 0.45, 0.6, 0.75, 0.85, 0.95, 1, 1, 1.05, 1.1, 1.2, 1.3, 1.35], outline=False)
-        tip = pts[-1]
-        fl = k.tube(f'{name}.lashflick', [tip, tip + Vector((side * 0.28, -0.05, 0.2))], lw * 1.2, lash, taper=[1, 0.25], outline=False)
-        for ob in (ln, fl):
-            ob.parent = upper
-            ob.matrix_parent_inverse.identity()
-        H.eyes.append({'ob': eye, 'radii': eye_r.copy(), 'upper': upper, 'lower': lower,
-                       'open': ev.get('open', 50), 'low_open': ev.get('low_open', 58)})
-
-    # brows (origin in their middle so they tilt around themselves)
-    bv = spec['brows']
-    brow_mat = k.mat(f'{name}.brow', bv['color'], 'matte')
-    for pts in bv['pts']:
-        b = k.tube(f'{name}.brow', [surf(X, Y, 0.006)[0] for X, Y in pts], bv.get('r', 0.0085), brow_mat, taper=bv.get('taper', [0.7, 1, 0.6]), outline=False)
-        origin_to_center(b)
-        face(b)
-        H.brows.append({'ob': b, 'rest': b.location.copy()})
-
-    # ------------------------------------------------------------------ mouth: a real opening in the face
-    mv = spec['mouth']
-    mcx, mcy, mw = mv['c'][0], mv['c'][1], mv['w']
-
-    def rim(shape):
-        wf, opn, up, corner, xoff, rnd = MOUTHS[shape]
-        hw = mw / 2 * wf
-        pts = []
-        if rnd:
-            cy = mcy + opn * 0.35
-            for i in range(5):
-                t = math.pi * (1 - i / 4)
-                pts.append((mcx + xoff + hw * math.cos(t), cy - opn / 2 * math.sin(t)))
-            for i in range(5):
-                t = -math.pi * (i / 4)
-                pts.append((mcx + xoff + hw * math.cos(t) * (1 - 0.001 * i), cy - opn / 2 * math.sin(t)))
-        else:
-            yc = mcy - corner
-            for i in range(5):
-                u = -1 + i / 2
-                pts.append((mcx + xoff + hw * u, yc + (mcy + up - yc) * (1 - u * u)))
-            for i in range(5):
-                u = 1 - i / 2
-                pts.append((mcx + xoff + hw * u * 0.98, yc + (mcy + opn - yc) * (1 - u * u) + 0.4))
-        return pts
-
-    def cutter_verts(shape):
-        vs = []
-        for X, Y in rim(shape):
-            p, n = surf(X, Y, 0.0)
-            vs.append(p + n * 0.03)
-            vs.append(p - n * 0.035)
-        return vs
-
-    base = cutter_verts('rest')
-    nr = 10
-    faces = []
-    for i in range(nr):
-        a, b = 2 * i, 2 * ((i + 1) % nr)
-        faces.append((a, b, b + 1, a + 1))
-    faces.append(tuple(2 * i for i in range(nr))[::-1])
-    faces.append(tuple(2 * i + 1 for i in range(nr)))
-    me = bpy.data.meshes.new(f'{name}.mouthcut')
-    me.from_pydata([tuple(v) for v in base], [], faces)
-    me.update()
-    # a clean closed solid with outward faces, so the cut is exact
-    bmc = bmesh.new()
-    bmc.from_mesh(me)
-    bmesh.ops.recalc_face_normals(bmc, faces=bmc.faces)
-    bmc.to_mesh(me)
-    bmc.free()
-    cut = bpy.data.objects.new(f'{name}.mouthcut', me)
-    bpy.context.collection.objects.link(cut)
-    cut.shape_key_add(name='Basis')
-    for shape in MOUTHS:
-        if shape == 'rest':
-            continue
-        kb = cut.shape_key_add(name=shape)
-        for i, v in enumerate(cutter_verts(shape)):
-            kb.data[i].co = v
-    cut.hide_render = True
-    cut.display_type = 'WIRE'
-    # the cutter is in world space around the head: re-centre on the head
-    from mathutils import Matrix
-    T = Matrix.Translation(-head_c)
-    me.transform(T)
-    for kb in cut.data.shape_keys.key_blocks:
-        for d in kb.data:
-            d.co = T @ d.co
-    cut.location = head_c
-    parent_keep(cut, head)
-    # the walls of the hollow the cutter leaves get the dark inside-of-the-mouth colour
-    inside = k.mat(f'{name}.mouthin', spec['mouth'].get('inside', '#4A1626'), 'matte')
-    cut.data.materials.append(inside)
-    bo = head.modifiers.new('mouth', 'BOOLEAN')
-    bo.operation = 'DIFFERENCE'
-    bo.object = cut
-    bo.solver = 'EXACT'
-    bo.material_mode = 'TRANSFER'
-    for m in [m for m in head.modifiers if m.type == 'SOLIDIFY']:
-        bpy.context.view_layer.objects.active = head
-        bpy.ops.object.modifier_move_to_index(modifier=m.name, index=len(head.modifiers) - 1)
-    H.cutter = cut
-    # inside the mouth: a dark mouth bag, upper teeth and a tongue
-    p, n = surf(mcx, mcy + 4, -0.03)
-    p, n = surf(mcx, mcy + 2.5, -0.009)
-    H.teeth = face(k.ellipsoid(f'{name}.teeth', p, (mw * U * 0.42, 0.007, 0.0065), k.mat(f'{name}.teeth', '#FFFFFF', 'matte'), rot=facing(n), outline=False))
-    p, n = surf(mcx, mcy + 12, -0.014)
-    H.tongue = face(k.ellipsoid(f'{name}.tongue', p, (mw * U * 0.36, 0.012, 0.009), k.mat(f'{name}.tongue', mv.get('tongue', '#FF8FA3'), 'matte'), rot=facing(n), outline=False))
+    make_mouth(k, H, name, head, head_c, surf, U, spec['mouth'], face)
 
     # ------------------------------------------------------------------ hair and clothes (character's own)
     spec['hair'](ctx)

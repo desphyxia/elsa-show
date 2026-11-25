@@ -9,6 +9,7 @@ import math
 import bpy
 from mathutils import Quaternion, Vector
 
+import human3d
 from kit import Design, on_ellipsoid
 
 U = 0.0025  # metres per design unit -> Olof is about 1.04 m tall
@@ -23,7 +24,8 @@ def facing(n):
     return Vector(n).to_track_quat('-Y', 'Z')
 
 
-def build(k, at=(0, 0, 0), arms_up=True, nose=True):
+def build(k, at=(0, 0, 0), arms_up=False, nose=True, look_at=None):
+    before = set(bpy.data.objects)
     D = Design(U, at)
     o = D.o
     stick = k.mat('stick', P['stick'], 'wood', dent_scale=40)
@@ -43,7 +45,7 @@ def build(k, at=(0, 0, 0), arms_up=True, nose=True):
         k.snowy(k.ellipsoid(f'olof.foot{s}', o + Vector((s * 26 * U, -6 * U, D.z(552))), (24 * U, 22 * U, 15 * U), snow), seed=1)
     k.snowy(k.ellipsoid('olof.base', D.p(200, 488), (67 * U, 65 * U, 63 * U), snow), strength=0.008, seed=2)
     k.snowy(k.ellipsoid('olof.torso', D.p(200, 401), (51 * U, 49 * U, 48 * U), snow), strength=0.007, seed=3)
-    k.snowy(k.ellipsoid('olof.head', head_c, head_r, head_mat), strength=0.005, seed=4)
+    head_ob = k.snowy(k.ellipsoid('olof.head', head_c, head_r, head_mat), strength=0.005, seed=4)
 
     # coal: buttons, eyes, brows and the pebble smile are all little lumps of coal
     for i, (Y, c, r) in enumerate(((476, 488, (67, 65, 63)), (392, 401, (51, 49, 48)), (420, 401, (51, 49, 48)))):
@@ -79,6 +81,7 @@ def build(k, at=(0, 0, 0), arms_up=True, nose=True):
     segs = 10 if k.style == 'paper' else 48
     bpy.ops.mesh.primitive_torus_add(major_radius=0.086, minor_radius=0.04, major_segments=segs, minor_segments=8 if k.style == 'paper' else 16, location=D.p(200, 360))
     ring = bpy.context.object
+    ring.name = 'olof.scarf.ring'
     ring.scale = (1, 1, 0.75)
     bpy.ops.object.transform_apply(scale=True)
     k._finish(ring, scarf)
@@ -127,3 +130,179 @@ def build(k, at=(0, 0, 0), arms_up=True, nose=True):
         q = Quaternion((0, 1, 0), -a) @ Quaternion((1, 0, 0), math.radians(25))
         k.ellipsoid('olof.petal', fc + Vector((math.cos(a) * 9 * U, 0.002, math.sin(a) * 9 * U)), (7.5 * U, 2.5 * U, 6 * U), petal, rot=q, outline=False)
     k.ellipsoid('olof.flowerMid', fc + Vector((0, -0.006, 0)), (4.5 * U, 4 * U, 4.5 * U), mid, outline=False)
+    objs = [ob for ob in bpy.data.objects if ob not in before and ob.type == 'MESH']
+    O = rig_olof(k, objs, D, head_ob, head_c, look_at)
+    if arms_up:
+        O.rig.pose(POSES['hello'])
+    return O
+
+
+class Olof:
+    """Olof's rig and face controls (same interface as human3d.Human where it makes sense)."""
+
+    def __init__(self):
+        self.eyes, self.brows, self.pebbles = [], [], []
+
+    def look_at(self, target, offset=(0.0, 0.0)):
+        self._target = Vector(target)
+        # coal eyes are solid: the whole coal shifts a little toward the target
+        bpy.context.view_layer.update()
+        for e in self.eyes:
+            loc = e['ob'].parent.matrix_world.inverted() @ Vector(target)
+            d = (loc - e['rest']).normalized()
+            e['look'] = Vector((d.x + offset[0], 0, d.z + offset[1])) * 0.012
+            self._place_eye(e)
+
+    def _place_eye(self, e):
+        side = -1 if e['side'] == 'l' else 1
+        cross = Vector((-side * 0.034, 0, -0.012)) * e.get('cross', 0.0)
+        e['ob'].location = e['rest'] + e.get('look', Vector()) * (1 - e.get('cross', 0.0)) + cross
+
+    def lids(self, upper, lower=0.0):
+        # a coal eye "closes" by squashing into a line (and a happy squint lifts it into an arc)
+        for e in self.eyes:
+            sz = max(0.12, 1 - upper * 0.92 - lower * 0.3)
+            e['ob'].scale = (1.0 + 0.15 * (1 - sz), 1.0, sz)
+
+    def cross(self, amount):
+        # both coals slide in toward the nose and tip inward, like looking down at his own carrot
+        for e in self.eyes:
+            e['cross'] = amount
+            self._place_eye(e)
+            side = -1 if e['side'] == 'l' else 1
+            # the catchlight slides to the inner, lower side: looking down at the carrot
+            inner = Vector((-side * 0.012, -0.021, -0.01))
+            e['glint'].location = e['glint_rest'].lerp(inner, amount)
+
+    def mouth(self, shape):
+        pebbles = shape in ('rest', 'mbp', 'sad', 'thinking')
+        for pb in self.pebbles:
+            pb.hide_render = not pebbles
+        self.head.modifiers['mouth'].show_render = not pebbles
+        self.head.modifiers['mouth'].show_viewport = not pebbles
+        keys = self.cutter.data.shape_keys.key_blocks
+        for kb in keys[1:]:
+            kb.value = 1.0 if kb.name == shape else 0.0
+        self.teeth.scale = (0.001, 0.001, 0.001)
+        self.tongue.scale = (1, 1, 1) if (shape in human3d.SHOW_TONGUE and not pebbles) else (0.001, 0.001, 0.001)
+
+    def expression(self, name, mouth=None):
+        ex = human3d.EXPRESSIONS[name]
+        self.lids(ex['lid'], ex['lower'])
+        dy, rot = ex['brow']
+        for i, b in enumerate(self.brows):
+            side = -1 if i == 0 else 1
+            ddy, drot = dy, rot * (1 if side < 0 else -1)
+            if 'asym' in ex and side > 0:
+                ddy, drot = ddy + ex['asym'][0], drot + ex['asym'][1]
+            b['ob'].location = b['rest'] + Vector((0, 0, -ddy * U * 0.8))
+            b['ob'].rotation_mode = 'AXIS_ANGLE'
+            b['ob'].rotation_axis_angle = (math.radians(-drot), 0, -1, 0)
+        self.mouth(mouth or ex['mouth'])
+
+    def nose(self, visible):
+        for ob in self.nose_obs:
+            ob.hide_render = not visible
+            ob.hide_viewport = not visible
+
+
+def rig_olof(k, objs, D, head_ob, head_c, look_at=None):
+    from rig import Rig, origin_to_center, parent_keep
+    o = D.o
+    O = Olof()
+    O.head = head_ob
+    rig = Rig('olof', o)
+    O.rig = rig
+    rig.add('root', o, o + Vector((0, 0, 0.05)))
+    rig.add('base', D.p(200, 552), D.p(200, 446), 'root')
+    rig.add('torso', D.p(200, 446), D.p(200, 352), 'base')
+    rig.add('head', D.p(200, 352), D.p(200, 196), 'torso')
+    for side, s in (('l', -1), ('r', 1)):
+        sh = o + Vector((s * 46 * U, 0.0, D.z(396)))
+        tip = sh + Vector((s * 140 * U * math.cos(math.radians(31)), 0, -140 * U * math.sin(math.radians(31))))
+        rig.add(f'arm.{side}', sh, tip, 'torso')
+    rig.add('hair', D.p(200, 200), D.p(200, 160), 'head')
+    rig.add('foot.l', o + Vector((-26 * U, 0, D.z(540))), o + Vector((-26 * U, -0.05, D.z(540))), 'root')
+    rig.add('foot.r', o + Vector((26 * U, 0, D.z(540))), o + Vector((26 * U, -0.05, D.z(540))), 'root')
+    rig.build()
+    O.nose_obs = []
+    for ob in objs:
+        n = ob.name
+        if n.startswith('olof.foot-1'):
+            rig.attach(ob, 'foot.l')
+        elif n.startswith('olof.foot1'):
+            rig.attach(ob, 'foot.r')
+        elif n.startswith(('olof.base',)):
+            rig.attach(ob, 'base')
+        elif n.startswith('olof.button'):
+            rig.attach(ob, 'base' if ob.matrix_world.translation.z < o.z + D.z(446) else 'torso')
+        elif n.startswith(('olof.torso', 'olof.scarf', 'olof.fringe', 'Torus')):
+            rig.attach(ob, 'torso')
+        elif n.startswith(('olof.arm', 'olof.twig')):
+            cx = sum((ob.matrix_world @ Vector(c)).x for c in ob.bound_box) / 8  # the piece's real middle
+            rig.attach(ob, 'arm.l' if cx < o.x else 'arm.r')
+        elif n.startswith(('olof.hair', 'olof.petal', 'olof.flowerMid')):
+            rig.attach(ob, 'hair')
+        elif n == 'olof.head':
+            rig.attach(ob, 'head')
+    # face pieces ride on the head (so the head can come off with its face)
+    for ob in objs:
+        n = ob.name
+        if n.startswith(('olof.eye', 'olof.brow', 'olof.mouth', 'olof.nose')):
+            parent_keep(ob, head_ob)
+        if n.startswith('olof.nose'):
+            O.nose_obs.append(ob)
+        if n.startswith('olof.mouth'):
+            O.pebbles.append(ob)
+    glint_mat = k.mat('olof.glint', '#FFFFFF', 'glow', strength=1.6)
+    for ob in sorted([ob for ob in objs if ob.name.startswith('olof.eye')], key=lambda ob: ob.matrix_world.translation.x):
+        origin_to_center(ob)
+        side = 'l' if len(O.eyes) == 0 else 'r'
+        # a little catchlight on the coal: it shows where Olof is looking
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1)
+        g = bpy.context.object
+        g.name = 'olof.glint'
+        g.scale = (0.0062, 0.003, 0.0062)
+        bpy.ops.object.transform_apply(scale=True)
+        k._finish(g, glint_mat, outline=False)
+        g.parent = ob
+        g.matrix_parent_inverse.identity()
+        rest_g = Vector(((0.011 if side == 'l' else 0.011), -0.0205, 0.016))
+        g.location = rest_g
+        O.eyes.append({'ob': ob, 'rest': ob.location.copy(), 'side': side, 'glint': g, 'glint_rest': rest_g})
+    for ob in sorted([ob for ob in objs if ob.name.startswith('olof.brow')], key=lambda ob: ob.matrix_world.translation.x):
+        origin_to_center(ob)
+        O.brows.append({'ob': ob, 'rest': ob.location.copy()})
+    # the mouth for talking: a real opening in the snow (dark coal inside, pink tongue)
+    head_r = Vector((84 * U, 80 * U, 78 * U))
+    from mathutils.bvhtree import BVHTree
+    bvh = BVHTree.FromObject(head_ob, bpy.context.evaluated_depsgraph_get())
+
+    def surf(X, Y, lift=0.0):
+        origin = Vector((o.x + D.x(X), head_c.y - 1.0, o.z + D.z(Y)))
+        hit, nrm, _, _ = bvh.ray_cast(origin, Vector((0, 1, 0)))
+        if hit is None:
+            return on_ellipsoid(head_c, head_r, (o.x + D.x(X), o.z + D.z(Y)), lift)
+        return hit + nrm * lift, nrm
+
+    human3d.make_mouth(k, O, 'olof', head_ob, head_c, surf, U, {'c': (200, 306), 'w': 54, 'inside': P['coal'], 'tongue': '#FF8FA3'},
+                       lambda ob: parent_keep(ob, head_ob))
+    rig.pose({})
+    O.mouth('rest')
+    if look_at is not None:
+        O.look_at(look_at)
+    return O
+
+
+# arm poses for Olof's sticks (degrees around the depth axis; + raises the arm)
+def arm_up(side, deg):
+    s = -1 if side == 'l' else 1
+    return {f'arm.{side}': (0, -s * deg, 0)}
+
+
+POSES = {
+    'stand': {},
+    'hello': {**arm_up('l', 70), **arm_up('r', 75)},
+    'wave': {**arm_up('r', 95), 'head': (0, 6, 0)},
+    'armsUp': {**arm_up('l', 80), **arm_up('r', 80)},
+}

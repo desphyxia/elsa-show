@@ -49,7 +49,7 @@ def hair_material(k, name, color):
     return hair
 
 
-def hair_cap(ctx, name, mat, edge, curl=0.012):
+def hair_cap(ctx, name, mat, edge, curl=0.012, ridges=11):
     """A hair cap with volume, ending along `edge` [(azimuth, elevation)] around the head."""
     k = ctx.k
     hr = ctx.head_r + Vector((0.016, 0.016, 0.02))
@@ -76,7 +76,16 @@ def hair_cap(ctx, name, mat, edge, curl=0.012):
     sol.offset = -1
     bpy.context.view_layer.objects.active = cap
     bpy.ops.object.modifier_move_to_index(modifier='thick', index=0)
-    return ctx.face(cap)
+    ctx.face(cap)
+    # strands: soft ridges combed from the crown down the back and sides, so it reads as hair from every angle
+    for i in range(ridges):
+        az = 100 + 160 * i / max(1, ridges - 1)
+        lo = smooth_interp(edge, az if az <= 180 else az - 360)
+        els = [80, 62, 44, 26, 8, max(lo + 6, -30)]
+        pts = [ctx.head_dir(az + 4 * math.sin(j), e, 0.014 + 0.004 * math.sin(i * 1.7)) for j, e in enumerate(els) if e > lo - 1]
+        if len(pts) >= 3:
+            ctx.face(k.tube(f'{name}.strand', pts, 0.016, mat, taper=[0.4] + [1.0] * (len(pts) - 2) + [0.5], outline=False))
+    return cap
 
 
 def hair(ctx):

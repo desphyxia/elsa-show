@@ -87,12 +87,21 @@ if mode in ('faces', 'all') and hasattr(C, 'mouth'):
     for shape in MOUTHS:
         C.expression('neutral', mouth=shape)
         render(f'mouth-{shape}', 420, 420)
+    if hasattr(C, 'cross'):
+        C.expression('neutral')
+        C.cross(1.0)
+        render('expr-crossEyes', 420, 420)
+        C.cross(0.0)
+        C.nose(False)
+        render('expr-noNose', 420, 420)
+        C.nose(True)
 
 if mode in ('poses', 'all') and hasattr(C, 'rig'):
     cam.location = cam_far
     cam.rotation_quaternion = (Vector((0, 0, h * 0.5)) - cam_far).to_track_quat('-Z', 'Y')
     C.look_at(cam_far + Vector((0, -8, 0)))
-    for name, pose in POSES.items():
+    poses = getattr(__import__(f'{who}3d'), 'POSES', POSES) if who in ('olof',) else POSES
+    for name, pose in poses.items():
         C.rig.pose(pose)
         C.expression('glad')
         render(f'pose-{name}', 560, 700)
