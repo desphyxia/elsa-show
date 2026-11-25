@@ -31,7 +31,8 @@ The script language stays the same, so every future episode can be rendered in 2
 ## Decisions so far
 
 - Render hardware: NVIDIA GeForce RTX 2060 Super, 8 GB.
-- Look: being chosen from the phase 1 examples (`blender/look_test.py`):
+- **Look chosen: Film + painterly world (`filmpaint`)**: smooth film-quality characters in a world painted
+  with brush-stroke colour. Chosen from the phase 1 examples (`blender/look_test.py`):
   - **A clay**: stop-motion clay/felt, matte, fingerprint dents, shallow focus
   - **B film**: smooth animated-film CG, subsurface snow with glitter, glossy coal, rim light
   - **C toon**: storybook 3D, flat colour bands and navy outlines, closest to the 2D show
