@@ -53,6 +53,19 @@ elif style == 'film':
     k.sun((-0.55, -0.45, 0.42), strength=5.0, color='#FFE2BA', angle=2)
     k.area((1.2, 1.4, 1.5), (0, 0, 0.6), power=180, size=1.5, color='#BFDFFF')  # cool rim light from behind
     k.camera((0.25, -4.3, 0.55), (-0.42, 0.0, 0.72), lens=45, fstop=8.0)
+elif style == 'filmsoft':
+    # film materials, clay's soft light: a big soft sun, warm fill, gentle background blur
+    k.sky('#E4F0FA', '#4A90D6', strength=0.95)
+    k.sun((-0.55, -0.5, 0.5), strength=3.6, color='#FFE6C8', angle=14)
+    k.area((2.2, -2.4, 1.8), (0, 0, 0.6), power=160, size=3.5, color='#FFF4E6')
+    k.area((1.2, 1.4, 1.5), (0, 0, 0.6), power=90, size=2.0, color='#CFE6FF')
+    k.camera((0.25, -4.3, 0.55), (-0.42, 0.0, 0.72), lens=45, fstop=2.8)
+elif style == 'filmpaint':
+    # film characters and light, painted world
+    k.sky('#F6EEE4', '#3A84D6', strength=1.0, painted=True)
+    k.sun((-0.55, -0.45, 0.42), strength=4.6, color='#FFE2BA', angle=3)
+    k.area((1.2, 1.4, 1.5), (0, 0, 0.6), power=160, size=1.5, color='#BFDFFF')
+    k.camera((0.25, -4.3, 0.55), (-0.42, 0.0, 0.72), lens=45, fstop=5.6)
 else:  # paper
     k.sky('#DAECF8', '#3A88D4', strength=0.85)
     k.sun((-0.5, -0.6, 0.6), strength=4.0, color='#FFF0D8', angle=0.5)

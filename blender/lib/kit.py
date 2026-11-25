@@ -14,7 +14,11 @@ import math
 import bpy
 from mathutils import Vector
 
-STYLES = ('clay', 'film', 'toon', 'paper')
+STYLES = ('clay', 'film', 'toon', 'paper', 'filmsoft', 'filmpaint')
+# mixes build on the film materials:
+#   filmsoft  - film materials with clay's soft light and a gentle background blur
+#   filmpaint - film characters in a painterly world (brush-stroke colour in the snow, trees and sky)
+MIXES = {'filmsoft': 'film', 'filmpaint': 'film'}
 NAVY = (0.169, 0.176, 0.361)  # the show's outline colour, #2B2D5C
 
 
@@ -28,7 +32,9 @@ def hex_rgb(h):
 class Kit:
     def __init__(self, style):
         assert style in STYLES, style
-        self.style = style
+        self.look = style  # the look's name
+        self.style = MIXES.get(style, style)  # the material style it builds on
+        self.env = False  # True while building a place (filmpaint paints the world, not the characters)
         self.mats = {}
         self.light_dir = Vector((-0.45, -0.6, 0.66)).normalized()  # for toon shading (towards the sun)
 
@@ -42,14 +48,16 @@ class Kit:
         s.render.film_transparent = False
         s.view_settings.view_transform = 'Standard' if self.style == 'toon' else 'AgX'
         if self.style != 'toon':
-            s.view_settings.look = {'clay': 'AgX - Medium High Contrast', 'film': 'AgX - Punchy', 'paper': 'AgX - Base Contrast'}[self.style]
+            s.view_settings.look = {'clay': 'AgX - Medium High Contrast', 'film': 'AgX - Punchy', 'paper': 'AgX - Base Contrast',
+                                    'filmsoft': 'AgX - Medium High Contrast', 'filmpaint': 'AgX - Punchy'}[self.look]
             s.view_settings.exposure = 0.35  # AgX keeps white snow from blowing out, so it can be bright
         return s
 
     # ------------------------------------------------------------------ materials
     def mat(self, name, color, kind='matte', **o):
         """A material for this look. kind: snow, matte, gloss, wood, fabric, glow, ground, foliage."""
-        key = (name, self.style)
+        painted = self.look == 'filmpaint' and self.env and kind != 'glow'
+        key = (name, self.style, painted)
         if key in self.mats:
             return self.mats[key]
         m = bpy.data.materials.new(f'{name}.{self.style}')
@@ -64,6 +72,8 @@ class Kit:
             nt.links.new(em.outputs[0], out.inputs['Surface'])
         elif self.style == 'toon':
             self._toon(nt, out, rgb, kind)
+        elif painted:
+            self._painted(nt, out, rgb, kind)
         else:
             self._pbr(nt, out, rgb, kind, o)
         self.mats[key] = m
@@ -142,6 +152,47 @@ class Kit:
                 mix.inputs['B'].default_value = (rgb[0] * 0.55, rgb[1] * 0.5, rgb[2] * 0.45, 1)
                 nt.links.new(w.outputs['Fac'], mix.inputs['Factor'])
                 nt.links.new(mix.outputs['Result'], p.inputs['Base Color'])
+
+    def _painted(self, nt, out, rgb, kind):
+        """Painterly world: colour laid on in soft brush strokes (warm lights, cool lilac-blue shades)."""
+        p = nt.nodes.new('ShaderNodeBsdfPrincipled')
+        p.inputs['Roughness'].default_value = 0.85
+        tc = nt.nodes.new('ShaderNodeTexCoord')
+        mp = nt.nodes.new('ShaderNodeMapping')
+        mp.inputs['Scale'].default_value = (0.35, 1.6, 0.35) if kind == 'ground' else (2.5, 2.5, 7.0)
+        mp.inputs['Rotation'].default_value = (0, 0, 0.5)
+        nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+        nz = nt.nodes.new('ShaderNodeTexNoise')
+        nz.inputs['Scale'].default_value = 1.2
+        nz.inputs['Detail'].default_value = 2
+        nz.inputs['Distortion'].default_value = 4.5
+        nt.links.new(mp.outputs['Vector'], nz.inputs['Vector'])
+        ramp = nt.nodes.new('ShaderNodeValToRGB')
+        ramp.color_ramp.interpolation = 'EASE'
+        el = ramp.color_ramp.elements
+        if kind in ('ground', 'snow'):
+            cool, mid, warm = (0.6, 0.7, 0.95), rgb, (1.0, 0.9, 0.78)
+        else:
+            cool = (rgb[0] * 0.55, rgb[1] * 0.7, min(1, rgb[2] * 1.4))
+            mid, warm = rgb, (min(1, rgb[0] * 1.5), min(1, rgb[1] * 1.3), rgb[2] * 0.75)
+        # broad dabs of colour: cool shade, the colour itself, a warm light
+        el[0].position, el[0].color = 0.38, (*cool, 1)
+        el[1].position, el[1].color = 0.62, (*warm, 1)
+        m = el.new(0.44)
+        m.color = (*mid, 1)
+        m2 = el.new(0.56)
+        m2.color = (*mid, 1)
+        nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
+        nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
+        # canvas-like grain
+        gr = nt.nodes.new('ShaderNodeTexNoise')
+        gr.inputs['Scale'].default_value = 160
+        nt.links.new(tc.outputs['Object'], gr.inputs['Vector'])
+        b = nt.nodes.new('ShaderNodeBump')
+        b.inputs['Strength'].default_value = 0.12
+        nt.links.new(gr.outputs['Fac'], b.inputs['Height'])
+        nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
+        nt.links.new(p.outputs[0], out.inputs['Surface'])
 
     def _toon(self, nt, out, rgb, kind):
         """Flat colour bands from a fixed sun direction (works in Cycles, no lights needed)."""
@@ -269,7 +320,7 @@ class Kit:
         return self._finish(ob, mat, outline, smooth)
 
     # ------------------------------------------------------------------ world, lights, camera
-    def sky(self, horizon='#EAF4FB', zenith='#9CCBEB', strength=1.0):
+    def sky(self, horizon='#EAF4FB', zenith='#9CCBEB', strength=1.0, painted=False):
         w = bpy.data.worlds.new('sky')
         bpy.context.scene.world = w
         nt = w.node_tree
@@ -284,9 +335,30 @@ class Kit:
         ramp.color_ramp.elements[1].position = 0.3
         ramp.color_ramp.elements[1].color = (*hex_rgb(zenith), 1)
         nt.links.new(sep.outputs['Z'], ramp.inputs['Fac'])
+        if painted:
+            # soft painted clouds and brush texture in the sky
+            nz = nt.nodes.new('ShaderNodeTexNoise')
+            nz.inputs['Scale'].default_value = 3.0
+            nz.inputs['Detail'].default_value = 4
+            nz.inputs['Distortion'].default_value = 2.0
+            nt.links.new(tc.outputs['Generated'], nz.inputs['Vector'])
+            cl = nt.nodes.new('ShaderNodeMapRange')
+            cl.inputs['From Min'].default_value = 0.55
+            cl.inputs['From Max'].default_value = 0.75
+            nt.links.new(nz.outputs['Fac'], cl.inputs['Value'])
+            mixc = nt.nodes.new('ShaderNodeMix')
+            mixc.data_type = 'RGBA'
+            mixc.inputs['B'].default_value = (1.0, 0.97, 0.94, 1)
+            nt.links.new(ramp.outputs['Color'], mixc.inputs['A'])
+            amt = nt.nodes.new('ShaderNodeMath'); amt.operation = 'MULTIPLY'; amt.inputs[1].default_value = 0.75
+            nt.links.new(cl.outputs['Result'], amt.inputs[0])
+            nt.links.new(amt.outputs[0], mixc.inputs['Factor'])
+            ramp_out = mixc.outputs['Result']
+        else:
+            ramp_out = ramp.outputs['Color']
         bg = nt.nodes.new('ShaderNodeBackground')
         bg.inputs['Strength'].default_value = strength
-        nt.links.new(ramp.outputs['Color'], bg.inputs['Color'])
+        nt.links.new(ramp_out, bg.inputs['Color'])
         nt.links.new(bg.outputs[0], out.inputs['Surface'])
 
     def sun(self, direction, strength=3.5, color='#FFF1DC', angle=8):

@@ -132,6 +132,7 @@ def snowfall(k, n=260, seed=3):
 
 
 def snowy_hill(k):
+    k.env = True  # materials made now belong to the place, not to a character
     snow = k.mat('ground', DAY['snow'], 'ground')
     far = k.mat('farSnow', DAY['snowFar'], 'ground')
     terrain(k, snowy_hill_height, -30, 30, -6, 45, 150, 130, snow)
@@ -152,3 +153,4 @@ def snowy_hill(k):
     # a soft low sun in the sky
     # the sun itself is just out of the picture, top left; its light comes from the sun lamp
     snowfall(k)
+    k.env = False

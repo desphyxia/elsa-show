@@ -36,6 +36,8 @@ The script language stays the same, so every future episode can be rendered in 2
   - **B film**: smooth animated-film CG, subsurface snow with glitter, glossy coal, rim light
   - **C toon**: storybook 3D, flat colour bands and navy outlines, closest to the 2D show
   - **D paper**: low-poly papercraft, faceted shapes, paper fibres, crisp light
+  - **filmsoft** (mix): film materials with clay's soft light and a gentle background blur
+  - **filmpaint** (mix): film characters in a painterly world (brush-stroke colour, painted sky)
 
 ## What makes it read as 3D (not 2D)
 
