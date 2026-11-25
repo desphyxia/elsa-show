@@ -83,6 +83,14 @@ class Kit:
             p.inputs['Subsurface Weight'].default_value = 0.35 if st == 'film' else 0.15
             p.inputs['Subsurface Radius'].default_value = (0.4, 0.55, 0.8)
             p.inputs['Subsurface Scale'].default_value = 0.05
+        if kind == 'skin' and st != 'paper':
+            p.inputs['Subsurface Weight'].default_value = 0.3
+            p.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.2)
+            p.inputs['Subsurface Scale'].default_value = 0.02
+            p.inputs['Roughness'].default_value = min(rough, 0.5)
+        if kind == 'ice' and st != 'paper':
+            p.inputs['Transmission Weight'].default_value = 0.55 if st == 'film' else 0.3
+            p.inputs['Roughness'].default_value = 0.25
         if kind == 'fabric' or (st == 'clay' and kind in ('matte', 'snow')):
             p.inputs['Sheen Weight'].default_value = 0.4 if kind == 'fabric' else 0.15
         nt.links.new(p.outputs[0], out.inputs['Surface'])
@@ -145,7 +153,7 @@ class Kit:
         ramp = nt.nodes.new('ShaderNodeValToRGB')
         ramp.color_ramp.interpolation = 'CONSTANT'
         el = ramp.color_ramp.elements
-        shade = (0.78, 0.84, 0.95) if kind in ('snow', 'ground') else (0.72, 0.72, 0.8)
+        shade = (0.78, 0.84, 0.95) if kind in ('snow', 'ground', 'ice') else (0.9, 0.78, 0.8) if kind == 'skin' else (0.72, 0.72, 0.8)
         el[0].position = 0.0
         el[0].color = (shade[0], shade[1], shade[2], 1)
         el[1].position = 0.62 if kind == 'ground' else 0.32
@@ -319,3 +327,239 @@ class Kit:
             cam.dof.focus_distance = focus or (Vector(target) - Vector(loc)).length
         bpy.context.scene.camera = ob
         return ob
+
+
+# ---------------------------------------------------------------------- design-space helpers
+class Design:
+    """Maps a character's 2D design (400x600 frame, feet at y=`ground`) to metres in 3D."""
+
+    def __init__(self, U, origin=(0, 0, 0), ground=565, cx=200):
+        self.U, self.o, self.ground, self.cx = U, Vector(origin), ground, cx
+
+    def x(self, X):
+        return (X - self.cx) * self.U
+
+    def z(self, Y):
+        return (self.ground - Y) * self.U
+
+    def p(self, X, Y, y=0.0):
+        return self.o + Vector((self.x(X), y, self.z(Y)))
+
+
+def on_ellipsoid(center, radii, point_xz, lift=0.0):
+    """Front-surface point of an ellipsoid at (x, z) (world), and its normal."""
+    c = Vector(center)
+    rx, ry, rz = radii
+    x, z = point_xz[0] - c.x, point_xz[1] - c.z
+    t = max(0.0, 1 - (x / rx) ** 2 - (z / rz) ** 2)
+    y = -ry * math.sqrt(t)
+    n = Vector((x / rx ** 2, y / ry ** 2, z / rz ** 2)).normalized()
+    return c + Vector((x, y, z)) + n * lift, n
+
+
+def _kit_extras():
+    import random as _random
+
+    def lathe(self, name, base, direction, profile, mat, seg=None, bend=(0.0, 0.0), ring=None, outline=True, cap=True):
+        """A turned shape along `direction` from `base`: profile = [(t 0..1, radius)], t*length along the axis.
+        `ring(t, angle) -> radius factor` adds grooves/folds; `bend` curves the axis sideways (x, y in the local frame)."""
+        d = Vector(direction)
+        length = d.length
+        q = d.normalized().to_track_quat('Z', 'Y')
+        seg = seg or (8 if self.style == 'paper' else 40)
+        verts, faces = [], []
+        for i, (t, r) in enumerate(profile):
+            off = Vector((bend[0] * t * t, bend[1] * t * t, t * length))
+            for j in range(seg):
+                a = 2 * math.pi * j / seg
+                rr = r * (ring(t, a) if ring else 1.0)
+                verts.append(tuple(Vector(base) + q @ (off + Vector((math.cos(a) * rr, math.sin(a) * rr, 0)))))
+        n = len(profile)
+        for i in range(n - 1):
+            for j in range(seg):
+                a, b = i * seg + j, i * seg + (j + 1) % seg
+                faces.append((a, b, b + seg, a + seg))
+        if cap:
+            verts.append(tuple(Vector(base) + q @ Vector((0, 0, profile[0][0] * length))))
+            c0 = len(verts) - 1
+            faces += [(c0, (j + 1) % seg, j) for j in range(seg)]
+            off = Vector((bend[0] * profile[-1][0] ** 2, bend[1] * profile[-1][0] ** 2, profile[-1][0] * length))
+            verts.append(tuple(Vector(base) + q @ off))
+            c1 = len(verts) - 1
+            faces += [(c1, (n - 1) * seg + j, (n - 1) * seg + (j + 1) % seg) for j in range(seg)]
+        return self.mesh_from(name, verts, faces, mat, outline=outline)
+
+    def lump(self, name, loc, radii, mat, seed=0, rough=0.18, rot=None, outline=False, subdiv=None):
+        """An irregular lump (a piece of coal, a clump of snow): a jittered icosphere."""
+        sub = subdiv or (1 if self.style == 'paper' else 3)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=1, location=loc)
+        ob = bpy.context.object
+        ob.name = name
+        rnd = _random.Random(seed)
+        bumps = [(Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))).normalized(), rnd.uniform(0.5, 1.0)) for _ in range(7)]
+        for v in ob.data.vertices:
+            p = v.co.normalized()
+            k = sum(w * max(0.0, p.dot(b)) ** 3 for b, w in bumps) / 3
+            v.co = p * (1 + rough * (k - 0.25) + rough * 0.25 * rnd.uniform(-0.3, 0.3))
+        ob.scale = radii
+        if rot is not None:
+            ob.rotation_mode = 'QUATERNION'
+            ob.rotation_quaternion = rot
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        return self._finish(ob, mat, outline, smooth=True)
+
+    def snowy(self, ob, strength=0.006, scale=0.06, seed=0):
+        """Packed-snow surface: gentle lumps displaced into the mesh (not just shading)."""
+        if self.style in ('toon', 'paper'):
+            return ob
+        tex = bpy.data.textures.new(f'snowlumps{seed}', 'CLOUDS')
+        tex.noise_scale = scale
+        tex.noise_depth = 2
+        sub = ob.modifiers.new('sub', 'SUBSURF')
+        sub.levels = sub.render_levels = 1
+        dm = ob.modifiers.new('lumps', 'DISPLACE')
+        dm.texture = tex
+        dm.texture_coords = 'GLOBAL'
+        dm.strength = strength
+        dm.mid_level = 0.5
+        # keep outline (solidify) last
+        for m in [m for m in ob.modifiers if m.type == 'SOLIDIFY']:
+            bpy.context.view_layer.objects.active = ob
+            bpy.ops.object.modifier_move_to_index(modifier=m.name, index=len(ob.modifiers) - 1)
+        return ob
+
+    def eye(self, name, loc, radii, rot, iris, look=(0.0, 0.0), pupil='#1F2A55', iris_size=0.62, pupil_size=0.3):
+        """A real eyeball: a glossy ellipsoid whose iris and pupil are part of its surface, facing `rot`'s -Y."""
+        key = ('eye', name, self.style, iris)
+        m = bpy.data.materials.new(f'{name}.eye')
+        nt = m.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new('ShaderNodeOutputMaterial')
+        tc = nt.nodes.new('ShaderNodeTexCoord')
+        sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+        nt.links.new(tc.outputs['Object'], sep.inputs[0])
+        # distance from the gaze axis (object -Y), shifted by `look`
+        mx = nt.nodes.new('ShaderNodeMath'); mx.operation = 'SUBTRACT'; mx.inputs[1].default_value = look[0]
+        mz = nt.nodes.new('ShaderNodeMath'); mz.operation = 'SUBTRACT'; mz.inputs[1].default_value = look[1]
+        nt.links.new(sep.outputs['X'], mx.inputs[0])
+        nt.links.new(sep.outputs['Z'], mz.inputs[0])
+        comb = nt.nodes.new('ShaderNodeCombineXYZ')
+        nt.links.new(mx.outputs[0], comb.inputs['X'])
+        nt.links.new(mz.outputs[0], comb.inputs['Y'])
+        ln = nt.nodes.new('ShaderNodeVectorMath'); ln.operation = 'LENGTH'
+        nt.links.new(comb.outputs[0], ln.inputs[0])
+        ramp = nt.nodes.new('ShaderNodeValToRGB')
+        ramp.color_ramp.interpolation = 'EASE'
+        el = ramp.color_ramp.elements
+        dark = hex_rgb(pupil)
+        ir = hex_rgb(iris)
+        el[0].position, el[0].color = pupil_size - 0.02, (*dark, 1)
+        el[1].position, el[1].color = pupil_size + 0.02, (min(1, ir[0] * 1.6), min(1, ir[1] * 1.3), min(1, ir[2] * 1.1), 1)
+        e2 = el.new(iris_size - 0.06); e2.color = (*ir, 1)
+        e3 = el.new(iris_size - 0.02); e3.color = (ir[0] * 0.45, ir[1] * 0.45, ir[2] * 0.55, 1)
+        e4 = el.new(iris_size + 0.01); e4.color = (1, 1, 1, 1)
+        nt.links.new(ln.outputs['Value'], ramp.inputs['Fac'])
+        # only on the front half
+        front = nt.nodes.new('ShaderNodeMath'); front.operation = 'GREATER_THAN'; front.inputs[1].default_value = 0.0
+        nt.links.new(sep.outputs['Y'], front.inputs[0])
+        mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'
+        mix.inputs['B'].default_value = (1, 1, 1, 1)
+        nt.links.new(front.outputs[0], mix.inputs['Factor'])
+        nt.links.new(ramp.outputs['Color'], mix.inputs['A'])
+        if self.style == 'toon':
+            em = nt.nodes.new('ShaderNodeEmission')
+            nt.links.new(mix.outputs['Result'], em.inputs['Color'])
+            nt.links.new(em.outputs[0], out.inputs['Surface'])
+        else:
+            p = nt.nodes.new('ShaderNodeBsdfPrincipled')
+            p.inputs['Roughness'].default_value = 0.3
+            p.inputs['Coat Weight'].default_value = 1.0
+            p.inputs['Coat Roughness'].default_value = 0.03
+            nt.links.new(mix.outputs['Result'], p.inputs['Base Color'])
+            nt.links.new(p.outputs[0], out.inputs['Surface'])
+        segs = (12, 8) if self.style == 'paper' else (48, 32)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=segs[0], ring_count=segs[1], radius=1, location=loc)
+        ob = bpy.context.object
+        ob.name = name
+        ob.scale = radii  # not applied: the iris pattern stays round in the eye's own space
+        ob.rotation_mode = 'QUATERNION'
+        ob.rotation_quaternion = rot
+        ob.data.materials.append(m)
+        for poly in ob.data.polygons:
+            poly.use_smooth = self.style != 'paper'
+        return ob
+
+    def skin(self, name, color, kind='skin', blush=(), blush_color='#FF9FB3', stripes=None, knit=False):
+        """A material with soft blush spots (object-space points) and optional stripes / knitted ribs."""
+        m = self.mat(name, color, kind if kind in ('snow', 'skin') else ('fabric' if knit else 'matte'))
+        nt = m.node_tree
+        p = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        target = p.inputs['Base Color'] if p else None
+        em = next((n for n in nt.nodes if n.type == 'EMISSION'), None)
+        if self.style == 'toon':
+            mixnode = next((n for n in nt.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY'), None)
+            target = mixnode.inputs['A'] if mixnode else None
+        if target is None:
+            return m
+        base = target.default_value[:]
+        tc = nt.nodes.new('ShaderNodeTexCoord')
+        col = None
+        if blush:
+            fac = None
+            for (pt, r) in blush:
+                d = nt.nodes.new('ShaderNodeVectorMath'); d.operation = 'DISTANCE'
+                d.inputs[1].default_value = pt
+                nt.links.new(tc.outputs['Object'], d.inputs[0])
+                f = nt.nodes.new('ShaderNodeMapRange')
+                f.inputs['From Min'].default_value = r
+                f.inputs['From Max'].default_value = r * 0.15
+                f.interpolation_type = 'SMOOTHSTEP'
+                nt.links.new(d.outputs['Value'], f.inputs['Value'])
+                if fac is None:
+                    fac = f.outputs['Result']
+                else:
+                    mx = nt.nodes.new('ShaderNodeMath'); mx.operation = 'MAXIMUM'
+                    nt.links.new(fac, mx.inputs[0]); nt.links.new(f.outputs['Result'], mx.inputs[1])
+                    fac = mx.outputs[0]
+            mixc = nt.nodes.new('ShaderNodeMix'); mixc.data_type = 'RGBA'
+            mixc.inputs['A'].default_value = base
+            mixc.inputs['B'].default_value = (*hex_rgb(blush_color), 1)
+            sc = nt.nodes.new('ShaderNodeMath'); sc.operation = 'MULTIPLY'; sc.inputs[1].default_value = 0.75
+            nt.links.new(fac, sc.inputs[0])
+            nt.links.new(sc.outputs[0], mixc.inputs['Factor'])
+            col = mixc.outputs['Result']
+        if stripes:
+            c2, freq = stripes
+            sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+            nt.links.new(tc.outputs['Object'], sep.inputs[0])
+            w = nt.nodes.new('ShaderNodeMath'); w.operation = 'MULTIPLY'; w.inputs[1].default_value = freq
+            nt.links.new(sep.outputs['Z'], w.inputs[0])
+            fr = nt.nodes.new('ShaderNodeMath'); fr.operation = 'FRACT'
+            nt.links.new(w.outputs[0], fr.inputs[0])
+            st = nt.nodes.new('ShaderNodeMath'); st.operation = 'GREATER_THAN'; st.inputs[1].default_value = 0.62
+            nt.links.new(fr.outputs[0], st.inputs[0])
+            mixs = nt.nodes.new('ShaderNodeMix'); mixs.data_type = 'RGBA'
+            if col is not None:
+                nt.links.new(col, mixs.inputs['A'])
+            else:
+                mixs.inputs['A'].default_value = base
+            mixs.inputs['B'].default_value = (*hex_rgb(c2), 1)
+            nt.links.new(st.outputs[0], mixs.inputs['Factor'])
+            col = mixs.outputs['Result']
+        if col is not None:
+            nt.links.new(col, target)
+        if knit and p and self.style != 'toon':
+            wv = nt.nodes.new('ShaderNodeTexWave')
+            wv.wave_type = 'BANDS'
+            wv.bands_direction = 'X'
+            wv.inputs['Scale'].default_value = 60
+            nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+            b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 0.6; b.inputs['Distance'].default_value = 0.004
+            nt.links.new(wv.outputs['Fac'], b.inputs['Height'])
+            nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
+        return m
+
+    Kit.lathe, Kit.lump, Kit.snowy, Kit.eye, Kit.skin = lathe, lump, snowy, eye, skin
+
+
+_kit_extras()

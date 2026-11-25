@@ -40,20 +40,54 @@ def terrain(k, fn, x0, x1, y0, y1, nx, ny, mat):
     return k.mesh_from('terrain', verts, faces, mat, outline=False)
 
 
-def spruce(k, base, height, far=False):
-    """A snowy spruce: stacked green tiers, each with a white snow cap."""
+def _tier(k, name, base, r, h, droop, mat, points=13, seed=0, outline=True):
+    """One layer of spruce branches: a star of drooping branch tips around a peak."""
+    rnd = random.Random(seed)
+    n = points * 2
+    b = Vector(base)
+    verts = [tuple(b + Vector((0, 0, h)))]
+    for j in range(n):
+        a = 2 * math.pi * j / n + rnd.uniform(-0.05, 0.05)
+        tip = j % 2 == 0
+        rr = r * (1.0 if tip else 0.72) * rnd.uniform(0.92, 1.06)
+        z = -droop * (1.0 if tip else 0.35)
+        verts.append(tuple(b + Vector((math.cos(a) * rr, math.sin(a) * rr, z))))
+    verts.append(tuple(b + Vector((0, 0, -droop * 0.2))))
+    c = len(verts) - 1
+    faces = [(0, 1 + j, 1 + (j + 1) % n) for j in range(n)] + [(c, 1 + (j + 1) % n, 1 + j) for j in range(n)]
+    ob = k.mesh_from(name, verts, faces, mat, outline=outline, smooth=False)
+    if k.style not in ('toon', 'paper'):
+        sub = ob.modifiers.new('soft', 'SUBSURF')
+        sub.levels = sub.render_levels = 1
+        for poly in ob.data.polygons:
+            poly.use_smooth = True
+    return ob
+
+
+def spruce(k, base, height, far=False, seed=0):
+    """A snowy spruce: drooping star-shaped branch tiers, each carrying lumps of snow."""
     pine = k.mat('pineFar' if far else 'pine', DAY['pineFar'] if far else DAY['pine'], 'matte')
     snow = k.mat('snow', DAY['snow'], 'snow')
     trunk = k.mat('trunk', DAY['trunk'], 'wood')
     b = Vector(base)
-    k.cone('trunk', b + Vector((0, 0, -0.1)), (0, 0, 1), height * 0.22, height * 0.06, height * 0.05, trunk, outline=not far)
-    tiers = 4
+    rnd = random.Random(seed)
+    k.cone('trunk', b + Vector((0, 0, -0.1)), (0, 0, 1), height * 0.25, height * 0.06, height * 0.045, trunk, outline=not far)
+    tiers = 5
     for i in range(tiers):
-        z = height * (0.15 + 0.2 * i)
-        r = height * (0.42 - 0.085 * i)
-        h = height * 0.36
-        k.cone('tier', b + Vector((0, 0, z)), (0, 0, 1), h, r, r * 0.08, pine, outline=not far)
-        k.cone('cap', b + Vector((0, 0, z + h * 0.42)), (0, 0, 1), h * 0.62, r * 0.66, r * 0.05, snow, outline=False)
+        z = height * (0.16 + 0.17 * i)
+        r = height * (0.44 - 0.078 * i)
+        h = height * 0.3
+        _tier(k, 'tier', b + Vector((0, 0, z)), r, h, h * 0.25, pine, seed=seed * 10 + i, outline=not far)
+        if far:
+            k.cone('cap', b + Vector((0, 0, z + h * 0.45)), (0, 0, 1), h * 0.55, r * 0.55, r * 0.05, snow, outline=False)
+            continue
+        # snow resting on the branches: a soft cap and a few lumps toward the tips
+        _tier(k, 'cap', b + Vector((0, 0, z + h * 0.32)), r * 0.62, h * 0.7, h * 0.12, snow, points=9, seed=seed * 10 + i + 5, outline=False)
+        for j in range(5):
+            a = rnd.uniform(0, 2 * math.pi)
+            rr = r * rnd.uniform(0.45, 0.8)
+            k.lump('snowclump', b + Vector((math.cos(a) * rr, math.sin(a) * rr, z + h * 0.08 - h * 0.18 * (rr / r))),
+                   (r * 0.16, r * 0.16, r * 0.07), snow, seed=seed * 100 + i * 10 + j, rough=0.3, subdiv=2)
 
 
 def cabin(k, base, s=1.0, rot=0.0):
@@ -108,12 +142,12 @@ def snowy_hill(k):
         k.ellipsoid('farhill', (x, 75 + rnd.uniform(-6, 6), -2), (rnd.uniform(18, 26), 14, rnd.uniform(8, 13)), far, outline=False, seg=(64, 32))
     # spruces: a near group left, scattered ones on the hills
     h = snowy_hill_height
-    for x, y, s in ((-2.6, 3.2, 2.2), (-3.4, 4.6, 2.8), (-1.9, 5.5, 1.7), (3.3, 6.0, 2.4), (4.2, 7.4, 2.0)):
-        spruce(k, (x, y, h(x, y)), s)
+    for i, (x, y, s) in enumerate(((-2.6, 3.2, 2.2), (-3.4, 4.6, 2.8), (-1.9, 5.5, 1.7), (3.3, 6.0, 2.4), (4.2, 7.4, 2.0))):
+        spruce(k, (x, y, h(x, y)), s, seed=i + 1)
     rnd = random.Random(11)
     for _ in range(26):
         x, y = rnd.uniform(-22, 22), rnd.uniform(14, 40)
-        spruce(k, (x, y, h(x, y)), rnd.uniform(1.6, 3.2), far=True)
+        spruce(k, (x, y, h(x, y)), rnd.uniform(1.6, 3.2), far=True, seed=_ + 50)
     cabin(k, (7.5, 21, h(7.5, 21) - 0.1), s=1.0, rot=math.radians(-12))
     # a soft low sun in the sky
     # the sun itself is just out of the picture, top left; its light comes from the sun lamp

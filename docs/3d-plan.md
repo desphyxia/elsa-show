@@ -37,10 +37,21 @@ The script language stays the same, so every future episode can be rendered in 2
   - **C toon**: storybook 3D, flat colour bands and navy outlines, closest to the 2D show
   - **D paper**: low-poly papercraft, faceted shapes, paper fibres, crisp light
 
+## What makes it read as 3D (not 2D)
+
+Feedback: things must be real objects, not flat painted-on shapes.
+- Olof: packed snow with lumps; coal pieces (eyes, brows, smile, buttons) that catch the light;
+  a bent carrot with growth rings; blush as a glow in the snow; a knitted, striped scarf with a
+  fringe; twig arms with bark.
+- Elsa: eyeballs with the iris inside them; lid lines on the eyeball's edge; a hair cap with
+  volume, strands and a swept fringe; a braid of twisted segments; a dress with folds and a bead
+  trim; a see-through icy cape; her magic snowflake really lights her.
+- Spruces: drooping branch layers carrying lumps of snow.
+
 ## Running it
 
 ```bash
 # Blender 5.2 LTS on the path as `blender`
-blender -b --factory-startup -P blender/look_test.py -- clay --shot wide   # -> out/3d/look-clay.png
-blender -b --factory-startup -P blender/look_test.py -- toon --shot close --size 640x360 --samples 16
+blender -b --factory-startup -P blender/look_test.py -- clay --shot wide   # -> out/3d/look-clay-wide.png (also: --shot elsa, --shot olof)
+blender -b --factory-startup -P blender/look_test.py -- toon --shot elsa --size 640x360 --samples 16
 ```
