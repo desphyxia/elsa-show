@@ -14,6 +14,8 @@ from mathutils import Euler, Matrix, Quaternion, Vector
 from rig import reset_pose, set_bone
 
 MPX = 0.0022  # metres per 2D stage pixel (at 1080p): the 2D and 3D cast have the same proportions
+SVEN_SIT_TILT = 45.0  # degrees Sven tips back when he sits
+SVEN_SIT_DROP = 0.28  # metres his body comes down when he sits
 SEAT = 0.06  # how high the hips are above the snow when sitting (m)
 YAW = 62.0  # degrees a character turns at a full 2D "turn" (keeps the face readable)
 
@@ -73,8 +75,16 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None, cam=None):
         sx /= 1 + 0.06 * sit
         hip = C.rig.ob.data.bones['thigh.l'].head_local.z
         base.z -= max(0.0, hip - SEAT) * sy * sit
-    M = (Matrix.Translation(base + Vector((0, 0, lift))) @ about((0, 1, 0), lean).to_matrix().to_4x4()
-         @ about((0, 0, 1), yaw).to_matrix().to_4x4() @ Matrix.Diagonal((sx * mirror, sx, sy, 1.0)))
+    # Sven sitting down: 2D tips him back a little around his hind legs; in 3D he sits like a dog,
+    # tipped well back around his hind hooves with his rump on the snow and his front legs straight down
+    sven_sit = d.get('sit', 0.0) if kind == 'reindeer' else 0.0
+    pivot = Vector((0, 0, 0))
+    if sven_sit:
+        lean = SVEN_SIT_TILT * sven_sit * mirror
+        pivot = Vector((C.rig.ob.data.bones['shin.bl'].tail_local.x * mirror * sx, 0, 0))
+        base.z -= SVEN_SIT_DROP * sven_sit
+    M = (Matrix.Translation(base + Vector((0, 0, lift)) + pivot) @ about((0, 1, 0), lean).to_matrix().to_4x4()
+         @ Matrix.Translation(-pivot) @ about((0, 0, 1), yaw).to_matrix().to_4x4() @ Matrix.Diagonal((sx * mirror, sx, sy, 1.0)))
     ob.matrix_world = M
 
     # the camera's line of sight, in the character's own (yawed) frame: screen-plane rotations go around it
@@ -104,8 +114,9 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None, cam=None):
             inward_up = max(0.0, up * out)  # how far the arm swings across the body
             # raised high: come a little forward, so the hand shows in front of the hair
             a = max(0.0, lo * out)  # how far the forearm folds across the body
-            fwd = max(0.0, raise_ - 70) * 0.45 + min(inward_up, 70) * 0.6 + min(a, 120) * 0.22
-            screen(f'upper_arm.{side}', up3 - out * inward_up * 0.4, Euler((math.radians(-fwd), 0, 0)).to_quaternion())
+            over = max(0.0, raise_ - 110)  # above this, more raise would put the hand behind the head
+            fwd = max(0.0, raise_ - 70) * 0.45 + over * 1.3 + min(inward_up, 70) * 0.6 + min(a, 120) * 0.22
+            screen(f'upper_arm.{side}', up3 + out * over - out * inward_up * 0.4, Euler((math.radians(-fwd), 0, 0)).to_quaternion())
             # a forearm folding across the body bends forward first, then turns in across the chest
             if a > 0:
                 bend = Euler((math.radians(-min(a, 95) * 0.95), 0, 0)).to_quaternion()
@@ -139,8 +150,8 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None, cam=None):
             if r:
                 screen(bone, r)
         cr, _, _ = part('body')
-        if cr:
-            screen('chest', cr)
+        if cr or sit:
+            screen('chest', cr, Euler((math.radians(-14 * sit), 0, 0)).to_quaternion() if sit else None)
     elif kind == 'snowman':
         for side in ('l', 'r'):
             r, _, _ = part(f'arm-{side}')
@@ -174,6 +185,14 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None, cam=None):
                 screen(b3, r)
         if hx or hy:
             offset('head', hx, hy)
+        if sven_sit:
+            k = sven_sit
+            for leg in ('fl', 'fr'):  # front legs straight down to the snow
+                set_bone(C.rig, f'leg.{leg}', about((0, 1, 0), -SVEN_SIT_TILT * k))
+                set_bone(C.rig, f'shin.{leg}', Quaternion())
+            for leg in ('bl', 'br'):  # hind legs folded under him
+                set_bone(C.rig, f'leg.{leg}', about((0, 1, 0), 40 * k))
+                set_bone(C.rig, f'shin.{leg}', about((0, 1, 0), -150 * k))
     else:  # critter (hares)
         for p2, b3 in (('head', 'head'), ('tail', 'tail'), ('ear-l', 'ear.l'), ('ear-r', 'ear.r'), ('leg-f', 'foot.f'), ('leg-b', 'foot.b'), ('body', 'body')):
             r, _, _ = part(p2)

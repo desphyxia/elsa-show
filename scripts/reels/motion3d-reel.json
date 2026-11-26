@@ -1,6 +1,9 @@
 {
   "title": "Rörelser i 3D",
-  "settings": { "leadIn": 0.3, "tail": 0.8 },
+  "settings": {
+    "leadIn": 0.3,
+    "tail": 0.8
+  },
   "scenes": [
     {
       "background": "snowy-hill",
@@ -16,29 +19,33 @@
         { "type": "part", "character": "olof", "part": "nose", "visible": false },
         { "type": "camera", "shot": "auto" },
         { "type": "move", "character": "anna", "to": 0.45, "gait": "run", "wait": false },
-        { "type": "pause", "seconds": 0.8 },
+        { "type": "pause", "seconds": 1.4 },
         { "type": "line", "character": "anna", "text": "God morgon, Snökullen!", "action": "jump", "expression": "skrattar" },
         { "type": "line", "character": "elsa", "text": "God morgon, solen.", "action": "wave", "toward": "right" },
         { "type": "line", "character": "olof", "text": "God morgon! Vilken underbar dag! Det luktar… det luktar…", "action": "wave" },
         { "type": "action", "character": "olof", "action": "sniff" },
         { "type": "line", "character": "olof", "text": "…ingenting?", "expression": "fundersam", "action": "shrug" },
+        { "type": "face", "character": "anna", "toward": "olof" },
         { "type": "line", "character": "anna", "text": "Olof… var är din näsa?", "expression": "forvanad", "action": "point", "toward": "olof" },
         { "type": "move", "character": "kristoffer", "to": 0.86, "wait": false },
         { "type": "pause", "seconds": 0.6 },
         { "type": "move", "character": "sven", "to": 1.08, "gait": "trot" },
         { "type": "line", "character": "kristoffer", "text": "Typiskt.", "action": "crossArms" },
-        { "type": "sfx", "sound": "snort", "character": "sven" },
-        { "type": "action", "character": "sven", "action": "prance", "wait": false },
+        { "type": "face", "character": "elsa", "toward": "olof" },
+        { "type": "line", "character": "elsa", "text": "Jag kanske kan hjälpa. Med lite magi.", "expression": "glad" },
+        { "type": "face", "character": "anna", "toward": "elsa" },
         { "type": "line", "character": "anna", "text": "Ja! Gör snö-grejen!", "action": "clap", "expression": "skrattar" },
         { "type": "magic", "character": "elsa", "spell": "snowflakes", "toward": "right" },
-        { "type": "action", "character": "olof", "action": "dance", "wait": false },
-        { "type": "action", "character": "elsa", "action": "laugh", "expression": "skrattar" },
-        { "type": "action", "character": "anna", "action": "fallLaugh", "wait": false },
-        { "type": "action", "character": "elsa", "action": "fallLaugh", "wait": false },
-        { "type": "action", "character": "kristoffer", "action": "laugh", "wait": false },
-        { "type": "action", "character": "olof", "action": "headOff", "expression": "skrattar" },
+        { "type": "line", "character": "olof", "text": "Det glittrar som sommarsol!", "action": "dance", "expression": "skrattar" },
+        { "type": "face", "character": "anna", "toward": "front" },
+        { "type": "face", "character": "elsa", "toward": "front" },
+        { "type": "action", "character": "anna", "action": "fallLaugh", "seconds": 3.6, "wait": false },
+        { "type": "action", "character": "elsa", "action": "fallLaugh", "seconds": 3.6, "wait": false },
+        { "type": "action", "character": "kristoffer", "action": "fallLaugh", "seconds": 3.6, "wait": false },
+        { "type": "action", "character": "sven", "action": "sitDown", "seconds": 3.6, "wait": false },
+        { "type": "action", "character": "olof", "action": "headOff", "expression": "skrattar", "wait": false },
         { "type": "line", "character": "narrator", "text": "Och så skrattade alla så att de ramlade omkull i snön." },
-        { "type": "pause", "seconds": 0.6 }
+        { "type": "pause", "seconds": 0.8 }
       ]
     }
   ]

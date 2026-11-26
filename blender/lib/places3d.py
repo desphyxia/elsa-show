@@ -664,6 +664,51 @@ BUILDERS = {
 NIGHT_PLACES = {'snowy-hill-night', 'cabin-night', 'title-night'}
 
 
+# where the 2D sky has its sun (day) or moon (night), in stage px (src/backgrounds/places.ts)
+SKY_BODY = {'snowy-hill': (1580, 180), 'snowy-hill-night': (1580, 180), 'cabin': (1480, 110), 'cabin-night': (1480, 110),  # 3D trees are taller: a bit further into the open sky
+            'stream': (1450, 170), 'big-spruce': (300, 170), 'hill': (2300, 150)}
+
+
+def sky_body(k, pid, pal):
+    """The sun (or a crescent moon at night) far behind the place, where the 2D sky has it on screen."""
+    if pid not in SKY_BODY:
+        return None
+    px, py = SKY_BODY[pid]
+    ref = 1920 * MPX * 35.0 / 36.0  # the camera's distance at 2D framing (zoom 1)
+    depth = 70.0
+    L = depth + ref
+    sc = MPX * L / ref  # stage px -> metres at that depth, so it shows the same size and place as in 2D
+    cx = (px - 960) * MPX * L / ref
+    # the angle above the middle of the picture, less the camera's slight downward tilt (motion3d.camera_from_2d)
+    cz = 0.22 + L * math.tan(math.atan((540 - py) / 540 * (20.25 / 2 / 35.0)) - math.atan(0.27 / ref))
+    n = 96
+    if not pal['night']:
+        r = 70
+        pts = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+        col, name = '#FFE7A0', 'sun.disc'
+    else:
+        # a crescent: the moon's disc minus a slightly smaller one up and to the right (as in 2D)
+        R, r, ox, oz = 56, 50, 24, 14
+        outer = [(R * math.cos(a), R * math.sin(a)) for a in (2 * math.pi * i / 360 for i in range(360))]
+        keep = [i for i, (x, z) in enumerate(outer) if (x - ox) ** 2 + (z - oz) ** 2 > r * r]
+        start = next(i for i in keep if (i - 1) % 360 not in keep)
+        arc = [outer[(start + j) % 360] for j in range(len(keep))]
+        a0 = math.atan2(arc[-1][1] - oz, arc[-1][0] - ox)
+        a1 = math.atan2(arc[0][1] - oz, arc[0][0] - ox)
+        # back along the inner circle, through the part that lies inside the moon
+        span = (a1 - a0) % (2 * math.pi)
+        if span < math.pi:
+            span -= 2 * math.pi
+        inner = [(ox + r * math.cos(a0 + span * j / 64), oz + r * math.sin(a0 + span * j / 64)) for j in range(1, 64)]
+        inner = [p for p in inner if p[0] ** 2 + p[1] ** 2 < R * R]
+        pts = arc + inner
+        col, name = '#FFF3C8', 'moon.disc'
+    verts = [(cx + x * sc, depth, cz + z * sc) for x, z in pts]
+    ob = k.mesh_from(name, verts, [tuple(range(len(verts)))], k.mat(name, col, 'glow', strength=3.4 if not pal['night'] else 1.6), outline=False, smooth=False)
+    ob.visible_shadow = False
+    return ob
+
+
 def build(k, pid, lights=True, own_collection=False):
     """Build a place (terrain, scenery, falling snow). With lights=True also its sky and lights."""
     pal = NIGHT if pid in NIGHT_PLACES else DAY
@@ -682,6 +727,7 @@ def build(k, pid, lights=True, own_collection=False):
     if lights:
         place.world = sky(k, pal, painted=True, stars=pal['night'])
         _lights(k, pal)
+        sky_body(k, pid, pal)
     if own_collection:
         bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection
     return place
