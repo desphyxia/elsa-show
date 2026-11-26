@@ -79,6 +79,8 @@ def setup(scene, mode='preview', samples=None, glow=True):
             c.samples = samples or 12
         c.max_bounces = 6
         c.transmission_bounces = 6
+    # the compositor (for the glow) runs on the graphics card when there is one; here on the CPU
+    scene.render.compositor_device = 'CPU' if mode == 'preview' else 'GPU'
     if glow:
         bloom(scene)
     return note
