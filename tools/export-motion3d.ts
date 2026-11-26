@@ -83,5 +83,5 @@ for (let f = from; f <= to; f += step) {
   frames.push({ f, scene: si, bg: sc.background, cam: { x: Math.round(cam.cx), y: Math.round(cam.cy), zoom: Math.round(cam.zoom * 1000) / 1000 }, chars });
 }
 const out = file.replace(/\.timeline\.json$/, '.motion3d.json');
-fs.writeFileSync(out, JSON.stringify({ fps: tl.fps, width: tl.width, height: tl.height, title: tl.title, from, to, step, scenes: tl.scenes.map((s) => ({ from: s.from, background: s.background })), audio: tl.audio, soundtrack: tl.soundtrack, frames }));
+fs.writeFileSync(out, JSON.stringify({ fps: tl.fps, width: tl.width, height: tl.height, title: tl.title, from, to, step, scenes: tl.scenes.map((s) => ({ from: s.from, durationInFrames: s.durationInFrames, background: s.background })), fx: tl.fx, props: tl.props, audio: tl.audio, soundtrack: tl.soundtrack, frames }));
 console.log(`${out}: ${frames.length} frames`);

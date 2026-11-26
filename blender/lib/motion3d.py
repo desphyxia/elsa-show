@@ -32,7 +32,7 @@ def stage_to_world(x_px, y_px, origin_px=960.0):
     return Vector(((x_px - origin_px) * MPX, 0.0, -y_px * MPX))
 
 
-def apply_frame(who, C, d, origin_px=960.0, depth=0.0):
+def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None):
     """Pose character C (built by characters3d) from one frame of exported motion `d`."""
     kind = KIND[who]
     U = UNIT[who]
@@ -51,6 +51,10 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0):
     else:
         mirror = -1.0 if d.get('mirror') else 1.0  # profile characters flip, as in 2D
     base = stage_to_world(d['x'], d.get('y', 0.0), origin_px) + Vector((0, depth, 0))
+    # the 2D height (hills, bridges, slides) is relative to the flat ground line; keep the place's own
+    # ground under the feet where it is flat in 2D but not quite in 3D (ripples, slightly different depth)
+    if ground is not None and abs(d.get('y', 0.0)) < 1e-6:
+        base.z += ground(base.x, base.y)
     lift = -d.get('lift', 0.0) * U
     lean = d.get('rot', 0.0)  # degrees, clockwise on screen = about +Y
     pop = d.get('pop', 1.0)

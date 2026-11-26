@@ -74,6 +74,7 @@ def build(k, at=(0, 0, 0), arms_up=False, nose=True, look_at=None):
             return 1 - 0.14 * max(0.0, math.sin(t * math.pi * 8)) ** 8 + 0.04 * math.sin(a * 3 + t * 7)
 
         k.lathe('olof.nose', p, d * 0.14, prof, carrot, ring=rings, seg=12 if k.style == 'paper' else 48)
+        nose_at = (p.copy(), d.copy())
 
     # scarf: a knitted ring at the neck and an end hanging in front, striped, with a fringe
     scarf = k.skin('olof.scarf', P['scarf'], knit=True)
@@ -132,6 +133,7 @@ def build(k, at=(0, 0, 0), arms_up=False, nose=True, look_at=None):
     k.ellipsoid('olof.flowerMid', fc + Vector((0, -0.006, 0)), (4.5 * U, 4 * U, 4.5 * U), mid, outline=False)
     objs = [ob for ob in bpy.data.objects if ob not in before and ob.type == 'MESH']
     O = rig_olof(k, objs, D, head_ob, head_c, look_at)
+    O.nose_base, O.nose_dir = nose_at if nose else (None, None)
     if arms_up:
         O.rig.pose(POSES['hello'])
     return O

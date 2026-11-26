@@ -172,6 +172,7 @@ def build(k, at=(0, 0, 0), look_at=None):
     # the mouth on the muzzle, under the nose (a real opening; pink tongue for his big grin)
     human3d.make_mouth(k, H, 'sven', muzzle, muzzle_c, surf_m, 0.0027, {'c': (214, 300), 'w': 44, 'inside': '#5A1E2C', 'tongue': '#F29CA8'}, face)
     H.head = head  # expression() moves brows relative to their rest place
+    H.muzzle_c = muzzle_c.copy()
 
     # ears: leaf shapes with a pink inside, on bones so they droop or perk up
     ear_inner = k.mat('sven.earInner', P['earInner'], 'matte')

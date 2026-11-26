@@ -18,8 +18,10 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 import characters3d  # noqa: E402
+import fx3d  # noqa: E402
 import motion3d  # noqa: E402
 import places3d  # noqa: E402
+import props3d  # noqa: E402
 from kit import Kit  # noqa: E402
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -46,10 +48,21 @@ scene.render.resolution_x, scene.render.resolution_y = w, h
 scene.cycles.samples = int(opt('--samples', '12'))
 scene.render.use_persistent_data = True
 
-places3d.snowy_hill(k)
-k.sky('#F6EEE4', '#3A84D6', strength=1.0, painted=True)
-k.sun((-0.55, -0.45, 0.42), strength=4.6, color='#FFE2BA', angle=3)
-k.area((1.2, 1.4, 2.0), (0, 0, 0.7), power=260, size=3.0, color='#BFDFFF')
+# every place the timeline visits, each in its own collection with its own sky and light
+scenes = M['scenes']
+places = {}
+for sc in scenes:
+    if sc['background'] not in places:
+        places[sc['background']] = places3d.build(k, sc['background'], own_collection=True)
+        print('built place', sc['background'])
+
+
+def place_of_scene(i):
+    return places[scenes[i]['background']]
+
+
+def scene_at(f):
+    return max(i for i, sc in enumerate(scenes) if sc['from'] <= f)
 
 # build everyone who appears, once
 who_all = sorted({c for fr in frames for c in fr['chars']})
@@ -63,6 +76,8 @@ for i, who in enumerate(who_all):
     cast[who] = C
     print('built', who)
 
+props = props3d.Props(k, M.get('props', []), cast, place_of_scene, scenes, M['fps'])  # built while everyone is at rest
+magic = fx3d.Magic(k, M.get('fx', []), place_of_scene, cast, scenes)
 cam = k.camera((0, -5, 1), (0, 0, 0.6), lens=35)
 # characters a little apart in depth, so overlapping ones don't intersect
 DEPTH = {'sven': 0.35, 'kristoffer': 0.12, 'anna': 0.0, 'elsa': -0.05, 'olof': -0.15, 'snowhare': -0.25, 'harunge1': -0.1, 'harunge2': 0.05, 'harunge3': -0.2}
@@ -75,13 +90,24 @@ for fr in frames:
         continue
     if not only and (f < f0 or f > f1 or (f - f0) % every):
         continue
+    si = scene_at(f)
+    place = place_of_scene(si)
+    for pid, pl in places.items():
+        pl.collection.hide_render = pl is not place
+    scene.world = place.world
+    place.update(f / M['fps'])
     for who, C in cast.items():
         d = fr['chars'].get(who)
         if d is None:
             C.rig.ob.location = (0, 0, -100)  # not in this scene (or not appeared yet): out of sight
         else:
-            motion3d.apply_frame(who, C, d, depth=DEPTH.get(who, 0.0))
+            motion3d.apply_frame(who, C, d, depth=DEPTH.get(who, 0.0), ground=place.height)
+    props.update(f, si)
+    magic.update(f, M['fps'], night=place.night)
     loc, aim = motion3d.camera_from_2d(fr['cam'])
+    gz = place.height(aim.x, 0.0)  # follow the ground (the hill)
+    loc.z += gz
+    aim.z += gz
     cam.location = loc
     cam.rotation_quaternion = (aim - loc).to_track_quat('-Z', 'Y')
     scene.render.filepath = os.path.join(out_dir, f'frame-{f:05d}.png')
