@@ -42,6 +42,8 @@ export interface ActionFrame {
   sx: number;
   sy: number;
   pivot?: [number, number];
+  /** How far the character is sitting on the ground, 0..1 (3D sits for real instead of squashing). */
+  sit?: number;
   expression?: Expression;
   mouth?: MouthShape;
   eyes?: EyeShape;
@@ -194,6 +196,7 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
         ...(f2 ? { [f2]: { dy: -26 * down * (1 - kick * 0.5), rot: -20 * down * kick } } : {}),
       };
       out.rot = (a === 'fallLaugh' ? 6 * Math.sin(TAU * 1.2 * t) : 0) * down;
+      out.sit = down;
       if (sven) {
         // Sven sits on his rump: tip back around the hind legs, front legs up
         out.sy = 1;

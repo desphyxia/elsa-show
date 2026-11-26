@@ -14,6 +14,7 @@ from mathutils import Euler, Matrix, Quaternion, Vector
 from rig import reset_pose, set_bone
 
 MPX = 0.0022  # metres per 2D stage pixel (at 1080p): the 2D and 3D cast have the same proportions
+SEAT = 0.06  # how high the hips are above the snow when sitting (m)
 YAW = 62.0  # degrees a character turns at a full 2D "turn" (keeps the face readable)
 
 # metres per 2D design unit of each character's own frame (for lift and offsets)
@@ -64,6 +65,14 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None, cam=None):
     lean = d.get('rot', 0.0)  # degrees, clockwise on screen = about +Y
     pop = d.get('pop', 1.0)
     sx, sy = d.get('sx', 1.0) * pop, d.get('sy', 1.0) * pop
+    # sitting down on the snow: 2D squashes the body (and kicks the feet up); 3D sits for real,
+    # hips down near the snow and legs out in front, so undo the squash and lower the body instead
+    sit = d.get('sit', 0.0) if kind == 'human' else 0.0
+    if sit:
+        sy /= 1 - 0.18 * sit
+        sx /= 1 + 0.06 * sit
+        hip = C.rig.ob.data.bones['thigh.l'].head_local.z
+        base.z -= max(0.0, hip - SEAT) * sy * sit
     M = (Matrix.Translation(base + Vector((0, 0, lift))) @ about((0, 1, 0), lean).to_matrix().to_4x4()
          @ about((0, 0, 1), yaw).to_matrix().to_4x4() @ Matrix.Diagonal((sx * mirror, sx, sy, 1.0)))
     ob.matrix_world = M
@@ -109,6 +118,16 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None, cam=None):
         fr = -(part('foot-r')[2] or part('leg-r')[2])
         walk_dir = 1.0 if yaw > 1 else -1.0 if yaw < -1 else 0.0
         for side, mine, other in (('l', fl, fr), ('r', fr, fl)):
+            if sit > 0.05:
+                # sitting: legs out in front, the 2D foot kicks lift them a little off the snow
+                dy = part(f'foot-{side}')[2] or part(f'leg-{side}')[2]
+                kick = max(0.0, min(1.0, -dy / 26.0))
+                # knees up and a little apart, feet on the snow; a kick straightens the leg
+                out = math.radians((-22 if side == 'l' else 22) * sit)
+                lift = Euler((math.radians(-(104 + 8 * kick) * sit), 0, 0)).to_quaternion()
+                set_bone(C.rig, f'thigh.{side}', Quaternion((0, 0, 1), out) @ lift)
+                set_bone(C.rig, f'shin.{side}', Euler((math.radians(80 * sit * (1 - 0.7 * kick)), 0, 0)).to_quaternion())
+                continue
             swing = (mine - other) * 1.7
             screen(f'thigh.{side}', -walk_dir * swing)
             set_bone(C.rig, f'shin.{side}', Euler((math.radians(max(0.0, mine) * 3.2), 0, 0)).to_quaternion())

@@ -69,6 +69,7 @@ for (let f = from; f <= to; f += step) {
       pop: r2(pres.pop),
       lift: r2(body.lift), rot: r2(body.rot), sx: r2(body.sx), sy: r2(body.sy),
       ...(body.pivot ? { pivot: body.pivot } : {}),
+      ...(body.sit ? { sit: r2(body.sit) } : {}),
       pose,
       ex: ov.expression ?? expressionNow(rig.id, f),
       mouth: state.mouth ?? 'rest',

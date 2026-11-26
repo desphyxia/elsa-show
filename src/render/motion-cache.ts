@@ -32,6 +32,8 @@ export interface Body {
   sx: number;
   sy: number;
   pivot?: [number, number];
+  /** Sitting on the ground, 0..1 (for 3D). */
+  sit?: number;
   overrides: Partial<Pick<ActionFrame, 'expression' | 'mouth' | 'eyes' | 'lid' | 'turn' | 'look' | 'cross'>>;
   particles: { x: number; y: number; r: number }[];
   /** Direction of an active move (−1/+1) or 0. */
@@ -94,6 +96,7 @@ export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: num
   for (const a of tl.actions) {
     if (a.character !== rig.id || frame < a.from || frame > a.from + a.durationInFrames) continue;
     const f = actionFrame(rig, a.action, (frame - a.from) / tl.fps, { dur: a.durationInFrames / tl.fps, dir: a.dir, seed: seed * 17 + a.from });
+    if (f.sit) body.sit = Math.max(body.sit ?? 0, f.sit);
     base = overridePose(base, f.target, f.targetW);
     // expressive characters do everything a bit bigger
     add = mergePoses(add, scalePose(f.add, e));
