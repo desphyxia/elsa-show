@@ -66,6 +66,20 @@ Sheets: `blender -b --factory-startup -P blender/sheets3d.py -- <who> [turn|face
 (who: elsa, anna, kristoffer, olof, sven, snowhare, harunge) and `blender/lineup3d.py` for the whole cast.
 Checks: `blender -b --factory-startup -P blender/tests3d.py`.
 
+## Status
+
+| # | Phase | Status |
+|---|---|---|
+| 1 | Look test | done: Film + painterly world |
+| 2 | Characters, rigs, faces | done (sheets in `out/3d/sheets/`) |
+| 3 | Motion | done: the 2D motion engine drives the 3D rigs (`blender/lib/motion3d.py`); 3D action sheet in `out/3d/actions/` |
+| 4 | Places | done: all nine (`blender/lib/places3d.py`); `blender/places_test.py` |
+| 5 | Magic and props | done: 8 spells (`fx3d.py`), props (`props3d.py`) |
+| 6 | Episode | ready to render on the graphics card (`blender/render-ep01-3d.bat`); checked with `tools/check3d.py` |
+
+Known simplifications: hands are mittens with three fingers; Sven's legs are simple tubes; characters
+step apart in depth when they come close (brief overlaps remain while walking past each other).
+
 ## Running it
 
 ```bash

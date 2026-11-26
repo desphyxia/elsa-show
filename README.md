@@ -172,11 +172,49 @@ assets/characters/        generated parts (SVG) + rig.json per character
 tools/                    episode, voices, rig/sheet builders, preview
 ```
 
-## 3D (in progress)
+## 3D
 
-A 3D version made in Blender from the same scripts: see `docs/3d-plan.md`. The code is in `blender/`
-(`blender/lib/kit.py` for shapes, materials and looks; `olof3d.py`, `places3d.py`), and
-`blender/look_test.py` renders the look examples to `out/3d/`.
+The same scripts, voices, music and sound, rendered in 3D with Blender (look: Film + painterly world).
+The 2D motion engine stays the single source of every movement; the 3D version follows it frame by frame.
+Details, decisions and status: `docs/3d-plan.md`.
+
+**From script to 3D video**
+```bash
+npx tsx tools/timeline.ts scripts/ep01.json           # timeline from the cached voices (no credits)
+npx tsx tools/export-motion3d.ts out/ep01.timeline.json   # -> out/ep01.motion3d.json (every frame, every character)
+python3 tools/check3d.py out/ep01.motion3d.json       # 3D problems: characters inside each other, in the stream, off screen
+blender -b --factory-startup -P blender/animate3d.py -- out/ep01.motion3d.json --mode preview --every 2 --size 960x540
+npx tsx tools/frames3d-to-mp4.ts out/ep01.timeline.json --every 2   # -> out/3d/ep01.mp4 with sound
+```
+- `--mode preview` renders on this machine's CPU (slow; for checks). `--frames 100,200` renders just those frames.
+- Rendering keeps frames already done, so it can be stopped and started again (`--redo` to start over).
+
+**The final episode on a graphics card** (the family computer's RTX 2060 Super):
+1. Install Blender 5.2 LTS and get this repository (it contains everything needed: `blender/episodes/ep01/`
+   holds the episode's motion and its mixed sound, so no Node, voices or API keys are needed there).
+2. Double-click `blender/render-ep01-3d.bat` (or run `blender/render-ep01-3d.sh`). It renders with Eevee
+   (`eevee`, fast, about a second a frame) or, given `cycles`, path traced on the card (slower, the preview look),
+   then puts frames and sound together into `out/3d/elsas-vinterland-ep01-3d.mp4`.
+3. To refresh the package after changing the script: run the first two commands above, then
+   `npx tsx tools/frames3d-to-mp4.ts out/ep01.timeline.json --audio-only blender/episodes/ep01/audio.m4a`
+   and `gzip -9 -c out/ep01.motion3d.json > blender/episodes/ep01/motion3d.json.gz`.
+
+**What is where** (`blender/`):
+
+| File | What it does |
+|---|---|
+| `lib/kit.py` | shapes, materials and looks (Film + painterly), sky, lights, camera |
+| `lib/human3d.py` | the human builder: shaped head, eyes and lids, brows, real mouth, arms, hands, legs, skeleton |
+| `lib/elsa3d.py`, `anna3d.py`, `kristoffer3d.py`, `olof3d.py`, `sven3d.py`, `hare3d.py` | the characters |
+| `lib/motion3d.py` | the 2D engine's per-frame motion -> 3D bone rotations, faces, camera |
+| `lib/lanes.py` | depth lanes: characters step apart front to back instead of standing inside each other |
+| `lib/places3d.py` | the nine places, laid out like 2D (same ground height along the walking line) |
+| `lib/fx3d.py` | Elsa's 8 spells, timed like 2D, each with its own light |
+| `lib/props3d.py` | carrots, basket, hat, mitten, pine cone, the hares' snowman and more |
+| `lib/render_setup.py` | preview / Eevee / Cycles-on-GPU settings, glow |
+| `animate3d.py`, `encode3d.py` | render a timeline; frames + sound -> MP4 (inside Blender) |
+| `sheets3d.py`, `lineup3d.py`, `action_sheet3d.py`, `places_test.py`, `look_test.py` | approval sheets |
+| `tests3d.py` | checks: every character builds, every expression and mouth works, poses move the hands |
 
 ## Extending (later steps)
 

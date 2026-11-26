@@ -19,34 +19,41 @@ from mathutils import Vector  # noqa: E402
 
 import characters3d  # noqa: E402
 import fx3d  # noqa: E402
+import lanes  # noqa: E402
 import motion3d  # noqa: E402
 import places3d  # noqa: E402
 import props3d  # noqa: E402
+import render_setup  # noqa: E402
 from kit import Kit  # noqa: E402
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-src = next(a for a in argv if a.endswith('.json'))
+src = next(a for a in argv if a.endswith('.json') or a.endswith('.json.gz'))
 
 
 def opt(name, default):
     return argv[argv.index(name) + 1] if name in argv else default
 
 
-M = json.load(open(src))
+if src.endswith('.gz'):
+    import gzip
+    M = json.load(gzip.open(src, 'rt', encoding='utf-8'))
+else:
+    M = json.load(open(src))
 frames = M['frames']
 f0, f1 = int(opt('--from', frames[0]['f'])), int(opt('--to', frames[-1]['f']))
 every = int(opt('--every', '1'))
 only = {int(x) for x in opt('--frames', '').split(',') if x}  # render just these frames (for checks)
 w, h = (int(v) for v in opt('--size', '960x540').split('x'))
-name = os.path.basename(src).replace('.motion3d.json', '')
+name = os.path.basename(src).replace('.gz', '').replace('.motion3d.json', '')
 out_dir = os.path.abspath(opt('--out', os.path.join(os.path.dirname(__file__), '..', 'out', '3d', name)))
 os.makedirs(out_dir, exist_ok=True)
 
 k = Kit(opt('--look', 'filmpaint'))
 scene = k.reset()
 scene.render.resolution_x, scene.render.resolution_y = w, h
-scene.cycles.samples = int(opt('--samples', '12'))
-scene.render.use_persistent_data = True
+mode = opt('--mode', 'preview')  # preview (this machine) | eevee | cycles (a graphics card)
+print('RENDER', render_setup.setup(scene, mode, samples=int(opt('--samples', '0')) or None, glow='--no-glow' not in argv))
+resume = '--redo' not in argv  # by default, frames already rendered are kept (stop and start again any time)
 
 # every place the timeline visits, each in its own collection with its own sky and light
 scenes = M['scenes']
@@ -79,8 +86,8 @@ for i, who in enumerate(who_all):
 props = props3d.Props(k, M.get('props', []), cast, place_of_scene, scenes, M['fps'])  # built while everyone is at rest
 magic = fx3d.Magic(k, M.get('fx', []), place_of_scene, cast, scenes)
 cam = k.camera((0, -5, 1), (0, 0, 0.6), lens=35)
-# characters a little apart in depth, so overlapping ones don't intersect
-DEPTH = {'sven': 0.55, 'kristoffer': 0.25, 'anna': 0.05, 'elsa': -0.12, 'olof': -0.3, 'snowhare': -0.4, 'harunge1': -0.15, 'harunge2': 0.1, 'harunge3': -0.3}
+# characters stand in depth lanes: when two come close, they step apart front to back (smoothly)
+DEPTH = lanes.compute(frames, M['fps'])
 
 t_start = time.time()
 done = 0
@@ -101,7 +108,7 @@ for fr in frames:
         if d is None:
             C.rig.ob.location = (0, 0, -100)  # not in this scene (or not appeared yet): out of sight
         else:
-            motion3d.apply_frame(who, C, d, depth=DEPTH.get(who, 0.0), ground=place.height)
+            motion3d.apply_frame(who, C, d, depth=DEPTH.get(who, {}).get(f, 0.0), ground=place.height)
     props.update(f, si)
     magic.update(f, M['fps'], night=place.night)
     loc, aim = motion3d.camera_from_2d(fr['cam'])
@@ -110,7 +117,10 @@ for fr in frames:
     aim.z += gz
     cam.location = loc
     cam.rotation_quaternion = (aim - loc).to_track_quat('-Z', 'Y')
-    scene.render.filepath = os.path.join(out_dir, f'frame-{f:05d}.png')
+    path = os.path.join(out_dir, f'frame-{f:05d}.png')
+    if resume and os.path.exists(path) and os.path.getsize(path) > 0:
+        continue
+    scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
     done += 1
     if done % 10 == 0:
