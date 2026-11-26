@@ -27,6 +27,9 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 /** The furthest the camera ever pushes in (1 = the whole screen-wide stage). */
 export const MAX_ZOOM = 1.0;
 
+/** Room left on each side of the group when the camera has to move (share of the screen width). */
+const ROOM = 0.1;
+
 /** Where a character is on stage this frame (px): feet, top of head, face centre, half width. */
 function bodyBox(tl: Timeline, id: string, frame: number) {
   const tr = motionTracks(tl).get(id);
@@ -106,24 +109,20 @@ function buildTrack(tl: Timeline): Camera[] {
     let hi = -Infinity;
     for (const p of people) {
       if (p.leaving) continue;
-      lo = Math.min(lo, p.b.x - p.b.half);
-      hi = Math.max(hi, p.b.x + p.b.half);
-      if (p.to !== undefined) {
-        lo = Math.min(lo, p.to - p.b.half);
-        hi = Math.max(hi, p.to + p.b.half);
-      }
+      // someone walking somewhere counts where they are heading, not where they set off from
+      // (an entrance starts outside the picture: framing that would pull the camera away from everyone)
+      const x = p.to !== undefined ? p.to : p.b.x;
+      lo = Math.min(lo, x - p.b.half);
+      hi = Math.max(hi, x + p.b.half);
     }
     const fit = (zoom: number, cx: number): Camera => {
       if (!Number.isFinite(lo)) return { zoom, cx, cy: cyFor(zoom) };
       const half = W / (2 * zoom) - margin;
-      if (hi - lo <= 2 * half) {
-        // pan just enough (or not at all) to fit everyone
-        const ncx = clamp(cx, hi - half, lo + half);
-        return { zoom, cx: ncx, cy: cyFor(zoom) };
-      }
-      // too wide for this zoom: zoom out (3D; 2D clamps back to 1 and pans to the middle)
-      const z = Math.max(0.55, W / (hi - lo + 2 * margin));
-      return { zoom: Math.min(zoom, z), cx: (lo + hi) / 2, cy: cyFor(Math.min(zoom, z)) };
+      if (lo >= cx - half && hi <= cx + half) return { zoom, cx, cy: cyFor(zoom) }; // everyone fits: hold
+      // it has to move: frame the whole group in the middle, with room on both sides,
+      // zooming out only if they do not fit (3D; 2D can only pan, clamped to the stage)
+      const z = Math.min(zoom, Math.max(0.55, W / (hi - lo + 2 * ROOM * W)));
+      return { zoom: z, cx: (lo + hi) / 2, cy: cyFor(z) };
     };
     if (sc.from !== scene || !cur) {
       // a new place starts already framed: everyone in, the stage's edges respected

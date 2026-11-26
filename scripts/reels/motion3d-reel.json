@@ -13,6 +13,7 @@
         { "character": "sven", "x": 1.75, "expression": "glad" }
       ],
       "beats": [
+        { "type": "part", "character": "olof", "part": "nose", "visible": false },
         { "type": "camera", "shot": "auto" },
         { "type": "move", "character": "anna", "to": 0.45, "gait": "run", "wait": false },
         { "type": "pause", "seconds": 0.8 },

@@ -215,7 +215,8 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
           tl.expressions.push({ character: b.character, from: cursor, expression: b.expression });
           break;
         case 'part':
-          tl.parts.push({ character: b.character, from: cursor, part: b.part, visible: b.visible });
+          // before anything has happened in the scene, the part is like that from its first frame
+          tl.parts.push({ character: b.character, from: cursor <= sceneFrom + sec(leadIn) ? sceneFrom : cursor, part: b.part, visible: b.visible });
           break;
         case 'pause':
           cursor += sec(b.seconds);
