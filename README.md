@@ -104,6 +104,7 @@ Places, camera and props:
   - Hold one: `{ "type": "prop", "id": "julmorot", "prop": "christmas-carrot", "attach": { "character": "sven", "part": "head", "at": [222, 322] } }`.
   - Move, drop or hide: use `x`/`height`/`tween`, `drop: true` or `hide: true`.
 - **Example:** `scripts/reels/world-reel.json`. Overview sheets: `design/sheets/places.png` and `design/sheets/props.png`.
+- **The world:** every place the show can go (castle, capital, kingdom, neighbour lands) is designed in `docs/world-design.md`, with five map levels drawn from `design/world/world.json` (`node tools/world-maps.cjs --png`; clickable atlas: `design/world/atlas.html`).
 
 Sound, made in code (free; `src/audio`):
 - **Music:** cues are `theme` (the intro jingle), `morning`, `mystery`, `magic` and `lullaby`, all original and in F major. Change music with `{ "type": "music", "cue": "mystery" }`; it plays until the next music beat. Without music beats, a cue is chosen per place.

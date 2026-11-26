@@ -1,0 +1,1305 @@
+{
+  "about": "The show's world: one source of truth for the maps (tools/world-maps.cjs), the atlas viewer and docs/world-design.md. Coordinates are in each level's 1000x700 map space. status: built = a background exists in src/backgrounds; planned = designed, not built yet.",
+  "names": {
+    "kingdom": "Riket",
+    "capital": "Hamnstaden",
+    "castle": "Slottet",
+    "note": "Placeholders. The family names the kingdom, capital and castle later; change them here and run `node tools/world-maps.cjs` to redraw every map."
+  },
+  "regions": [
+    {
+      "id": "staden",
+      "name": "Staden",
+      "en": "The capital",
+      "color": "#FBE3EA",
+      "accent": "#D9577A",
+      "motif": "harbour bells, gulls, the clock tower's chime",
+      "mood": "lively, warm, colourful"
+    },
+    {
+      "id": "fjallen",
+      "name": "Fjällen",
+      "en": "The mountains",
+      "color": "#E6E6F7",
+      "accent": "#6F6FB8",
+      "motif": "wind, deep held notes, the creak of ice",
+      "mood": "vast, quiet, awe"
+    },
+    {
+      "id": "skogen",
+      "name": "Skogen",
+      "en": "Forests and lakes",
+      "color": "#DDF2E6",
+      "accent": "#3FA56F",
+      "motif": "birds, the stream, soft footsteps in snow",
+      "mood": "cosy, close, home"
+    },
+    {
+      "id": "kusten",
+      "name": "Kusten",
+      "en": "Coast and islands",
+      "color": "#D8F1EF",
+      "accent": "#3FB0A8",
+      "motif": "waves, gulls, a distant foghorn",
+      "mood": "fresh, open, adventurous"
+    },
+    {
+      "id": "bygden",
+      "name": "Bygden",
+      "en": "Farms and villages",
+      "color": "#FBF1D6",
+      "accent": "#E0A93A",
+      "motif": "cowbells, the windmill's creak, a fiddle",
+      "mood": "sunny, busy, friendly"
+    }
+  ],
+  "levels": [
+    {
+      "id": "world",
+      "n": 1,
+      "name": "Världen",
+      "en": "The world",
+      "parent": null
+    },
+    {
+      "id": "kingdom",
+      "n": 2,
+      "name": "{kingdom}",
+      "en": "The kingdom",
+      "parent": "world"
+    },
+    {
+      "id": "capital",
+      "n": 3,
+      "name": "{capital}",
+      "en": "The capital and its surroundings",
+      "parent": "kingdom"
+    },
+    {
+      "id": "castle",
+      "n": 4,
+      "name": "{castle}",
+      "en": "The castle and its grounds",
+      "parent": "capital"
+    },
+    {
+      "id": "floors",
+      "n": 5,
+      "name": "Inne i {castle}",
+      "en": "Inside the castle: floor plans",
+      "parent": "castle"
+    }
+  ],
+  "places": [
+    {
+      "id": "kingdom",
+      "level": "world",
+      "name": "{kingdom}",
+      "en": "Our kingdom",
+      "kind": "kingdom",
+      "x": 470,
+      "y": 290,
+      "zoom": "kingdom",
+      "status": "planned",
+      "lx": 0,
+      "ly": 52,
+      "desc": "A coastal kingdom of fjords, mountains, forests and farms. Every season turns here; winter is the long, loved one."
+    },
+    {
+      "id": "solon",
+      "level": "world",
+      "name": "Solön",
+      "en": "Sun Island",
+      "kind": "sun",
+      "x": 330,
+      "y": 585,
+      "status": "planned",
+      "desc": "An island where it is always summer: warm sand, flower hills and lemonade stands. Olof's dream; the long trip there is a summer special."
+    },
+    {
+      "id": "blomsterslatten",
+      "level": "world",
+      "name": "Blomsterslätten",
+      "en": "The Flower Plains",
+      "kind": "flowers",
+      "x": 790,
+      "y": 560,
+      "status": "planned",
+      "desc": "A flat land of tulip fields, canals and windmills where it is always spring. Its trading ships bring bulbs, cheese and news to the harbour."
+    },
+    {
+      "id": "tradlandet",
+      "level": "world",
+      "name": "Trädlandet",
+      "en": "The Tree Land",
+      "kind": "autumn",
+      "x": 830,
+      "y": 250,
+      "status": "planned",
+      "desc": "Endless forest beyond the mountain pass, forever in autumn colours. People live in tree houses joined by rope bridges; moose wander the paths."
+    },
+    {
+      "id": "angoarna",
+      "level": "world",
+      "name": "Ångöarna",
+      "en": "The Steam Isles",
+      "kind": "steam",
+      "x": 150,
+      "y": 300,
+      "status": "planned",
+      "desc": "Green islands with sleepy, puffing hills and warm springs where you bathe in the snow. Puffins everywhere. Warmth in the middle of winter."
+    },
+    {
+      "id": "isvidderna",
+      "level": "world",
+      "name": "Isvidderna",
+      "en": "The Ice Wilds",
+      "kind": "ice",
+      "x": 560,
+      "y": 50,
+      "status": "planned",
+      "desc": "The far north of eternal ice, where the northern lights are said to begin. The place Elsa's magic feels most at home: a once-in-a-season journey."
+    },
+    {
+      "id": "hamnstaden",
+      "level": "kingdom",
+      "region": "staden",
+      "name": "{capital}",
+      "en": "The capital",
+      "kind": "capital",
+      "x": 478,
+      "y": 408,
+      "zoom": "capital",
+      "status": "planned",
+      "lx": 0,
+      "ly": 44,
+      "desc": "The royal capital at the head of the fjord, with the castle on its rocky rise above the harbour."
+    },
+    {
+      "id": "kristoffers-stuga",
+      "level": "kingdom",
+      "region": "skogen",
+      "name": "Kristoffers stuga",
+      "en": "Kristoffer's cabin",
+      "kind": "cabin",
+      "x": 538,
+      "y": 246,
+      "status": "built",
+      "bg": [
+        "cabin",
+        "cabin-night"
+      ],
+      "episodes": [
+        "ep01"
+      ],
+      "lx": 0,
+      "ly": -30,
+      "desc": "Kristoffer and Sven's log cabin in the foothills, full of saws, tongs and ice blocks. The carrot basket is by the door."
+    },
+    {
+      "id": "snokullen",
+      "level": "kingdom",
+      "region": "skogen",
+      "name": "Snökullen",
+      "en": "Snow Hill",
+      "kind": "hill",
+      "x": 462,
+      "y": 292,
+      "status": "built",
+      "bg": [
+        "snowy-hill",
+        "snowy-hill-night"
+      ],
+      "episodes": [
+        "ep01"
+      ],
+      "lx": -18,
+      "ly": 26,
+      "desc": "The round, open hill below the cabin where the friends meet and play. From the top you can see the castle's ice tower."
+    },
+    {
+      "id": "granskogen",
+      "level": "kingdom",
+      "region": "skogen",
+      "name": "Granskogen",
+      "en": "The Spruce Forest",
+      "kind": "forest",
+      "x": 590,
+      "y": 312,
+      "status": "built",
+      "bg": [
+        "forest"
+      ],
+      "episodes": [
+        "ep01"
+      ],
+      "lx": 6,
+      "ly": 30,
+      "desc": "The friendly spruce forest behind the cabin. Wide paths, soft light, and good hiding places."
+    },
+    {
+      "id": "backen",
+      "level": "kingdom",
+      "region": "skogen",
+      "name": "Backen",
+      "en": "The Slope",
+      "kind": "slope",
+      "x": 505,
+      "y": 350,
+      "status": "built",
+      "bg": [
+        "hill"
+      ],
+      "episodes": [
+        "ep01"
+      ],
+      "lx": -54,
+      "ly": 10,
+      "desc": "The long sledging slope from the hill country down to the town. Elsa's ice slides end here."
+    },
+    {
+      "id": "baecken",
+      "level": "kingdom",
+      "region": "skogen",
+      "name": "Bäcken",
+      "en": "The Stream",
+      "kind": "stream",
+      "x": 640,
+      "y": 262,
+      "status": "built",
+      "bg": [
+        "stream"
+      ],
+      "episodes": [
+        "ep01"
+      ],
+      "lx": 0,
+      "ly": -24,
+      "desc": "A trickling stream through the forest that never quite freezes. Ice bridges are built here."
+    },
+    {
+      "id": "stora-granen",
+      "level": "kingdom",
+      "region": "skogen",
+      "name": "Stora granen",
+      "en": "The Big Spruce",
+      "kind": "spruce",
+      "x": 688,
+      "y": 232,
+      "status": "built",
+      "bg": [
+        "big-spruce"
+      ],
+      "episodes": [
+        "ep01"
+      ],
+      "lx": 56,
+      "ly": 2,
+      "desc": "The oldest, biggest spruce in the forest. The hare family lives in the hollow between its roots."
+    },
+    {
+      "id": "harangen",
+      "level": "kingdom",
+      "region": "skogen",
+      "name": "Harängen",
+      "en": "Hare Meadow",
+      "kind": "meadow",
+      "x": 728,
+      "y": 300,
+      "status": "planned",
+      "lx": 10,
+      "ly": 26,
+      "desc": "The meadow beyond the big spruce where the hare kids play: a snow field in winter, full of flowers in summer."
+    },
+    {
+      "id": "issjon",
+      "level": "kingdom",
+      "region": "fjallen",
+      "name": "Issjön",
+      "en": "Ice Lake",
+      "kind": "icelake",
+      "x": 600,
+      "y": 168,
+      "status": "planned",
+      "lx": 0,
+      "ly": -30,
+      "desc": "The high mountain lake where Kristoffer cuts ice. Clear blue ice, the saw's song, and Sven pulling the sledge."
+    },
+    {
+      "id": "frusna-forsen",
+      "level": "kingdom",
+      "region": "fjallen",
+      "name": "Frusna forsen",
+      "en": "The Frozen Falls",
+      "kind": "waterfall",
+      "x": 772,
+      "y": 166,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "A waterfall that freezes into a giant organ of icicles every winter. In spring it thunders."
+    },
+    {
+      "id": "norrskensfjallet",
+      "level": "kingdom",
+      "region": "fjallen",
+      "name": "Norrskensfjället",
+      "en": "Northern Lights Fell",
+      "kind": "aurora",
+      "x": 812,
+      "y": 92,
+      "status": "planned",
+      "lx": 0,
+      "ly": 34,
+      "desc": "The highest fell. On clear winter nights the northern lights are closest here; a sleepover trip."
+    },
+    {
+      "id": "fjallpasset",
+      "level": "kingdom",
+      "region": "fjallen",
+      "name": "Fjällpasset",
+      "en": "The Mountain Pass",
+      "kind": "pass",
+      "x": 935,
+      "y": 205,
+      "status": "planned",
+      "lx": -6,
+      "ly": 30,
+      "desc": "The only road east over the mountains, to Trädlandet. A stone hut with a bell for travellers in snowstorms."
+    },
+    {
+      "id": "storsjon",
+      "level": "kingdom",
+      "region": "skogen",
+      "name": "Storsjön",
+      "en": "The Big Lake",
+      "kind": "lake",
+      "x": 775,
+      "y": 392,
+      "status": "planned",
+      "lx": 0,
+      "ly": 8,
+      "desc": "A wide lake that freezes thick enough for skating races and ice fishing; in summer, rowing boats and swimming."
+    },
+    {
+      "id": "urskogen",
+      "level": "kingdom",
+      "region": "skogen",
+      "name": "Urskogen",
+      "en": "The Ancient Forest",
+      "kind": "oldforest",
+      "x": 885,
+      "y": 318,
+      "status": "planned",
+      "lx": 0,
+      "ly": 34,
+      "desc": "Old, mossy, deep and quiet. Wonder, not fear: glowing moss, giant stones, and maybe tomtar."
+    },
+    {
+      "id": "fiskelaget",
+      "level": "kingdom",
+      "region": "kusten",
+      "name": "Fiskeläget",
+      "en": "The Fishing Village",
+      "kind": "fishvillage",
+      "x": 262,
+      "y": 300,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "Red boathouses on stilts, nets drying and smoked fish. The fishers know every skerry."
+    },
+    {
+      "id": "fyrudden",
+      "level": "kingdom",
+      "region": "kusten",
+      "name": "Fyrudden",
+      "en": "Lighthouse Point",
+      "kind": "lighthouse",
+      "x": 212,
+      "y": 372,
+      "status": "planned",
+      "lx": -62,
+      "ly": 40,
+      "desc": "The striped lighthouse at the mouth of the fjord. Its keeper tells stories of sea creatures, all friendly."
+    },
+    {
+      "id": "salskaren",
+      "level": "kingdom",
+      "region": "kusten",
+      "name": "Sälskären",
+      "en": "Seal Rocks",
+      "kind": "seals",
+      "x": 92,
+      "y": 330,
+      "status": "planned",
+      "lx": 0,
+      "ly": 26,
+      "desc": "Smooth rocks where seals sun themselves and bark at passing boats."
+    },
+    {
+      "id": "havsgrottan",
+      "level": "kingdom",
+      "region": "kusten",
+      "name": "Havsgrottan",
+      "en": "The Sea Cave",
+      "kind": "cave",
+      "x": 150,
+      "y": 540,
+      "status": "planned",
+      "lx": 0,
+      "ly": 28,
+      "desc": "A cave you can row into at low tide; the walls sparkle and echo. In winter, Elsa's frost makes it a glittering hall."
+    },
+    {
+      "id": "sandviken",
+      "level": "kingdom",
+      "region": "kusten",
+      "name": "Sandviken",
+      "en": "Sandy Bay",
+      "kind": "beach",
+      "x": 262,
+      "y": 640,
+      "status": "planned",
+      "lx": 0,
+      "ly": 28,
+      "desc": "The kingdom's only sand beach: summer swims, sandcastles, and Olof bravely dipping one toe."
+    },
+    {
+      "id": "storgarden",
+      "level": "kingdom",
+      "region": "bygden",
+      "name": "Storgården",
+      "en": "The Big Farm",
+      "kind": "farm",
+      "x": 585,
+      "y": 520,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "A red farm with cows, hens, a goat and a huge hay barn. Sven has friends here."
+    },
+    {
+      "id": "vaderkvarnen",
+      "level": "kingdom",
+      "region": "bygden",
+      "name": "Väderkvarnen",
+      "en": "The Windmill",
+      "kind": "windmill",
+      "x": 690,
+      "y": 575,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "The old windmill on the ridge that grinds the kingdom's flour. Its sails are a landmark from far away."
+    },
+    {
+      "id": "faboden",
+      "level": "kingdom",
+      "region": "bygden",
+      "name": "Fäboden",
+      "en": "The Summer Pasture",
+      "kind": "pasture",
+      "x": 850,
+      "y": 500,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "Little grey huts on the hillside where the cows go in summer. Herding calls echo across the valley."
+    },
+    {
+      "id": "alvby",
+      "level": "kingdom",
+      "region": "bygden",
+      "name": "Älvby",
+      "en": "River Village",
+      "kind": "village",
+      "x": 420,
+      "y": 572,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "A small village by the river with a ferry, a general store and a village hall for dances."
+    },
+    {
+      "id": "midsommarangen",
+      "level": "kingdom",
+      "region": "bygden",
+      "name": "Midsommarängen",
+      "en": "Midsummer Meadow",
+      "kind": "maypole",
+      "x": 545,
+      "y": 628,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "The big meadow where the whole kingdom dances round the maypole at midsummer, and flies kites in autumn."
+    },
+    {
+      "id": "slottet",
+      "level": "capital",
+      "region": "staden",
+      "name": "{castle}",
+      "en": "The castle",
+      "kind": "castle",
+      "x": 255,
+      "y": 235,
+      "zoom": "castle",
+      "status": "planned",
+      "lx": 0,
+      "ly": 92,
+      "desc": "The royal castle on its rocky rise, with Elsa's ice tower. Seen from almost everywhere in town."
+    },
+    {
+      "id": "slottsbacken",
+      "level": "capital",
+      "region": "staden",
+      "name": "Slottsbacken",
+      "en": "Castle Hill street",
+      "kind": "street",
+      "x": 400,
+      "y": 290,
+      "status": "planned",
+      "lx": -14,
+      "ly": -52,
+      "desc": "The winding cobbled street with steps and little bridges from the square up to the castle gate."
+    },
+    {
+      "id": "stortorget",
+      "level": "capital",
+      "region": "staden",
+      "name": "Stortorget",
+      "en": "The Main Square",
+      "kind": "square",
+      "x": 545,
+      "y": 372,
+      "status": "planned",
+      "lx": 34,
+      "ly": 42,
+      "desc": "The market square: flower, vegetable and fabric stalls, a fountain that Elsa turns into an ice rink each winter."
+    },
+    {
+      "id": "klocktornet",
+      "level": "capital",
+      "region": "staden",
+      "name": "Klocktornet",
+      "en": "The Clock Tower",
+      "kind": "clocktower",
+      "x": 600,
+      "y": 300,
+      "status": "planned",
+      "lx": -70,
+      "ly": -30,
+      "desc": "The tall clock tower on the square. Its chime marks the hours, and its face can be seen from the harbour."
+    },
+    {
+      "id": "hamnen",
+      "level": "capital",
+      "region": "staden",
+      "name": "Hamnen",
+      "en": "The Harbour",
+      "kind": "harbour",
+      "x": 585,
+      "y": 540,
+      "status": "planned",
+      "lx": 0,
+      "ly": 40,
+      "desc": "Wooden quays, fishing boats, the tall trading ship, and crates from far-off lands."
+    },
+    {
+      "id": "fisktorget",
+      "level": "capital",
+      "region": "staden",
+      "name": "Fisktorget",
+      "en": "The Fish Market",
+      "kind": "stall",
+      "x": 440,
+      "y": 468,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "The noisy morning fish market on the quay. Gulls wait for their chance."
+    },
+    {
+      "id": "packhusen",
+      "level": "capital",
+      "region": "staden",
+      "name": "Packhusen",
+      "en": "The Warehouses",
+      "kind": "warehouse",
+      "x": 700,
+      "y": 468,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "Tall gabled warehouses with hoists. Great for hide and seek between crates."
+    },
+    {
+      "id": "vardshuset",
+      "level": "capital",
+      "region": "staden",
+      "name": "Värdshuset",
+      "en": "The Inn",
+      "kind": "inn",
+      "x": 630,
+      "y": 424,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "The warm inn by the harbour with a hanging sign, a fireplace and cinnamon buns."
+    },
+    {
+      "id": "fyren",
+      "level": "capital",
+      "region": "staden",
+      "name": "Hamnfyren",
+      "en": "Harbour Light",
+      "kind": "lighthouse",
+      "x": 330,
+      "y": 625,
+      "status": "planned",
+      "lx": 0,
+      "ly": 28,
+      "desc": "A little lighthouse on the breakwater at the harbour mouth."
+    },
+    {
+      "id": "slottsbryggan",
+      "level": "capital",
+      "region": "staden",
+      "name": "Slottsbryggan",
+      "en": "The Castle Jetty",
+      "kind": "jetty",
+      "x": 165,
+      "y": 430,
+      "status": "planned",
+      "lx": 0,
+      "ly": 26,
+      "desc": "The royal jetty at the foot of the cliff, with the castle's own little boat."
+    },
+    {
+      "id": "stavkyrkan",
+      "level": "capital",
+      "region": "staden",
+      "name": "Stavkyrkan",
+      "en": "The Stave Church",
+      "kind": "church",
+      "x": 500,
+      "y": 168,
+      "status": "planned",
+      "lx": 0,
+      "ly": 34,
+      "desc": "The dark wooden church with stacked roofs and carved roof ends. Christmas lights and Lucia are held here."
+    },
+    {
+      "id": "skolan",
+      "level": "capital",
+      "region": "staden",
+      "name": "Skolan",
+      "en": "The School",
+      "kind": "school",
+      "x": 640,
+      "y": 200,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "A yellow wooden schoolhouse with a bell and a sledging hill in the yard."
+    },
+    {
+      "id": "bageriet",
+      "level": "capital",
+      "region": "staden",
+      "name": "Bageriet",
+      "en": "The Bakery",
+      "kind": "shop",
+      "color": "#F2C14E",
+      "x": 470,
+      "y": 330,
+      "status": "planned",
+      "lx": 0,
+      "ly": -24,
+      "desc": "Smells of cardamom from dawn. Lussekatter in December, semlor in February."
+    },
+    {
+      "id": "leksaksboden",
+      "level": "capital",
+      "region": "staden",
+      "name": "Leksaksboden",
+      "en": "The Toy Maker",
+      "kind": "shop",
+      "color": "#3FB0A8",
+      "x": 430,
+      "y": 402,
+      "status": "planned",
+      "lx": 0,
+      "ly": 28,
+      "desc": "Carved wooden horses, spinning tops and a window full of music boxes."
+    },
+    {
+      "id": "godisbutiken",
+      "level": "capital",
+      "region": "staden",
+      "name": "Godisbutiken",
+      "en": "The Sweet Shop",
+      "kind": "shop",
+      "color": "#D9577A",
+      "x": 600,
+      "y": 365,
+      "status": "planned",
+      "lx": 40,
+      "ly": 4,
+      "desc": "Jars of polkagrisar and liquorice. Olof is very interested in the carrot-shaped sweets."
+    },
+    {
+      "id": "kvarnen",
+      "level": "capital",
+      "region": "staden",
+      "name": "Kvarnen",
+      "en": "The Water Mill",
+      "kind": "watermill",
+      "x": 850,
+      "y": 130,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "The water mill on Kvarnån. Its wheel stops when the river freezes, and starts again on the first day of spring."
+    },
+    {
+      "id": "smedjan",
+      "level": "capital",
+      "region": "staden",
+      "name": "Smedjan",
+      "en": "The Smithy",
+      "kind": "smithy",
+      "x": 730,
+      "y": 290,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "The smith makes skate blades, sledge runners and Kristoffer's ice tongs. Warm sparks, safe distance."
+    },
+    {
+      "id": "parken",
+      "level": "capital",
+      "region": "staden",
+      "name": "Parken",
+      "en": "The Park",
+      "kind": "park",
+      "x": 890,
+      "y": 330,
+      "status": "planned",
+      "lx": 0,
+      "ly": 32,
+      "desc": "A park by the river with a pond, big birches and a bandstand."
+    },
+    {
+      "id": "batvarvet",
+      "level": "capital",
+      "region": "staden",
+      "name": "Båtvarvet",
+      "en": "The Boatyard",
+      "kind": "boatyard",
+      "x": 860,
+      "y": 520,
+      "status": "planned",
+      "lx": 0,
+      "ly": 32,
+      "desc": "Boats on the slipway, the smell of tar. The boatbuilder can fix anything that floats."
+    },
+    {
+      "id": "huvudbyggnaden",
+      "level": "castle",
+      "name": "Huvudbyggnaden",
+      "en": "The main building",
+      "kind": "mainhall",
+      "x": 545,
+      "y": 250,
+      "zoom": "floors",
+      "status": "planned",
+      "lx": 0,
+      "ly": 52,
+      "desc": "The castle itself: pale stone, dark carved wood, tall windows. Open it to see every room."
+    },
+    {
+      "id": "istornet-ext",
+      "level": "castle",
+      "name": "Istornet",
+      "en": "Elsa's ice tower",
+      "kind": "icetower",
+      "x": 440,
+      "y": 200,
+      "status": "planned",
+      "lx": -140,
+      "ly": 10,
+      "desc": "The tower Elsa grew from ice. It glows softly at night and is the castle's signature, visible from all over the kingdom's heart."
+    },
+    {
+      "id": "stjarntornet-ext",
+      "level": "castle",
+      "name": "Stjärntornet",
+      "en": "The Star Tower",
+      "kind": "tower",
+      "x": 646,
+      "y": 230,
+      "status": "planned",
+      "lx": 150,
+      "ly": -10,
+      "desc": "The slim tower with the telescope at the top, for stars and northern lights."
+    },
+    {
+      "id": "borggarden",
+      "level": "castle",
+      "name": "Borggården",
+      "en": "The Courtyard",
+      "kind": "courtyard",
+      "x": 545,
+      "y": 370,
+      "status": "planned",
+      "lx": 0,
+      "ly": 4,
+      "desc": "The cobbled courtyard with the old well. Festivals, snowball fights and the royal sleigh."
+    },
+    {
+      "id": "porten",
+      "level": "castle",
+      "name": "Porten",
+      "en": "The Gate",
+      "kind": "gate",
+      "x": 845,
+      "y": 380,
+      "status": "planned",
+      "lx": 0,
+      "ly": 42,
+      "desc": "The arched gatehouse where Slottsbacken arrives from town. The friendly guards wave everyone in."
+    },
+    {
+      "id": "slottstradgarden",
+      "level": "castle",
+      "name": "Slottsträdgården",
+      "en": "The Castle Garden",
+      "kind": "garden",
+      "x": 400,
+      "y": 500,
+      "status": "planned",
+      "lx": 0,
+      "ly": 48,
+      "desc": "Hedges, a pond, apple trees and rose arches. The season shows most here: blossom, roses, apples, snow sculptures."
+    },
+    {
+      "id": "kokstradgarden",
+      "level": "castle",
+      "name": "Köksträdgården",
+      "en": "The Kitchen Garden",
+      "kind": "vegpatch",
+      "x": 200,
+      "y": 330,
+      "status": "planned",
+      "lx": 0,
+      "ly": 34,
+      "desc": "Carrots (guarded from Sven), herbs and berry bushes, right outside the kitchen door."
+    },
+    {
+      "id": "stallet",
+      "level": "castle",
+      "name": "Stallet",
+      "en": "The Stables",
+      "kind": "stables",
+      "x": 730,
+      "y": 520,
+      "status": "planned",
+      "lx": 0,
+      "ly": 42,
+      "desc": "Horses, the royal sleigh, and a stall with Sven's name on it for overnight visits."
+    },
+    {
+      "id": "kalkbacken",
+      "level": "castle",
+      "name": "Kälkbacken",
+      "en": "The Sledging Slope",
+      "kind": "sledhill",
+      "x": 160,
+      "y": 190,
+      "status": "planned",
+      "lx": 0,
+      "ly": 52,
+      "desc": "The castle's own steep little slope behind the garden wall. Elsa tops it up with fresh snow."
+    },
+    {
+      "id": "utsikten",
+      "level": "castle",
+      "name": "Utsikten",
+      "en": "The Lookout",
+      "kind": "lookout",
+      "x": 590,
+      "y": 610,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "A terrace on the cliff edge with a view over the roofs, the harbour and the fjord."
+    },
+    {
+      "id": "klipptrappan",
+      "level": "castle",
+      "name": "Klipptrappan",
+      "en": "The Cliff Stairs",
+      "kind": "stairs",
+      "x": 250,
+      "y": 590,
+      "status": "planned",
+      "lx": 0,
+      "ly": 30,
+      "desc": "Zigzag stairs cut into the rock, down to the castle jetty."
+    },
+    {
+      "id": "slottsbryggan-c",
+      "level": "castle",
+      "name": "Slottsbryggan",
+      "en": "The Castle Jetty",
+      "kind": "jetty",
+      "x": 105,
+      "y": 650,
+      "status": "planned",
+      "lx": 60,
+      "ly": 6,
+      "desc": "The jetty and boathouse at the foot of the cliff."
+    },
+    {
+      "id": "iskallaren",
+      "level": "floors",
+      "floor": "kallaren",
+      "name": "Iskällaren",
+      "en": "The Ice Cellar",
+      "rect": [
+        20,
+        60,
+        150,
+        110
+      ],
+      "status": "planned",
+      "desc": "Where Kristoffer delivers ice blocks. Cold all year: Olof's cool summer bedroom."
+    },
+    {
+      "id": "matkallaren",
+      "level": "floors",
+      "floor": "kallaren",
+      "name": "Matkällaren",
+      "en": "The Larder",
+      "rect": [
+        180,
+        60,
+        130,
+        110
+      ],
+      "status": "planned",
+      "desc": "Shelves of jam, cheeses and barrels of apples. The carrot sacks are here."
+    },
+    {
+      "id": "gamla-forradet",
+      "level": "floors",
+      "floor": "kallaren",
+      "name": "Gamla förrådet",
+      "en": "The Old Store",
+      "rect": [
+        320,
+        60,
+        140,
+        110
+      ],
+      "status": "planned",
+      "desc": "Old sledges, costumes and boxes nobody has opened for years."
+    },
+    {
+      "id": "hemliga-gangen",
+      "level": "floors",
+      "floor": "kallaren",
+      "name": "Hemliga gången",
+      "en": "The Secret Passage",
+      "rect": [
+        20,
+        180,
+        440,
+        50
+      ],
+      "status": "planned",
+      "secret": true,
+      "desc": "A lantern-lit tunnel from the cellar down through the rock to the jetty. Anna found it; it's the sisters' secret."
+    },
+    {
+      "id": "brunnskammaren",
+      "level": "floors",
+      "floor": "kallaren",
+      "name": "Brunnskammaren",
+      "en": "The Well Chamber",
+      "rect": [
+        20,
+        240,
+        440,
+        56
+      ],
+      "status": "planned",
+      "desc": "The cool stone room at the bottom of the courtyard well. Shout up the shaft and the whole courtyard hears an echo."
+    },
+    {
+      "id": "entrehallen",
+      "level": "floors",
+      "floor": "botten",
+      "name": "Entréhallen",
+      "en": "The Entrance Hall",
+      "rect": [
+        170,
+        150,
+        130,
+        110
+      ],
+      "status": "planned",
+      "desc": "Big doors from the courtyard, a stone floor and the grand staircase curving up."
+    },
+    {
+      "id": "tronsalen",
+      "level": "floors",
+      "floor": "botten",
+      "name": "Tronsalen",
+      "en": "The Throne Room",
+      "rect": [
+        310,
+        60,
+        150,
+        200
+      ],
+      "status": "planned",
+      "desc": "Where Queen Elsa listens to the townspeople. Tall windows, banners, and a throne carved with snowflakes."
+    },
+    {
+      "id": "stora-salen",
+      "level": "floors",
+      "floor": "botten",
+      "name": "Stora salen",
+      "en": "The Great Hall",
+      "rect": [
+        20,
+        60,
+        140,
+        200
+      ],
+      "status": "planned",
+      "desc": "The long feast hall with one huge table, for Christmas dinners and celebrations."
+    },
+    {
+      "id": "koket",
+      "level": "floors",
+      "floor": "botten",
+      "name": "Köket",
+      "en": "The Kitchen",
+      "rect": [
+        170,
+        60,
+        130,
+        80
+      ],
+      "status": "planned",
+      "desc": "The big warm kitchen with a giant stove, copper pots and the cook's bun tin. The heart of castle life."
+    },
+    {
+      "id": "portrattgalleriet",
+      "level": "floors",
+      "floor": "botten",
+      "name": "Porträttgalleriet",
+      "en": "The Portrait Gallery",
+      "rect": [
+        20,
+        268,
+        440,
+        36
+      ],
+      "status": "planned",
+      "desc": "A long corridor of portraits of kings and queens from long ago, several in very silly hats. Anna gives them all nicknames."
+    },
+    {
+      "id": "balsalen",
+      "level": "floors",
+      "floor": "over",
+      "name": "Balsalen",
+      "en": "The Ballroom",
+      "rect": [
+        20,
+        60,
+        200,
+        150
+      ],
+      "status": "planned",
+      "desc": "High ceiling, a great chandelier, polished wooden floor and painted Nordic patterns. Opens onto the balcony."
+    },
+    {
+      "id": "balkongen",
+      "level": "floors",
+      "floor": "over",
+      "name": "Balkongen",
+      "en": "The Balcony",
+      "rect": [
+        20,
+        218,
+        200,
+        40
+      ],
+      "status": "planned",
+      "desc": "The royal balcony over the courtyard and the town, for waving at festivals."
+    },
+    {
+      "id": "biblioteket",
+      "level": "floors",
+      "floor": "over",
+      "name": "Biblioteket",
+      "en": "The Library",
+      "rect": [
+        230,
+        60,
+        110,
+        110
+      ],
+      "status": "planned",
+      "desc": "Shelves to the ceiling, a rolling ladder, and a window-seat reading nook with cushions."
+    },
+    {
+      "id": "familjerummet",
+      "level": "floors",
+      "floor": "over",
+      "name": "Familjerummet",
+      "en": "The Family Room",
+      "rect": [
+        350,
+        60,
+        110,
+        110
+      ],
+      "status": "planned",
+      "desc": "The sisters' own cosy sitting room: fireplace, rag rugs, board games and cocoa."
+    },
+    {
+      "id": "elsas-rum",
+      "level": "floors",
+      "floor": "over",
+      "name": "Elsas rum",
+      "en": "Elsa's room",
+      "rect": [
+        230,
+        178,
+        110,
+        80
+      ],
+      "status": "planned",
+      "desc": "Calm blues and frost-flower curtains. A small door leads to the ice tower stair."
+    },
+    {
+      "id": "annas-rum",
+      "level": "floors",
+      "floor": "over",
+      "name": "Annas rum",
+      "en": "Anna's room",
+      "rect": [
+        350,
+        178,
+        110,
+        80
+      ],
+      "status": "planned",
+      "desc": "Warm colours, a wildly unmade bed, maps on the walls and a window she climbs out of."
+    },
+    {
+      "id": "gastrummet",
+      "level": "floors",
+      "floor": "over",
+      "name": "Gästrummet",
+      "en": "The Guest Room",
+      "rect": [
+        20,
+        266,
+        440,
+        36
+      ],
+      "status": "planned",
+      "desc": "Where Kristoffer sleeps on stormy nights (Sven sleeps in the stables, under protest)."
+    },
+    {
+      "id": "istornet",
+      "level": "floors",
+      "floor": "torn",
+      "name": "Istornet",
+      "en": "The Ice Tower",
+      "rect": [
+        20,
+        60,
+        130,
+        200
+      ],
+      "status": "planned",
+      "desc": "Elsa's magic workshop: walls of glowing ice, frost patterns, and a spiral stair of ice. Where she practises calm magic."
+    },
+    {
+      "id": "vinden",
+      "level": "floors",
+      "floor": "torn",
+      "name": "Vinden",
+      "en": "The Attic",
+      "rect": [
+        160,
+        60,
+        160,
+        200
+      ],
+      "status": "planned",
+      "desc": "Dusty trunks, old toys, a rocking horse and the round window. Treasure hunts start here."
+    },
+    {
+      "id": "stjarntornet",
+      "level": "floors",
+      "floor": "torn",
+      "name": "Stjärntornet",
+      "en": "The Star Tower",
+      "rect": [
+        330,
+        60,
+        130,
+        200
+      ],
+      "status": "planned",
+      "desc": "The observatory: a brass telescope, star charts and a hatch in the roof that opens to the night sky."
+    },
+    {
+      "id": "hemliga-trappan",
+      "level": "floors",
+      "floor": "torn",
+      "name": "Hemliga trappan",
+      "en": "The Secret Stair",
+      "rect": [
+        20,
+        268,
+        440,
+        34
+      ],
+      "status": "planned",
+      "secret": true,
+      "desc": "A narrow stair inside the walls from the attic down to the family room, behind a bookcase."
+    }
+  ],
+  "floors": [
+    {
+      "id": "kallaren",
+      "name": "Källaren",
+      "en": "Cellar"
+    },
+    {
+      "id": "botten",
+      "name": "Bottenvåningen",
+      "en": "Ground floor"
+    },
+    {
+      "id": "over",
+      "name": "Övervåningen",
+      "en": "Upper floor"
+    },
+    {
+      "id": "torn",
+      "name": "Tornen och vinden",
+      "en": "Towers and attic"
+    }
+  ]
+}
