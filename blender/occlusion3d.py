@@ -207,6 +207,7 @@ def note(who, kind, f, blockers):
 
 
 sampled = 0
+selftest_bad, selftest_n = [], 0
 for fr in frames:
     f = fr['f']
     if f < f0 or f > f1 or (f - f0) % every:
@@ -234,12 +235,20 @@ for fr in frames:
     cam.location = loc
     cam.rotation_quaternion = (aim - loc).to_track_quat('-Z', 'Y')
     if '--selftest' in argv:
-        if 'selftest.wall' not in bpy.data.objects:
-            bpy.ops.mesh.primitive_cube_add(size=1)
-            bpy.context.object.name = 'selftest.wall'
-        wall = bpy.data.objects['selftest.wall']
-        wall.location = loc + (aim - loc).normalized() * 1.0 + Vector((-1.0, 0, 0))
-        wall.scale = (2.0, 0.05, 4.0)
+        # a thin wall 1 m in front of the camera covering exactly the left half of the picture
+        wall = bpy.data.objects.get('selftest.wall')
+        if wall is None:
+            me = bpy.data.meshes.new('selftest.wall')
+            me.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)])
+            wall = bpy.data.objects.new('selftest.wall', me)
+            scene.collection.objects.link(wall)
+        q = (aim - loc).to_track_quat('-Z', 'Y')
+        right, fwd = q @ Vector((1, 0, 0)), q @ Vector((0, 0, -1))
+        half_w = 0.5 * 36.0 / 35.0  # the picture is this wide at 1 m (lens 35 on a 36 mm sensor)
+        wall.rotation_mode = 'QUATERNION'
+        wall.rotation_quaternion = q
+        wall.location = loc + fwd * 1.0 - right * (half_w * 1.5 + 0.01)
+        wall.scale = (half_w * 1.5, 2.0, 1.0)
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     # held props: who holds what this frame
@@ -261,6 +270,12 @@ for fr in frames:
             continue  # not in the picture
         res = [(kind, line_of_sight(dg, loc, p, mine)) for kind, p in pts]
         eyes = [b for kind, b in res if kind == 'eye']
+        if '--selftest' in argv and eyes:
+            xs = [world_to_camera_view(scene, cam, p).x for kind, p in pts if kind == 'eye']
+            hid = all(b is not None for b in eyes)
+            if max(xs) < 0.47 and not hid or min(xs) > 0.53 and hid:
+                selftest_bad.append((f, who, round(min(xs), 2), hid))
+            selftest_n += 1
         if eyes and all(b is not None for b in eyes):
             blk = [blocker_name(b) for b in eyes]
             note(who, 'face hidden while talking' if who in talking.get(f, ()) else 'face hidden', f, blk)
@@ -310,4 +325,7 @@ for rank, a, who, kind, b, blk in rows:
     print(f'  {a / fps:6.1f}-{b / fps:6.1f}s  {who:11s} {kind} behind {blk} ({dur:.1f} s)')
 if totals:
     print('TOTALS: ' + ', '.join(f'{k}: {v:.1f} s' for k, v in sorted(totals.items(), key=lambda kv: ORDER.index(next(o for o in ORDER if kv[0].startswith(o))))))
+if '--selftest' in argv:
+    print(f'SELFTEST: {selftest_n} faces checked, {len(selftest_bad)} wrong' + ('' if not selftest_bad else ': ' + str(selftest_bad[:10])))
+    sys.exit(1 if selftest_bad or not selftest_n else 0)
 sys.exit(0)
