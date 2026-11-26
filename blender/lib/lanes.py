@@ -37,31 +37,30 @@ def compute(frames, fps, smooth_s=0.45):
                         d[a] = max(LIMIT[0], d[a] - push)
                         d[b] = min(LIMIT[1], d[b] + push)
         raw[fr['f']] = d
-    # smooth over time (forward and backward), so stepping aside is a gentle move, not a jump
+    # look ahead and behind (~0.5 s): step aside before someone arrives, step back after they've passed;
+    # then smooth, so it is a gentle move, not a jump
     out = {}
-    k = 1 - math.exp(-1 / (fps * smooth_s))
     fs = [fr['f'] for fr in frames]
+    win = max(1, int(0.5 * fps))
+    k = 1 - math.exp(-1 / (fps * 0.25))
     whos = {w for d in raw.values() for w in d}
     for w in whos:
+        pref = PREF.get(w, 0.0)
         vals = [raw[f].get(w) for f in fs]
-        fwd, cur = [], None
-        for v in vals:
-            cur = v if cur is None or v is None else cur + (v - cur) * k
+        held = []
+        for i, v in enumerate(vals):
             if v is None:
-                cur = None
-            fwd.append(cur)
-        bwd, cur = [None] * len(vals), None
-        for i in range(len(vals) - 1, -1, -1):
-            v = vals[i]
-            cur = v if cur is None or v is None else cur + (v - cur) * k
-            if v is None:
-                cur = None
-            bwd[i] = cur
-        # take the further-apart of the two passes, so the step aside starts before they meet
-        out[w] = {}
-        for f, a, b, v in zip(fs, fwd, bwd, vals):
-            if v is None:
+                held.append(None)
                 continue
-            pref = PREF.get(w, 0.0)
-            out[w][f] = a if abs(a - pref) >= abs(b - pref) else b
+            best = v
+            for j in range(max(0, i - win), min(len(vals), i + win + 1)):
+                u = vals[j]
+                if u is not None and abs(u - pref) > abs(best - pref):
+                    best = u
+            held.append(best)
+        sm, cur = [], None
+        for v in held:
+            cur = None if v is None else (v if cur is None else cur + (v - cur) * k)
+            sm.append(cur)
+        out[w] = {f: v for f, v in zip(fs, sm) if v is not None}
     return out

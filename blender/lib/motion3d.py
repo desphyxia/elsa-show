@@ -32,7 +32,7 @@ def stage_to_world(x_px, y_px, origin_px=960.0):
     return Vector(((x_px - origin_px) * MPX, 0.0, -y_px * MPX))
 
 
-def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None):
+def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None, cam=None):
     """Pose character C (built by characters3d) from one frame of exported motion `d`."""
     kind = KIND[who]
     U = UNIT[who]
@@ -47,7 +47,12 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None):
     yaw = 0.0
     mirror = 1.0
     if kind == 'human' or kind == 'snowman':
-        yaw = YAW * d.get('turn', 0.0)
+        # walking: turn toward where they go; standing: only a small turn toward whoever talks,
+        # so faces stay open to the audience (smoothly between the two)
+        tn = d.get('turn', 0.0)
+        a = abs(tn)
+        w = max(0.0, min(1.0, (a - 0.4) / 0.4))
+        yaw = tn * (22.0 + (YAW - 22.0) * w * w * (3 - 2 * w))
     else:
         mirror = -1.0 if d.get('mirror') else 1.0  # profile characters flip, as in 2D
     base = stage_to_world(d['x'], d.get('y', 0.0), origin_px) + Vector((0, depth, 0))
@@ -176,7 +181,13 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None):
         C.nose('nose' not in d.get('hidden', []))
     head = ob.matrix_world @ ob.pose.bones['head'].head
     lx, ly = d.get('look', (0, 0))
-    target = head + face_dir * 3.0 + Vector((lx * 1.6, 0, -ly * 1.0 + 0.1))
+    if cam is not None:
+        # eyes look out at the audience (the camera); the 2D gaze becomes a small glance around it
+        cam = Vector(cam)
+        side = (cam - head).cross(Vector((0, 0, 1))).normalized()
+        target = cam - side * lx * 0.9 + Vector((0, 0, -ly * 0.6))
+    else:
+        target = head + face_dir * 3.0 + Vector((lx * 1.6, 0, -ly * 1.0 + 0.1))
     C.look_at(target)
     return head
 

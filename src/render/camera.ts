@@ -25,7 +25,7 @@ export { SHOTS, type Shot } from './shots';
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** The furthest the camera ever pushes in (1 = the whole screen-wide stage). */
-export const MAX_ZOOM = 1.15;
+export const MAX_ZOOM = 1.0;
 
 /** Where a character is on stage this frame (px): feet, top of head, face centre, half width. */
 function bodyBox(tl: Timeline, id: string, frame: number) {
@@ -56,101 +56,111 @@ function shotAt(tl: Timeline, frame: number) {
   return ev ?? { from: sc.from, shot: 'auto' as Shot, on: [] as string[] };
 }
 
-function targetFor(tl: Timeline, frame: number): Camera {
+/** Characters on stage this frame (body boxes), with their move: where they are heading, if moving. */
+function onStage(tl: Timeline, frame: number) {
+  const W = tl.width;
+  const sc = sceneAt(tl, frame);
+  const stageW = stageWidth(BACKGROUNDS[sc.background]) * W;
+  const out: { id: string; b: NonNullable<ReturnType<typeof bodyBox>>; to?: number; leaving: boolean }[] = [];
+  for (const c of sc.cast) {
+    if (!presenceAt(tl, c.character, frame).visible) continue;
+    const b = bodyBox(tl, c.character, frame);
+    if (!b) continue;
+    const mv = tl.moves.find((m) => m.character === c.character && frame >= m.from && frame < m.from + m.durationInFrames);
+    const to = mv ? mv.x1 * W : undefined;
+    const offStage = (x: number) => x < -0.02 * W || x > stageW + 0.02 * W;
+    // walking off the stage: let them go (the camera stays with the others)
+    const leaving = to !== undefined && offStage(to);
+    const here = !offStage(b.x);
+    if (!here && (to === undefined || leaving)) continue;
+    out.push({ id: c.character, b, to: to !== undefined && !offStage(to) ? to : undefined, leaving });
+  }
+  return out;
+}
+
+/**
+ * The camera holds still. It only moves when it has to:
+ *  - someone is about to walk in (the camera makes room early, so they enter into the picture),
+ *  - the group no longer fits (it pans, and in 3D it may zoom out; 2D can only pan),
+ *  - the script asks it to follow a walker ("follow").
+ * It never zooms in and never leans toward whoever is talking.
+ */
+function buildTrack(tl: Timeline): Camera[] {
   const W = tl.width;
   const H = tl.height;
-  const sc = sceneAt(tl, frame);
-  const bg = BACKGROUNDS[sc.background];
-  const stageW = stageWidth(bg) * W;
-  const shot = shotAt(tl, frame);
-  const visible = sc.cast
-    .map((c) => c.character)
-    .filter((id) => presenceAt(tl, id, frame).visible)
-    .map((id) => ({ id, b: bodyBox(tl, id, frame) }))
-    .filter((v): v is { id: string; b: NonNullable<ReturnType<typeof bodyBox>> } => !!v.b && v.b.x > -0.05 * W && v.b.x < stageW + 0.05 * W);
-  const pick = shot.on.length ? visible.filter((v) => shot.on.includes(v.id)) : visible;
-  const groundY = groundAt(bg, (pick[0]?.b.x ?? stageW / 2) / W) * H;
-  const frameGroup = (vs: typeof visible, maxZoom: number): Camera => {
-    if (!vs.length) return { zoom: 1, cx: Math.min(stageW / 2, W / 2), cy: H / 2 };
-    const minX = Math.min(...vs.map((v) => v.b.x - v.b.half));
-    const maxX = Math.max(...vs.map((v) => v.b.x + v.b.half));
-    const minY = Math.min(...vs.map((v) => v.b.top));
-    const maxY = Math.max(...vs.map((v) => v.b.feet));
-    const mx = 0.12 * W;
-    const zoom = clamp(Math.min(W / (maxX - minX + 2 * mx), H / (maxY - minY + 0.2 * H)), 1, maxZoom);
-    const cx = (minX + maxX) / 2;
-    // keep the feet in the lower part of the frame
-    const cy = Math.max((minY + maxY) / 2, maxY + 0.07 * H - H / (2 * zoom));
-    return { zoom, cx, cy };
-  };
-  // everyone on stage stays in the picture: the closest framing that still shows them all
-  const all = frameGroup(visible, MAX_ZOOM);
-  const lean = (focus: typeof visible, zoom: number): Camera => {
-    // lean toward the subject, as far as possible without cropping anyone; if not everyone
-    // fits on the screen, keep the subject in the picture and as much of the rest as possible
-    const fx = focus.length ? focus.reduce((a, v) => a + v.b.x, 0) / focus.length : all.cx;
-    const half = W / (2 * zoom) - 0.04 * W;
-    const span = (vs: typeof visible): [number, number] =>
-      vs.length ? [Math.max(...vs.map((v) => v.b.x + v.b.half)) - half, Math.min(...vs.map((v) => v.b.x - v.b.half)) + half] : [fx, fx];
-    const [lo, hi] = span(visible);
-    if (lo <= hi) return { zoom, cx: clamp(fx, lo, hi), cy: all.cy };
-    const [flo, fhi] = span(focus);
-    return { zoom, cx: flo <= fhi ? clamp(all.cx, flo, fhi) : fx, cy: all.cy };
-  };
-  // who the shot is about: the script's subject, else whoever is talking
-  const speaking = visible.filter((v) => tl.speech.some((s) => s.character === v.id && frame >= s.from && frame < s.from + s.mouth.length));
-  const one = pick[0]?.b;
-  switch (shot.shot) {
-    case 'wide':
-      return { zoom: 1, cx: visible.length ? visible.reduce((a, v) => a + v.b.x, 0) / visible.length : stageW / 2, cy: H / 2 };
-    case 'group':
-    case 'medium':
-    case 'close': {
-      if (!pick.length) break;
-      return lean(pick, all.zoom);
+  const out: Camera[] = [];
+  let cur: Camera | null = null;
+  let tgt: Camera | null = null;
+  let scene = -1;
+  const k = 1 - Math.exp(-1 / tl.fps / 0.6); // unhurried, smooth moves
+  const kFollow = 1 - Math.exp(-1 / tl.fps / 0.3);
+  const margin = 0.06 * W;
+  const cyFor = (zoom: number) => tl.height * 0.9 - 0.4 * H / zoom; // keeps the ground line where it is in the frame
+  for (let f = 0; f < tl.durationInFrames; f++) {
+    const sc = sceneAt(tl, f);
+    const stageW = stageWidth(BACKGROUNDS[sc.background]) * W;
+    const shot = shotAt(tl, f);
+    const people = onStage(tl, f).filter((p) => !p.leaving || p.b.x > 0);
+    // the stretch that has to be in the picture: where everyone is, and where walkers are heading
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (const p of people) {
+      if (p.leaving) continue;
+      lo = Math.min(lo, p.b.x - p.b.half);
+      hi = Math.max(hi, p.b.x + p.b.half);
+      if (p.to !== undefined) {
+        lo = Math.min(lo, p.to - p.b.half);
+        hi = Math.max(hi, p.to + p.b.half);
+      }
     }
-    case 'follow': {
-      if (!one) break;
-      // lead the walker: aim where they will be in ~0.4 s, so they stay in the picture
-      const tr = motionTracks(tl).get(pick[0].id)!;
-      const ahead = tr.x[Math.min(tl.durationInFrames - 1, frame + Math.round(0.4 * tl.fps))];
-      const lead = Number.isNaN(ahead) ? one.x : ahead * W + (ahead * W - one.x) * 0.6;
-      return { zoom: 1, cx: lead, cy: H / 2 };
+    const fit = (zoom: number, cx: number): Camera => {
+      if (!Number.isFinite(lo)) return { zoom, cx, cy: cyFor(zoom) };
+      const half = W / (2 * zoom) - margin;
+      if (hi - lo <= 2 * half) {
+        // pan just enough (or not at all) to fit everyone
+        const ncx = clamp(cx, hi - half, lo + half);
+        return { zoom, cx: ncx, cy: cyFor(zoom) };
+      }
+      // too wide for this zoom: zoom out (3D; 2D clamps back to 1 and pans to the middle)
+      const z = Math.max(0.55, W / (hi - lo + 2 * margin));
+      return { zoom: Math.min(zoom, z), cx: (lo + hi) / 2, cy: cyFor(Math.min(zoom, z)) };
+    };
+    if (sc.from !== scene || !cur) {
+      // a new place starts already framed: everyone in, the stage's edges respected
+      scene = sc.from;
+      const mid = Number.isFinite(lo) ? (lo + hi) / 2 : W / 2;
+      cur = fit(1, clamp(mid, W / 2, Math.max(W / 2, stageW - W / 2)));
+      tgt = cur;
     }
+    if (shot.shot === 'follow' && shot.on.length) {
+      const p = people.find((x) => x.id === shot.on[0]) ?? onStage(tl, f).find((x) => x.id === shot.on[0]);
+      if (p) {
+        // lead the walker: aim where they will be in ~0.4 s
+        const tr = motionTracks(tl).get(p.id)!;
+        const ahead = tr.x[Math.min(tl.durationInFrames - 1, f + Math.round(0.4 * tl.fps))];
+        const lead = Number.isNaN(ahead) ? p.b.x : ahead * W + (ahead * W - p.b.x) * 0.6;
+        tgt = { zoom: cur.zoom, cx: lead, cy: cur.cy };
+        cur = { zoom: cur.zoom, cx: cur.cx + (lead - cur.cx) * kFollow, cy: cur.cy };
+        out.push(cur);
+        continue;
+      }
+    }
+    // hold: only move if someone would otherwise be (or come) out of the picture; never zoom back in
+    tgt = fit(Math.min(cur.zoom, tgt!.zoom), tgt!.cx);
+    cur = {
+      zoom: Math.exp(lerp(Math.log(cur.zoom), Math.log(tgt.zoom), k)),
+      cx: lerp(cur.cx, tgt.cx, k),
+      cy: lerp(cur.cy, tgt.cy, k),
+    };
+    out.push(cur);
   }
-  return lean(speaking, all.zoom);
+  return out;
 }
 
 function clampToStage(c: Camera, W: number, H: number, stageW: number): Camera {
   const hw = W / (2 * c.zoom);
   const hh = H / (2 * c.zoom);
   return { zoom: c.zoom, cx: clamp(c.cx, hw, Math.max(hw, stageW - hw)), cy: clamp(c.cy, hh, H - hh) };
-}
-
-function buildTrack(tl: Timeline): Camera[] {
-  const out: Camera[] = [];
-  let cur: Camera | null = null;
-  let scene = -1;
-  for (let f = 0; f < tl.durationInFrames; f++) {
-    const sc = sceneAt(tl, f);
-    const bg = BACKGROUNDS[sc.background];
-    const stageW = stageWidth(bg) * tl.width;
-    const tgt = clampToStage(targetFor(tl, f), tl.width, tl.height, stageW);
-    if (sc.from !== scene || !cur) {
-      cur = tgt; // a new place starts already framed
-      scene = sc.from;
-    } else {
-      const shot = shotAt(tl, f).shot;
-      const k = 1 - Math.exp(-1 / tl.fps / (shot === 'follow' ? 0.25 : shot !== 'auto' ? 0.45 : 0.7));
-      cur = {
-        zoom: Math.exp(lerp(Math.log(cur.zoom), Math.log(tgt.zoom), k)),
-        cx: lerp(cur.cx, tgt.cx, k),
-        cy: lerp(cur.cy, tgt.cy, k),
-      };
-    }
-    out.push(clampToStage(cur, tl.width, tl.height, stageW));
-  }
-  return out;
 }
 
 let trackKey = '';
@@ -164,51 +174,19 @@ export function cameraTrack(tl: Timeline): Camera[] {
   return trackVal;
 }
 
-/** How much each spell pushes in (big building spells push more). */
-const PUSH: Record<FxEvent['kind'], number> = {
-  snowflakes: 0.16,
-  frostWave: 0.12,
-  iceBridge: 0.18,
-  iceSlide: 0.14,
-  snowCreature: 0.22,
-  nightLight: 0.24,
-  frostWriting: 0.08,
-  wobble: 0.14,
-};
+/** The camera at a frame, for the 3D renderer: may zoom out wider than the 2D stage allows. */
+export function cameraRaw(tl: Timeline, frame: number): Camera {
+  return cameraTrack(tl)[Math.min(frame, tl.durationInFrames - 1)] ?? { zoom: 1, cx: tl.width / 2, cy: tl.height / 2 };
+}
 
-/** The camera at a frame: the smooth track plus the magic push-in. */
-export function cameraAt(tl: Timeline, fxList: FxEvent[], frame: number, groundY: number): Camera {
+/** The camera at a frame, for 2D: never closer than the whole screen width, never past the stage's edges. */
+export function cameraAt(tl: Timeline, _fxList: FxEvent[], frame: number, _groundY: number): Camera {
   const W = tl.width;
   const H = tl.height;
-  const base = cameraTrack(tl)[Math.min(frame, tl.durationInFrames - 1)] ?? { zoom: 1, cx: W / 2, cy: H / 2 };
+  const base = cameraRaw(tl, frame);
   const sc = sceneAt(tl, frame);
   const stageW = stageWidth(BACKGROUNDS[sc.background]) * W;
-  let zoom = base.zoom;
-  let wMax = 0;
-  let fx = 0;
-  let fy = 0;
-  for (const e of fxList) {
-    const t = (frame - e.from) / tl.fps;
-    const dur = e.durationInFrames / tl.fps;
-    const w = Math.min(easeInOut(clamp(t / 0.9)), 1 - easeInOut(clamp((t - dur * 0.65) / (dur * 0.35 + 0.8))));
-    if (w <= 0) continue;
-    zoom = Math.min(MAX_ZOOM, Math.max(zoom, base.zoom * (1 + 0.5 * PUSH[e.kind] * w)));
-    if (w > wMax) {
-      wMax = w;
-      fx = (e.kind === 'frostWave' ? e.cx : (e.cx * 2 + e.x1) / 3) * W;
-      fy = groundY - 0.32 * H;
-    }
-  }
-  let cx = lerp(base.cx, fx, wMax * 0.35);
-  let cy = lerp(base.cy, fy, wMax * 0.3);
-  // keep frost writing and night lights in the frame
-  for (const e of fxList) {
-    if ((e.kind !== 'frostWriting' && e.kind !== 'nightLight') || frame < e.from || frame > e.until) continue;
-    const top = e.y * H - (e.kind === 'frostWriting' ? 0.16 : 0.2) * H;
-    if (top < cy - H / (2 * zoom)) zoom = Math.max(1, Math.min(zoom, H / (2 * Math.max(1e-3, cy - top))));
-    cy = Math.min(cy, top + H / (2 * zoom));
-  }
-  return clampToStage({ zoom, cx, cy }, W, H, stageW);
+  return clampToStage({ zoom: Math.max(1, base.zoom), cx: base.cx, cy: H / 2 }, W, H, stageW);
 }
 
 export const cameraTransform = (c: Camera, W: number, H: number) =>

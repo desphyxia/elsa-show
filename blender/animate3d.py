@@ -103,20 +103,20 @@ for fr in frames:
         pl.collection.hide_render = pl is not place
     scene.world = place.world
     place.update(f / M['fps'])
-    for who, C in cast.items():
-        d = fr['chars'].get(who)
-        if d is None:
-            C.rig.ob.location = (0, 0, -100)  # not in this scene (or not appeared yet): out of sight
-        else:
-            motion3d.apply_frame(who, C, d, depth=DEPTH.get(who, {}).get(f, 0.0), ground=place.height)
-    props.update(f, si)
-    magic.update(f, M['fps'], night=place.night)
     loc, aim = motion3d.camera_from_2d(fr['cam'])
     gz = place.height(aim.x, 0.0)  # follow the ground (the hill)
     loc.z += gz
     aim.z += gz
     cam.location = loc
     cam.rotation_quaternion = (aim - loc).to_track_quat('-Z', 'Y')
+    for who, C in cast.items():
+        d = fr['chars'].get(who)
+        if d is None:
+            C.rig.ob.location = (0, 0, -100)  # not in this scene (or not appeared yet): out of sight
+        else:
+            motion3d.apply_frame(who, C, d, depth=DEPTH.get(who, {}).get(f, 0.0), ground=place.height, cam=loc)
+    props.update(f, si)
+    magic.update(f, M['fps'], night=place.night)
     path = os.path.join(out_dir, f'frame-{f:05d}.png')
     if resume and os.path.exists(path) and os.path.getsize(path) > 0:
         continue

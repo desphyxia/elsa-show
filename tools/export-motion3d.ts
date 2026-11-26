@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import { BACKGROUNDS } from '../src/backgrounds';
 import { CHARACTERS } from '../src/characters';
-import { cameraAt } from '../src/render/camera';
+import { cameraRaw } from '../src/render/camera';
 import { characterFrame } from '../src/render/frame';
 import { bodyAt, motionTracks, presenceAt, sceneAt, seedFor } from '../src/render/motion-cache';
 import type { Expression } from '../src/rig/types';
@@ -45,7 +45,7 @@ for (let f = from; f <= to; f += step) {
   const si = tl.scenes.indexOf(sc);
   const bg = BACKGROUNDS[sc.background];
   const fxList = tl.fx.filter((e) => e.from >= sc.from && e.from < sc.from + sc.durationInFrames);
-  const cam = cameraAt(tl, fxList, f, bg.ground * tl.height);
+  const cam = cameraRaw(tl, f); // 3D may zoom out wider than the 2D stage allows
   const chars: Record<string, unknown> = {};
   for (const c of sc.cast) {
     const rig = CHARACTERS[c.character];
