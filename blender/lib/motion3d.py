@@ -184,7 +184,7 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None):
 def camera_from_2d(cam2d, origin_px=960.0, lens=35.0, width_px=1920.0):
     """The 2D camera (centre in stage px, zoom) -> a 3D camera position and aim point."""
     zoom = cam2d.get('zoom', 1.0)
-    visible = width_px / zoom * MPX * 0.84  # metres across at the characters (a touch closer than 2D: 3D reads smaller)
+    visible = width_px / zoom * MPX  # metres across at the characters: the same framing as 2D
     dist = visible * lens / 36.0
     cx = (cam2d['x'] - origin_px) * MPX
     cz = (972.0 - cam2d['y']) * MPX  # 2D ground line is at y = 972 px (0.9 of 1080)

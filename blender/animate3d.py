@@ -80,7 +80,7 @@ props = props3d.Props(k, M.get('props', []), cast, place_of_scene, scenes, M['fp
 magic = fx3d.Magic(k, M.get('fx', []), place_of_scene, cast, scenes)
 cam = k.camera((0, -5, 1), (0, 0, 0.6), lens=35)
 # characters a little apart in depth, so overlapping ones don't intersect
-DEPTH = {'sven': 0.35, 'kristoffer': 0.12, 'anna': 0.0, 'elsa': -0.05, 'olof': -0.15, 'snowhare': -0.25, 'harunge1': -0.1, 'harunge2': 0.05, 'harunge3': -0.2}
+DEPTH = {'sven': 0.55, 'kristoffer': 0.25, 'anna': 0.05, 'elsa': -0.12, 'olof': -0.3, 'snowhare': -0.4, 'harunge1': -0.15, 'harunge2': 0.1, 'harunge3': -0.3}
 
 t_start = time.time()
 done = 0

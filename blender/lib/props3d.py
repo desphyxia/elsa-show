@@ -179,7 +179,8 @@ class Props:
                 R = _rot_x_to(C.nose_dir).to_matrix().to_4x4()  # worn as a nose: pointing out of his face
             else:
                 R = Quaternion((0, 1, 0), math.radians(rot)).to_matrix().to_4x4()
-            rest = Matrix.Translation(p) @ R @ Matrix.Diagonal((U * scale, U * scale, U * scale, 1.0))
+            big = 1.0 if (who == 'olof' and part == 'head') else 1.35  # held things a little bigger, so they read in 3D
+            rest = Matrix.Translation(p) @ R @ Matrix.Diagonal((U * scale * big,) * 3 + (1.0,))
             self._local[key] = (bone, C.rig.ob.data.bones[bone].matrix_local.inverted() @ rest)
         return self._local[key]
 
