@@ -30,6 +30,7 @@
         { "type": "sfx", "sound": "snort", "character": "sven" },
         { "type": "action", "character": "sven", "action": "prance", "wait": false },
         { "type": "line", "character": "anna", "text": "Ja! Gör snö-grejen!", "action": "clap", "expression": "skrattar" },
+        { "type": "magic", "character": "elsa", "spell": "snowflakes", "toward": "right" },
         { "type": "action", "character": "olof", "action": "dance", "wait": false },
         { "type": "action", "character": "elsa", "action": "laugh", "expression": "skrattar" },
         { "type": "action", "character": "anna", "action": "fallLaugh", "wait": false },
