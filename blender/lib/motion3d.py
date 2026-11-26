@@ -1,0 +1,180 @@
+"""Turning the 2D motion engine's per-frame output (tools/export-motion3d.ts) into 3D poses.
+
+The 2D engine computes every movement as rotations in the screen plane, plus lift, lean and squash
+of the whole body. Here those rotations are applied around the camera's line of sight, so seen from
+the camera a 3D character moves exactly like its 2D self. When a character turns (to walk, or toward
+whoever speaks), the same swing becomes a real forward/back swing of the arms and legs.
+3D-only additions: characters yaw toward where they face, knees bend when a foot lifts, and arms that
+cross in front of the body bend forward instead of going through it.
+"""
+import math
+
+from mathutils import Euler, Matrix, Quaternion, Vector
+
+from rig import reset_pose, set_bone
+
+MPX = 0.0022  # metres per 2D stage pixel (at 1080p): the 2D and 3D cast have the same proportions
+YAW = 62.0  # degrees a character turns at a full 2D "turn" (keeps the face readable)
+
+# metres per 2D design unit of each character's own frame (for lift and offsets)
+UNIT = {'elsa': 0.0029, 'anna': 0.0028, 'kristoffer': 0.0032, 'olof': 0.0025, 'sven': 0.0034,
+        'snowhare': 0.0014, 'harunge1': 0.0014 * 0.3 / 0.42, 'harunge2': 0.0014 * 0.26 / 0.42, 'harunge3': 0.0014 * 0.32 / 0.42}
+KIND = {'elsa': 'human', 'anna': 'human', 'kristoffer': 'human', 'olof': 'snowman', 'sven': 'reindeer',
+        'snowhare': 'critter', 'harunge1': 'critter', 'harunge2': 'critter', 'harunge3': 'critter'}
+
+
+def about(axis, deg):
+    return Quaternion(axis, math.radians(deg))
+
+
+def stage_to_world(x_px, y_px, origin_px=960.0):
+    """2D stage pixels -> 3D metres on the ground line (x right, z up)."""
+    return Vector(((x_px - origin_px) * MPX, 0.0, -y_px * MPX))
+
+
+def apply_frame(who, C, d, origin_px=960.0, depth=0.0):
+    """Pose character C (built by characters3d) from one frame of exported motion `d`."""
+    kind = KIND[who]
+    U = UNIT[who]
+    ob = C.rig.ob
+    pose = d.get('pose', {})
+
+    def part(name):
+        v = pose.get(name)
+        return (v[0], v[1], v[2]) if v else (0.0, 0.0, 0.0)
+
+    # ---- where the character is, which way it faces, lean, lift, squash
+    yaw = 0.0
+    mirror = 1.0
+    if kind == 'human' or kind == 'snowman':
+        yaw = YAW * d.get('turn', 0.0)
+    else:
+        mirror = -1.0 if d.get('mirror') else 1.0  # profile characters flip, as in 2D
+    base = stage_to_world(d['x'], d.get('y', 0.0), origin_px) + Vector((0, depth, 0))
+    lift = -d.get('lift', 0.0) * U
+    lean = d.get('rot', 0.0)  # degrees, clockwise on screen = about +Y
+    pop = d.get('pop', 1.0)
+    sx, sy = d.get('sx', 1.0) * pop, d.get('sy', 1.0) * pop
+    M = (Matrix.Translation(base + Vector((0, 0, lift))) @ about((0, 1, 0), lean).to_matrix().to_4x4()
+         @ about((0, 0, 1), yaw).to_matrix().to_4x4() @ Matrix.Diagonal((sx * mirror, sx, sy, 1.0)))
+    ob.matrix_world = M
+
+    # the camera's line of sight, in the character's own (yawed) frame: screen-plane rotations go around it
+    cam_axis = about((0, 0, 1), -yaw) @ Vector((0, 1, 0))
+    face_dir = about((0, 0, 1), yaw) @ Vector((0, -1, 0))
+
+    def screen(bone, deg, extra=None):
+        q = Quaternion(cam_axis, math.radians(deg))
+        if extra is not None:
+            q = q @ extra
+        set_bone(C.rig, bone, q)
+
+    def offset(bone, dx, dy):
+        # a 2D offset (dx right, dy down) in the screen plane, in the character's frame
+        set_bone(C.rig, bone, offset=about((0, 0, 1), -yaw) @ Vector((dx * U, 0, -dy * U)))
+
+    reset_pose(C.rig)
+    hr, hx, hy = part('head')
+    if kind == 'human':
+        for side, s in (('l', -1), ('r', 1)):
+            up, _, _ = part(f'arm-{side}-upper')
+            lo, _, _ = part(f'arm-{side}-lower')
+            out = -1 if side == 'l' else 1  # the screen-plane direction that swings this arm outward
+            up3 = up + (-12 if side == 'l' else 12)  # 3D arms rest 12 degrees out; 2D arms rest straight down
+            raise_ = -up * out if side == 'r' else up  # how far the arm is lifted out/up
+            inward_up = max(0.0, up * out)  # how far the arm swings across the body
+            # raised high: come a little forward, so the hand shows in front of the hair
+            a = max(0.0, lo * out)  # how far the forearm folds across the body
+            fwd = max(0.0, raise_ - 70) * 0.45 + min(inward_up, 70) * 0.6 + min(a, 120) * 0.22
+            screen(f'upper_arm.{side}', up3 - out * inward_up * 0.4, Euler((math.radians(-fwd), 0, 0)).to_quaternion())
+            # a forearm folding across the body bends forward first, then turns in across the chest
+            if a > 0:
+                bend = Euler((math.radians(-min(a, 95) * 0.95), 0, 0)).to_quaternion()
+                turn_in = Quaternion((0, 0, 1), math.radians(-out * min(48.0, max(0.0, a - 25) * 0.9)))  # hands stay in front
+                set_bone(C.rig, f'forearm.{side}', Quaternion(cam_axis, math.radians(lo * 0.15)) @ turn_in @ bend)
+            else:
+                screen(f'forearm.{side}', lo)
+        # legs: a lifted foot swings its leg forward (toward where the character faces) and bends the knee
+        fl = -(part('foot-l')[2] or part('leg-l')[2])  # Kristoffer's feet are called legs in 2D
+        fr = -(part('foot-r')[2] or part('leg-r')[2])
+        walk_dir = 1.0 if yaw > 1 else -1.0 if yaw < -1 else 0.0
+        for side, mine, other in (('l', fl, fr), ('r', fr, fl)):
+            swing = (mine - other) * 1.7
+            screen(f'thigh.{side}', -walk_dir * swing)
+            set_bone(C.rig, f'shin.{side}', Euler((math.radians(max(0.0, mine) * 3.2), 0, 0)).to_quaternion())
+        screen('head', hr)
+        if hx or hy:
+            offset('head', hx, hy)
+        for name, bone in (('braid', 'braid1'), ('braid-l', 'braid1.l'), ('braid-r', 'braid1.r')):
+            r, _, _ = part(name)
+            if r:
+                screen(bone, r)
+        cr, _, _ = part('body')
+        if cr:
+            screen('chest', cr)
+    elif kind == 'snowman':
+        for side in ('l', 'r'):
+            r, _, _ = part(f'arm-{side}')
+            screen(f'arm.{side}', r)
+            _, lx, ly = part(f'leg-{side}')
+            if lx or ly:
+                offset(f'foot.{side}', lx, ly)
+        tr, _, _ = part('torso')
+        screen('torso', tr)
+        br, _, _ = part('base')
+        screen('base', br)
+        hair, _, _ = part('hair')
+        screen('hair', hair)
+        screen('head', hr)
+        if hx or hy:
+            offset('head', hx, hy)
+    elif kind == 'reindeer':
+        for p2, b3 in (('neck', 'neck'), ('head', 'head'), ('tail', 'tail'), ('ear-l', 'ear.l'), ('ear-r', 'ear.r'),
+                       ('leg-fl', 'leg.fl'), ('leg-fr', 'leg.fr'), ('leg-bl', 'leg.bl'), ('leg-br', 'leg.br'), ('body', 'body')):
+            r, _, _ = part(p2)
+            if r:
+                screen(b3, r)
+        if hx or hy:
+            offset('head', hx, hy)
+    else:  # critter (hares)
+        for p2, b3 in (('head', 'head'), ('tail', 'tail'), ('ear-l', 'ear.l'), ('ear-r', 'ear.r'), ('leg-f', 'foot.f'), ('leg-b', 'foot.b'), ('body', 'body')):
+            r, _, _ = part(p2)
+            if r:
+                screen(b3, r)
+
+    # ---- face: expression, lip sync, blinks, gaze
+    ex = d.get('ex', 'neutral')
+    mouth = d.get('mouth', 'rest')
+    keep_pose = {pb.name: (pb.rotation_quaternion.copy(), pb.location.copy()) for pb in ob.pose.bones}
+    C.expression(ex, mouth=mouth)
+    # expression() may pose ears (Sven, hares): the 2D pose already has them, so restore ours
+    for pb in ob.pose.bones:
+        q, loc = keep_pose[pb.name]
+        pb.rotation_quaternion, pb.location = q, loc
+    from human3d import EXPRESSIONS
+    lower = EXPRESSIONS[ex]['lower']
+    if d.get('blink') or d.get('eyes') == 'closed':
+        C.lids(1.0, lower)
+    elif d.get('eyes') == 'happy':
+        C.lids(0.22, 1.0)
+    if hasattr(C, 'cross'):
+        C.cross(d.get('cross', 0.0))
+    if hasattr(C, 'nose'):
+        C.nose('nose' not in d.get('hidden', []))
+    head = ob.matrix_world @ ob.pose.bones['head'].head
+    lx, ly = d.get('look', (0, 0))
+    target = head + face_dir * 3.0 + Vector((lx * 1.6, 0, -ly * 1.0 + 0.1))
+    C.look_at(target)
+    return head
+
+
+def camera_from_2d(cam2d, origin_px=960.0, lens=35.0, width_px=1920.0):
+    """The 2D camera (centre in stage px, zoom) -> a 3D camera position and aim point."""
+    zoom = cam2d.get('zoom', 1.0)
+    visible = width_px / zoom * MPX * 0.84  # metres across at the characters (a touch closer than 2D: 3D reads smaller)
+    dist = visible * lens / 36.0
+    cx = (cam2d['x'] - origin_px) * MPX
+    cz = (972.0 - cam2d['y']) * MPX  # 2D ground line is at y = 972 px (0.9 of 1080)
+    loc = Vector((cx, -dist, cz + 0.22))
+    aim = Vector((cx, 0.0, cz - 0.05))
+    return loc, aim

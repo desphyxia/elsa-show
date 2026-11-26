@@ -106,3 +106,21 @@ def origin_to_center(ob):
 
 def axis_angle_quat(axis, degrees):
     return Quaternion(Vector(axis).normalized(), math.radians(degrees))
+
+
+def set_bone(rig, bone, q=None, offset=None):
+    """Pose one bone: q = rotation (Quaternion) in the armature's own axes; offset = move (armature axes)."""
+    pb = rig.ob.pose.bones.get(bone)
+    if pb is None:
+        return
+    rest = pb.bone.matrix_local.to_quaternion()
+    if q is not None:
+        pb.rotation_quaternion = rest.inverted() @ q @ rest
+    if offset is not None:
+        pb.location = rest.inverted() @ Vector(offset)
+
+
+def reset_pose(rig):
+    for pb in rig.ob.pose.bones:
+        pb.rotation_quaternion = (1, 0, 0, 0)
+        pb.location = (0, 0, 0)
