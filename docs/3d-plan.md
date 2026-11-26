@@ -75,7 +75,7 @@ Checks: `blender -b --factory-startup -P blender/tests3d.py`.
 | 3 | Motion | done: the 2D motion engine drives the 3D rigs (`blender/lib/motion3d.py`); 3D action sheet in `out/3d/actions/` |
 | 4 | Places | done: all nine (`blender/lib/places3d.py`); `blender/places_test.py` |
 | 5 | Magic and props | done: 8 spells (`fx3d.py`), props (`props3d.py`) |
-| 6 | Episode | ready to render on the graphics card (`blender/render-ep01-3d.bat`); checked with `tools/check3d.py` |
+| 6 | Episode | ready to render on the graphics card (`blender/render-ep01-3d.bat`); checked with `tools/check3d.py` and for line of sight with `blender/occlusion3d.py` (`--selftest` proves it works) |
 
 Known simplifications: hands are mittens with three fingers; Sven's legs are simple tubes; characters
 step apart in depth when they come close (brief overlaps remain while walking past each other).

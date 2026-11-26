@@ -183,6 +183,8 @@ Details, decisions and status: `docs/3d-plan.md`.
 npx tsx tools/timeline.ts scripts/ep01.json           # timeline from the cached voices (no credits)
 npx tsx tools/export-motion3d.ts out/ep01.timeline.json   # -> out/ep01.motion3d.json (every frame, every character)
 python3 tools/check3d.py out/ep01.motion3d.json       # 3D problems: characters inside each other, in the stream, off screen
+blender -b --factory-startup -P blender/occlusion3d.py -- out/ep01.motion3d.json --every 15
+                                                      # line of sight: faces or held things hidden behind trees, the cabin, each other
 blender -b --factory-startup -P blender/animate3d.py -- out/ep01.motion3d.json --mode preview --every 2 --size 960x540
 npx tsx tools/frames3d-to-mp4.ts out/ep01.timeline.json --every 2   # -> out/3d/ep01.mp4 with sound
 ```
