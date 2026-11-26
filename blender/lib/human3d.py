@@ -153,8 +153,12 @@ def make_mouth(k, H, name, head, head_c, surf, U, mv, face, inside_default='#4A1
 
     NR = 9  # points along each lip
 
+    shapes = dict(MOUTHS)
+    shapes.update(mv.get('shapes', {}))  # a character's own versions (e.g. Kristoffer's lopsided smile)
+
     def rim(shape):
-        wf, opn, up, corner, xoff, rnd = MOUTHS[shape]
+        wf, opn, up, corner, xoff, rnd, *rest = shapes[shape]
+        tilt = rest[0] if rest else 0.0  # + lowers the right corner, - lifts it (design units)
         hw = mw / 2 * wf
         pts = []
         if rnd:
@@ -173,6 +177,8 @@ def make_mouth(k, H, name, head, head_c, surf, U, mv, face, inside_default='#4A1
             for i in range(NR):
                 u = 1 - 2 * i / (NR - 1)
                 pts.append((mcx + xoff + hw * u * 0.96, yc + (mcy + opn - yc) * (1 - u * u) + 1.6))  # corners kept apart: a robust cut
+        if tilt:
+            pts = [(X, Y + tilt * (X - mcx - xoff) / max(hw, 1e-6)) for X, Y in pts]
         return pts
 
     _, n0 = surf(mcx, mcy, 0.0)  # one depth direction for the whole cutter: it never folds over itself
@@ -251,7 +257,7 @@ def make_mouth(k, H, name, head, head_c, surf, U, mv, face, inside_default='#4A1
     to_local = Matrix.Translation(-head_c)
 
     def teeth_verts(shape):
-        wf, opn, up, corner, xoff, rnd = MOUTHS[shape]
+        wf, opn, up, corner, xoff, rnd, *_ = shapes[shape]
         upper = rim(shape)[:NR][1:-1]  # the upper lip, without its corners
         th = min(7.0, opn * 0.3)  # tooth height (design units): never more than a third of the opening
         vs = []
@@ -291,7 +297,7 @@ def make_mouth(k, H, name, head, head_c, surf, U, mv, face, inside_default='#4A1
     H.tongue = face(tongue)
     H.tongue_at = {}
     for shape in MOUTHS:
-        wf, opn, up, corner, xoff, rnd = MOUTHS[shape]
+        wf, opn, up, corner, xoff, rnd, *_ = shapes[shape]
         hw = mw / 2 * wf
         low = (mcy + opn * 0.35 + opn / 2) if rnd else (mcy + opn)  # the lower lip's middle
         p, _ = surf(mcx + xoff, low - min(opn * 0.28, 6.0), 0.0)
@@ -375,6 +381,7 @@ def build_human(k, spec, at=(0, 0, 0), look_at=None):
     name = spec['name']
     H = Human(name)
     H.U = U
+    H.hang = spec['arm'].get('hang', 12)  # how far the arms rest out from the body (degrees)
     hx, hy, hrx, hry, hrz = spec['head']
     head_c = D.p(hx, hy)
     head_r = Vector((hrx * U, hry * U, hrz * U))
@@ -507,19 +514,27 @@ def build_human(k, spec, at=(0, 0, 0), look_at=None):
         rig.attach(k.tube(f'{name}.forearm', [E, W], ar * 0.96, sleeve, taper=[1, 0.9]), f'forearm.{side}')
         if spec['arm'].get('cuff'):
             rig.attach(k.lathe(f'{name}.cuff', W - d * 0.018, d * 0.022, [(0, ar * 1.15), (1, ar * 1.15)], k.mat(f'{name}.cuff', spec['arm']['cuff'], 'fabric'), outline=False), f'forearm.{side}')
-        # the hand: a palm, a thumb and three fingers, each finger on its own bone
+        # the hand: a rounded palm, a thumb and four fingers with knuckles (the little finger
+        # rides on the ring finger's bone), relaxed and gently curled
         s = -1 if side == 'l' else 1
         across = Vector((0, -1, 0))  # the back of the hand faces outward/forward at rest
         palm_q = d.to_track_quat('Z', 'Y')
         hs = spec['arm'].get('hand_size', 1.0)
-        pc = W + d * 0.03 * hs
-        rig.attach(k.ellipsoid(f'{name}.palm', pc, (0.03 * hs, 0.02 * hs, 0.034 * hs), hand_mat, rot=palm_q), f'hand.{side}')
-        for i, f in enumerate(('f1', 'f2', 'f3')):
-            off = across * ((i - 1) * 0.017 * hs)
-            b0 = pc + d * 0.026 * hs + off
-            rig.attach(k.tube(f'{name}.finger', [b0, b0 + d * 0.032 * hs], 0.0085 * hs, hand_mat, taper=[1, 0.9]), f'{f}.{side}')
-        tb = pc + across * (-0.026 * hs) + Vector((s * 0.008, 0, 0))
-        rig.attach(k.tube(f'{name}.thumb', [tb, tb + (d * 0.6 + across * -0.8).normalized() * 0.026 * hs], 0.009 * hs, hand_mat, taper=[1, 0.9]), f'thumb.{side}')
+        pc = W + d * 0.028 * hs
+        rig.attach(k.ellipsoid(f'{name}.palm', pc, (0.022 * hs, 0.028 * hs, 0.03 * hs), hand_mat, rot=palm_q), f'hand.{side}')
+        out_dir = Vector((s, 0, 0))  # the back of the hand (the palm faces the body at rest)
+        for i, (f, ln, w) in enumerate((('f1', 0.034, 0.0072), ('f2', 0.037, 0.0074), ('f3', 0.034, 0.0070), ('f3', 0.027, 0.0062))):
+            off = across * ((1.5 - i) * 0.0125 * hs)  # the index finger in front, next to the thumb
+            b0 = pc + d * 0.024 * hs + off
+            curl = (d * 0.55 - out_dir * 0.35).normalized()  # bends a little toward the palm
+            mid = b0 + d * ln * 0.55 * hs
+            tip = mid + curl * ln * 0.5 * hs
+            finger = k.tube(f'{name}.finger', [b0, mid, tip], w * hs, hand_mat, taper=[1.05, 1.0, 0.85])
+            rig.attach(finger, f'{f}.{side}')
+            rig.attach(k.ellipsoid(f'{name}.knuckle', b0 + out_dir * 0.003, (w * 1.15 * hs,) * 3, hand_mat, outline=False), f'{f}.{side}')
+        tb = pc + across * (0.024 * hs) - out_dir * 0.012 * hs + d * 0.006 * hs
+        tdir = (d * 0.55 + across * 0.55 - out_dir * 0.6).normalized()
+        rig.attach(k.tube(f'{name}.thumb', [tb, tb + tdir * 0.016 * hs, tb + tdir * 0.03 * hs + d * 0.006 * hs], 0.0082 * hs, hand_mat, taper=[1.15, 1.0, 0.85]), f'thumb.{side}')
     lg = spec['legs']
     foot_mat = k.mat(f'{name}.foot', lg['shoe'], 'gloss' if lg.get('shiny', True) else 'matte')
     for side, s in (('l', -1), ('r', 1)):

@@ -71,7 +71,8 @@ SPEC = {
     'nose': (200, 226),
     'eyes': {'pos': [(162, 208), (238, 208)], 'r': (20, 14, 24), 'iris': P['iris'], 'lash': P['lash'], 'lash_r': 0.0032},
     'brows': {'pts': [((143, 178), (162, 175), (181, 176)), ((221, 176), (239, 171), (257, 176))], 'color': P['brow'], 'r': 0.012, 'taper': [0.9, 1, 0.8]},
-    'mouth': {'c': (202, 246), 'w': 56},
+    # his lopsided half-smile at rest, as in 2D (the corner on our right higher)
+    'mouth': {'c': (202, 246), 'w': 56, 'shapes': {'rest': (0.9, 3.0, 1.2, 4.5, 2, False, -6.0), 'mbp': (0.8, 1.4, 0.0, 1.0, 2, False, -4.0)}},
     'face_shape': {'cheek': 0.014, 'chin': 0.022, 'jaw': 0.08, 'flat': 0.1},
     'ear_z': -0.02,
     'neck_r': 0.065,

@@ -89,7 +89,8 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None, cam=None):
             up, _, _ = part(f'arm-{side}-upper')
             lo, _, _ = part(f'arm-{side}-lower')
             out = -1 if side == 'l' else 1  # the screen-plane direction that swings this arm outward
-            up3 = up + (-12 if side == 'l' else 12)  # 3D arms rest 12 degrees out; 2D arms rest straight down
+            hang = getattr(C, 'hang', 12)
+            up3 = up + (-hang if side == 'l' else hang)  # 3D arms rest a little out from the body; 2D arms rest straight down
             raise_ = -up * out if side == 'r' else up  # how far the arm is lifted out/up
             inward_up = max(0.0, up * out)  # how far the arm swings across the body
             # raised high: come a little forward, so the hand shows in front of the hair

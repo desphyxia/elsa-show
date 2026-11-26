@@ -101,16 +101,24 @@ def build(k, at=(0, 0, 0), look_at=None):
     body = k.ellipsoid('sven.body', body_c, body_r, fur)
     rig.attach(body, 'body')
     rig.attach(k.ellipsoid('sven.belly', body_c + Vector((-0.02, -0.0, -0.08)), (0.36, 0.215, 0.17), cream, outline=False), 'body')
+    shag = k.mat('sven.shag', '#E9DCC0', 'fabric')
     for name, (x, y) in legs.items():
         mat = fur_dark if y > 0 else fur  # the far legs a shade darker, as in the 2D design
+        back = name.startswith('b')
         top = o + Vector((x, y, 0.62))
-        knee = o + Vector((x + 0.01, y, 0.32))
-        foot = o + Vector((x, y, 0.06))
-        rig.attach(k.tube('sven.leg', [top, knee + Vector((0, 0, 0.02))], 0.062, mat, taper=[1.1, 0.95]), f'leg.{name}')
-        rig.attach(k.ellipsoid('sven.knee', knee, (0.058, 0.058, 0.058), mat, outline=False), f'shin.{name}')
-        rig.attach(k.tube('sven.shin', [knee, foot], 0.052, mat, taper=[1, 0.9]), f'shin.{name}')
-        hf = k.ellipsoid('sven.hoof', foot + Vector((-0.012, 0, -0.025)), (0.075, 0.07, 0.04), hoof)
-        rig.attach(hf, f'shin.{name}')
+        knee = o + Vector((x + (0.035 if back else -0.01), y, 0.33))  # hind legs: the hock points backward
+        fet = o + Vector((x - (0.01 if back else 0.0), y, 0.1))
+        # a muscular upper leg that blends into the body, a knee, a slim cannon bone, a fetlock
+        rig.attach(k.lathe('sven.thigh', top + Vector((0, 0, 0.04)), knee - top - Vector((0, 0, 0.04)),
+                           [(0, 0.13 if back else 0.11), (0.35, 0.105 if back else 0.09), (0.8, 0.066), (1, 0.058)], mat), f'leg.{name}')
+        rig.attach(k.ellipsoid('sven.knee', knee, (0.06, 0.058, 0.062), mat, outline=False), f'shin.{name}')
+        rig.attach(k.lathe('sven.cannon', knee, fet - knee, [(0, 0.052), (0.5, 0.044), (1, 0.046)], mat), f'shin.{name}')
+        rig.attach(k.lump('sven.fetlock', fet + Vector((0.01, 0, 0.005)), (0.062, 0.058, 0.05), shag, seed=hash(name) % 50, rough=0.3), f'shin.{name}')
+        # a cloven hoof: two rounded toes and two little dewclaws behind
+        for t in (-1, 1):
+            toe = fet + Vector((-0.026, t * 0.027, -0.058))
+            rig.attach(k.ellipsoid('sven.hoof', toe, (0.05, 0.03, 0.036), hoof, rot=Quaternion((0, 1, 0), math.radians(-12))), f'shin.{name}')
+            rig.attach(k.ellipsoid('sven.dewclaw', fet + Vector((0.04, t * 0.022, -0.015)), (0.012, 0.01, 0.014), hoof, outline=False), f'shin.{name}')
     tail = k.lump('sven.tail', body_c + Vector((0.47, 0, 0.16)), (0.07, 0.06, 0.08), cream, seed=3, rough=0.25, outline=True)
     rig.attach(tail, 'tail')
 

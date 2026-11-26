@@ -128,7 +128,7 @@ SPEC = {
     'mouth': {'c': (200, 264), 'w': 64},
     'face_shape': {'cheek': 0.026},
     'joints': {'hips': 470, 'chest': 400, 'neck': 312, 'neck_top': 296},
-    'arm': {'x': 37, 'y': 312, 'upper': 58, 'lower': 62, 'r': 14, 'sleeve': P['dress'], 'hand': P['skin']},
+    'arm': {'x': 37, 'y': 312, 'upper': 58, 'lower': 62, 'r': 14, 'sleeve': P['dress'], 'hand': P['skin'], 'hang': 22},  # out past the skirt
     'legs': {'x': 26, 'knee': 505, 'ankle': 540, 'shoe': P['boots'], 'shiny': False, 'foot': (0.055, 0.075, 0.04), 'boot_top': 0.06},
     'bones': lambda D: [b for side, X in (('l', 110), ('r', 290)) for b in (
         (f'braid1.{side}', D.p(X, 262, 0.03), D.p(X, 320, -0.035), 'head'),

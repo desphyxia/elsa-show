@@ -167,7 +167,7 @@ SPEC = {
     'brows': {'pts': [((140, 191), (158, 179), (178, 184)), ((222, 184), (242, 179), (260, 191))], 'color': P['brow']},
     'mouth': {'c': (200, 262), 'w': 60},
     'joints': {'hips': 470, 'chest': 400, 'neck': 312, 'neck_top': 296},
-    'arm': {'x': 37, 'y': 312, 'upper': 58, 'lower': 62, 'r': 14, 'sleeve': P['sleeve'], 'hand': P['skin']},
+    'arm': {'x': 37, 'y': 312, 'upper': 58, 'lower': 62, 'r': 14, 'sleeve': P['sleeve'], 'hand': P['skin'], 'hang': 24},  # out past the wide skirt
     'legs': {'x': 24, 'knee': 505, 'ankle': 545, 'shoe': P['shoes'], 'foot': (0.055, 0.075, 0.033)},
     'bones': lambda D: [
         ('braid1', D.p(114, 262, 0.04), D.p(112, 300, -0.02), 'head'),
