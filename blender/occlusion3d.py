@@ -1,6 +1,9 @@
 """Line-of-sight check: is anyone (or their face, or what they hold) hidden from the camera?
 
-  blender -b --factory-startup -P blender/occlusion3d.py -- out/ep01.motion3d.json [--every 10] [--from F --to F] [--selftest]
+  blender -b --factory-startup -P blender/occlusion3d.py -- out/ep01.motion3d.json [--every 10] [--from F --to F] [--scene N] [--selftest]
+
+A whole episode, one scene per process, four at a time (each scene then builds only its own place):
+  seq 0 8 | xargs -P 4 -I{} sh -c 'blender -b --factory-startup -P blender/occlusion3d.py -- out/ep01.motion3d.json --every 15 --scene {} > out/los-{}.txt 2>&1'
 
 --selftest puts a wall between the camera and the left half of the picture: everyone there must show as hidden.
 
@@ -54,19 +57,31 @@ every = int(opt('--every', '10'))
 f0, f1 = int(opt('--from', frames[0]['f'])), int(opt('--to', frames[-1]['f']))
 t_start = time.time()
 
+
+def say(msg):
+    print(f'[{time.time() - t_start:6.0f} s] {msg}', flush=True)
+
+
 k = Kit('filmpaint')
 scene = k.reset()
 scene.render.resolution_x, scene.render.resolution_y = 1920, 1080
 
 scenes = M['scenes']
+only = int(opt('--scene', '-1'))  # check one scene only: builds just its place (much faster on a long episode)
+if only >= 0:
+    f0 = max(f0, scenes[only]['from'])
+    f1 = min(f1, scenes[only + 1]['from'] - 1 if only + 1 < len(scenes) else f1)
 places = {}
-for sc in scenes:
+for i, sc in enumerate(scenes):
+    if only >= 0 and i != only:
+        continue
     if sc['background'] not in places:
         places[sc['background']] = places3d.build(k, sc['background'], own_collection=True)
+        say(f"built place {sc['background']}")
 
 
 def place_of_scene(i):
-    return places[scenes[i]['background']]
+    return places.get(scenes[i]['background']) or next(iter(places.values()))
 
 
 def scene_at(f):
@@ -81,12 +96,14 @@ for who in who_all:
         cast[who] = hare3d.build(k, at=(0, 0, 0), kind='harunge', size={'harunge1': 0.71, 'harunge2': 0.62, 'harunge3': 0.76}[who])
     else:
         cast[who] = characters3d.build(who, k, at=(0, 0, 0))
+    say(f'built {who}')
 props = props3d.Props(k, M.get('props', []), cast, place_of_scene, scenes, fps)  # built while everyone is at rest
 magic = fx3d.Magic(k, M.get('fx', []), place_of_scene, cast, scenes)
 cam = k.camera((0, -5, 1), (0, 0, 0.6), lens=35)
 DEPTH = lanes.compute(frames, fps)
 apply_takes_cam = 'cam' in inspect.signature(motion3d.apply_frame).parameters
 build_s = time.time() - t_start
+say('scene ready')
 
 # who owns each object (characters and their own pieces)
 owner = {}
@@ -213,6 +230,8 @@ for fr in frames:
     if f < f0 or f > f1 or (f - f0) % every:
         continue
     sampled += 1
+    if sampled % 10 == 0:
+        say(f'{f / fps:.0f} s of the episode checked')
     si = scene_at(f)
     place = place_of_scene(si)
     for pl in places.values():

@@ -495,12 +495,7 @@ def _forest(k, pal):
     for j in range(40):
         xx, yy = rnd.uniform(-20, 25), rnd.uniform(16, 40)
         spruce(k, (xx, yy, h(xx, yy)), rnd.uniform(3, 5), far=True, seed=j + 300, pal=pal)
-    # big trunks right in front, at the edges of the picture (as in 2D: stage px 120, 1620, 3120)
-    bark = k.mat('bark', '#5E4636', 'wood')
-    for px in (-400, 3600):  # only at the outer edges, so they never hide the action
-        xx = stage_x(px / 1920) + (-0.6 if px == 120 else 0.0)
-        k.lathe('bigtrunk', Vector((xx, -2.2, -0.4)), Vector((0, 0, 6)), [(0, 0.3), (0.1, 0.24), (1, 0.2)], bark,
-                ring=lambda t, a: 1 + 0.04 * math.sin(a * 9 + t * 20))
+    # (no big trunks right in front: a camera following walkers would pass behind them and lose everyone)
     # soft light shafts between the trees
     shaft = bpy.data.materials.new('shaft')
     nt = shaft.node_tree

@@ -57,19 +57,25 @@ resume = '--redo' not in argv  # by default, frames already rendered are kept (s
 
 # every place the timeline visits, each in its own collection with its own sky and light
 scenes = M['scenes']
+
+
+def scene_at(f):
+    return max(i for i, sc in enumerate(scenes) if sc['from'] <= f)
+
+
+# only the places the frames asked for need building (a few seconds each alone, much longer all together)
+wanted = {scene_at(f) for f in only} if only else {scene_at(fr['f']) for fr in frames if f0 <= fr['f'] <= f1}
 places = {}
-for sc in scenes:
+for i, sc in enumerate(scenes):
+    if i not in wanted:
+        continue
     if sc['background'] not in places:
         places[sc['background']] = places3d.build(k, sc['background'], own_collection=True)
         print('built place', sc['background'])
 
 
 def place_of_scene(i):
-    return places[scenes[i]['background']]
-
-
-def scene_at(f):
-    return max(i for i, sc in enumerate(scenes) if sc['from'] <= f)
+    return places.get(scenes[i]['background']) or next(iter(places.values()))
 
 # build everyone who appears, once
 who_all = sorted({c for fr in frames for c in fr['chars']})
