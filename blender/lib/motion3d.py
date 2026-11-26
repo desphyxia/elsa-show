@@ -69,9 +69,9 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0):
             q = q @ extra
         set_bone(C.rig, bone, q)
 
-    def offset(bone, dx, dy):
-        # a 2D offset (dx right, dy down) in the screen plane, in the character's frame
-        set_bone(C.rig, bone, offset=about((0, 0, 1), -yaw) @ Vector((dx * U, 0, -dy * U)))
+    def offset(bone, dx, dy, fwd=0.0):
+        # a 2D offset (dx right, dy down) in the screen plane, in the character's frame (+ toward the camera)
+        set_bone(C.rig, bone, offset=about((0, 0, 1), -yaw) @ Vector((dx * U, -fwd, -dy * U)))
 
     reset_pose(C.rig)
     hr, hx, hy = part('head')
@@ -127,7 +127,16 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0):
         screen('hair', hair)
         screen('head', hr)
         if hx or hy:
-            offset('head', hx, hy)
+            # a falling head (headOff) lands in front of him, not inside his own snowball,
+            # and rests on top of the snow (in 2D nothing hides it; in 3D the snow would)
+            fwd = max(0.0, hy) * U * 0.75
+            offset('head', hx, hy, fwd=fwd)
+            import bpy
+            bpy.context.view_layer.update()
+            ground = ob.matrix_world.translation.z
+            low = min((C.head.matrix_world @ Vector(c)).z for c in C.head.bound_box)
+            if low < ground + 0.01:
+                offset('head', hx, hy - (ground + 0.01 - low) / U, fwd=fwd)
     elif kind == 'reindeer':
         for p2, b3 in (('neck', 'neck'), ('head', 'head'), ('tail', 'tail'), ('ear-l', 'ear.l'), ('ear-r', 'ear.r'),
                        ('leg-fl', 'leg.fl'), ('leg-fr', 'leg.fr'), ('leg-bl', 'leg.bl'), ('leg-br', 'leg.br'), ('body', 'body')):
