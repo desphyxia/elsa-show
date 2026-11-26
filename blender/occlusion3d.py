@@ -1,6 +1,8 @@
 """Line-of-sight check: is anyone (or their face, or what they hold) hidden from the camera?
 
-  blender -b --factory-startup -P blender/occlusion3d.py -- out/ep01.motion3d.json [--every 10] [--from F --to F]
+  blender -b --factory-startup -P blender/occlusion3d.py -- out/ep01.motion3d.json [--every 10] [--from F --to F] [--selftest]
+
+--selftest puts a wall between the camera and the left half of the picture: everyone there must show as hidden.
 
 Builds the scene exactly like blender/animate3d.py (places, cast, props, magic, depth lanes, camera)
 but renders nothing: for every sampled frame it casts lines of sight from the camera to points on each
@@ -231,6 +233,13 @@ for fr in frames:
     magic.update(f, fps, night=place.night)
     cam.location = loc
     cam.rotation_quaternion = (aim - loc).to_track_quat('-Z', 'Y')
+    if '--selftest' in argv:
+        if 'selftest.wall' not in bpy.data.objects:
+            bpy.ops.mesh.primitive_cube_add(size=1)
+            bpy.context.object.name = 'selftest.wall'
+        wall = bpy.data.objects['selftest.wall']
+        wall.location = loc + (aim - loc).normalized() * 1.0 + Vector((-1.0, 0, 0))
+        wall.scale = (2.0, 0.05, 4.0)
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     # held props: who holds what this frame
