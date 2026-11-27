@@ -65,7 +65,7 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None, cam=None):
         base.z += ground(base.x, base.y)
     lift = -d.get('lift', 0.0) * U
     lean = d.get('rot', 0.0)  # degrees, clockwise on screen = about +Y
-    pop = d.get('pop', 1.0)
+    pop = max(d.get('pop', 1.0), 1e-3)  # a magic entrance starts at size 0: keep the matrices invertible
     sx, sy = d.get('sx', 1.0) * pop, d.get('sy', 1.0) * pop
     # sitting down on the snow: 2D squashes the body (and kicks the feet up); 3D sits for real,
     # hips down near the snow and legs out in front, so undo the squash and lower the body instead

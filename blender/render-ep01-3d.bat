@@ -17,14 +17,19 @@ set MODE=%1
 if "%MODE%"=="" set MODE=eevee
 if /i "%MODE%"=="test" goto test
 echo Rendering episode 1 in 3D with %MODE% ... (about 12000 frames; it keeps what is done if you stop)
-%BLENDER% -b --factory-startup -P blender\animate3d.py -- blender\episodes\ep01\motion3d.json.gz --mode %MODE% --size 1920x1080 --out out\3d\ep01
+%BLENDER% -b --factory-startup --python-exit-code 1 -P blender\animate3d.py -- blender\episodes\ep01\motion3d.json.gz --mode %MODE% --size 1920x1080 --out out\3d\ep01
 if errorlevel 1 (
   echo Rendering stopped with an error. See the messages above.
   pause
   exit /b 1
 )
 echo Making the video with sound ...
-%BLENDER% -b --factory-startup -P blender\encode3d.py -- out\3d\ep01 blender\episodes\ep01\audio.m4a out\3d\elsas-vinterland-ep01-3d.mp4
+%BLENDER% -b --factory-startup --python-exit-code 1 -P blender\encode3d.py -- out\3d\ep01 blender\episodes\ep01\audio.m4a out\3d\elsas-vinterland-ep01-3d.mp4
+if errorlevel 1 (
+  echo Making the video stopped with an error. See the messages above.
+  pause
+  exit /b 1
+)
 echo.
 echo Done: out\3d\elsas-vinterland-ep01-3d.mp4
 pause
@@ -35,13 +40,18 @@ rem A quick check before the long render: the first 11 seconds (the night title,
 rem and the snowflake fountain), in full quality. Watch the "s/frame" lines to see how fast this
 rem computer is: the whole episode is about 11900 frames.
 echo Test: rendering the first 11 seconds of episode 1 (330 frames) with eevee ...
-%BLENDER% -b --factory-startup -P blender\animate3d.py -- blender\episodes\ep01\motion3d.json.gz --mode eevee --size 1920x1080 --to 329 --redo --out out\3d\ep01-test
+%BLENDER% -b --factory-startup --python-exit-code 1 -P blender\animate3d.py -- blender\episodes\ep01\motion3d.json.gz --mode eevee --size 1920x1080 --to 329 --redo --out out\3d\ep01-test
 if errorlevel 1 (
   echo Rendering stopped with an error. See the messages above.
   pause
   exit /b 1
 )
-%BLENDER% -b --factory-startup -P blender\encode3d.py -- out\3d\ep01-test blender\episodes\ep01\audio.m4a out\3d\ep01-test.mp4
+%BLENDER% -b --factory-startup --python-exit-code 1 -P blender\encode3d.py -- out\3d\ep01-test blender\episodes\ep01\audio.m4a out\3d\ep01-test.mp4
+if errorlevel 1 (
+  echo Making the video stopped with an error. See the messages above.
+  pause
+  exit /b 1
+)
 echo.
 echo Done: out\3d\ep01-test.mp4  (seconds per frame x 11900 = the time for the whole episode)
 pause

@@ -3,7 +3,7 @@
   npx tsx tools/timeline.ts scripts/reels/acting-reel.json
   npx tsx tools/export-motion3d.ts out/acting-reel.timeline.json
   blender -b --factory-startup -P blender/animate3d.py -- out/acting-reel.motion3d.json \
-      [--from 0] [--to 300] [--every 1] [--size 960x540] [--samples 12] [--look filmpaint]
+      [--from 0] [--to 300] [--every 1] [--size 960x540] [--samples 12] [--look filmpaint] [--dry]
 
 Output: out/3d/<name>/frame-00000.png ... and out/3d/<name>.mp4 (via tools/frames3d-to-mp4.sh).
 """
@@ -53,6 +53,7 @@ scene = k.reset()
 scene.render.resolution_x, scene.render.resolution_y = w, h
 mode = opt('--mode', 'preview')  # preview (this machine) | eevee | cycles (a graphics card)
 print('RENDER', render_setup.setup(scene, mode, samples=int(opt('--samples', '0')) or None, glow='--no-glow' not in argv))
+dry = '--dry' in argv  # pose every frame (characters, props, magic) without rendering: finds crashes fast
 resume = '--redo' not in argv  # by default, frames already rendered are kept (stop and start again any time)
 
 # every place the timeline visits, each in its own collection with its own sky and light
@@ -123,6 +124,11 @@ for fr in frames:
             motion3d.apply_frame(who, C, d, depth=DEPTH.get(who, {}).get(f, 0.0), ground=place.height, cam=loc)
     props.update(f, si)
     magic.update(f, M['fps'], night=place.night)
+    if dry:
+        done += 1
+        if done % 500 == 0:
+            print(f'dry run: frame {f} ok ({done} frames, {time.time() - t_start:.0f} s)', flush=True)
+        continue
     path = os.path.join(out_dir, f'frame-{f:05d}.png')
     if resume and os.path.exists(path) and os.path.getsize(path) > 0:
         continue
