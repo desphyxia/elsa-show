@@ -194,10 +194,13 @@ npx tsx tools/frames3d-to-mp4.ts out/ep01.timeline.json --every 2   # -> out/3d/
 **The final episode on a graphics card** (the family computer's RTX 2060 Super):
 1. Install Blender 5.2 LTS and get this repository (it contains everything needed: `blender/episodes/ep01/`
    holds the episode's motion and its mixed sound, so no Node, voices or API keys are needed there).
-2. Double-click `blender/render-ep01-3d.bat` (or run `blender/render-ep01-3d.sh`). It renders with Eevee
+2. First a quick check: run `blender\render-ep01-3d.bat test` (or `blender/render-ep01-3d.sh test`). It renders
+   the first 11 seconds in full quality to `out/3d/ep01-test.mp4` and prints the seconds per frame
+   (× about 11900 frames = the time for the whole episode).
+3. Double-click `blender/render-ep01-3d.bat` (or run `blender/render-ep01-3d.sh`). It renders with Eevee
    (`eevee`, fast, about a second a frame) or, given `cycles`, path traced on the card (slower, the preview look),
    then puts frames and sound together into `out/3d/elsas-vinterland-ep01-3d.mp4`.
-3. To refresh the package after changing the script: run the first two commands above, then
+4. To refresh the package after changing the script: run the first two commands above, then
    `npx tsx tools/frames3d-to-mp4.ts out/ep01.timeline.json --audio-only blender/episodes/ep01/audio.m4a`
    and `gzip -9 -c out/ep01.motion3d.json > blender/episodes/ep01/motion3d.json.gz`.
 
