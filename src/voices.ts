@@ -52,6 +52,9 @@ export const CAST_VOICES: Record<string, VoiceConfig> = {
   olof: voice('Charlie', { speed: 1.05 }), // chosen: the slightly faster version
   kristoffer: voice('Chris'),
   narrator: voice('Will'),
+  // provisional until the voice tasting picks (episode 2)
+  kungen: voice('George'),
+  drottningen: voice('Matilda'),
 };
 
 export type Candidate = keyof typeof VOICE_IDS | { label: string; v: VoiceConfig };
@@ -67,6 +70,9 @@ export const VOICE_CANDIDATES: Record<string, { line: string; voices: Candidate[
     // round 1: George, Brian, Bill, Daniel; round 2: the rest
     voices: ['George', 'Brian', 'Bill', 'Daniel', 'Roger', 'Eric', 'River', 'Adam', 'Will', 'Lily', 'Sarah'].map((n) => ({ label: n, v: voice(n as keyof typeof VOICE_IDS, { speed: 0.95 }) })),
   },
+  // episode 2: the girls' parents. Kungen: warm, a little serious, with a big laugh. Drottningen: kind, gentle, calm.
+  kungen: { line: 'Granen är nästan klar. Det saknas bara en sak. Elsa, vill du?', voices: ['George', 'Daniel', 'Bill', 'Brian'] },
+  drottningen: { line: 'God jul, mina hjärtan. Någonstans i gröten finns en mandel.', voices: ['Matilda', 'Sarah', 'Alice', 'Laura'] },
   'sven-voice': {
     line: 'Jag luktar morot!',
     voices: [

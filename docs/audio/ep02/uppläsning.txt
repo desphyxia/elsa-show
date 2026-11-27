@@ -1,0 +1,86 @@
+0:00.5  BERÄTTARE: Elsa och Anna delar rum. Och just nu sover de.
+0:03.9  ANNA: Det snöar…
+0:05.4  ANNA: Det är JULAFTON!
+0:07.0  ANNA: Elsa! Elsa! Vakna! Det är julafton!
+0:12.0  ELSA: Anna… solen har inte ens vaknat.
+0:14.2  ANNA: Men tomten har säkert vaknat!
+0:16.4  ELSA: God jul, Anna.
+0:17.8  ANNA: God jul! När får vi öppna paketen?
+0:20.6  ELSA: Ikväll.
+0:21.7  ANNA: IKVÄLL? Men det är ju jättelänge!
+0:24.4  ELSA: Vet du vad man gör när man väntar på julafton?
+0:27.0  ANNA: Nej?
+0:28.1  ELSA: Man åker pulka.
+0:29.6  ANNA: PULKA!
+
+0:32.0  OLOF: God jul! God jul! God jul allihop!
+0:34.5  ANNA: God jul, Olof! Vilken fin luva!
+0:37.2  OLOF: Tack! Nu är jag en tomte. En snötomte.
+0:40.2  KRISTOFFER: Vi har bara en pulka.
+0:41.7  ANNA: Då åker vi alla på samma!
+0:43.6  KRISTOFFER: Alla? På en pulka?
+0:45.5  ANNA: Alla!
+0:46.5  BERÄTTARE: Kan du räkna hur många som får plats på pulkan?
+0:49.3  BERÄTTARE: En, två, tre, fyra… fem!
+0:51.4  KRISTOFFER: Det här kommer inte att gå bra.
+0:53.3  ANNA: Kör!
+0:54.5  ALLA: Wiiiiiii!
+0:56.5  OLOF: Igen! Igen!
+0:57.8  KRISTOFFER: Typiskt.
+0:59.1  ANNA: Är det kväll nu?
+1:00.7  KRISTOFFER: Nej. Det är… förmiddag.
+1:02.7  ANNA: Fortfarande?!
+1:04.1  ELSA: Kom. Vi går hem till slottet och hjälper kungen och drottningen.
+1:08.3  BERÄTTARE: Och så gick de hem genom snön. Och dagen gick… och gick… tills det äntligen blev kväll.
+
+1:16.9  BERÄTTARE: Det här är familjerummet på slottet. Och där är Elsas och Annas mamma och pappa: drottning Hiduna och kung Agnarr.
+1:26.9  DROTTNINGEN: God jul, mina hjärtan. Och god jul, Kristoffer, Olof och Sven.
+1:31.4  KUNGEN: Granen är nästan klar. Det saknas bara en sak.
+1:35.3  ANNA: Stjärnan!
+1:36.5  KUNGEN: Elsa, vill du?
+1:38.1  ALLA: Ååååh…
+1:39.5  DROTTNINGEN: Den finaste stjärnan vi någonsin har haft.
+1:42.1  ANNA: Kan vi öppna paketen NU?
+1:44.3  KUNGEN: NU!
+
+1:46.4  ANNA: Jag har stickat dem själv!
+1:48.4  ELSA: Anna… den här har sex fingrar.
+1:50.4  ANNA: Ifall du får ett till.
+1:52.3  ELSA: De är perfekta.
+1:53.8  ANNA: Det är ju vi! Allihop!
+1:56.3  ELSA: Den smälter aldrig. Den är gjord av lugn magi.
+1:58.9  KRISTOFFER: En mössa. Med bjällra.
+2:00.7  KRISTOFFER (Sven-röst): Så hittar du den när du tappar bort den.
+2:03.0  KRISTOFFER: …Typiskt bra.
+2:04.4  OLOF: Det här är till Sven!
+2:07.2  BERÄTTARE: Vad tror du ligger i Olofs paket?
+2:09.9  ANNA: Olof! Har du gett bort din näsa igen?
+2:12.8  OLOF: Nej, nej! Näsan har jag kvar. Det här är en ny julmorot. Eftersom du gav mig din förra gången, Sven.
+2:19.5  DROTTNINGEN: Och så finns det ett sista paket. Det är till er allihop.
+2:23.3  KRISTOFFER: En ny pulka!
+2:24.6  KUNGEN: Med plats för sju.
+2:26.3  ANNA: En, två, tre, fyra, fem, sex, sju! Kungen och drottningen också!
+2:33.4  KUNGEN: Imorgon åker vi allihop.
+
+2:36.7  OLOF: Vad är det där?
+2:38.1  KRISTOFFER: Julskinka. Det bästa som finns.
+2:40.4  KRISTOFFER: Jag smakar bara.
+2:41.8  DROTTNINGEN: Någonstans i gröten finns en mandel. Den som hittar mandeln får önska sig något.
+2:46.6  ANNA: Jag ska hitta den!
+2:48.2  OLOF: Oj. Den är varm. Jag är inte så bra på varmt.
+2:50.8  ELSA: Varsågod. Glassgröt.
+2:52.6  OLOF: Glass! På julafton! Det är som sommar i munnen!
+2:55.8  ANNA: Sven hittade mandeln!
+2:58.0  DROTTNINGEN: Då får Sven önska sig något.
+2:59.9  KRISTOFFER (Sven-röst): Jag önskar… att vi firar jul tillsammans, allihop, varje år.
+3:03.6  KRISTOFFER (Sven-röst): Och fler morötter.
+
+3:06.2  BERÄTTARE: När julafton var slut var alla mätta, trötta och glada.
+3:10.1  ANNA: Elsa? Är du vaken?
+3:12.5  ELSA: Mm.
+3:13.5  ANNA: Nu längtar jag redan till nästa julafton.
+3:16.4  ELSA: Då åker vi pulka medan vi väntar.
+3:18.7  ANNA: I den nya. Med plats för sju.
+3:21.5  ANNA: Godnatt, Elsa.
+3:23.1  ELSA: Godnatt, Anna. God jul.
+3:24.9  BERÄTTARE: God jul, allihop. Och godnatt.

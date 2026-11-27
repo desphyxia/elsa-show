@@ -21,6 +21,8 @@ const SPEAKERS: Record<string, string[]> = {
   ANNA: ['anna'],
   OLOF: ['olof'],
   KRISTOFFER: ['kristoffer'],
+  KUNGEN: ['kungen'],
+  DROTTNINGEN: ['drottningen'],
   ALLA: ['elsa', 'anna', 'olof', 'kristoffer'],
 };
 
