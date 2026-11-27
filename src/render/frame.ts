@@ -5,7 +5,7 @@ import { PROPS } from '../props';
 import type { PropState } from '../timeline/build';
 import { flake } from '../fx/render';
 import { CHARACTERS } from '../characters';
-import { blendPose, bump, clamp, easeInOut, isBlinking, lerp, talkLayer, type Pose } from '../motion';
+import { blendPose, bump, clamp, easeInOut, CAST_UP, isBlinking, lerp, talkLayer, type Pose } from '../motion';
 import { mergePoses, renderCharacter } from '../rig/render';
 import type { CharacterRig, Expression, RigState, Vec2 } from '../rig/types';
 import type { Timeline } from '../timeline/build';
@@ -14,7 +14,7 @@ import { renderFx } from '../fx/render';
 import { rand } from '../motion/core';
 import { cameraAt, cameraTransform } from './camera';
 import { apply, chainMatrix, handPoint, mul, rotate, scale, svgMatrix, translate, type Mat } from './geom';
-import { bodyAt, motionTracks, presenceAt, sceneAt, seedFor, stageScale } from './motion-cache';
+import { bodyAt, bodyTurn, motionTracks, presenceAt, sceneAt, seedFor, stageScale } from './motion-cache';
 
 export { STAGE_SCALE } from './motion-cache';
 const EXPR_BLEND = 4; // frames
@@ -88,7 +88,7 @@ export function characterFrame(tl: Timeline, rig: CharacterRig, frame: number) {
 
   // turning: features slide toward where the character faces
   const mirror = rig.motion.mirrorWhenFacingRight && tr.heading[frame] > 0;
-  let turn = ov.turn ?? tr.turn[frame];
+  let turn = ov.turn ?? bodyTurn(tr.turn[frame], ov);
   if (mirror) turn = -turn;
   const turnPose: Pose = {};
   for (const [part, k] of Object.entries(rig.motion.turn)) turnPose[part] = { dx: turn * k };
@@ -144,11 +144,14 @@ export function renderFrame(tl: Timeline, frame: number): string {
     const p = placed.get(e.caster);
     if (!p) return null;
     const rig = CHARACTERS[e.caster];
-    const sides: ('l' | 'r')[] = SPELL_POSE[e.kind] === 'shapeSnow' ? ['l', 'r'] : [e.dir < 0 ? 'l' : 'r'];
+    const up = SPELL_POSE[e.kind] === 'castUp';
+    const sides: ('l' | 'r')[] = up || SPELL_POSE[e.kind] === 'shapeSnow' ? ['l', 'r'] : [e.dir < 0 ? 'l' : 'r'];
+    // castUp: always where the raised hands are, so the flakes in the air don't follow the arms down again
+    const pose = up ? { ...(p.pose ?? {}), ...CAST_UP(rig) } : (p.pose ?? {});
     const pts = sides
       .map((sd) => handPoint(rig, sd))
       .filter((h): h is NonNullable<typeof h> => !!h)
-      .map((h) => apply(mul(p.M, chainMatrix(rig, h.part, p.pose ?? {})), h.point));
+      .map((h) => apply(mul(p.M, chainMatrix(rig, h.part, pose)), h.point));
     if (!pts.length) return null;
     return [pts.reduce((a, q) => a + q[0], 0) / pts.length, pts.reduce((a, q) => a + q[1], 0) / pts.length];
   };

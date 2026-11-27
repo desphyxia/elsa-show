@@ -162,7 +162,8 @@ export function buildSoundtrack(tl: Timeline): Stereo {
     switch (e.kind) {
       case 'snowflakes':
         add('chime', e.from, 0.4, id, {}, send);
-        add('sparkle', at(0.2), 0.5, id, { dur: 1.4 }, send);
+        // the burst high in the air (FOUNTAIN.burst in fx/render.ts), then the flakes twinkling down
+        add('sparkle', e.from + Math.round(1.0 * fps), 0.55, id, { dur: 2.2 }, send);
         break;
       case 'frostWave':
         add('chime', e.from, 0.35, id, {}, send);

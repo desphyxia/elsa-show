@@ -311,41 +311,96 @@ class Spell:
                 v.hide()
 
 
+# Calm snowflakes: a fountain of big flakes from the raised hands, a ring of sparkles bursting high
+# in the air, then the flakes drifting down over everyone. Same numbers as FOUNTAIN in src/fx/render.ts.
+FOUNTAIN = dict(t0=0.7, t1=1.6, rate=55, life=3.2, rise=0.8, burst=1.0)
+
+
+def fountain_flake(i, age, d, seed):
+    r1, r2, r3, r4 = (rand(seed + j, i) for j in range(4))
+    a = min(age / FOUNTAIN['rise'], 1.0)
+    e = 1 - (1 - a) ** 2
+    spread = d * (150 + 700 * r1) + (r4 * 2 - 1) * 280  # a shower over the others
+    return dict(
+        dx=spread * (1 - math.exp(-1.5 * age)) + 22 * math.sin(age * 2.3 + i),
+        dy=-(160 + 120 * r2) * e + 150 * max(0.0, age - FOUNTAIN['rise']) + 6 * math.cos(age * 3 + i),
+        size=(24 + 26 * r3) * (0.55 + 0.45 * e),
+        spin=(r3 - 0.5) * 300 * age,
+        o=clamp(min(age / 0.12, (FOUNTAIN['life'] - age) / 0.8)),
+        depth=rand(seed + 4, i),
+        r3=r3,
+    )
+
+
 class Snowflakes(Spell):
     def build(self):
-        self.flakes = new_flakes(70)
-        self.sparks = new_sparks(30)
+        calm = self.ev['mood'] != 'worried'
+        self.flakes = new_flakes(130 if calm else 70)
+        self.sparks = new_sparks(70 if calm else 30)
+
+    def anchor(self):
+        """Just above the head (Elsa's hands are up beside it in castUp), fixed so the flakes already up
+        in the air don't follow the arms down again."""
+        C = self.m.cast.get(self.ev['caster'])
+        pb = C.rig.ob.pose.bones if C else None
+        if pb is None or 'head' not in pb:
+            return self.hand()
+        return C.rig.ob.matrix_world @ pb['head'].tail + Vector((0, -0.08, 0.12))
 
     def frame(self, t, dur):
         ev = self.ev
-        o = self.hand()
-        worried = ev['mood'] == 'worried'
-        rate, life = 24, 2.2
         self.flakes.begin()
         self.sparks.begin()
-        n0 = int(min(t, dur * 0.75) * rate)
-        for i in range(max(0, int((t - life) * rate)), n0 + 1):
-            age = t - i / rate
-            if age < 0 or age > life:
-                continue
-            r1, r2, r3 = rand(ev['from'], i), rand(ev['from'] + 1, i), rand(ev['from'] + 2, i)
-            if not worried:
-                dx = self.dir * (90 + 170 * r1) * age + 18 * math.sin(age * 3 + i)
-                dy = -(60 + 160 * r2) * age + 45 * age * age
-            else:
+        if ev['mood'] == 'worried':
+            o = self.hand()
+            rate, life = 24, 2.2
+            n0 = int(min(t, dur * 0.75) * rate)
+            for i in range(max(0, int((t - life) * rate)), n0 + 1):
+                age = t - i / rate
+                if age < 0 or age > life:
+                    continue
+                r1, r2, r3 = rand(ev['from'], i), rand(ev['from'] + 1, i), rand(ev['from'] + 2, i)
                 dx = (r1 - 0.5) * 300 * age + 12 * math.sin(age * 17 + i * 3)
                 dy = -(r2 * 170) * age + 90 * age * age + 10 * math.cos(age * 13 + i)
-            fade = clamp(age / 0.15) * clamp((life - age) / 0.5)
-            p = o + Vector((dx * MPX, -0.25 * age * r3, -dy * MPX))
-            if i % 3 == 2:
-                self.sparks.put(p, (8 + 7 * r3) * MPX * fade)
-            else:
-                self.flakes.put(p, (13 + 14 * r3) * MPX * fade, (r3 - 0.5) * 400 * age)
+                fade = clamp(age / 0.15) * clamp((life - age) / 0.5)
+                p = o + Vector((dx * MPX, -0.25 * age * r3, -dy * MPX))
+                if i % 3 == 2:
+                    self.sparks.put(p, (8 + 7 * r3) * MPX * fade)
+                else:
+                    self.flakes.put(p, (13 + 14 * r3) * MPX * fade, (r3 - 0.5) * 400 * age)
+        else:
+            o = self.anchor()
+            F = FOUNTAIN
+            for i in range(max(0, int((t - F['t0'] - F['life']) * F['rate'])), int((min(t, F['t1']) - F['t0']) * F['rate']) + 1):
+                age = t - F['t0'] - i / F['rate']
+                if age < 0 or age > F['life']:
+                    continue
+                f = fountain_flake(i, age, self.dir, ev['from'])
+                p = o + Vector((f['dx'] * MPX, (f['depth'] - 0.65) * 0.9 * (1 - math.exp(-1.5 * age)), -f['dy'] * MPX))
+                if i % 3 == 2:
+                    self.sparks.put(p, (10 + 9 * f['r3']) * MPX * f['o'])
+                else:
+                    self.flakes.put(p, f['size'] * MPX * f['o'], f['spin'])
+            u = (t - F['burst']) / 1.2
+            if 0 < u < 1:
+                R = 320 * ease_out(u) * MPX
+                c = o + Vector((self.dir * 40 * MPX, -0.1, 190 * MPX))
+                for j in range(14):
+                    a = j / 14 * math.tau + ev['from']
+                    self.sparks.put(c + Vector((math.cos(a) * R, 0, math.sin(a) * R * 0.6)), (16 * (1 - u) + 4) * MPX * math.sin(math.pi * u) * 0.9)
         self.flakes.end()
         self.sparks.end()
 
+    def update(self, t, dur, alive):
+        super().update(t, dur, alive)
+        if alive and self.ev['mood'] != 'worried':
+            # the glow stays up with the flakes, not at Elsa's face
+            self.light_ob.location = self.target(t, dur) + Vector((0, -0.25, 0.1))
+
     def target(self, t, dur):
-        return self.hand() + Vector((self.dir * 0.4, -0.1, 0.25))
+        if self.ev['mood'] == 'worried':
+            return self.hand() + Vector((self.dir * 0.4, -0.1, 0.25))
+        return self.anchor() + Vector((self.dir * 0.1, -0.2, 0.45))
 
 
 class FrostWave(Spell):

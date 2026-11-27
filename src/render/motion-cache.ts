@@ -34,7 +34,7 @@ export interface Body {
   pivot?: [number, number];
   /** Sitting on the ground, 0..1 (for 3D). */
   sit?: number;
-  overrides: Partial<Pick<ActionFrame, 'expression' | 'mouth' | 'eyes' | 'lid' | 'turn' | 'look' | 'cross'>>;
+  overrides: Partial<Pick<ActionFrame, 'expression' | 'mouth' | 'eyes' | 'lid' | 'turn' | 'face' | 'faceW' | 'look' | 'cross'>>;
   particles: { x: number; y: number; r: number }[];
   /** Direction of an active move (−1/+1) or 0. */
   moveDir: number;
@@ -106,7 +106,7 @@ export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: num
     body.sy *= 1 + (f.sy - 1) * e;
     if (f.pivot) body.pivot = f.pivot;
     if (f.particles) body.particles.push(...f.particles);
-    for (const k of ['expression', 'mouth', 'eyes', 'lid', 'turn', 'look', 'cross'] as const) {
+    for (const k of ['expression', 'mouth', 'eyes', 'lid', 'turn', 'face', 'faceW', 'look', 'cross'] as const) {
       if (f[k] !== undefined) (body.overrides as Record<string, unknown>)[k] = f[k];
     }
     busy = Math.max(busy, f.targetW > 0 ? f.targetW : 0.6);
@@ -273,4 +273,11 @@ export function presenceAt(tl: Timeline, id: string, frame: number): { visible: 
   const u = Math.min(1, (frame - ev.from) / (0.45 * tl.fps));
   const c = 1.7;
   return { visible: true, pop: u >= 1 ? 1 : 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2 };
+}
+
+/** Where the whole body faces: the smoothed track, or an action's `face` blended in. */
+export function bodyTurn(track: number, ov: Body['overrides']): number {
+  if (ov.face === undefined) return track;
+  const w = ov.faceW ?? 1;
+  return track + (ov.face - track) * w;
 }

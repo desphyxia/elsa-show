@@ -10,7 +10,7 @@ export const ACTIONS = [
   'think', 'shrug', 'crossArms', 'dig', 'sniff', 'lookAround', 'shiver', 'dance', 'sneeze', 'breathe',
   'shakeHead', 'highFive', 'munch', 'prance', 'sitDown', 'headOff', 'tailWag', 'crossEyes',
   // magic poses (usually triggered by a magic beat)
-  'blow', 'castForward', 'castSpin', 'shapeSnow', 'castWobble',
+  'blow', 'castForward', 'castSpin', 'shapeSnow', 'castWobble', 'castUp',
 ] as const;
 export type Action = (typeof ACTIONS)[number];
 
@@ -20,7 +20,7 @@ export const ACTION_DURATION: Record<Action, number> = {
   laugh: 1.4, fallLaugh: 2.2, think: 1.8, shrug: 1.0, crossArms: 1.8, dig: 1.6, sniff: 1.2,
   lookAround: 1.8, shiver: 1.2, dance: 2.0, sneeze: 1.4, breathe: 3.0, shakeHead: 0.9, highFive: 1.0,
   munch: 1.4, prance: 1.4, sitDown: 1.6, headOff: 2.4, tailWag: 1.2, crossEyes: 1.8,
-  blow: 1.6, castForward: 2.2, castSpin: 2.0, shapeSnow: 2.0, castWobble: 2.8,
+  blow: 1.6, castForward: 2.2, castSpin: 2.0, shapeSnow: 2.0, castWobble: 2.8, castUp: 2.6,
 };
 
 export interface ActionCtx {
@@ -50,11 +50,17 @@ export interface ActionFrame {
   lid?: number;
   /** Override where the character is turned (−1..1). */
   turn?: number;
+  /** Turn the whole body to `face` (−1..1), blended in by faceW; unlike `turn`, the 3D body turns too. */
+  face?: number;
+  faceW?: number;
   look?: [number, number];
   /** 0..1: cross-eyed. */
   cross?: number;
   particles?: { x: number; y: number; r: number }[];
 }
+
+/** Arms spread wide, forearms up: a "ta-da" (where castUp holds them); the hands stay clear of the big head. */
+export const CAST_UP = (rig: CharacterRig): Pose => arms(rig, 112, 30, -112, -30);
 
 const empty = (): ActionFrame => ({ target: {}, targetW: 0, add: {}, lift: 0, rot: 0, sx: 1, sy: 1 });
 
@@ -65,7 +71,7 @@ function resolve(rig: CharacterRig, a: Action): Action {
     const map: Partial<Record<Action, Action>> = {
       wave: 'nod', point: 'nod', clap: 'prance', hug: 'nod', holdHand: 'nod', think: 'sniff', shrug: 'shakeHead',
       crossArms: 'nod', dig: 'sniff', highFive: 'nod', fallLaugh: 'sitDown', headOff: 'laugh', dance: 'prance',
-      blow: 'nod', castForward: 'nod', castSpin: 'prance', shapeSnow: 'nod', castWobble: 'shakeHead',
+      blow: 'nod', castForward: 'nod', castSpin: 'prance', shapeSnow: 'nod', castWobble: 'shakeHead', castUp: 'prance',
     };
     return map[a] ?? a;
   }
@@ -375,6 +381,23 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
       out.add = { [head]: { rot: dir * -4 * w } };
       out.mouth = u > 0.3 && u < 0.75 ? 'u' : undefined;
       out.turn = dir * 0.3;
+      break;
+    }
+    case 'castUp': {
+      // hands together at the chest gathering the magic, then a sweep up and open, high above the head
+      const w = env(0.15);
+      out.target = keyed(u, [
+        [0, arms(rig, -5, -78, 5, 78)],
+        [0.15, arms(rig, -5, -78, 5, 78)],
+        [0.3, CAST_UP(rig)],
+      ]);
+      out.targetW = w;
+      out.lift = -12 * bump(u - 0.32, 0.12);
+      out.eyes = u > 0.3 && u < 0.85 ? 'happy' : undefined;
+      out.mouth = u > 0.28 && u < 0.5 ? 'o' : undefined;
+      out.face = 0; // turn to face us, so both arms open into a clear V
+      out.faceW = env(0.45); // a calm turn, not a snap
+      windAndFloat(w, 18);
       break;
     }
     case 'castForward':

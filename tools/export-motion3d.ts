@@ -8,7 +8,7 @@ import { BACKGROUNDS } from '../src/backgrounds';
 import { CHARACTERS } from '../src/characters';
 import { cameraRaw } from '../src/render/camera';
 import { characterFrame } from '../src/render/frame';
-import { bodyAt, motionTracks, presenceAt, sceneAt, seedFor } from '../src/render/motion-cache';
+import { bodyAt, bodyTurn, motionTracks, presenceAt, sceneAt, seedFor } from '../src/render/motion-cache';
 import type { Expression } from '../src/rig/types';
 import type { Timeline } from '../src/timeline/build';
 
@@ -64,7 +64,7 @@ for (let f = from; f <= to; f += step) {
     chars[rig.id] = {
       x: Math.round(tr.x[f] * tl.width * 10) / 10, // stage px
       y: r2(tr.yOff[f]), // px, negative = up (hills, bridges, slides)
-      turn: r2(tr.turn[f]),
+      turn: r2(bodyTurn(tr.turn[f], ov)),
       mirror: mirror ? 1 : 0,
       pop: r2(pres.pop),
       lift: r2(body.lift), rot: r2(body.rot), sx: r2(body.sx), sy: r2(body.sy),

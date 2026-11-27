@@ -290,32 +290,73 @@ function stream(fx: FxEvent, t: number, from: [number, number] | null, to: [numb
 
 const origin = (fx: FxEvent, env: FxEnv): [number, number] => env.hand(fx) ?? [fx.cx * env.W + fx.dir * 60, env.groundY - 0.3 * env.H];
 
+/** Calm snowflakes: from the raised hands a fountain of big flakes shoots up, bursts in a ring of
+ * sparkles high in the air and drifts down over everyone. Shared with blender/lib/fx3d.py. */
+export const FOUNTAIN = { t0: 0.7, t1: 1.6, rate: 55, life: 3.2, rise: 0.8, burst: 1.0 };
+
+export function fountainFlake(i: number, age: number, dir: number, seed: number) {
+  const { rise } = FOUNTAIN;
+  const r1 = rand(seed, i);
+  const r2 = rand(seed + 1, i);
+  const r3 = rand(seed + 2, i);
+  const r4 = rand(seed + 3, i);
+  const a = Math.min(age / rise, 1);
+  const e = 1 - (1 - a) ** 2;
+  const spread = dir * (150 + 700 * r1) + (r4 * 2 - 1) * 280; // a shower over the others
+  return {
+    dx: spread * (1 - Math.exp(-1.5 * age)) + 22 * Math.sin(age * 2.3 + i),
+    dy: -(160 + 120 * r2) * e + 150 * Math.max(0, age - rise) + 6 * Math.cos(age * 3 + i), // y down
+    size: (24 + 26 * r3) * (0.55 + 0.45 * e),
+    spin: (r3 - 0.5) * 300 * age,
+    o: clamp(Math.min(age / 0.12, (FOUNTAIN.life - age) / 0.8)),
+    depth: rand(seed + 4, i),
+    r3,
+  };
+}
+
 const snowflakes: Draw = (fx, t, dur, env) => {
   const k = env.H / 1080;
   const [ox, oy] = origin(fx, env);
-  const worried = fx.mood === 'worried';
-  const rate = 24;
-  const life = 2.2;
   let front = '';
-  const n0 = Math.floor(Math.min(t, dur * 0.75) * rate);
-  for (let i = Math.max(0, Math.floor((t - life) * rate)); i <= n0; i++) {
-    const age = t - i / rate;
-    if (age < 0 || age > life) continue;
-    const r1 = rand(fx.from, i);
-    const r2 = rand(fx.from + 1, i);
-    const r3 = rand(fx.from + 2, i);
-    let x: number;
-    let y: number;
-    if (!worried) {
-      x = ox + fx.dir * (90 + 170 * r1) * k * age + 18 * k * Math.sin(age * 3 + i);
-      y = oy - (60 + 160 * r2) * k * age + 45 * k * age * age;
-    } else {
-      x = ox + (r1 - 0.5) * 300 * k * age + 12 * k * Math.sin(age * 17 + i * 3);
-      y = oy - (r2 * 170) * k * age + 90 * k * age * age + 10 * k * Math.cos(age * 13 + i);
+  if (fx.mood === 'worried') {
+    // a nervous little puff that tumbles to the ground
+    const rate = 24;
+    const life = 2.2;
+    const n0 = Math.floor(Math.min(t, dur * 0.75) * rate);
+    for (let i = Math.max(0, Math.floor((t - life) * rate)); i <= n0; i++) {
+      const age = t - i / rate;
+      if (age < 0 || age > life) continue;
+      const r1 = rand(fx.from, i);
+      const r2 = rand(fx.from + 1, i);
+      const r3 = rand(fx.from + 2, i);
+      const x = ox + (r1 - 0.5) * 300 * k * age + 12 * k * Math.sin(age * 17 + i * 3);
+      const y = oy - r2 * 170 * k * age + 90 * k * age * age + 10 * k * Math.cos(age * 13 + i);
+      const o = fade(age, life, 0.15, 0.5);
+      if (i % 3 === 2) front += sparkle(x, y, (8 + 7 * r3) * k, o, sparkleColor(i));
+      else front += flake(x, y, (13 + 14 * r3) * k, (r3 - 0.5) * 400 * age, o);
     }
-    const o = fade(age, life, 0.15, 0.5);
-    if (i % 3 === 2) front += sparkle(x, y, (8 + 7 * r3) * k, o, sparkleColor(i));
-    else front += flake(x, y, (13 + 14 * r3) * k, (r3 - 0.5) * 400 * age, o);
+    return { back: '', front };
+  }
+  const { t0, t1, rate, life, burst } = FOUNTAIN;
+  // 2D heads are big next to the arms: start above the head, not at the face, and keep the flakes a little smaller
+  const top = oy - 150 * k;
+  for (let i = Math.max(0, Math.floor((t - t0 - life) * rate)); i <= Math.floor((Math.min(t, t1) - t0) * rate); i++) {
+    const age = t - t0 - i / rate;
+    if (age < 0 || age > life) continue;
+    const f = fountainFlake(i, age, fx.dir, fx.from);
+    const x = ox + f.dx * k;
+    const y = top + f.dy * k;
+    if (i % 3 === 2) front += sparkle(x, y, (8 + 7 * f.r3) * k, f.o, sparkleColor(i));
+    else front += flake(x, y, f.size * 0.7 * k, f.spin, f.o);
+  }
+  // the burst: a soft ring of sparkles opening high above the hands
+  const u = (t - burst) / 1.2;
+  if (u > 0 && u < 1) {
+    const R = 320 * easeOut(u) * k;
+    for (let j = 0; j < 14; j++) {
+      const a = (j / 14) * Math.PI * 2 + fx.from;
+      front += sparkle(ox + fx.dir * 40 * k + Math.cos(a) * R, top - 190 * k + Math.sin(a) * R * 0.6, (16 * (1 - u) + 4) * k, Math.sin(Math.PI * u) * 0.9, sparkleColor(j));
+    }
   }
   return { back: '', front };
 };

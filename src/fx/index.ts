@@ -9,7 +9,7 @@ export type Mood = 'calm' | 'worried';
 
 /** Default lengths in seconds. */
 export const SPELL_DURATION: Record<Spell, number> = {
-  snowflakes: 2.0,
+  snowflakes: 3.0, // the flakes keep drifting down after this
   frostWave: 2.8,
   iceBridge: 3.2,
   iceSlide: 3.4,
@@ -21,7 +21,7 @@ export const SPELL_DURATION: Record<Spell, number> = {
 
 /** The pose the caster makes for each spell. */
 export const SPELL_POSE: Record<Spell, Action> = {
-  snowflakes: 'blow',
+  snowflakes: 'castUp',
   frostWave: 'castSpin',
   iceBridge: 'castForward',
   iceSlide: 'castForward',
