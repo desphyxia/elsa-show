@@ -43,7 +43,7 @@ export const pappa: CharacterRig = {
   motion: humanMotion({
     feet: ['leg-l', 'leg-r'],
     style: { speed: 0.95, stepRate: 1.9, bounce: 5, armSwing: 18, idle: 'steady', expressiveness: 1.1, gesture: 0.6 },
-    extraTurn: { 'eye-l': 12, 'eye-r': 12, 'brow-l': 12, 'brow-r': 12, mouth: 10, face: 8, 'hair-back': -6 },
+    extraTurn: { 'eye-l': 12, 'eye-r': 12, 'brow-l': 12, 'brow-r': 12, mouth: 10, beard: 8, face: 8, 'hair-back': -6 },
   }),
   parts: [
     { kind: 'static', id: 'hair-back', parent: 'head', pivot: [200, 280], svg: `<path fill="${P.hairBack}" d="M108 200 Q102 100 200 96 Q298 100 292 200 Q292 230 280 240 L120 240 Q108 230 108 200Z"/>` },
@@ -73,10 +73,6 @@ export const pappa: CharacterRig = {
       svg:
         `<ellipse cx="110" cy="210" rx="14" ry="19" fill="${P.skin}"/><ellipse cx="290" cy="210" rx="14" ry="19" fill="${P.skin}"/>` +
         `<ellipse cx="200" cy="196" rx="90" ry="84" fill="${P.skin}"/>` +
-        // full, fluffy beard (the mouth sits on top of it) and the moustache
-        `<path fill="${P.beard}" d="M110 206 Q104 330 200 340 Q296 330 290 206 Q274 268 236 274 Q200 258 164 274 Q126 268 110 206Z"/>` +
-        `<path fill="none" stroke-width="4" d="M150 300 Q160 316 172 318 M228 318 Q240 316 250 300"/>` +
-        `<path fill="${P.beard}" d="M166 252 Q184 236 200 246 Q216 236 234 252 Q216 262 200 253 Q184 262 166 252Z"/>` +
         `<path fill="${P.hair}" d="M110 196 Q104 102 200 100 Q296 102 290 190 Q282 150 250 142 Q226 154 196 148 Q160 142 132 162 Q116 174 110 196Z"/>` +
         `<path fill="${P.hairShade}" stroke="none" d="M196 140 Q230 124 262 134 Q232 134 206 148Z"/>` +
         // the crown: three points, three gems
@@ -97,9 +93,21 @@ export const pappa: CharacterRig = {
     { kind: 'eye', id: 'eye-r', parent: 'head', pivot: eyeR.c, spec: eyeR },
     { kind: 'static', id: 'brow-l', parent: 'head', pivot: [164, 184], svg: `<path d="M144 188 Q164 178 184 184" fill="none" stroke="${P.brow}" stroke-width="10"/>` },
     { kind: 'static', id: 'brow-r', parent: 'head', pivot: [236, 184], svg: `<path d="M216 184 Q236 178 256 188" fill="none" stroke="${P.brow}" stroke-width="10"/>` },
-    { kind: 'mouth', id: 'mouth', parent: 'head', pivot: [200, 266], spec: { c: [200, 266], w: 38, fill: P.mouth, tongue: P.tongue } },
     ...armParts({ side: 'l', x: 150, top: 290, upperLen: 68, lowerLen: 74, w: 32, sleeve: P.coat, hand: P.skin, handR: 16, parent: 'body' }),
     ...armParts({ side: 'r', x: 250, top: 290, upperLen: 68, lowerLen: 74, w: 32, sleeve: P.coat, hand: P.skin, handR: 16, parent: 'body' }),
+    // The full, fluffy beard and the moustache come after the arms, so the beard falls over the shoulders and
+    // the sleeves stay behind it; the mouth still sits on top of the beard.
+    {
+      kind: 'static',
+      id: 'beard',
+      parent: 'head',
+      pivot: [200, 280],
+      svg:
+        `<path fill="${P.beard}" d="M110 206 Q104 330 200 340 Q296 330 290 206 Q274 268 236 274 Q200 258 164 274 Q126 268 110 206Z"/>` +
+        `<path fill="none" stroke-width="4" d="M150 300 Q160 316 172 318 M228 318 Q240 316 250 300"/>` +
+        `<path fill="${P.beard}" d="M166 252 Q184 236 200 246 Q216 236 234 252 Q216 262 200 253 Q184 262 166 252Z"/>`,
+    },
+    { kind: 'mouth', id: 'mouth', parent: 'head', pivot: [200, 266], spec: { c: [200, 266], w: 38, fill: P.mouth, tongue: P.tongue } },
   ],
   poses: {
     idle: { 'arm-l-upper': { rot: 8 }, 'arm-r-upper': { rot: -8 } },

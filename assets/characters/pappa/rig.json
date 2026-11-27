@@ -28,11 +28,12 @@
     "eye-r",
     "brow-l",
     "brow-r",
-    "mouth",
     "arm-l-lower",
     "arm-l-upper",
     "arm-r-lower",
-    "arm-r-upper"
+    "arm-r-upper",
+    "beard",
+    "mouth"
   ],
   "parts": [
     {
@@ -160,27 +161,6 @@
       ]
     },
     {
-      "id": "mouth",
-      "kind": "mouth",
-      "parent": "head",
-      "pivot": [
-        200,
-        266
-      ],
-      "files": [
-        "parts/mouth-rest.svg",
-        "parts/mouth-mbp.svg",
-        "parts/mouth-a.svg",
-        "parts/mouth-e.svg",
-        "parts/mouth-o.svg",
-        "parts/mouth-u.svg",
-        "parts/mouth-smile.svg",
-        "parts/mouth-sad.svg",
-        "parts/mouth-surprised.svg",
-        "parts/mouth-thinking.svg"
-      ]
-    },
-    {
       "id": "arm-l-lower",
       "kind": "static",
       "parent": "arm-l-upper",
@@ -226,6 +206,39 @@
       ],
       "files": [
         "parts/arm-r-upper.svg"
+      ]
+    },
+    {
+      "id": "beard",
+      "kind": "static",
+      "parent": "head",
+      "pivot": [
+        200,
+        280
+      ],
+      "files": [
+        "parts/beard.svg"
+      ]
+    },
+    {
+      "id": "mouth",
+      "kind": "mouth",
+      "parent": "head",
+      "pivot": [
+        200,
+        266
+      ],
+      "files": [
+        "parts/mouth-rest.svg",
+        "parts/mouth-mbp.svg",
+        "parts/mouth-a.svg",
+        "parts/mouth-e.svg",
+        "parts/mouth-o.svg",
+        "parts/mouth-u.svg",
+        "parts/mouth-smile.svg",
+        "parts/mouth-sad.svg",
+        "parts/mouth-surprised.svg",
+        "parts/mouth-thinking.svg"
       ]
     }
   ],
