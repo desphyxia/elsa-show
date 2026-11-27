@@ -329,7 +329,7 @@
 
 **Till tittaren:** berättaren frågar "Kan du räkna hur många som får plats på pulkan?" och "Vad tror du ligger i Olofs paket?".
 
-**Längd:** cirka 70 repliker mot avsnitt 1:s 96, som blev ungefär 6½ minut i 2D. Avsnitt 2 bör därför landa på 4–5 minuter.
+**Längd:** 81 repliker, de flesta korta. Avsnitt 1 hade 96 repliker och blev ungefär 6½ minut i 2D, så avsnitt 2 landar troligen kring 5 minuter. Uppläsningen visar den riktiga längden. Om avsnittet blir för långt är det lättast att korta skinkan i scen 5 och "Är det kväll nu?" i scen 2.
 
 ## Att bygga för 2D
 
