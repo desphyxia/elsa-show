@@ -27,7 +27,7 @@ const EXPR_LABEL: Record<Expression, string> = {
   sover: 'sover',
   frustrerad: 'frustrerad',
 };
-const DESIGN_POSE: Record<string, string> = { elsa: 'magic', anna: 'wave', olof: 'hello', kristoffer: 'idle', sven: 'happy' };
+const DESIGN_POSE: Record<string, string> = { elsa: 'magic', anna: 'wave', olof: 'hello', kristoffer: 'idle', sven: 'happy', mamma: 'idle', pappa: 'wave' };
 
 function writeParts(rig: CharacterRig) {
   const dir = path.join(ROOT, 'assets/characters', rig.id, 'parts');
@@ -153,7 +153,7 @@ for (const s of document.querySelectorAll('svg.fit')) {
 }
 
 function lineupHtml(): string {
-  const order = ['olof', 'anna', 'elsa', 'kristoffer', 'sven'];
+  const order = ['olof', 'anna', 'elsa', 'mamma', 'pappa', 'kristoffer', 'sven'];
   const G = 640;
   let x = 30;
   let body = '';

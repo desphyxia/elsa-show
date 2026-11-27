@@ -146,7 +146,8 @@ outline and the palette in the style guide.
 | | Kungen (Agnarr) | Drottningen (Hiduna) |
 |---|---|---|
 | Personality | Responsible, protective and a little serious, a loving father who cares deeply about his daughters. Underneath: a big, surprising laugh, and he can't say no to a snowball fight. | Kind, gentle, patient and understanding, especially with Elsa. Brave and thoughtful, with a warm, nurturing way that makes her daughters feel loved and safe. |
-| Look | The tallest in the cast (a little taller than Kristoffer), broad-shouldered, dark-brown hair and a short round beard. A forest-green wool coat with a folk-embroidered hem in yellow and raspberry, and a simple gold circlet. | Long reddish-brown hair (Anna's colour comes from her), worn in a braided crown. A heather-violet dress with a wide embroidered band of Nordic flowers, and a delicate silver circlet with one snowflake (Elsa's gift). |
+| Look (chosen: option B) | The tallest in the cast (a little taller than Kristoffer), dark-brown hair and a full, fluffy beard. A deep-blue winter coat with a big cream fur collar and fur hem, and a gold crown with three gems. | Long, loose reddish-brown hair (Anna's colour comes from her) and blue eyes. A deep-blue dress with a white embroidered yoke and a pale-blue sash, and a small gold tiara. |
+| In the show | `pappa` (`src/characters/pappa.ts`) | `mamma` (`src/characters/mamma.ts`) |
 | Their places | Tronsalen, Biblioteket (maps and the big globe), Stallet, the head of the table in Stora salen | Familjerummet, Slottsträdgården, Istornet, where she sits with Elsa while she practises calm magic |
 
 In stories the parents are the safe home base. The children solve the problems; the parents welcome them home, help a
@@ -243,7 +244,7 @@ combination and the details here are our own, as the style guide requires. Keep 
 | Question | Suggestion |
 |---|---|
 | The names of the kingdom, the capital and the castle | The family decides; change them in `world.json`. Working names: Riket, Hamnstaden, Slottet. (The parents are named: kung Agnarr and drottning Hiduna.) |
-| Building the king and the queen as characters | Two new rigs (2D and 3D) and two new voices, following the look above. Draft them in a design round like the rest of the cast. |
+| The king and the queen in 3D | The 2D rigs are done (design round: `design/drafts/parents/`, option B for both), with the ids `pappa` and `mamma`. Still to do: their 3D versions. Voices (chosen): the king George, the queen Matilda. |
 | Recurring townspeople (baker, lighthouse keeper, castle cook…) | Add 2–3 as non-speaking background characters first; give voices later if episodes need them. |
 | Magical beings beyond Elsa's snow creatures | Tomtar at Storgården; something shy and glowing in Urskogen. Decide per episode. |
 | How Olof survives summer | Iskällaren at night plus Elsa's morning frost coat (section 7). |

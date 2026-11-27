@@ -12,6 +12,8 @@ The characters are rigged SVG puppets controlled by a JSON script. That gives th
 | **Olof** | the snowman: happy, wonders about everything, longs for summer |
 | **Kristoffer** | the ice harvester: practical, dry humour, warm-hearted |
 | **Sven** | the reindeer: loyal and a bit greedy; he doesn't talk but makes faces |
+| **Drottningen** (Hiduna, id `mamma`) | the queen: kind, gentle and patient, especially with Elsa |
+| **Kungen** (Agnarr, id `pappa`) | the king: responsible and protective, with a big surprising laugh. The girls say "kungen" and "drottningen" to their parents. |
 
 ## From idea to MP4
 
@@ -72,7 +74,7 @@ To change a line, edit the text in the JSON and run the same command again. You 
 
 | Kind | Allowed values |
 |---|---|
-| characters | `elsa`, `anna`, `olof`, `kristoffer`, `sven` (Sven doesn't talk); `narrator` for voice-over lines |
+| characters | `elsa`, `anna`, `olof`, `kristoffer`, `sven` (Sven doesn't talk), `mamma`, `pappa`; `narrator` for voice-over lines |
 | backgrounds | `snowy-hill` (Snökullen) |
 | gaits (`move`) | `walk`, `run`, `tiptoe`, `hop`, `slide`, `trot`, `gallop`. Each body type does its own version: Olof hops, Sven trots and gallops. |
 | actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag` `crossEyes` (looking at your own nose). If a character can't do one, they do the closest thing instead. |
@@ -140,7 +142,7 @@ Lines are capped at 90 characters and 15 words. For calmer moments (godnatt), ra
 
 ## Voices
 
-There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Anna = Bella (stability 0.75), Olof = Charlie, Kristoffer = Chris, narrator = Will. No audio processing; Olof and the Sven voice are 5% faster, everyone else at natural speed.
+There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Anna = Bella (stability 0.75), Olof = Charlie, Kristoffer = Chris, narrator = Will. the king (`pappa`) = George, the queen (`mamma`) = Matilda. No audio processing; Olof and the Sven voice are 5% faster, everyone else at natural speed.
 `npm run voices -- anna` generates short test lines for that character's candidates and writes `out/voices/index.html`.
 
 ## Other commands
@@ -195,10 +197,13 @@ npx tsx tools/frames3d-to-mp4.ts out/ep01.timeline.json --every 2   # -> out/3d/
 **The final episode on a graphics card** (the family computer's RTX 2060 Super):
 1. Install Blender 5.2 LTS and get this repository (it contains everything needed: `blender/episodes/ep01/`
    holds the episode's motion and its mixed sound, so no Node, voices or API keys are needed there).
-2. Double-click `blender/render-ep01-3d.bat` (or run `blender/render-ep01-3d.sh`). It renders with Eevee
+2. First a quick check: run `blender\render-ep01-3d.bat test` (or `blender/render-ep01-3d.sh test`). It renders
+   the first 11 seconds in full quality to `out/3d/ep01-test.mp4` and prints the seconds per frame
+   (× about 11900 frames = the time for the whole episode).
+3. Double-click `blender/render-ep01-3d.bat` (or run `blender/render-ep01-3d.sh`). It renders with Eevee
    (`eevee`, fast, about a second a frame) or, given `cycles`, path traced on the card (slower, the preview look),
    then puts frames and sound together into `out/3d/elsas-vinterland-ep01-3d.mp4`.
-3. To refresh the package after changing the script: run the first two commands above, then
+4. To refresh the package after changing the script: run the first two commands above, then
    `npx tsx tools/frames3d-to-mp4.ts out/ep01.timeline.json --audio-only blender/episodes/ep01/audio.m4a`
    and `gzip -9 -c out/ep01.motion3d.json > blender/episodes/ep01/motion3d.json.gz`.
 

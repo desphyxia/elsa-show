@@ -51,10 +51,9 @@ export const CAST_VOICES: Record<string, VoiceConfig> = {
   anna: voice('Bella', { stability: 0.75 }),
   olof: voice('Charlie', { speed: 1.05 }), // chosen: the slightly faster version
   kristoffer: voice('Chris'),
+  mamma: voice('Matilda'), // the queen; chosen after the voice tasting (episode 2)
+  pappa: voice('George'), // the king; chosen
   narrator: voice('Will'),
-  // chosen after the voice tasting (episode 2)
-  kungen: voice('George'),
-  drottningen: voice('Matilda'),
 };
 
 export type Candidate = keyof typeof VOICE_IDS | { label: string; v: VoiceConfig };
@@ -65,14 +64,13 @@ export const VOICE_CANDIDATES: Record<string, { line: string; voices: Candidate[
   anna: { line: 'Kom igen, Elsa! Vi springer upp på kullen, det blir jättekul!', voices: ['Bella'] },
   olof: { line: 'Hej hej! Jag är Olof, och jag älskar varma kramar!', voices: ['Charlie'] },
   kristoffer: { line: 'Jaha. Det där isblocket bär sig inte själv, Sven.', voices: ['Chris'] },
+  mamma: { line: 'Godnatt, mina älsklingar. Sov gott, så ses vi i morgon.', voices: ['Matilda', 'Alice', 'Sarah', 'Laura', 'Lily'] },
+  pappa: { line: 'Ho ho! Vem vill ha snöbollskrig med kungen?', voices: ['George', 'Daniel', 'Bill', 'Brian'] },
   narrator: {
     line: 'Det här är Olof. Olof är en snögubbe. Och Olof sover fortfarande.',
     // round 1: George, Brian, Bill, Daniel; round 2: the rest
     voices: ['George', 'Brian', 'Bill', 'Daniel', 'Roger', 'Eric', 'River', 'Adam', 'Will', 'Lily', 'Sarah'].map((n) => ({ label: n, v: voice(n as keyof typeof VOICE_IDS, { speed: 0.95 }) })),
   },
-  // episode 2: the girls' parents. Kungen: warm, a little serious, with a big laugh. Drottningen: kind, gentle, calm.
-  kungen: { line: 'Granen är nästan klar. Det saknas bara en sak. Elsa, vill du?', voices: ['George', 'Daniel', 'Bill', 'Brian'] },
-  drottningen: { line: 'God jul, mina hjärtan. Någonstans i gröten finns en mandel.', voices: ['Matilda', 'Sarah', 'Alice', 'Laura'] },
   'sven-voice': {
     line: 'Jag luktar morot!',
     voices: [
