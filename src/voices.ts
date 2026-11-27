@@ -51,6 +51,9 @@ export const CAST_VOICES: Record<string, VoiceConfig> = {
   anna: voice('Bella', { stability: 0.75 }),
   olof: voice('Charlie', { speed: 1.05 }), // chosen: the slightly faster version
   kristoffer: voice('Chris'),
+  // provisional until the voice tasting (npm run voices -- mamma / pappa)
+  mamma: voice('Matilda'),
+  pappa: voice('Brian'),
   narrator: voice('Will'),
 };
 
@@ -62,6 +65,8 @@ export const VOICE_CANDIDATES: Record<string, { line: string; voices: Candidate[
   anna: { line: 'Kom igen, Elsa! Vi springer upp på kullen, det blir jättekul!', voices: ['Bella'] },
   olof: { line: 'Hej hej! Jag är Olof, och jag älskar varma kramar!', voices: ['Charlie'] },
   kristoffer: { line: 'Jaha. Det där isblocket bär sig inte själv, Sven.', voices: ['Chris'] },
+  mamma: { line: 'Godnatt, mina älsklingar. Sov gott, så ses vi i morgon.', voices: ['Matilda', 'Alice', 'Sarah', 'Laura', 'Lily'] },
+  pappa: { line: 'Ho ho! Vem vill ha snöbollskrig med kungen?', voices: ['Brian', 'George', 'Daniel', 'Bill', 'Adam'] },
   narrator: {
     line: 'Det här är Olof. Olof är en snögubbe. Och Olof sover fortfarande.',
     // round 1: George, Brian, Bill, Daniel; round 2: the rest

@@ -12,6 +12,8 @@ The characters are rigged SVG puppets controlled by a JSON script. That gives th
 | **Olof** | the snowman: happy, wonders about everything, longs for summer |
 | **Kristoffer** | the ice harvester: practical, dry humour, warm-hearted |
 | **Sven** | the reindeer: loyal and a bit greedy; he doesn't talk but makes faces |
+| **Mamma** | the queen: kind, gentle and patient, especially with Elsa |
+| **Pappa** | the king: responsible and protective, with a big surprising laugh |
 
 ## From idea to MP4
 
@@ -72,7 +74,7 @@ To change a line, edit the text in the JSON and run the same command again. You 
 
 | Kind | Allowed values |
 |---|---|
-| characters | `elsa`, `anna`, `olof`, `kristoffer`, `sven` (Sven doesn't talk); `narrator` for voice-over lines |
+| characters | `elsa`, `anna`, `olof`, `kristoffer`, `sven` (Sven doesn't talk), `mamma`, `pappa`; `narrator` for voice-over lines |
 | backgrounds | `snowy-hill` (Snökullen) |
 | gaits (`move`) | `walk`, `run`, `tiptoe`, `hop`, `slide`, `trot`, `gallop`. Each body type does its own version: Olof hops, Sven trots and gallops. |
 | actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag` `crossEyes` (looking at your own nose). If a character can't do one, they do the closest thing instead. |
@@ -140,7 +142,7 @@ Lines are capped at 90 characters and 15 words. For calmer moments (godnatt), ra
 
 ## Voices
 
-There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Anna = Bella (stability 0.75), Olof = Charlie, Kristoffer = Chris, narrator = Will. No audio processing; Olof and the Sven voice are 5% faster, everyone else at natural speed.
+There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Anna = Bella (stability 0.75), Olof = Charlie, Kristoffer = Chris, narrator = Will. Mamma = Matilda and Pappa = Brian for now, until their voice tasting (`npm run voices -- mamma`, `npm run voices -- pappa`). No audio processing; Olof and the Sven voice are 5% faster, everyone else at natural speed.
 `npm run voices -- anna` generates short test lines for that character's candidates and writes `out/voices/index.html`.
 
 ## Other commands
