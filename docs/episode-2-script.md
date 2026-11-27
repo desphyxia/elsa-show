@@ -2,7 +2,7 @@
 
 *Manus, utkast 1. Cirka 4½ minut. Efter en idé av Elsa.*
 
-**Medverkande:** BERÄTTARE · ELSA · ANNA · OLOF · KRISTOFFER · MAMMA HIDUNA (drottningen) · PAPPA (kungen) · SVEN (pratar inte, fnyser och visar med öronen)
+**Medverkande:** BERÄTTARE · ELSA · ANNA · OLOF · KRISTOFFER · DROTTNINGEN (Hiduna, flickornas mamma) · KUNGEN (Agnarr, flickornas pappa) · SVEN (pratar inte, fnyser och visar med öronen)
 
 *Kursiv text = vad som syns och händer. Röster i VERSALER. Ljudeffekter i [hakparentes].*
 
@@ -110,7 +110,7 @@
 
 **ANNA:** Fortfarande?!
 
-**ELSA:** *(skrattar)* Kom. Vi går hem till slottet och hjälper Mamma och Pappa.
+**ELSA:** *(skrattar)* Kom. Vi går hem till slottet och hjälper kungen och drottningen.
 
 **BERÄTTARE:** Och så gick de hem genom snön. Och dagen gick… och gick… tills det äntligen blev kväll.
 
@@ -122,29 +122,29 @@
 
 *Ett varmt rum med trasmattor och kuddar. Elden sprakar i den öppna spisen. I hörnet står en stor julgran med röda äpplen och halmbockar. Under granen ligger massor av paket. [ELDEN SPRAKAR]*
 
-**BERÄTTARE:** Det här är familjerummet på slottet. Och där är Elsas och Annas mamma och pappa: drottning Hiduna och kungen.
+**BERÄTTARE:** Det här är familjerummet på slottet. Och där är Elsas och Annas mamma och pappa: drottning Hiduna och kung Agnarr.
 
-**MAMMA HIDUNA:** God jul, mina hjärtan. Och god jul, Kristoffer, Olof och Sven.
+**DROTTNINGEN:** God jul, mina hjärtan. Och god jul, Kristoffer, Olof och Sven.
 
-**PAPPA:** Granen är nästan klar. Det saknas bara en sak.
+**KUNGEN:** Granen är nästan klar. Det saknas bara en sak.
 
 *Alla tittar upp. Toppen på granen är tom.*
 
 **ANNA:** Stjärnan!
 
-**PAPPA:** Elsa, vill du?
+**KUNGEN:** Elsa, vill du?
 
 *Elsa ställer sig framför granen. Hon andas in… och ut. Hon formar is mellan händerna, och en stjärna av is växer fram. Den svävar upp till granens topp och börjar lysa mjukt. [GLITTERKLANG]*
 
 **ALLA:** Ååååh…
 
-**MAMMA HIDUNA:** Den finaste stjärnan vi någonsin har haft.
+**DROTTNINGEN:** Den finaste stjärnan vi någonsin har haft.
 
 **ANNA:** *(hoppar)* Kan vi öppna paketen NU?
 
-*Pappa skrattar ett stort, mullrande skratt.*
+*Kungen skrattar ett stort, mullrande skratt.*
 
-**PAPPA:** NU!
+**KUNGEN:** NU!
 
 ---
 
@@ -162,7 +162,7 @@
 
 **ELSA:** *(skrattar och kramar henne)* De är perfekta.
 
-*Elsa ger Anna en liten ask. I den ligger en snöglob av is. Inuti står små, små figurer: Elsa, Anna, Olof, Kristoffer, Sven, Mamma och Pappa.*
+*Elsa ger Anna en liten ask. I den ligger en snöglob av is. Inuti står små, små figurer: Elsa, Anna, Olof, Kristoffer, Sven, kungen och drottningen.*
 
 **ANNA:** Det är ju vi! Allihop!
 
@@ -198,17 +198,17 @@
 
 *Sven blir alldeles varm i blicken. Han puffar Olof försiktigt med nosen. [FNYS]*
 
-**MAMMA HIDUNA:** Och så finns det ett sista paket. Det är till er allihop.
+**DROTTNINGEN:** Och så finns det ett sista paket. Det är till er allihop.
 
-*Pappa drar fram ett JÄTTESTORT paket bakom granen. Alla river av papperet tillsammans. Där står en lång, röd pulka med guldmönster och sju säten i rad.*
+*Kungen drar fram ett JÄTTESTORT paket bakom granen. Alla river av papperet tillsammans. Där står en lång, röd pulka med guldmönster och sju säten i rad.*
 
 **KRISTOFFER:** En ny pulka!
 
-**PAPPA:** Med plats för sju.
+**KUNGEN:** Med plats för sju.
 
-**ANNA:** *(räknar)* En, två, tre, fyra, fem, sex, sju! Mamma och Pappa också!
+**ANNA:** *(räknar)* En, två, tre, fyra, fem, sex, sju! Kungen och drottningen också!
 
-**PAPPA:** *(blinkar)* Imorgon åker vi allihop.
+**KUNGEN:** *(blinkar)* Imorgon åker vi allihop.
 
 ---
 
@@ -220,15 +220,15 @@
 
 **KRISTOFFER:** Julskinka. Det bästa som finns.
 
-*Pappa skär upp skinkan. Kristoffer tar en bit. Och en bit till. Och en bit till.*
+*Kungen skär upp skinkan. Kristoffer tar en bit. Och en bit till. Och en bit till.*
 
 **KRISTOFFER:** *(med munnen full)* Jag smakar bara.
 
 *Sven tittar på skinkan, sedan på sin morot. Han väljer moroten. [KRUNCH]*
 
-*Mamma Hiduna bär in en stor skål med risgrynsgröt och kanel.*
+*Drottningen bär in en stor skål med risgrynsgröt och kanel.*
 
-**MAMMA HIDUNA:** Någonstans i gröten finns en mandel. Den som hittar mandeln får önska sig något.
+**DROTTNINGEN:** Någonstans i gröten finns en mandel. Den som hittar mandeln får önska sig något.
 
 **ANNA:** Jag ska hitta den!
 
@@ -248,7 +248,7 @@
 
 **ANNA:** Sven hittade mandeln!
 
-**MAMMA HIDUNA:** Då får Sven önska sig något.
+**DROTTNINGEN:** Då får Sven önska sig något.
 
 *Alla tittar på Kristoffer.*
 
@@ -258,7 +258,7 @@
 
 **KRISTOFFER:** *(med Sven-röst)* "Och fler morötter."
 
-*Pappa skrattar så mycket att kronan åker på sned. Alla skrattar med. [SKRATT]*
+*Kungen skrattar så mycket att kronan åker på sned. Alla skrattar med. [SKRATT]*
 
 ---
 
@@ -295,7 +295,7 @@
 **Elsas idé, och vad som lagts till.** Allt Elsa ville ha är med: systrarna sover i samma rum och vaknar på julafton, pulkaåkning på Snökullen med Olof, Kristoffer och Sven, och paketöppning, julskinka och risgrynsgröt i vardagsrummet (familjerummet på slottet) med granen och hela familjen. För att ge avsnittet en röd tråd har jag lagt till följande:
 
 - **Anna kan inte vänta.** Hon frågar om det är kväll ännu, och det håller ihop dagen.
-- **Pulkan går sönder** på Snökullen. Det betalas av med Mamma och Pappas present: en ny pulka för sju.
+- **Pulkan går sönder** på Snökullen. Det betalas av med kungens och drottningens present: en ny pulka för sju.
 - **Isstjärnan** i granens topp, så att Elsas lugna magi får ett stort ögonblick.
 - **Mandeln i gröten.**
 - **En godnattscen** i systrarnas rum. Avsnittet börjar och slutar där, precis som avsnitt 1 slutar med godnatt.
@@ -325,7 +325,7 @@
 - **Olof:** är snötomte, ger Sven en ny julmorot och äter glassgröt.
 - **Kristoffer:** säger "Typiskt" (och en gång "Typiskt bra"), äter mycket skinka och pratar åt Sven.
 - **Sven:** ger Kristoffer en mössa, hittar mandeln och önskar sig något fint (och fler morötter).
-- **Mamma Hiduna och Pappa:** är familjens trygga hemmabas. Pappa har sitt stora skratt.
+- **Kungen och drottningen:** är familjens trygga hemmabas. Kungen har sitt stora skratt.
 
 **Till tittaren:** berättaren frågar "Kan du räkna hur många som får plats på pulkan?" och "Vad tror du ligger i Olofs paket?".
 
@@ -335,14 +335,11 @@
 
 | Vad | Status |
 |---|---|
-| **Mamma Hiduna och Pappa:** två nya figurer (riggar) och två nya röster | nytt. Utseendet finns beskrivet i `docs/world-design.md`, avsnitt 6. |
+| **Kungen (Agnarr) och drottningen (Hiduna):** två nya figurer (riggar) och två nya röster | nytt. Utseendet finns beskrivet i `docs/world-design.md`, avsnitt 6. |
 | Bakgrund: Elsas och Annas rum (`systrarnas-rum`), morgon och natt | ny |
 | Bakgrund: Familjerummet (`familjerummet`), kväll, med gran, brasa och bord | ny |
 | Bakgrund: Snökullen (`snowy-hill`) | finns, men slottet ska synas i horisonten |
 | Rekvisita: gammal pulka (hel och trasig), ny pulka för sju, tomteluva, paket, stickade vantar, snöglob, mössa med bjällra, morot med rosett, julgran, isstjärna, julskinka, grötskål, mandel | nytt (finns delvis i prop-generatorn) |
 | Ljud: brasan som sprakar, bjällra, paketpapper som rivs, krunch | delvis nytt |
 
-**Att bestämma:**
-
-- **Mammans namn.** Elsa vill att mamman heter Hiduna. Det ligger nära namnet på mamman i filmen. Om vi vill hålla oss helt till egna namn (som världsdesignen säger) kan vi välja en egen stavning eller ett annat namn. Det är familjens beslut.
-- **Pappans namn.** Kungen har inget namn än. I manuset säger flickorna "Pappa" och berättaren "kungen".
+**Namn:** kungen heter Agnarr och drottningen Hiduna. Elsa och Anna säger "kungen" och "drottningen" till dem, aldrig "mamma" och "pappa". Berättaren säger "kung Agnarr" och "drottning Hiduna" när de presenteras.

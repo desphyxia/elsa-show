@@ -1,7 +1,7 @@
 # The show's world
 
-Status: **design v1.1**, from the world questionnaire (2026-11-26); Elsa became a princess living with her parents (2026-11-27).
-The names of the kingdom, the capital, the castle, the king and the queen are **working names** until the family chooses them (see [Open questions](#11-open-questions)).
+Status: **design v1.1**, from the world questionnaire (2026-11-26); Elsa became a princess living with her parents (2026-11-27); the parents were named (2026-11-27).
+The king is **Agnarr** and the queen is **Hiduna**. The names of the kingdom, the capital and the castle are **working names** until the family chooses them (see [Open questions](#11-open-questions)).
 
 The world is designed in full outline now and built place by place, as episodes need it. Every place has a fixed spot on
 the map, a fixed look and a fixed set of neighbours. Viewers can then recognise it between episodes and work out where
@@ -15,7 +15,7 @@ they are.
 | `design/world/atlas.html` | the clickable atlas: every map, every place's card (generated) |
 | this document | the rules and the reasons behind them |
 
-To rename the kingdom, the capital, the castle, the king or the queen, change `names` in `world.json` and run the map tool. Every map and the atlas update.
+To rename the kingdom, the capital or the castle, change `names` in `world.json` and run the map tool. Every map and the atlas update.
 
 ## Decisions (questionnaire)
 
@@ -138,11 +138,12 @@ Kristoffer sleeps in the guest room on stormy nights, Sven has a stall in the st
 
 ### The royal family
 
-The girls call their parents **Mamma** and **Pappa**. Everyone else says Kungen and Drottningen (working names). Like
+The king is **Agnarr** and the queen is **Hiduna**. Everyone, the girls included, says **kungen** and **drottningen** to them, never Mamma and Pappa.
+The narrator says "kung Agnarr" and "drottning Hiduna" when introducing them. Like
 the rest of the cast, they are our own designs in the show's style: chibi proportions, soft round shapes, the navy
 outline and the palette in the style guide.
 
-| | Kungen (Pappa) | Drottningen (Mamma) |
+| | Kungen (Agnarr) | Drottningen (Hiduna) |
 |---|---|---|
 | Personality | Responsible, protective and a little serious, a loving father who cares deeply about his daughters. Underneath: a big, surprising laugh, and he can't say no to a snowball fight. | Kind, gentle, patient and understanding, especially with Elsa. Brave and thoughtful, with a warm, nurturing way that makes her daughters feel loved and safe. |
 | Look | The tallest in the cast (a little taller than Kristoffer), broad-shouldered, dark-brown hair and a short round beard. A forest-green wool coat with a folk-embroidered hem in yellow and raspberry, and a simple gold circlet. | Long reddish-brown hair (Anna's colour comes from her), worn in a braided crown. A heather-violet dress with a wide embroidered band of Nordic flowers, and a delicate silver circlet with one snowflake (Elsa's gift). |
@@ -168,7 +169,7 @@ the cliff) · Slottsbryggan.
 |---|---|
 | Källaren (cellar) | Iskällaren (Kristoffer delivers ice; Olof's cool summer bedroom) · Matkällaren · Gamla förrådet · *Hemliga gången* (secret tunnel to the jetty) · Brunnskammaren |
 | Bottenvåningen (ground) | Entréhallen with the grand staircase · Tronsalen · Stora salen (feasts) · Köket (the heart of castle life) · Porträttgalleriet |
-| Övervåningen (upper) | Balsalen (chandelier, painted patterns) · Balkongen · Biblioteket (reading nook) · Familjerummet (fireplace, cocoa) · Elsas och Annas rum (the sisters share one room) · Mamma och pappas rum, next door · Gästrummet |
+| Övervåningen (upper) | Balsalen (chandelier, painted patterns) · Balkongen · Biblioteket (reading nook) · Familjerummet (fireplace, cocoa) · Elsas och Annas rum (the sisters share one room) · Kungens och drottningens rum, next door · Gästrummet |
 | Tornen och vinden (towers, attic) | Istornet (Elsa's magic workshop) · Vinden (the attic: trunks, old toys) · Stjärntornet (telescope, roof hatch) · *Hemliga trappan* (attic to family room, behind a bookcase) |
 
 **Inside, the mood follows the rooms.** The royal rooms are grand but warm: polished wood, tapestries, tall windows,
@@ -241,8 +242,8 @@ combination and the details here are our own, as the style guide requires. Keep 
 
 | Question | Suggestion |
 |---|---|
-| The names of the kingdom, the capital, the castle, the king and the queen | The family decides; change them in `world.json`. Working names: Riket, Hamnstaden, Slottet, Kungen, Drottningen. Ideas for the parents: kung Henrik och drottning Linnea, kung Gustav och drottning Sigrid, kung Erik och drottning Astrid. |
-| Building Mamma and Pappa as characters | Two new rigs (2D and 3D) and two new voices, following the look above. Draft them in a design round like the rest of the cast. |
+| The names of the kingdom, the capital and the castle | The family decides; change them in `world.json`. Working names: Riket, Hamnstaden, Slottet. (The parents are named: kung Agnarr and drottning Hiduna.) |
+| Building the king and the queen as characters | Two new rigs (2D and 3D) and two new voices, following the look above. Draft them in a design round like the rest of the cast. |
 | Recurring townspeople (baker, lighthouse keeper, castle cook…) | Add 2–3 as non-speaking background characters first; give voices later if episodes need them. |
 | Magical beings beyond Elsa's snow creatures | Tomtar at Storgården; something shy and glowing in Urskogen. Decide per episode. |
 | How Olof survives summer | Iskällaren at night plus Elsa's morning frost coat (section 7). |
