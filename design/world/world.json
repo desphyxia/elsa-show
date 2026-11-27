@@ -1176,11 +1176,11 @@
       "desc": "The family's own cosy sitting room: fireplace, rag rugs, board games and cocoa. Pappa reads aloud in the evenings; Mamma sings."
     },
     {
-      "id": "foraldrarnas-rum",
+      "id": "systrarnas-rum",
       "level": "floors",
       "floor": "over",
-      "name": "Mamma och pappas rum",
-      "en": "The parents' room",
+      "name": "Elsas och Annas rum",
+      "en": "Elsa and Anna's room",
       "rect": [
         230,
         148,
@@ -1188,37 +1188,22 @@
         78
       ],
       "status": "planned",
-      "desc": "The king and queen's bedroom, between the girls' rooms, so any bad dream is only a few steps from a hug. A big bed with an embroidered canopy, and a window seat facing the fjord."
+      "desc": "The sisters share one big room. Elsa's side is calm blue with frost-flower curtains; Anna's side is warm and colourful, with maps on the wall and a bed that is never made. They whisper across the room after lights out. A small door leads to the ice tower stair."
     },
     {
-      "id": "elsas-rum",
+      "id": "foraldrarnas-rum",
       "level": "floors",
       "floor": "over",
-      "name": "Elsas rum",
-      "en": "Elsa's room",
+      "name": "Mamma och pappas rum",
+      "en": "The parents' room",
       "rect": [
         230,
         234,
-        110,
+        230,
         68
       ],
       "status": "planned",
-      "desc": "Calm blues and frost-flower curtains. A small door leads to the ice tower stair."
-    },
-    {
-      "id": "annas-rum",
-      "level": "floors",
-      "floor": "over",
-      "name": "Annas rum",
-      "en": "Anna's room",
-      "rect": [
-        350,
-        234,
-        110,
-        68
-      ],
-      "status": "planned",
-      "desc": "Warm colours, a wildly unmade bed, maps on the walls and a window she climbs out of."
+      "desc": "The king and queen's bedroom, right next door to the girls' room, so any bad dream is only a few steps from a hug. A big bed with an embroidered canopy, and a window seat facing the fjord."
     },
     {
       "id": "gastrummet",

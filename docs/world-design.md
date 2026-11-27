@@ -168,7 +168,7 @@ the cliff) · Slottsbryggan.
 |---|---|
 | Källaren (cellar) | Iskällaren (Kristoffer delivers ice; Olof's cool summer bedroom) · Matkällaren · Gamla förrådet · *Hemliga gången* (secret tunnel to the jetty) · Brunnskammaren |
 | Bottenvåningen (ground) | Entréhallen with the grand staircase · Tronsalen · Stora salen (feasts) · Köket (the heart of castle life) · Porträttgalleriet |
-| Övervåningen (upper) | Balsalen (chandelier, painted patterns) · Balkongen · Biblioteket (reading nook) · Familjerummet (fireplace, cocoa) · Elsas rum · Mamma och pappas rum (between the girls' rooms) · Annas rum · Gästrummet |
+| Övervåningen (upper) | Balsalen (chandelier, painted patterns) · Balkongen · Biblioteket (reading nook) · Familjerummet (fireplace, cocoa) · Elsas och Annas rum (the sisters share one room) · Mamma och pappas rum, next door · Gästrummet |
 | Tornen och vinden (towers, attic) | Istornet (Elsa's magic workshop) · Vinden (the attic: trunks, old toys) · Stjärntornet (telescope, roof hatch) · *Hemliga trappan* (attic to family room, behind a bookcase) |
 
 **Inside, the mood follows the rooms.** The royal rooms are grand but warm: polished wood, tapestries, tall windows,
@@ -215,7 +215,7 @@ The world is built only as episodes need it. Suggested order, by how much it hel
 1. **Put the castle on the horizon** of `snowy-hill` and `hill`: one far-layer silhouette, which ties the home valley to the town.
 2. **`castle-exterior`**: the castle from Stortorget, with the ice tower. It becomes the most recognisable shot in the show.
 3. **`stortorget`** (with the ice rink in winter) and **`hamnen`**: the town's two big outdoor stages.
-4. **Castle interiors** for everyday episodes: `koket`, `elsas-rum`, `annas-rum`, `familjerummet`, then `istornet`.
+4. **Castle interiors** for everyday episodes: `koket`, `systrarnas-rum`, `familjerummet`, then `istornet`.
 5. **`issjon`**, Kristoffer's workplace, and **`slottstradgarden`**, which shows the seasons best.
 6. Everything else as stories call for it. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
 

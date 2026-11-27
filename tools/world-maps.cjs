@@ -701,8 +701,8 @@ function roomArt(id, x, y, w, h) {
     case 'balkongen': return `<path d="M${x + 100} ${y + h / 2} L${x + w - 16} ${y + h / 2}" stroke="${C.woodDark}" stroke-width="2" stroke-dasharray="2 4"/>`;
     case 'biblioteket': return [0, 1, 2, 3, 4].map((i) => rect(x + 12 + i * 8, y + 32, 6, 22, [C.rasp, C.teal, C.yellow, C.ice3, C.red][i], 1, 1)).join('') + rect(cx + 6, cy + 10, 36, 16, C.pink, 6, 1.4);
     case 'familjerummet': return P(`M${cx - 18} ${y + h - 6} L${cx - 18} ${cy + 6} Q${cx} ${cy - 10} ${cx + 18} ${cy + 6} L${cx + 18} ${y + h - 6} Z`, C.stoneShade, 1.8) + P(`M${cx - 6} ${y + h - 10} q6 -18 12 0 Z`, C.orange, 1.2) + `<ellipse cx="${cx}" cy="${cy - 18}" rx="30" ry="8" fill="${C.rasp}" opacity="0.35"/>`;
-    case 'elsas-rum': return rect(cx - 26, cy - 14, 30, 22, C.ice2, 6, 1.6) + snowflake(cx + 24, cy - 6, 7);
-    case 'annas-rum': return rect(cx - 26, cy - 14, 30, 22, C.rasp, 6, 1.6) + `<path d="M${cx - 22} ${cy + 2} q10 -8 22 -2" fill="none" stroke="${C.yellow}" stroke-width="3"/>` + rect(cx + 14, cy - 16, 18, 14, C.field, 2, 1.2);
+    case 'systrarnas-rum': return rect(cx - 62, cy - 14, 34, 22, C.ice2, 6, 1.6) + snowflake(cx - 45, cy - 24, 6) + `<ellipse cx="${cx}" cy="${cy}" rx="18" ry="8" fill="${C.yellow}" opacity="0.6"/>` +
+      rect(cx + 28, cy - 14, 34, 22, C.rasp, 6, 1.6) + `<path d="M${cx + 32} ${cy + 2} q10 -8 26 -2" fill="none" stroke="${C.yellow}" stroke-width="3"/>`;
     case 'foraldrarnas-rum': return rect(cx - 30, cy - 12, 44, 26, C.rasp, 6, 1.6) + rect(cx - 30, cy - 12, 44, 8, '#fff', 4, 1.4) + P(`M${cx - 34} ${cy - 14} Q${cx - 8} ${cy - 30} ${cx + 18} ${cy - 14}`, 'none', 2) + rect(cx + 34, cy - 10, 30, 20, C.ice, 4, 1.4);
     case 'brunnskammaren': return circ(x + w - 80, y + h / 2, 14, C.stoneShade, 1.8) + circ(x + w - 80, y + h / 2, 7, '#4A4F8C', 1.4) + `<path d="M${x + w - 80} ${y + h / 2 - 7} l0 -14" ${ol(1.4)}/>`;
     case 'gastrummet': return rect(x + w - 70, y + h / 2 - 7, 30, 14, C.tree, 4, 1.4);
