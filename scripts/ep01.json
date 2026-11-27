@@ -1604,8 +1604,14 @@
     },
     {
      "type": "move",
+     "character": "elsa",
+     "to": 0.64,
+     "wait": false
+    },
+    {
+     "type": "move",
      "character": "anna",
-     "to": 0.5
+     "to": 0.53
     },
     {
      "type": "action",
@@ -2565,7 +2571,8 @@
      "id": "julmorot",
      "x": 0.67,
      "height": 0,
-     "rot": 0
+     "rot": 0,
+     "scale": 1.4
     },
     {
      "type": "sfx",
