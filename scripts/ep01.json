@@ -267,6 +267,13 @@
      "wait": false
     },
     {
+     "type": "move",
+     "character": "elsa",
+     "to": 0.14,
+     "wait": false,
+     "seconds": 2.0
+    },
+    {
      "type": "pause",
      "seconds": 0.4
     },
@@ -276,12 +283,6 @@
      "text": "God morgon, Snökullen!",
      "action": "jump",
      "expression": "skrattar"
-    },
-    {
-     "type": "move",
-     "character": "elsa",
-     "to": 0.14,
-     "wait": false
     },
     {
      "type": "line",
@@ -521,7 +522,7 @@
     {
      "type": "move",
      "character": "anna",
-     "to": 0.88,
+     "to": 0.8,
      "gait": "run",
      "wait": false
     },
@@ -694,7 +695,7 @@
     {
      "type": "move",
      "character": "kristoffer",
-     "to": 1.0,
+     "to": 0.93,
      "wait": false
     },
     {
@@ -704,7 +705,7 @@
     {
      "type": "move",
      "character": "sven",
-     "to": 1.08,
+     "to": 1.13,
      "gait": "trot",
      "wait": false
     },
@@ -771,13 +772,13 @@
     {
      "type": "move",
      "character": "anna",
-     "to": 0.88,
+     "to": 0.8,
      "wait": false
     },
     {
      "type": "move",
      "character": "sven",
-     "to": 1.04,
+     "to": 1.06,
      "gait": "walk"
     },
     {
@@ -1286,7 +1287,7 @@
     {
      "type": "move",
      "character": "elsa",
-     "to": 0.75
+     "to": 0.67
     },
     {
      "type": "line",
@@ -1394,7 +1395,7 @@
    "cast": [
     {
      "character": "sven",
-     "x": 0.2,
+     "x": 0.12,
      "expression": "stolt"
     },
     {
@@ -1575,7 +1576,7 @@
     {
      "type": "move",
      "character": "sven",
-     "to": 0.27,
+     "to": 0.14,
      "wait": false
     },
     {
@@ -1880,17 +1881,17 @@
     },
     {
      "character": "olof",
-     "x": -0.16,
-     "expression": "glad"
-    },
-    {
-     "character": "elsa",
      "x": -0.22,
      "expression": "glad"
     },
     {
-     "character": "kristoffer",
+     "character": "elsa",
      "x": -0.3,
+     "expression": "glad"
+    },
+    {
+     "character": "kristoffer",
+     "x": -0.16,
      "expression": "neutral"
     },
     {
@@ -1952,20 +1953,20 @@
     {
      "type": "move",
      "character": "olof",
-     "to": 0.33,
+     "to": 0.2,
      "gait": "hop",
      "wait": false
     },
     {
      "type": "move",
      "character": "elsa",
-     "to": 0.24,
+     "to": 0.1,
      "wait": false
     },
     {
      "type": "move",
      "character": "kristoffer",
-     "to": 0.12,
+     "to": 0.31,
      "wait": false
     },
     {
@@ -1996,10 +1997,7 @@
     {
      "type": "move",
      "character": "kristoffer",
-     "to": {
-      "character": "anna",
-      "side": "left"
-     },
+     "to": 0.36,
      "gait": "run"
     },
     {
@@ -2020,7 +2018,7 @@
     {
      "type": "move",
      "character": "kristoffer",
-     "to": 0.12,
+     "to": 0.31,
      "wait": false
     },
     {
@@ -2329,7 +2327,7 @@
     {
      "type": "move",
      "character": "sven",
-     "to": 0.23,
+     "to": 0.15,
      "gait": "tiptoe",
      "seconds": 2.8,
      "wait": false
@@ -2490,7 +2488,7 @@
     {
      "type": "move",
      "character": "olof",
-     "to": 0.81
+     "to": 0.77
     },
     {
      "type": "face",
@@ -2702,8 +2700,52 @@
     },
     {
      "type": "action",
+     "character": "anna",
+     "action": "fallLaugh",
+     "seconds": 3.4,
+     "wait": false
+    },
+    {
+     "type": "action",
+     "character": "elsa",
+     "action": "fallLaugh",
+     "seconds": 3.4,
+     "wait": false
+    },
+    {
+     "type": "action",
+     "character": "kristoffer",
+     "action": "fallLaugh",
+     "seconds": 3.4,
+     "wait": false
+    },
+    {
+     "type": "action",
+     "character": "harunge1",
+     "action": "fallLaugh",
+     "seconds": 3.4,
+     "wait": false
+    },
+    {
+     "type": "action",
+     "character": "harunge2",
+     "action": "fallLaugh",
+     "seconds": 3.4,
+     "wait": false
+    },
+    {
+     "type": "action",
+     "character": "harunge3",
+     "action": "fallLaugh",
+     "seconds": 3.4,
+     "wait": false
+    },
+    {
+     "type": "action",
      "character": "sven",
-     "action": "sitDown"
+     "action": "sitDown",
+     "seconds": 3.4,
+     "wait": false
     },
     {
      "type": "sfx",
@@ -2713,56 +2755,9 @@
     },
     {
      "type": "action",
-     "character": "harunge1",
-     "action": "laugh",
-     "wait": false
-    },
-    {
-     "type": "action",
-     "character": "harunge2",
-     "action": "laugh",
-     "wait": false
-    },
-    {
-     "type": "action",
-     "character": "harunge3",
-     "action": "laugh",
-     "wait": false
-    },
-    {
-     "type": "action",
      "character": "olof",
      "action": "headOff",
-     "expression": "skrattar"
-    },
-    {
-     "type": "action",
-     "character": "anna",
-     "action": "fallLaugh",
-     "wait": false
-    },
-    {
-     "type": "action",
-     "character": "elsa",
-     "action": "fallLaugh",
-     "wait": false
-    },
-    {
-     "type": "action",
-     "character": "kristoffer",
-     "action": "fallLaugh",
-     "wait": false
-    },
-    {
-     "type": "action",
-     "character": "harunge1",
-     "action": "fallLaugh",
-     "wait": false
-    },
-    {
-     "type": "action",
-     "character": "harunge3",
-     "action": "fallLaugh",
+     "expression": "skrattar",
      "wait": false
     },
     {
@@ -2913,22 +2908,8 @@
      "wait": false
     },
     {
-     "type": "line",
-     "character": "anna",
-     "text": "Wiiiiii!",
-     "chorus": [
-      "elsa",
-      "olof",
-      "kristoffer"
-     ],
-     "expression": "skrattar"
-    },
-    {
-     "type": "action",
-     "character": "snowhare",
-     "action": "wave",
-     "toward": "right",
-     "wait": false
+     "type": "pause",
+     "seconds": 0.3
     },
     {
      "type": "move",
@@ -2937,6 +2918,23 @@
      "gait": "slide",
      "on": "kana",
      "pose": "armsUp",
+     "wait": false
+    },
+    {
+     "type": "line",
+     "character": "anna",
+     "text": "Wiiiiii!",
+     "chorus": [
+      "elsa",
+      "olof"
+     ],
+     "expression": "skrattar"
+    },
+    {
+     "type": "action",
+     "character": "snowhare",
+     "action": "wave",
+     "toward": "right",
      "wait": false
     },
     {
