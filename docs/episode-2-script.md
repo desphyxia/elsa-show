@@ -44,7 +44,7 @@
 
 **ELSA:** Ikväll.
 
-**ANNA:** IKVÄLL? Men det är ju jättelänge!
+**ANNA:** *(förskräckt)* Ikväll? Men det är ju jättelänge!
 
 *Anna faller baklänges på sängen, som om hon svimmar. [PLOFF]*
 
@@ -56,7 +56,7 @@
 
 **ELSA:** Man åker pulka.
 
-**ANNA:** *(far upp)* PULKA!
+**ANNA:** *(far upp och ropar)* Pulka!
 
 ---
 
@@ -140,11 +140,11 @@
 
 **DROTTNINGEN:** Den finaste stjärnan vi någonsin har haft.
 
-**ANNA:** *(hoppar)* Kan vi öppna paketen NU?
+**ANNA:** *(hoppar)* Kan vi öppna paketen nu?
 
 *Kungen skrattar ett stort, mullrande skratt.*
 
-**KUNGEN:** NU!
+**KUNGEN:** *(ropar glatt)* Nu!
 
 ---
 
