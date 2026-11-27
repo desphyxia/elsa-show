@@ -84,7 +84,7 @@
 
 *De klättrar på, en i taget: Kristoffer längst fram, sedan Anna, Elsa och Olof. Allra sist sätter sig Sven. Pulkan knakar.*
 
-**BERÄTTARE:** En, två, tre, fyra… fem!
+**BERÄTTARE:** *(lugnt, ett tal för varje som sätter sig)* Ett, Kristoffer. Två, Anna. Tre, Elsa. Fyra, Olof. Och fem… Sven!
 
 **KRISTOFFER:** Det här kommer inte att gå bra.
 
@@ -206,7 +206,9 @@
 
 **KUNGEN:** Med plats för sju.
 
-**ANNA:** *(räknar)* En, två, tre, fyra, fem, sex, sju! Kungen och drottningen också!
+**ANNA:** *(räknar sätena, pekar på ett i taget)* Ett. Två. Tre. Fyra. Fem. Sex. Sju!
+
+**ANNA:** Kungen och drottningen också!
 
 **KUNGEN:** *(blinkar)* Imorgon åker vi allihop.
 
