@@ -6,7 +6,8 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 
-function decodeMono16k(file: string): Float32Array {
+/** Decode any audio file to mono 16 kHz samples in [-1, 1]. */
+export function decodeMono16k(file: string): Float32Array {
   const bundled = path.join(ROOT, 'node_modules/@remotion/compositor-linux-x64-gnu');
   const bin = process.env.FFMPEG_PATH ?? (fs.existsSync(path.join(bundled, 'ffmpeg')) ? path.join(bundled, 'ffmpeg') : 'ffmpeg');
   const env = { ...process.env, LD_LIBRARY_PATH: [bundled, process.env.LD_LIBRARY_PATH].filter(Boolean).join(':') };

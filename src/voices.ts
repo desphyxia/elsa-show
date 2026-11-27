@@ -52,7 +52,7 @@ export const CAST_VOICES: Record<string, VoiceConfig> = {
   olof: voice('Charlie', { speed: 1.05 }), // chosen: the slightly faster version
   kristoffer: voice('Chris'),
   narrator: voice('Will'),
-  // provisional until the voice tasting picks (episode 2)
+  // chosen after the voice tasting (episode 2)
   kungen: voice('George'),
   drottningen: voice('Matilda'),
 };

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseBuffer } from 'music-metadata';
 import { pitchShift } from '../audio/ffmpeg';
-import { medianF0 } from '../audio/pitch';
+import { decodeMono16k, medianF0 } from '../audio/pitch';
 import { synthesizeWithTimestamps } from './elevenlabs';
 import { estimateDuration, fakeTimings, silentWav } from './fake';
 import type { CharTiming, TtsLine, VoiceConfig } from './types';
@@ -93,6 +93,50 @@ export function isGlitchy(line: Pick<TtsLine, 'timings'>, _text?: string): boole
   return longestLetter(line) > 0.6;
 }
 
+const LOUD = 0.1; // frame RMS above this is voice, not a pause (speech peaks around 0.3-0.6)
+const MAX_LOUD_PAUSE = 0.5;
+
+/**
+ * Longest stretch of loud sound inside one pause, in seconds. The other known TTS glitch: the aligner
+ * puts a 1-2 s pause after "!" or "," but the audio there is a garbled, stretched sound, not silence.
+ * Pauses right after an intentional run of letters ("Wiii!", "Zzz…") are ignored.
+ */
+export function loudPause(line: Pick<TtsLine, 'timings'>, samples: Float32Array, sr = 16000): number {
+  const t = line.timings;
+  const isLetter = (c: string) => /\p{L}/u.test(c);
+  const frame = Math.floor(0.05 * sr);
+  let worst = 0;
+  for (let i = 0; i < t.length; ) {
+    if (isLetter(t[i].char)) {
+      i++;
+      continue;
+    }
+    let j = i;
+    while (j < t.length && !isLetter(t[j].char)) j++;
+    const prev = t[i - 1]?.char.toLowerCase();
+    const intentional = prev !== undefined && t[i - 2]?.char.toLowerCase() === prev;
+    if (!intentional) {
+      const a = Math.floor(t[i].start * sr);
+      const b = Math.min(samples.length, Math.floor(t[j - 1].end * sr));
+      let run = 0;
+      for (let k = a; k + frame <= b; k += frame) {
+        let e = 0;
+        for (let m = k; m < k + frame; m++) e += samples[m] * samples[m];
+        run = Math.sqrt(e / frame) > LOUD ? run + 0.05 : 0;
+        worst = Math.max(worst, run);
+      }
+    }
+    i = j;
+  }
+  return worst;
+}
+
+/** How odd a real take sounds: 0 is clean; above 1 is a glitch (a stretched letter or a loud pause). */
+export function oddness(cacheRoot: string, line: Pick<TtsLine, 'timings' | 'audio'>): number {
+  const samples = decodeMono16k(path.join(cacheRoot, line.audio));
+  return Math.max(longestLetter(line) / 0.6, loudPause(line, samples) / MAX_LOUD_PAUSE);
+}
+
 const MAX_RETAKES = 4;
 
 /**
@@ -105,16 +149,18 @@ export async function getLine(cacheRoot: string, text: string, voice: VoiceConfi
   let best = await getRawLine(cacheRoot, text, raw, fake, 0);
   let charsBilled = best.charsBilled;
   let retakes = 0;
-  if (!fake && isGlitchy(best)) {
+  let worst = fake ? 0 : oddness(cacheRoot, best);
+  if (worst > 1) {
     for (let take = 1; take <= MAX_RETAKES; take++) {
       const r = await getRawLine(cacheRoot, text, raw, fake, take);
       charsBilled += r.charsBilled;
       retakes++;
-      if (longestLetter(r) < longestLetter(best)) best = r;
-      if (!isGlitchy(r)) break;
+      const odd = oddness(cacheRoot, r);
+      if (odd < worst) [best, worst] = [r, odd];
+      if (odd <= 1) break;
     }
   }
-  const out = { ...best, charsBilled, retakes, glitchy: !fake && isGlitchy(best) };
+  const out = { ...best, charsBilled, retakes, glitchy: worst > 1 };
   return applyPost(cacheRoot, out, post, fake);
 }
 

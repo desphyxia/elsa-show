@@ -26,7 +26,7 @@
 
 **ANNA:** *(viskar)* Det snöar…
 
-**ANNA:** *(högt)* Det är JULAFTON!
+**ANNA:** *(ropar, jätteglad)* Det är julafton!
 
 *Anna hoppar över till Elsas säng och studsar.*
 

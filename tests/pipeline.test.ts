@@ -124,6 +124,30 @@ test('TTS glitch guard flags one stretched sound but allows intentional long sou
   assert.equal(isGlitchy(ellipsis), false);
 });
 
+test('TTS glitch guard hears a garbled sound inside a pause, but not silence or an intentional "Wiii!"', async () => {
+  const { loudPause } = await import('../src/tts');
+  const sr = 16000;
+  // 'Vakna! Det' with the "!" lasting 1.2 s; the audio inside the pause is either silent or a loud hum
+  const timings = (pause: number) => {
+    let t = 0;
+    return [...'Vakna! Det'].map((c) => ({ char: c, start: t, end: (t += c === '!' ? pause : 0.08) }));
+  };
+  const audio = (loudFrom: number, loudTo: number, len: number) => {
+    const x = new Float32Array(Math.ceil(len * sr));
+    for (let i = 0; i < x.length; i++) {
+      const s = i / sr;
+      const voiced = s < 0.4 || (s >= loudFrom && s < loudTo) || s >= 1.6;
+      x[i] = voiced ? 0.4 * Math.sin((2 * Math.PI * 220 * i) / sr) : 0;
+    }
+    return x;
+  };
+  assert.ok(loudPause({ timings: timings(1.2) }, audio(0, 0, 2)) < 0.1); // a real, silent pause
+  assert.ok(loudPause({ timings: timings(1.2) }, audio(0.4, 1.6, 2)) > 1); // a garbled sound where the pause should be
+  let t = 0;
+  const wiii = [...'Wiiii!'].map((c) => ({ char: c, start: t, end: (t += c === '!' ? 1 : 0.1) }));
+  assert.equal(loudPause({ timings: wiii }, audio(0, 2, 2)), 0); // the long "i" spills into the "!": intentional
+});
+
 test('moves: duration from distance and speed, positions follow, Sven mirrors when walking right', async () => {
   const { motionTracks } = await import('../src/render/motion-cache');
   const s = Script.parse({
