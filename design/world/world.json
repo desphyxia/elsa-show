@@ -210,10 +210,12 @@
       "status": "built",
       "bg": [
         "snowy-hill",
-        "snowy-hill-night"
+        "snowy-hill-night",
+        "snowy-hill-slope"
       ],
       "episodes": [
-        "ep01"
+        "ep01",
+        "ep02"
       ],
       "lx": -18,
       "ly": 26,

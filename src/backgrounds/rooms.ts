@@ -337,7 +337,7 @@ function sistersRoom(mode: 'morning' | 'night'): Background {
 
 // ---------------------------------------------------------------- Familjerummet
 /** The family room is 1.6 screens wide: the tree (left), the fireplace (middle), the clock (right). */
-export const FAMILY_ROOM = { tree: 0.21, treeTop: 150, fireplace: 0.8, width: 1.6 };
+export const FAMILY_ROOM = { tree: 0.33, treeTop: 150, fireplace: 0.8, width: 1.6 };
 /** Top edge of the Christmas table (y in 1080 px): put dishes on it at this height. */
 export const TABLE_TOP = 752;
 
@@ -520,7 +520,7 @@ function familyRoom(table: boolean): Background {
   const tx = FAMILY_ROOM.tree * 1920;
   const fx = FAMILY_ROOM.fireplace * 1920;
   const wins: [number, number, number, number][] = [
-    [820, 250, 300, 380],
+    [90, 250, 300, 380],
     [2060, 250, 300, 380],
   ];
   const layers: Layer[] = [

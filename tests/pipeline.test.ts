@@ -188,6 +188,22 @@ test('every action renders for every character', async () => {
   }
 });
 
+test('a prop can ride along with a character (a sled under its riders), tilted on a slope', async () => {
+  const { propStateAt } = await import('../src/render/frame');
+  const cast = [{ character: 'kristoffer', x: 0.5 }];
+  const beats = [
+    { type: 'prop', id: 'pulka', prop: 'old-sled', follow: { character: 'kristoffer', dx: -0.2 }, layer: 'front' },
+    { type: 'move', character: 'kristoffer', to: 1.1, gait: 'slide', seconds: 2 },
+  ];
+  const tl = buildTimeline(Script.parse({ title: 'pulka', scenes: [{ background: 'snowy-hill-slope', cast, beats }] }), () => fakeAudio('x'));
+  const st = propStateAt(tl.props[0].events, 10)!;
+  assert.deepEqual(st.follow, { character: 'kristoffer', dx: -0.2, tilt: true });
+  const end = tl.moves[0].from + tl.moves[0].durationInFrames;
+  const svg = renderFrame(tl, end - 20);
+  assertWellFormed(svg, 'sled on the slope');
+  assert.match(svg, /rotate\(|matrix\(/);
+});
+
 test('mirrorPose swaps sides and flips rotation', async () => {
   const { mirrorPose } = await import('../src/motion');
   const m = mirrorPose({ 'arm-r-upper': { rot: -80 }, 'brow-l': { rot: 5, dx: 2 }, 'leg-fl': { rot: 3 } });

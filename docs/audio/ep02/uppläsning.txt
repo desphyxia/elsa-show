@@ -31,57 +31,61 @@
 1:05.9  KRISTOFFER: Nej. Det är… förmiddag.
 1:07.9  ANNA: Fortfarande?!
 1:09.3  ELSA: Kom. Vi går hem till slottet och hjälper kungen och drottningen.
-1:13.5  BERÄTTARE: Och så gick de hem genom snön. Och dagen gick… och gick… tills det äntligen blev kväll.
+1:13.5  BERÄTTARE: Och så gick de hem genom snön.
+1:15.6  BERÄTTARE: Och dagen gick… och gick… tills det äntligen blev kväll.
 
-1:22.1  BERÄTTARE: Det här är familjerummet på slottet. Och där är Elsas och Annas mamma och pappa: drottning Hiduna och kung Agnarr.
-1:32.1  DROTTNINGEN: God jul, mina hjärtan. Och god jul, Kristoffer, Olof och Sven.
-1:36.6  KUNGEN: Granen är nästan klar. Det saknas bara en sak.
-1:40.5  ANNA: Stjärnan!
-1:41.7  KUNGEN: Elsa, vill du?
-1:43.3  ALLA: Ååååh…
-1:44.7  DROTTNINGEN: Den finaste stjärnan vi någonsin har haft.
-1:47.3  ANNA: Kan vi öppna paketen nu?
-1:49.3  KUNGEN: Nu!
+1:20.6  BERÄTTARE: Det här är familjerummet på slottet.
+1:23.0  BERÄTTARE: Och där är Elsas och Annas mamma och pappa: drottning Hiduna och kung Agnarr.
+1:29.0  DROTTNINGEN: God jul, mina hjärtan. Och god jul, Kristoffer, Olof och Sven.
+1:33.5  KUNGEN: Granen är nästan klar. Det saknas bara en sak.
+1:37.3  ANNA: Stjärnan!
+1:38.6  KUNGEN: Elsa, vill du?
+1:40.2  ALLA: Ååååh…
+1:41.6  DROTTNINGEN: Den finaste stjärnan vi någonsin har haft.
+1:44.2  ANNA: Kan vi öppna paketen nu?
+1:46.2  KUNGEN: Nu!
 
-1:51.4  ANNA: Jag har stickat dem själv!
-1:53.4  ELSA: Anna… den här har sex fingrar.
-1:55.4  ANNA: Ifall du får ett till.
-1:57.3  ELSA: De är perfekta.
-1:58.8  ANNA: Det är ju vi! Allihop!
-2:01.3  ELSA: Den smälter aldrig. Den är gjord av lugn magi.
-2:03.9  KRISTOFFER: En mössa. Med bjällra.
-2:05.7  KRISTOFFER (Sven-röst): Så hittar du den när du tappar bort den.
-2:08.0  KRISTOFFER: …Typiskt bra.
-2:09.4  OLOF: Det här är till Sven!
-2:12.2  BERÄTTARE: Vad tror du ligger i Olofs paket?
-2:14.9  ANNA: Olof! Har du gett bort din näsa igen?
-2:17.7  OLOF: Nej, nej! Näsan har jag kvar. Det här är en ny julmorot. Eftersom du gav mig din förra gången, Sven.
-2:24.5  DROTTNINGEN: Och så finns det ett sista paket. Det är till er allihop.
-2:28.3  KRISTOFFER: En ny pulka!
-2:29.6  KUNGEN: Med plats för sju.
-2:31.3  ANNA: Ett. Två. Tre. Fyra. Fem. Sex. Sju!
-2:36.5  ANNA: Kungen och drottningen också!
-2:38.7  KUNGEN: Imorgon åker vi allihop.
+1:48.2  ANNA: Jag har stickat dem själv!
+1:50.2  ELSA: Anna… den här har sex fingrar.
+1:52.3  ANNA: Ifall du får ett till.
+1:54.2  ELSA: De är perfekta.
+1:55.7  ANNA: Det är ju vi! Allihop!
+1:58.1  ELSA: Den smälter aldrig. Den är gjord av lugn magi.
+2:00.7  KRISTOFFER: En mössa. Med bjällra.
+2:02.5  KRISTOFFER (Sven-röst): Så hittar du den när du tappar bort den.
+2:04.8  KRISTOFFER: …Typiskt bra.
+2:06.3  OLOF: Det här är till Sven!
+2:09.0  BERÄTTARE: Vad tror du ligger i Olofs paket?
+2:11.7  ANNA: Olof! Har du gett bort din näsa igen?
+2:14.6  OLOF: Nej, nej! Näsan har jag kvar. Det här är en ny julmorot.
+2:22.6  OLOF: Eftersom du gav mig din förra gången, Sven.
+2:25.1  DROTTNINGEN: Och så finns det ett sista paket. Det är till er allihop.
+2:28.9  KRISTOFFER: En ny pulka!
+2:30.2  KUNGEN: Med plats för sju.
+2:31.9  ANNA: Ett. Två. Tre. Fyra. Fem. Sex. Sju!
+2:37.1  ANNA: Kungen och drottningen också!
+2:39.3  KUNGEN: Imorgon åker vi allihop.
 
-2:42.0  OLOF: Vad är det där?
-2:43.4  KRISTOFFER: Julskinka. Det bästa som finns.
-2:45.7  KRISTOFFER: Jag smakar bara.
-2:47.1  DROTTNINGEN: Någonstans i gröten finns en mandel. Den som hittar mandeln får önska sig något.
-2:51.9  ANNA: Jag ska hitta den!
-2:53.5  OLOF: Oj. Den är varm. Jag är inte så bra på varmt.
-2:56.1  ELSA: Varsågod. Glassgröt.
-2:57.9  OLOF: Glass! På julafton! Det är som sommar i munnen!
-3:01.1  ANNA: Sven hittade mandeln!
-3:03.3  DROTTNINGEN: Då får Sven önska sig något.
-3:05.2  KRISTOFFER (Sven-röst): Jag önskar… att vi firar jul tillsammans, allihop, varje år.
-3:08.9  KRISTOFFER (Sven-röst): Och fler morötter.
+2:42.6  OLOF: Vad är det där?
+2:44.0  KRISTOFFER: Julskinka. Det bästa som finns.
+2:46.3  KRISTOFFER: Jag smakar bara.
+2:47.7  DROTTNINGEN: Någonstans i gröten finns en mandel.
+2:50.1  DROTTNINGEN: Den som hittar mandeln får önska sig något.
+2:52.5  ANNA: Jag ska hitta den!
+2:54.1  OLOF: Oj. Den är varm. Jag är inte så bra på varmt.
+2:56.7  ELSA: Varsågod. Glassgröt.
+2:58.5  OLOF: Glass! På julafton! Det är som sommar i munnen!
+3:01.7  ANNA: Sven hittade mandeln!
+3:03.9  DROTTNINGEN: Då får Sven önska sig något.
+3:05.8  KRISTOFFER (Sven-röst): Jag önskar… att vi firar jul tillsammans, allihop, varje år.
+3:09.5  KRISTOFFER (Sven-röst): Och fler morötter.
 
-3:11.4  BERÄTTARE: När julafton var slut var alla mätta, trötta och glada.
-3:15.4  ANNA: Elsa? Är du vaken?
-3:17.8  ELSA: Mm.
-3:18.8  ANNA: Nu längtar jag redan till nästa julafton.
-3:21.7  ELSA: Då åker vi pulka medan vi väntar.
-3:24.0  ANNA: I den nya. Med plats för sju.
-3:26.8  ANNA: Godnatt, Elsa.
-3:28.4  ELSA: Godnatt, Anna. God jul.
-3:30.2  BERÄTTARE: God jul, allihop. Och godnatt.
+3:12.0  BERÄTTARE: När julafton var slut var alla mätta, trötta och glada.
+3:16.0  ANNA: Elsa? Är du vaken?
+3:18.4  ELSA: Mm.
+3:19.4  ANNA: Nu längtar jag redan till nästa julafton.
+3:22.3  ELSA: Då åker vi pulka medan vi väntar.
+3:24.6  ANNA: I den nya. Med plats för sju.
+3:27.4  ANNA: Godnatt, Elsa.
+3:29.0  ELSA: Godnatt, Anna. God jul.
+3:30.8  BERÄTTARE: God jul, allihop. Och godnatt.

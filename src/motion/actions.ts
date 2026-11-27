@@ -3,12 +3,15 @@
 // Sven has his own versions where it matters.
 import { mergePoses } from '../rig/render';
 import type { CharacterRig, Expression, EyeShape, MouthShape } from '../rig/types';
-import { arms, bump, envelope, keyed, keyedN, mirrorPose, scalePose, snowSpray, TAU, type Pose } from './core';
+import { arms, bump, clamp, envelope, keyed, keyedN, mirrorPose, scalePose, snowSpray, TAU, type Pose } from './core';
 
 export const ACTIONS = [
   'wave', 'jump', 'surprised', 'nod', 'point', 'clap', 'hug', 'holdHand', 'laugh', 'fallLaugh',
   'think', 'shrug', 'crossArms', 'dig', 'sniff', 'lookAround', 'shiver', 'dance', 'sneeze', 'breathe',
   'shakeHead', 'highFive', 'munch', 'prance', 'sitDown', 'headOff', 'tailWag', 'crossEyes',
+  // episode 2: bouncing on a bed, flopping back into it, unwrapping, holding something up, shaking the
+  // snow globe, riding a sled, and Olof's head hopping over to someone next to him
+  'bounce', 'flopBack', 'unwrap', 'holdUp', 'shakeGlobe', 'sledRide', 'headHop',
   // magic poses (usually triggered by a magic beat)
   'blow', 'castForward', 'castSpin', 'shapeSnow', 'castWobble', 'castUp',
 ] as const;
@@ -20,6 +23,7 @@ export const ACTION_DURATION: Record<Action, number> = {
   laugh: 1.4, fallLaugh: 2.2, think: 1.8, shrug: 1.0, crossArms: 1.8, dig: 1.6, sniff: 1.2,
   lookAround: 1.8, shiver: 1.2, dance: 2.0, sneeze: 1.4, breathe: 3.0, shakeHead: 0.9, highFive: 1.0,
   munch: 1.4, prance: 1.4, sitDown: 1.6, headOff: 2.4, tailWag: 1.2, crossEyes: 1.8,
+  bounce: 1.8, flopBack: 2.0, unwrap: 1.6, holdUp: 1.8, shakeGlobe: 2.4, sledRide: 3.0, headHop: 3.0,
   blow: 1.6, castForward: 2.2, castSpin: 2.0, shapeSnow: 2.0, castWobble: 2.8, castUp: 2.6,
 };
 
@@ -72,10 +76,11 @@ function resolve(rig: CharacterRig, a: Action): Action {
       wave: 'nod', point: 'nod', clap: 'prance', hug: 'nod', holdHand: 'nod', think: 'sniff', shrug: 'shakeHead',
       crossArms: 'nod', dig: 'sniff', highFive: 'nod', fallLaugh: 'sitDown', headOff: 'laugh', dance: 'prance',
       blow: 'nod', castForward: 'nod', castSpin: 'prance', shapeSnow: 'nod', castWobble: 'shakeHead', castUp: 'prance',
+      bounce: 'prance', flopBack: 'sitDown', unwrap: 'sniff', holdUp: 'nod', shakeGlobe: 'nod', headHop: 'laugh',
     };
     return map[a] ?? a;
   }
-  if (a === 'headOff' && k !== 'snowman') return 'laugh';
+  if ((a === 'headOff' || a === 'headHop') && k !== 'snowman') return 'laugh';
   if (a === 'tailWag') return 'dance';
   if (a === 'prance') return 'jump';
   return a;
@@ -451,6 +456,91 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
     }
     case 'tailWag': {
       out.add = { tail: { rot: 22 * Math.sin(TAU * 4 * t) * env(0.15) } };
+      break;
+    }
+    case 'bounce': {
+      // three happy hops on the spot (on a bed), arms up
+      const w = env(0.15);
+      out.lift = -46 * Math.abs(Math.sin((TAU * 3 * t) / dur / 2)) * w;
+      if (rig.motion.armsUp) {
+        out.target = rig.poses[rig.motion.armsUp];
+        out.targetW = 0.7 * w;
+      }
+      out.expression = 'skrattar';
+      break;
+    }
+    case 'flopBack': {
+      // falls back onto the pillow as if fainting: sinks down behind the quilt, tips back, arms out, eyes closed
+      const down = keyedN(u, [[0, 0], [0.2, 1], [0.88, 1], [1, 0]]);
+      out.lift = 130 * down;
+      out.rot = -dir * 9 * down;
+      out.target = arms(rig, 95, 20, -95, -20);
+      out.targetW = down;
+      out.eyes = down > 0.6 ? 'closed' : undefined;
+      out.mouth = down > 0.6 ? 'o' : undefined;
+      break;
+    }
+    case 'unwrap': {
+      // hands down in front tearing at the paper (left, right, left…), then a little "ta-da"
+      const w = env(0.2);
+      const tear = Math.sin(TAU * 3.2 * t);
+      out.target = keyed(u, [
+        [0, arms(rig, -15 + 18 * tear, -60, 15 + 18 * tear, 60)],
+        [0.72, arms(rig, -15 + 18 * tear, -60, 15 + 18 * tear, 60)],
+        [0.85, arms(rig, 70, 30, -70, -30)],
+      ]);
+      out.targetW = w;
+      out.add = { [head]: { dy: (u < 0.72 ? 5 : 0) * w } };
+      out.look = u < 0.72 ? [0, 1] : undefined;
+      out.expression = u > 0.75 ? 'glad' : undefined;
+      break;
+    }
+    case 'holdUp': {
+      // shows something held in both hands, raised in front of the chest
+      const w = env(0.25);
+      out.target = arms(rig, 28, -112, -28, 112);
+      out.targetW = w;
+      out.add = { [head]: { rot: -3 * w } };
+      out.expression = 'glad';
+      break;
+    }
+    case 'shakeGlobe': {
+      // both hands hold it up and shake it… then hold still and watch the snow fall
+      const w = env(0.2);
+      const sh = u < 0.42 ? Math.sin(TAU * 5 * t) : 0;
+      out.target = arms(rig, 28 + 14 * sh, -112, -28 + 14 * sh, 112);
+      out.targetW = w;
+      out.rot = 2 * sh * w;
+      out.look = u > 0.42 ? [0, -0.4] : undefined;
+      out.expression = u > 0.42 ? 'glad' : undefined;
+      break;
+    }
+    case 'sledRide': {
+      // sitting low on a sled the whole way, arms in the air, bobbing over the snow
+      const down = keyedN(u, [[0, 0], [0.08, 1], [0.94, 1], [1, 0]]);
+      out.sy = 1 - 0.16 * down;
+      out.sx = 1 + 0.05 * down;
+      out.lift = -4 * Math.abs(Math.sin(TAU * 2.2 * t)) * down;
+      out.sit = down;
+      if (sven) {
+        out.sy = 1;
+        out.sx = 1;
+        out.rot = 10 * down;
+        out.pivot = [380, 556];
+      } else if (rig.motion.armsUp) {
+        out.target = rig.poses[rig.motion.armsUp];
+        out.targetW = 0.85 * down;
+      }
+      out.expression = 'skrattar';
+      out.mouth = 'a';
+      break;
+    }
+    case 'headHop': {
+      // Olof's head flies up and over to the side (onto someone's antlers)… stays there… and hops back
+      const hop = keyedN(u, [[0, 0], [0.08, 0], [0.25, 1], [0.82, 1], [0.97, 0], [1, 0]]);
+      const arc = Math.sin(Math.PI * clamp((u - 0.08) / 0.17)) * (u < 0.25 ? 1 : 0) + Math.sin(Math.PI * clamp((u - 0.82) / 0.15)) * (u > 0.82 ? 1 : 0);
+      out.add = { [head]: { dx: dir * 215 * hop, dy: -205 * hop - 90 * arc, rot: dir * 20 * hop } };
+      out.expression = 'skrattar';
       break;
     }
   }

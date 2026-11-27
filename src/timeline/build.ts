@@ -70,6 +70,8 @@ export interface PropState {
   layer: 'back' | 'front';
   visible: boolean;
   attach?: { character: string; part: string; at: [number, number]; rot?: number };
+  /** Ride along on the ground with a character (a sled under its riders): x = their x + dx, tilted with the slope. */
+  follow?: { character: string; dx: number; tilt: boolean };
   /** Frames to glide from the previous state. */
   tween: number;
 }
@@ -244,6 +246,10 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
             ...(b.rot !== undefined ? { rot: b.rot } : {}),
             ...(b.layer ? { layer: b.layer } : {}),
           };
+          if (b.follow) {
+            next.follow = { character: b.follow.character, dx: b.follow.dx ?? 0, tilt: b.follow.tilt ?? true };
+            next.attach = undefined;
+          } else if (b.x !== undefined || b.attach || b.drop) next.follow = undefined;
           if (b.attach) next.attach = { ...b.attach, at: [b.attach.at[0], b.attach.at[1]] };
           // given a place on the ground: it is put down there (no longer held)
           else if (!b.drop && (b.x !== undefined || b.height !== undefined)) next.attach = undefined;
@@ -280,7 +286,7 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
             text: b.text,
             creature: b.creature,
           };
-          if (b.spell === 'nightLight' || b.spell === 'frostWriting') fx.x1 = target;
+          if (['nightLight', 'frostWriting', 'frostStar', 'iceStar', 'frostBreath'].includes(b.spell)) fx.x1 = target;
           sceneFx.push(fx);
           tl.fx.push(fx);
           // the caster's pose, timed to the spell

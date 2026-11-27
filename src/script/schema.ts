@@ -55,8 +55,8 @@ const Action = z.object({
   expression: ExpressionId.optional(),
   /** Who/where the gesture is aimed at (point, hug, holdHand, highFive…). Default: the nearest character. */
   toward: Toward.optional(),
-  /** Override the action's length (e.g. hold a thinking pose). */
-  seconds: z.number().min(0.3).max(10).optional(),
+  /** Override the action's length (e.g. hold a thinking pose, or stay seated on a sled for a whole ride). */
+  seconds: z.number().min(0.3).max(20).optional(),
   /** Wait for the action to finish before the next beat (default true). */
   wait: z.boolean().default(true),
 });
@@ -134,6 +134,8 @@ const PropBeat = z.object({
   layer: z.enum(['back', 'front']).optional(),
   /** Hold it in/at a body part, e.g. { character: "sven", part: "head", at: [214, 318] } (frame units). */
   attach: z.object({ character: CharacterId, part: z.string(), at: z.tuple([z.number(), z.number()]), rot: z.number().optional() }).optional(),
+  /** Ride along on the ground with a character, e.g. a sled under its riders: x = their x + dx; tilts with a slope (default). */
+  follow: z.object({ character: CharacterId, dx: z.number().min(-1).max(1).optional(), tilt: z.boolean().optional() }).optional(),
   /** Let go: the prop drops to the ground where it is. */
   drop: z.boolean().optional(),
   hide: z.boolean().optional(),

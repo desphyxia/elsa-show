@@ -48,7 +48,7 @@
 
 *Anna faller baklänges på sängen, som om hon svimmar. [PLOFF]*
 
-*Elsa blåser försiktigt på fönsterrutan. En glittrande frostblomma växer fram på glaset och blir till en liten julstjärna.*
+*Elsa kliver upp och går bort till fönstret. Hon blåser försiktigt på rutan. En glittrande frostblomma växer fram på glaset och blir till en liten julstjärna.*
 
 **ELSA:** Vet du vad man gör när man väntar på julafton?
 
@@ -94,11 +94,11 @@
 
 **ALLA:** Wiiiiiii!
 
-*Pulkan studsar på en puckel. [BOING] Alla flyger upp i luften… och landar i en stor snöhög. [PUFF!] Olofs huvud landar mitt bland Svens horn.*
+*Längst ner i backen studsar pulkan på en puckel. [BOING] Alla flyger upp i luften… och landar i en stor snöhög. [PUFF!] Olofs huvud landar mitt bland Svens horn.*
 
 **OLOF:** *(från hornen)* Igen! Igen!
 
-*Kristoffer kryper fram och håller upp pulkan. Den har gått av på mitten.*
+*Kristoffer kryper fram och håller upp pulkan. Den har gått av på mitten. Han rycker på axlarna.*
 
 **KRISTOFFER:** Typiskt.
 
@@ -112,7 +112,9 @@
 
 **ELSA:** *(skrattar)* Kom. Vi går hem till slottet och hjälper kungen och drottningen.
 
-**BERÄTTARE:** Och så gick de hem genom snön. Och dagen gick… och gick… tills det äntligen blev kväll.
+**BERÄTTARE:** Och så gick de hem genom snön.
+
+**BERÄTTARE:** Och dagen gick… och gick… tills det äntligen blev kväll.
 
 *Himlen blir mörkblå. Stjärnor tänds en efter en.*
 
@@ -122,7 +124,9 @@
 
 *Ett varmt rum med trasmattor och kuddar. Elden sprakar i den öppna spisen. I hörnet står en stor julgran med röda äpplen och halmbockar. Under granen ligger massor av paket. [ELDEN SPRAKAR]*
 
-**BERÄTTARE:** Det här är familjerummet på slottet. Och där är Elsas och Annas mamma och pappa: drottning Hiduna och kung Agnarr.
+**BERÄTTARE:** Det här är familjerummet på slottet.
+
+**BERÄTTARE:** Och där är Elsas och Annas mamma och pappa: drottning Hiduna och kung Agnarr.
 
 **DROTTNINGEN:** God jul, mina hjärtan. Och god jul, Kristoffer, Olof och Sven.
 
@@ -194,7 +198,9 @@
 
 *Olof tittar i kors. Näsan sitter kvar.*
 
-**OLOF:** Nej, nej! Näsan har jag kvar. Det här är en ny julmorot. Eftersom du gav mig din förra gången, Sven.
+**OLOF:** Nej, nej! Näsan har jag kvar. Det här är en ny julmorot.
+
+**OLOF:** Eftersom du gav mig din förra gången, Sven.
 
 *Sven blir alldeles varm i blicken. Han puffar Olof försiktigt med nosen. [FNYS]*
 
@@ -230,7 +236,9 @@
 
 *Drottningen bär in en stor skål med risgrynsgröt och kanel.*
 
-**DROTTNINGEN:** Någonstans i gröten finns en mandel. Den som hittar mandeln får önska sig något.
+**DROTTNINGEN:** Någonstans i gröten finns en mandel.
+
+**DROTTNINGEN:** Den som hittar mandeln får önska sig något.
 
 **ANNA:** Jag ska hitta den!
 
@@ -266,7 +274,7 @@
 
 ## SCEN 6. ELSAS OCH ANNAS RUM. GODNATT
 
-*Det är natt. Snögloben står på nattduksbordet och lyser svagt. Elsa har somnat med vantarna på sig. Genom fönstret glittrar isstjärnan, och snön faller tyst.*
+*Det är natt. Anna ligger med snögloben i händerna. Elsas nya vantar ligger på hennes täcke. På fönstret glittrar frostjulstjärnan från i morse, och snön faller tyst.*
 
 **BERÄTTARE:** När julafton var slut var alla mätta, trötta och glada.
 
@@ -333,15 +341,19 @@
 
 **Längd:** 81 repliker, de flesta korta. Avsnitt 1 hade 96 repliker och blev ungefär 6½ minut i 2D, så avsnitt 2 landar troligen kring 5 minuter. Uppläsningen visar den riktiga längden. Om avsnittet blir för långt är det lättast att korta skinkan i scen 5 och "Är det kväll nu?" i scen 2.
 
-## Att bygga för 2D
+## Byggt för 2D
 
-| Vad | Status |
+Avsnittet finns som `scripts/ep02.json` och renderas med `npm run episode -- scripts/ep02.json`.
+
+| Vad | Var |
 |---|---|
-| **Kungen (Agnarr) och drottningen (Hiduna):** två nya figurer (riggar) och två nya röster | nytt. Utseendet finns beskrivet i `docs/world-design.md`, avsnitt 6. |
-| Bakgrund: Elsas och Annas rum (`systrarnas-rum`), morgon och natt | ny |
-| Bakgrund: Familjerummet (`familjerummet`), kväll, med gran, brasa och bord | ny |
-| Bakgrund: Snökullen (`snowy-hill`) | finns, men slottet ska synas i horisonten |
-| Rekvisita: gammal pulka (hel och trasig), ny pulka för sju, tomteluva, paket, stickade vantar, snöglob, mössa med bjällra, morot med rosett, julgran, isstjärna, julskinka, grötskål, mandel | nytt (finns delvis i prop-generatorn) |
-| Ljud: brasan som sprakar, bjällra, paketpapper som rivs, krunch | delvis nytt |
+| Kungen (`pappa`, rösten George) och drottningen (`mamma`, rösten Matilda) | `src/characters/`, `src/voices.ts` |
+| Elsas och Annas rum, morgon och natt (`systrarnas-rum`, `systrarnas-rum-natt`) | `src/backgrounds/rooms.ts` |
+| Familjerummet, med och utan julbord (`familjerummet`, `familjerummet-julbord`) | `src/backgrounds/rooms.ts` |
+| Snökullens pulkabacke (`snowy-hill-slope`) och slottet i horisonten | `src/backgrounds/places.ts`, `kit.ts` |
+| Rekvisita: pulkorna, tomteluvan, paketen, vantarna, snögloben, mössan med bjällra, julskinkan, gröten, glassgröten, mandeln och snöhögen | `src/props/christmas.ts`, översikt i `design/sheets/props.png` |
+| Magi: frostjulstjärnan, isstjärnan, frostandedräkten (glassgröt) och snön i snögloben | `src/fx/` |
+| Rörelser: studsa, falla baklänges, öppna paket, hålla upp, skaka snögloben, åka pulka, Olofs huvud som hoppar | `src/motion/actions.ts` |
+| En pulka som följer sina åkare och lutar i backen (`follow` på rekvisita) | `src/render/frame.ts` |
 
 **Namn:** kungen heter Agnarr och drottningen Hiduna. Elsa och Anna säger "kungen" och "drottningen" till dem, aldrig "mamma" och "pappa". Berättaren säger "kung Agnarr" och "drottning Hiduna" när de presenteras.

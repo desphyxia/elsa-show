@@ -77,12 +77,12 @@ To change a line, edit the text in the JSON and run the same command again. You 
 | characters | `elsa`, `anna`, `olof`, `kristoffer`, `sven` (Sven doesn't talk), `mamma`, `pappa`; `narrator` for voice-over lines |
 | backgrounds | `snowy-hill` (Snökullen) |
 | gaits (`move`) | `walk`, `run`, `tiptoe`, `hop`, `slide`, `trot`, `gallop`. Each body type does its own version: Olof hops, Sven trots and gallops. |
-| actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag` `crossEyes` (looking at your own nose). If a character can't do one, they do the closest thing instead. |
+| actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag` `crossEyes` (looking at your own nose), and from episode 2 `bounce` (on a bed) `flopBack` (falls back into bed) `unwrap` `holdUp` (shows what is in the hands) `shakeGlobe` `sledRide` (seated on a sled, arms up; give it `seconds` up to 20) `headHop` (Olof's head hops over to the side and back). If a character can't do one, they do the closest thing instead. |
 | expressions | `neutral` `glad` `ledsen` `forvanad` `fundersam` `skrattar` `blyg` `stolt` `somnig` (sleepy, still blinks) `sover` (asleep: eyes shut, no blinking) `frustrerad` |
-| magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble` |
-| places (`background`) | `snowy-hill`, `snowy-hill-night`, `cabin` (Kristoffers stuga), `cabin-night` (Kvällsstugan), `forest` (Granskogen, wide), `stream` (Bäcken), `big-spruce` (Stora granen), `hill` (Backen: hilltop + slope), `systrarnas-rum` / `systrarnas-rum-natt` (Elsas och Annas rum: two box beds whose quilts cover the sleeper), `familjerummet` (1.6 wide: tree, fireplace, Mora clock) / `familjerummet-julbord` (the same room with a long Christmas table in front of everyone), `title-night` |
+| magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble`, and from episode 2 `frostStar` (a frost star breathed onto a window at `at`/`height`; stays), `iceStar` (shaped in her hands, floats up to `at`/`height` and stays glowing), `frostBreath` (frosty breath onto something, e.g. warm porridge) and `globeSnow` (snow swirling in the snow globe the caster holds) |
+| places (`background`) | `snowy-hill`, `snowy-hill-night`, `cabin` (Kristoffers stuga), `cabin-night` (Kvällsstugan), `forest` (Granskogen, wide), `stream` (Bäcken), `big-spruce` (Stora granen), `hill` (Backen: hilltop + slope), `snowy-hill-slope` (Snökullen's sledding slope, 1.7 wide), `systrarnas-rum` / `systrarnas-rum-natt` (Elsas och Annas rum: two box beds whose quilts cover the sleeper), `familjerummet` (1.6 wide: tree, fireplace, Mora clock) / `familjerummet-julbord` (the same room with a long Christmas table in front of everyone), `title-night` |
 | camera shots (`camera` beat) | `auto` (frames everyone), `wide`, `group` (+`on: [..]`), `medium`/`close`/`follow` (+`on: "anna"`) |
-| props (`prop` beat) | `carrot`, `christmas-carrot`, `carrot-basket`, `pine-cone`, `mitten`, `hat`, `sled`, `lantern`, `cocoa`, `hare-snowman`, `drake-med-paraply`, plus any you add (see `docs/prop-generator.md`) |
+| props (`prop` beat) | `carrot`, `christmas-carrot`, `carrot-basket`, `pine-cone`, `mitten`, `hat`, `sled`, `lantern`, `cocoa`, `hare-snowman`, `drake-med-paraply`; Christmas (`src/props/christmas.ts`): `old-sled`, `old-sled-broken`, `new-sled`, `santa-hat`, `bell-hat`, `gloves`, `snow-globe`, `present-soft`, `present-small`, `present-hat`, `present-long`, `present-giant` (use `scale: 1.5`–`2`), `ham`, `porridge`, `porridge-big`, `ice-porridge`, `almond`, `snow-pile`; plus any you add (see `docs/prop-generator.md`) |
 | more characters | `snowhare` (made by magic), `harunge1`–`harunge3` (the hare kids) |
 
 Magic: `{ "type": "magic", "character": "elsa", "spell": "iceBridge", "id": "bro", "from": 0.32, "to": 0.78 }`.
@@ -104,9 +104,10 @@ Places, camera and props:
 - **Props:**
   - Place one: `{ "type": "prop", "id": "korg", "prop": "carrot-basket", "x": 0.5 }`.
   - Hold one: `{ "type": "prop", "id": "julmorot", "prop": "christmas-carrot", "attach": { "character": "sven", "part": "head", "at": [222, 322] } }`.
+  - Ride along: `{ "type": "prop", "id": "pulka", "follow": { "character": "kristoffer", "dx": -0.23 }, "layer": "front" }` keeps a sled under its riders, on the ground and tilted with the slope.
   - Move, drop or hide: use `x`/`height`/`tween`, `drop: true` or `hide: true`.
 - **Furniture in front:** in the bedrooms and at the Christmas table, the quilts and the tablecloth are drawn in front of the characters, so a character standing at a bed's x (`SISTERS_BEDS` in `src/backgrounds/rooms.ts`) reads as sitting up in bed, and one behind the table as sitting at it. Dishes go on the table at `TABLE_TOP`.
-- **Example:** `scripts/reels/world-reel.json`. Overview sheets: `design/sheets/places.png` (`npx tsx tools/places-sheet.ts && node tools/render-sheets.cjs places`) and `design/sheets/props.png`.
+- **Example:** `scripts/reels/world-reel.json`. Overview sheets: `design/sheets/places.png` (`npx tsx tools/places-sheet.ts && node tools/render-sheets.cjs places`) and `design/sheets/props.png` (`npx tsx tools/props-sheet.ts && node tools/render-sheets.cjs props`).
 - **The world:** every place the show can go (castle, capital, kingdom, neighbour lands) is designed in `docs/world-design.md`, with five map levels drawn from `design/world/world.json` (`node tools/world-maps.cjs --png`; clickable atlas: `design/world/atlas.html`).
 
 Sound, made in code (free; `src/audio`):
@@ -118,6 +119,7 @@ Sound, made in code (free; `src/audio`):
 - **Caching:** the soundtrack is cached by the timeline's content. `--no-sound` gives voices only.
 - **The intro:** `npm run episode -- scripts/intro.json`.
 - **Episode 1:** `npm run episode -- scripts/ep01.json` (intro, title card and all 11 scenes of "Var är Olofs morot?", about 6½ minutes).
+- **Episode 2:** `npm run episode -- scripts/ep02.json` ("Äntligen julafton!", about 5 minutes; screenplay in `docs/episode-2-script.md`).
 
 Move targets:
 - a number (an x position)
