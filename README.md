@@ -80,7 +80,7 @@ To change a line, edit the text in the JSON and run the same command again. You 
 | actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag` `crossEyes` (looking at your own nose). If a character can't do one, they do the closest thing instead. |
 | expressions | `neutral` `glad` `ledsen` `forvanad` `fundersam` `skrattar` `blyg` `stolt` `somnig` (sleepy, still blinks) `sover` (asleep: eyes shut, no blinking) `frustrerad` |
 | magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble` |
-| places (`background`) | `snowy-hill`, `snowy-hill-night`, `cabin` (Kristoffers stuga), `cabin-night` (Kvällsstugan), `forest` (Granskogen, wide), `stream` (Bäcken), `big-spruce` (Stora granen), `hill` (Backen: hilltop + slope), `title-night` |
+| places (`background`) | `snowy-hill`, `snowy-hill-night`, `cabin` (Kristoffers stuga), `cabin-night` (Kvällsstugan), `forest` (Granskogen, wide), `stream` (Bäcken), `big-spruce` (Stora granen), `hill` (Backen: hilltop + slope), `systrarnas-rum` / `systrarnas-rum-natt` (Elsas och Annas rum: two box beds whose quilts cover the sleeper), `familjerummet` (1.6 wide: tree, fireplace, Mora clock) / `familjerummet-julbord` (the same room with a long Christmas table in front of everyone), `title-night` |
 | camera shots (`camera` beat) | `auto` (frames everyone), `wide`, `group` (+`on: [..]`), `medium`/`close`/`follow` (+`on: "anna"`) |
 | props (`prop` beat) | `carrot`, `christmas-carrot`, `carrot-basket`, `pine-cone`, `mitten`, `hat`, `sled`, `lantern`, `cocoa`, `hare-snowman`, `drake-med-paraply`, plus any you add (see `docs/prop-generator.md`) |
 | more characters | `snowhare` (made by magic), `harunge1`–`harunge3` (the hare kids) |
@@ -105,7 +105,8 @@ Places, camera and props:
   - Place one: `{ "type": "prop", "id": "korg", "prop": "carrot-basket", "x": 0.5 }`.
   - Hold one: `{ "type": "prop", "id": "julmorot", "prop": "christmas-carrot", "attach": { "character": "sven", "part": "head", "at": [222, 322] } }`.
   - Move, drop or hide: use `x`/`height`/`tween`, `drop: true` or `hide: true`.
-- **Example:** `scripts/reels/world-reel.json`. Overview sheets: `design/sheets/places.png` and `design/sheets/props.png`.
+- **Furniture in front:** in the bedrooms and at the Christmas table, the quilts and the tablecloth are drawn in front of the characters, so a character standing at a bed's x (`SISTERS_BEDS` in `src/backgrounds/rooms.ts`) reads as sitting up in bed, and one behind the table as sitting at it. Dishes go on the table at `TABLE_TOP`.
+- **Example:** `scripts/reels/world-reel.json`. Overview sheets: `design/sheets/places.png` (`npx tsx tools/places-sheet.ts && node tools/render-sheets.cjs places`) and `design/sheets/props.png`.
 - **The world:** every place the show can go (castle, capital, kingdom, neighbour lands) is designed in `docs/world-design.md`, with five map levels drawn from `design/world/world.json` (`node tools/world-maps.cjs --png`; clickable atlas: `design/world/atlas.html`).
 
 Sound, made in code (free; `src/audio`):

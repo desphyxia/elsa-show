@@ -214,10 +214,10 @@ consistent with the map. Most of this is not in the backgrounds yet; it's the fi
 
 The world is built only as episodes need it. Suggested order, by how much it helps recognition:
 
-1. **Put the castle on the horizon** of `snowy-hill` and `hill`: one far-layer silhouette, which ties the home valley to the town.
+1. **Put the castle on the horizon** of `snowy-hill` and `hill`: one far-layer silhouette, which ties the home valley to the town. *Done for `snowy-hill` (episode 2, `castle()` in `src/backgrounds/kit.ts`); `hill` still to do.*
 2. **`castle-exterior`**: the castle from Stortorget, with the ice tower. It becomes the most recognisable shot in the show.
 3. **`stortorget`** (with the ice rink in winter) and **`hamnen`**: the town's two big outdoor stages.
-4. **Castle interiors** for everyday episodes: `koket`, `systrarnas-rum`, `familjerummet`, then `istornet`.
+4. **Castle interiors** for everyday episodes: `koket`, `systrarnas-rum`, `familjerummet`, then `istornet`. *`systrarnas-rum` (morning and night) and `familjerummet` (with and without the Christmas table) are built for episode 2 (`src/backgrounds/rooms.ts`).*
 5. **`issjon`**, Kristoffer's workplace, and **`slottstradgarden`**, which shows the seasons best.
 6. Everything else as stories call for it. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
 

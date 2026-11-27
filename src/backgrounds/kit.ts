@@ -248,3 +248,48 @@ export function bigTrunk(p: Pal, x: number, w: number): string {
     `<path d="M${x + w / 2 + 40} 222 q22 -14 42 -28 q-6 22 -42 28Z M${x - w / 2 - 36} 380 q-22 -14 -40 -30 q6 24 40 30Z" fill="${p.snow}"/></g>`
   );
 }
+
+/**
+ * The castle far off on the horizon: the same silhouette as on the world maps (tools/world-maps.cjs, castle()),
+ * a pale stone hall, slim towers with slate roofs and raspberry pennants, and Elsa's ice tower on the left.
+ * (x, y) is the foot of the rock it stands on; s = 1 is about 140 px wide.
+ */
+export function castle(p: Pal, x: number, y: number, s: number): string {
+  const S = (v: number) => v * s;
+  const stone = p.night ? '#B9BCD8' : '#F1EEE6';
+  const stoneShade = p.night ? '#A3A7CB' : '#DCD6C8';
+  const roof = p.night ? '#6C7BA8' : '#8FA0C0';
+  const rasp = '#D9577A';
+  const ice = p.night ? '#BFE6FA' : '#CFEFFC';
+  const ice2 = '#9BD9F7';
+  const win = p.night ? '#F6C945' : '#F2D58A';
+  const ol = `stroke="${p.line}" stroke-width="${f(Math.max(2, S(1.6)))}" stroke-linejoin="round" stroke-linecap="round"`;
+  const P = (d: string, fill: string) => `<path d="${d}" fill="${fill}" ${ol}/>`;
+  const R = (rx: number, ry: number, w: number, h: number, fill: string) => `<rect x="${f(rx)}" y="${f(ry)}" width="${f(w)}" height="${f(h)}" rx="${f(S(1))}" fill="${fill}" ${ol}/>`;
+  const tower = (tx: number, ty: number, w: number, h: number, roofH: number, isIce = false) => {
+    if (isIce)
+      return (
+        (p.night ? `<ellipse cx="${f(tx)}" cy="${f(ty - h * 0.6)}" rx="${f(w * 1.8)}" ry="${f(h)}" fill="${ice}" opacity="0.35"/>` : '') +
+        P(`M${f(tx - w / 2)} ${f(ty)} L${f(tx - w * 0.42)} ${f(ty - h)} L${f(tx + w * 0.42)} ${f(ty - h)} L${f(tx + w / 2)} ${f(ty)} Z`, ice) +
+        P(`M${f(tx - w * 0.55)} ${f(ty - h)} L${f(tx)} ${f(ty - h - roofH * 1.25)} L${f(tx + w * 0.55)} ${f(ty - h)} Z`, ice2) +
+        `<circle cx="${f(tx)}" cy="${f(ty - h - roofH * 1.25 - S(6))}" r="${f(S(4))}" fill="#FFFFFF" ${ol}/>`
+      );
+    return (
+      R(tx - w / 2, ty - h, w, h, stone) +
+      `<rect x="${f(tx + w * 0.05)}" y="${f(ty - h)}" width="${f(w * 0.45)}" height="${f(h)}" fill="${stoneShade}"/>` +
+      P(`M${f(tx - w * 0.62)} ${f(ty - h)} L${f(tx)} ${f(ty - h - roofH)} L${f(tx + w * 0.62)} ${f(ty - h)} Z`, roof) +
+      `<path d="M${f(tx)} ${f(ty - h - roofH)} l0 ${f(-S(8))}" ${ol}/>` +
+      P(`M${f(tx)} ${f(ty - h - roofH - S(8))} l${f(S(8))} ${f(S(3))} l${f(-S(8))} ${f(S(3))} Z`, rasp) +
+      `<rect x="${f(tx - S(2.5))}" y="${f(ty - h * 0.7)}" width="${f(S(5))}" height="${f(S(8))}" rx="${f(S(2))}" fill="${win}"/>`
+    );
+  };
+  let out = P(`M${f(x - S(70))} ${f(y + S(14))} Q${f(x - S(60))} ${f(y - S(6))} ${f(x - S(30))} ${f(y - S(4))} L${f(x + S(40))} ${f(y - S(4))} Q${f(x + S(66))} ${f(y - S(4))} ${f(x + S(72))} ${f(y + S(14))} Z`, p.rock);
+  out += tower(x + S(30), y - S(4), S(14), S(58), S(26));
+  out += R(x - S(36), y - S(40), S(72), S(36), stone) + `<rect x="${f(x + S(4))}" y="${f(y - S(40))}" width="${f(S(32))}" height="${f(S(36))}" fill="${stoneShade}"/>`;
+  out += P(`M${f(x - S(40))} ${f(y - S(40))} L${f(x - S(26))} ${f(y - S(60))} L${f(x + S(26))} ${f(y - S(60))} L${f(x + S(40))} ${f(y - S(40))} Z`, roof);
+  for (const wx of [-26, -14, 14, 26]) out += `<rect x="${f(x + S(wx) - S(3))}" y="${f(y - S(30))}" width="${f(S(6))}" height="${f(S(11))}" rx="${f(S(3))}" fill="${win}"/>`;
+  out += tower(x, y - S(56), S(16), S(22), S(30));
+  out += tower(x + S(48), y - S(2), S(16), S(46), S(24));
+  out += tower(x - S(50), y - S(2), S(18), S(60), S(26), true);
+  return out;
+}

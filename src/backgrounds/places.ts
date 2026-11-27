@@ -1,8 +1,9 @@
 // The places of Elsas Vinterland. Every place: sky (far, still), far land, middle,
 // the characters' ground (depth 1) and a little foreground framing (in front).
 import type { Background } from './index';
+import { ROOMS } from './rooms';
 import {
-  DAY, NIGHT, aurora, bigTrunk, cabin, clouds, cornerBranch, cottage, f, fence, hills, line, mound, pine, pineRow,
+  DAY, NIGHT, aurora, bigTrunk, cabin, castle, clouds, cornerBranch, cottage, f, fence, hills, line, mound, pine, pineRow,
   rock, sky, smoke, snowfall, stars, sunOrMoon, woodpile, type Pal,
 } from './kit';
 
@@ -30,6 +31,8 @@ function snowyHill(p: Pal, id: string, name: string): Background {
       {
         depth: 0.3,
         draw: () =>
+          // the castle with Elsa's ice tower, far off across the valley (docs/world-design.md §8)
+          castle(p, 1200, 572, 1.5) +
           `<path d="M-200 640 Q300 520 640 600 Q980 500 1300 590 Q1620 520 2400 600 V1300 H-200Z" fill="${p.far}" ${line(p)}/>` +
           cottage(p, 1610, 600, 0.9) + pine(p, 1470, 650, 0.75) + pine(p, 1790, 650, 0.95) + pine(p, 1880, 670, 0.7),
       },
@@ -295,5 +298,6 @@ export const PLACES: Background[] = [
   stream(),
   bigSpruce(),
   hill(),
+  ...ROOMS,
   title,
 ];

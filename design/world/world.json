@@ -1172,7 +1172,14 @@
         110,
         80
       ],
-      "status": "planned",
+      "status": "built",
+      "bg": [
+        "familjerummet",
+        "familjerummet-julbord"
+      ],
+      "episodes": [
+        "ep02"
+      ],
       "desc": "The family's own cosy sitting room: fireplace, rag rugs, board games and cocoa. The king reads aloud in the evenings; the queen sings."
     },
     {
@@ -1187,7 +1194,14 @@
         230,
         78
       ],
-      "status": "planned",
+      "status": "built",
+      "bg": [
+        "systrarnas-rum",
+        "systrarnas-rum-natt"
+      ],
+      "episodes": [
+        "ep02"
+      ],
       "desc": "The sisters share one big room. Elsa's side is calm blue with frost-flower curtains; Anna's side is warm and colourful, with maps on the wall and a bed that is never made. They whisper across the room after lights out. A small door leads to the ice tower stair."
     },
     {
