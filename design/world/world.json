@@ -4,7 +4,9 @@
     "kingdom": "Riket",
     "capital": "Hamnstaden",
     "castle": "Slottet",
-    "note": "Placeholders. The family names the kingdom, capital and castle later; change them here and run `node tools/world-maps.cjs` to redraw every map."
+    "king": "Kungen",
+    "queen": "Drottningen",
+    "note": "Placeholders. The family names the kingdom, capital, castle, king and queen later; change them here and run `node tools/world-maps.cjs` to redraw every map. In the show the girls call their parents Mamma and Pappa."
   },
   "regions": [
     {
@@ -548,7 +550,7 @@
       "status": "planned",
       "lx": 0,
       "ly": 92,
-      "desc": "The royal castle on its rocky rise, with Elsa's ice tower. Seen from almost everywhere in town."
+      "desc": "The royal family's home on its rocky rise: the king, the queen, Elsa and Anna. Elsa's ice tower makes it visible from almost everywhere in town."
     },
     {
       "id": "slottsbacken",
@@ -1066,7 +1068,7 @@
         200
       ],
       "status": "planned",
-      "desc": "Where Queen Elsa listens to the townspeople. Tall windows, banners, and a throne carved with snowflakes."
+      "desc": "Where {king} and {queen} listen to the townspeople. Tall windows, banners and two thrones carved with snowflakes. Elsa and Anna sit on the steps."
     },
     {
       "id": "stora-salen",
@@ -1081,7 +1083,7 @@
         200
       ],
       "status": "planned",
-      "desc": "The long feast hall with one huge table, for Christmas dinners and celebrations."
+      "desc": "The long feast hall with one huge table, where the whole family and half the town eat Christmas dinner."
     },
     {
       "id": "koket",
@@ -1126,7 +1128,7 @@
         150
       ],
       "status": "planned",
-      "desc": "High ceiling, a great chandelier, polished wooden floor and painted Nordic patterns. Opens onto the balcony."
+      "desc": "High ceiling, a great chandelier, polished wooden floor and painted Nordic patterns. The king and queen open every ball with a dance. Opens onto the balcony."
     },
     {
       "id": "balkongen",
@@ -1153,7 +1155,7 @@
         230,
         60,
         110,
-        110
+        80
       ],
       "status": "planned",
       "desc": "Shelves to the ceiling, a rolling ladder, and a window-seat reading nook with cushions."
@@ -1168,10 +1170,25 @@
         350,
         60,
         110,
-        110
+        80
       ],
       "status": "planned",
-      "desc": "The sisters' own cosy sitting room: fireplace, rag rugs, board games and cocoa."
+      "desc": "The family's own cosy sitting room: fireplace, rag rugs, board games and cocoa. Pappa reads aloud in the evenings; Mamma sings."
+    },
+    {
+      "id": "foraldrarnas-rum",
+      "level": "floors",
+      "floor": "over",
+      "name": "Mamma och pappas rum",
+      "en": "The parents' room",
+      "rect": [
+        230,
+        148,
+        230,
+        78
+      ],
+      "status": "planned",
+      "desc": "The king and queen's bedroom, between the girls' rooms, so any bad dream is only a few steps from a hug. A big bed with an embroidered canopy, and a window seat facing the fjord."
     },
     {
       "id": "elsas-rum",
@@ -1181,9 +1198,9 @@
       "en": "Elsa's room",
       "rect": [
         230,
-        178,
+        234,
         110,
-        80
+        68
       ],
       "status": "planned",
       "desc": "Calm blues and frost-flower curtains. A small door leads to the ice tower stair."
@@ -1196,9 +1213,9 @@
       "en": "Anna's room",
       "rect": [
         350,
-        178,
+        234,
         110,
-        80
+        68
       ],
       "status": "planned",
       "desc": "Warm colours, a wildly unmade bed, maps on the walls and a window she climbs out of."
@@ -1212,7 +1229,7 @@
       "rect": [
         20,
         266,
-        440,
+        200,
         36
       ],
       "status": "planned",
@@ -1231,7 +1248,7 @@
         200
       ],
       "status": "planned",
-      "desc": "Elsa's magic workshop: walls of glowing ice, frost patterns, and a spiral stair of ice. Where she practises calm magic."
+      "desc": "Elsa's magic workshop: walls of glowing ice, frost patterns and a spiral stair of ice. She practises calm magic here, often with Mamma sitting beside her."
     },
     {
       "id": "vinden",

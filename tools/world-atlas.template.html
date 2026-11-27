@@ -141,7 +141,7 @@ const floorById = Object.fromEntries(WORLD.floors.map((f) => [f.id, f]));
 const placeById = Object.fromEntries(WORLD.places.map((p) => [p.id, p]));
 let level = 'kingdom', selected = null;
 
-$('#names').innerHTML = `Working names until the family chooses: kingdom <b>${WORLD.names.kingdom}</b>, capital <b>${WORLD.names.capital}</b>, castle <b>${WORLD.names.castle}</b>.`;
+$('#names').innerHTML = `Working names until the family chooses: kingdom <b>${WORLD.names.kingdom}</b>, capital <b>${WORLD.names.capital}</b>, castle <b>${WORLD.names.castle}</b>, the girls' parents <b>${WORLD.names.king}</b> and <b>${WORLD.names.queen}</b>.`;
 
 // ---- level stepper ----
 const nav = $('#levels');

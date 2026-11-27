@@ -672,7 +672,9 @@ function levelFloors() {
       const [x, y, w, h] = p.rect;
       const fill = p.secret ? '#FFF0F4' : p.id === 'istornet' ? C.ice : tint[fl.id];
       o += `<g class="place" data-id="${p.id}">` + rect(x, y + 4, w, h - 8, fill, 8, 2, p.secret ? `stroke-dasharray="6 5"` : '');
-      o += roomArt(p.id, x, y + 4, w, h - 8);
+      // Short rooms: the furniture shrinks and sits below the room's name.
+      const art = roomArt(p.id, x, y + 4, w, h - 8), ax = x + w / 2, ay = y + 4 + (h - 8) / 2 + 10;
+      o += h >= 60 && h < 100 ? `<g transform="translate(${f1(ax)} ${f1(y + h - 18)}) scale(0.62) translate(${f1(-ax)} ${f1(-ay - 8)})">${art}</g>` : art;
       const fs = w < 120 ? 13 : 15, thin = h < 60;
       o += thin ? `<text x="${f1(x + 14)}" y="${f1(y + h / 2 + 5)}" font-size="${fs}" fill="${C.navy}">${esc(nm(p.name))}</text></g>`
         : `<text x="${f1(x + w / 2)}" y="${f1(y + 28)}" text-anchor="middle" font-size="${fs}" fill="${C.navy}">${esc(nm(p.name))}</text></g>`;
@@ -701,6 +703,7 @@ function roomArt(id, x, y, w, h) {
     case 'familjerummet': return P(`M${cx - 18} ${y + h - 6} L${cx - 18} ${cy + 6} Q${cx} ${cy - 10} ${cx + 18} ${cy + 6} L${cx + 18} ${y + h - 6} Z`, C.stoneShade, 1.8) + P(`M${cx - 6} ${y + h - 10} q6 -18 12 0 Z`, C.orange, 1.2) + `<ellipse cx="${cx}" cy="${cy - 18}" rx="30" ry="8" fill="${C.rasp}" opacity="0.35"/>`;
     case 'elsas-rum': return rect(cx - 26, cy - 14, 30, 22, C.ice2, 6, 1.6) + snowflake(cx + 24, cy - 6, 7);
     case 'annas-rum': return rect(cx - 26, cy - 14, 30, 22, C.rasp, 6, 1.6) + `<path d="M${cx - 22} ${cy + 2} q10 -8 22 -2" fill="none" stroke="${C.yellow}" stroke-width="3"/>` + rect(cx + 14, cy - 16, 18, 14, C.field, 2, 1.2);
+    case 'foraldrarnas-rum': return rect(cx - 30, cy - 12, 44, 26, C.rasp, 6, 1.6) + rect(cx - 30, cy - 12, 44, 8, '#fff', 4, 1.4) + P(`M${cx - 34} ${cy - 14} Q${cx - 8} ${cy - 30} ${cx + 18} ${cy - 14}`, 'none', 2) + rect(cx + 34, cy - 10, 30, 20, C.ice, 4, 1.4);
     case 'brunnskammaren': return circ(x + w - 80, y + h / 2, 14, C.stoneShade, 1.8) + circ(x + w - 80, y + h / 2, 7, '#4A4F8C', 1.4) + `<path d="M${x + w - 80} ${y + h / 2 - 7} l0 -14" ${ol(1.4)}/>`;
     case 'gastrummet': return rect(x + w - 70, y + h / 2 - 7, 30, 14, C.tree, 4, 1.4);
     case 'istornet': return `<ellipse cx="${cx}" cy="${cy}" rx="44" ry="70" fill="#fff" opacity="0.5"/>` + `<path d="M${cx} ${cy + 60} q-30 -20 0 -40 q30 -20 0 -40 q-30 -20 0 -40" fill="none" stroke="${C.ice3}" stroke-width="4" stroke-linecap="round"/>` + snowflake(cx + 26, cy - 40, 9) + snowflake(cx - 28, cy + 20, 7);

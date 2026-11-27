@@ -1,7 +1,7 @@
 # The show's world
 
-Status: **design v1**, from the world questionnaire (2026-11-26). The names of the kingdom, the capital and the castle are
-**working names** until the family chooses them (see [Open questions](#11-open-questions)).
+Status: **design v1.1**, from the world questionnaire (2026-11-26); Elsa became a princess living with her parents (2026-11-27).
+The names of the kingdom, the capital, the castle, the king and the queen are **working names** until the family chooses them (see [Open questions](#11-open-questions)).
 
 The world is designed in full outline now and built place by place, as episodes need it. Every place has a fixed spot on
 the map, a fixed look and a fixed set of neighbours. Viewers can then recognise it between episodes and work out where
@@ -15,7 +15,7 @@ they are.
 | `design/world/atlas.html` | the clickable atlas: every map, every place's card (generated) |
 | this document | the rules and the reasons behind them |
 
-To rename the kingdom, the capital or the castle, change `names` in `world.json` and run the map tool. Every map and the atlas update.
+To rename the kingdom, the capital, the castle, the king or the queen, change `names` in `world.json` and run the map tool. Every map and the atlas update.
 
 ## Decisions (questionnaire)
 
@@ -24,7 +24,7 @@ To rename the kingdom, the capital or the castle, change `names` in `world.json`
 | Feel | Our own Nordic fairy-tale kingdom: fjords, mountains, spruce forests, colourful wooden towns, a 19th-century-ish everyday life with sleighs and markets, and gentle magic. It is inspired by the fairy-tale North in general, never copied from any film. |
 | Tone | **Safe at home, wonder further out.** Castle, town and the nearby forest are cosy. Distant places are vast, mysterious and beautiful, never scary. People love Elsa's magic. |
 | Seasons | **The seasons turn.** Winter is the home base and the longest season, but spring, summer and autumn come too. |
-| Elsa | A **young queen**, with Anna at her side. |
+| Elsa | A **princess**. She lives in the castle with Anna and their parents, **the king and the queen**, who rule the kingdom (section 6). |
 | Castle | Pale stone, dark carved wood and slender towers with steep roofs, on a rocky rise above the harbour. **One tower is made of ice**, grown by Elsa: her magic workshop. All four groups of rooms: royal, family, secret, grounds. |
 | Capital | Colourful wooden houses, the market square with a clock tower, the harbour, a wooden stave church, and winding streets up to the castle. |
 | Friends | Kristoffer and Sven live in the log cabin in the foothills above town. Olof has no fixed home and wanders between everyone. |
@@ -133,6 +133,24 @@ children at the school. They are background characters for now (see Open questio
 
 ## 6. The castle (levels 4 and 5)
 
+**Who lives here:** the royal family (the king, the queen, Elsa and Anna), the castle cook and a few friendly guards.
+Kristoffer sleeps in the guest room on stormy nights, Sven has a stall in the stables, and Olof turns up everywhere.
+
+### The royal family
+
+The girls call their parents **Mamma** and **Pappa**. Everyone else says Kungen and Drottningen (working names). Like
+the rest of the cast, they are our own designs in the show's style: chibi proportions, soft round shapes, the navy
+outline and the palette in the style guide.
+
+| | Kungen (Pappa) | Drottningen (Mamma) |
+|---|---|---|
+| Personality | Responsible, protective and a little serious, a loving father who cares deeply about his daughters. Underneath: a big, surprising laugh, and he can't say no to a snowball fight. | Kind, gentle, patient and understanding, especially with Elsa. Brave and thoughtful, with a warm, nurturing way that makes her daughters feel loved and safe. |
+| Look | The tallest in the cast (a little taller than Kristoffer), broad-shouldered, dark-brown hair and a short round beard. A forest-green wool coat with a folk-embroidered hem in yellow and raspberry, and a simple gold circlet. | Long reddish-brown hair (Anna's colour comes from her), worn in a braided crown. A heather-violet dress with a wide embroidered band of Nordic flowers, and a delicate silver circlet with one snowflake (Elsa's gift). |
+| Their places | Tronsalen, Biblioteket (maps and the big globe), Stallet, the head of the table in Stora salen | Familjerummet, Slottsträdgården, Istornet, where she sits with Elsa while she practises calm magic |
+
+In stories the parents are the safe home base. The children solve the problems; the parents welcome them home, help a
+little and are proud. Their outfits avoid the film's royal costumes (no dark uniform with gold braid and cape, no film dresses).
+
 **The silhouette** (drawn the same everywhere, by `castle()` in `tools/world-maps.cjs`):
 a pale stone hall with a dark-wood band and carved roof ends, a slim centre tower, two slender towers with steep slate
 roofs and raspberry pennants, and on the left **Istornet**, Elsa's ice tower: a tapering tower of translucent ice
@@ -150,7 +168,7 @@ the cliff) · Slottsbryggan.
 |---|---|
 | Källaren (cellar) | Iskällaren (Kristoffer delivers ice; Olof's cool summer bedroom) · Matkällaren · Gamla förrådet · *Hemliga gången* (secret tunnel to the jetty) · Brunnskammaren |
 | Bottenvåningen (ground) | Entréhallen with the grand staircase · Tronsalen · Stora salen (feasts) · Köket (the heart of castle life) · Porträttgalleriet |
-| Övervåningen (upper) | Balsalen (chandelier, painted patterns) · Balkongen · Biblioteket (reading nook) · Familjerummet (fireplace, cocoa) · Elsas rum · Annas rum · Gästrummet |
+| Övervåningen (upper) | Balsalen (chandelier, painted patterns) · Balkongen · Biblioteket (reading nook) · Familjerummet (fireplace, cocoa) · Elsas rum · Mamma och pappas rum (between the girls' rooms) · Annas rum · Gästrummet |
 | Tornen och vinden (towers, attic) | Istornet (Elsa's magic workshop) · Vinden (the attic: trunks, old toys) · Stjärntornet (telescope, roof hatch) · *Hemliga trappan* (attic to family room, behind a bookcase) |
 
 **Inside, the mood follows the rooms.** The royal rooms are grand but warm: polished wood, tapestries, tall windows,
@@ -170,8 +188,8 @@ Winter is the home base. The other seasons are visits that make the home places 
 
 **Festivals** (a ready list of episode settings): Första snön (the first snow; Elsa's favourite day) · Lucia in
 Stavkyrkan and the castle · Jul in Stora salen · Vinterfesten on the ice rink · Semmeldagen at Bageriet · Påsk ·
-Valborg bonfire on Midsommarängen · Midsommar round the maypole · the harvest at Storgården · Kröningsdagen (the
-yearly celebration of the queen's crowning, on the square and in Balsalen).
+Valborg bonfire on Midsommarängen · Midsommar round the maypole · the harvest at Storgården · Kungadagen (the
+yearly royal celebration: the family waves from the balcony, then a ball in Balsalen).
 
 **Olof in summer:** he sleeps in Iskällaren, and each morning Elsa gives him a fresh frost coat that lasts until
 evening (open to change).
@@ -209,21 +227,22 @@ background serves the whole year.
 
 ## 10. What is ours, and what to avoid
 
-Fairy-tale ingredients are shared by every story: a castle, a fjord, an ice tower, a queen with ice magic. The
+Fairy-tale ingredients are shared by every story: a castle, a fjord, an ice tower, a princess with ice magic. The
 combination and the details here are our own, as the style guide requires. Keep it that way when adding places:
 
 - No lone ice palace on a mountain. Elsa's magic lives in a tower of the family castle.
 - No forest of elemental spirits and no rock trolls. If the world needs magical beings, they come from Swedish
   folklore and stay gentle: tomtar on the farms, perhaps something small and shy in Urskogen.
 - Our own place names (Swedish, descriptive), our own castle silhouette, and the folk-stripe palette.
+- The king and queen are our own characters: our own names (chosen by the family) and our own costumes.
 - The neighbour lands are our seasonal lands, not real countries.
 
 ## 11. Open questions
 
 | Question | Suggestion |
 |---|---|
-| The names of the kingdom, the capital and the castle | The family decides; change them in `world.json`. Working names: Riket, Hamnstaden, Slottet. |
-| Why is Elsa queen while she's so young? | The show doesn't need to explain it. If it ever does, keep it light. |
+| The names of the kingdom, the capital, the castle, the king and the queen | The family decides; change them in `world.json`. Working names: Riket, Hamnstaden, Slottet, Kungen, Drottningen. Ideas for the parents: kung Henrik och drottning Linnea, kung Gustav och drottning Sigrid, kung Erik och drottning Astrid. |
+| Building Mamma and Pappa as characters | Two new rigs (2D and 3D) and two new voices, following the look above. Draft them in a design round like the rest of the cast. |
 | Recurring townspeople (baker, lighthouse keeper, castle cook…) | Add 2–3 as non-speaking background characters first; give voices later if episodes need them. |
 | Magical beings beyond Elsa's snow creatures | Tomtar at Storgården; something shy and glowing in Urskogen. Decide per episode. |
 | How Olof survives summer | Iskällaren at night plus Elsa's morning frost coat (section 7). |
