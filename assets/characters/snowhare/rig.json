@@ -358,6 +358,23 @@
         }
       }
     },
+    "sover": {
+      "mouth": "rest",
+      "lid": 1,
+      "look": [
+        0,
+        0
+      ],
+      "eyes": "closed",
+      "parts": {
+        "brow-l": {
+          "dy": 1.2000000000000002
+        },
+        "brow-r": {
+          "dy": 1.2000000000000002
+        }
+      }
+    },
     "frustrerad": {
       "mouth": "mbp",
       "lid": 0.15,

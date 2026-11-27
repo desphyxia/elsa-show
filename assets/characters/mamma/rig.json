@@ -1,0 +1,492 @@
+{
+  "id": "mamma",
+  "name": "Mamma",
+  "size": [
+    400,
+    600
+  ],
+  "ground": 565,
+  "faceBox": [
+    86,
+    76,
+    228,
+    240
+  ],
+  "speaks": true,
+  "outline": {
+    "color": "#2B2D5C",
+    "width": 6
+  },
+  "drawOrder": [
+    "hair-back",
+    "foot-l",
+    "foot-r",
+    "body",
+    "head",
+    "face",
+    "eye-l",
+    "eye-r",
+    "lashes",
+    "brow-l",
+    "brow-r",
+    "mouth",
+    "arm-l-lower",
+    "arm-l-upper",
+    "arm-r-lower",
+    "arm-r-upper"
+  ],
+  "parts": [
+    {
+      "id": "hair-back",
+      "kind": "static",
+      "parent": "head",
+      "pivot": [
+        200,
+        300
+      ],
+      "files": [
+        "parts/hair-back.svg"
+      ]
+    },
+    {
+      "id": "foot-l",
+      "kind": "static",
+      "parent": null,
+      "pivot": [
+        174,
+        545
+      ],
+      "files": [
+        "parts/foot-l.svg"
+      ]
+    },
+    {
+      "id": "foot-r",
+      "kind": "static",
+      "parent": null,
+      "pivot": [
+        226,
+        545
+      ],
+      "files": [
+        "parts/foot-r.svg"
+      ]
+    },
+    {
+      "id": "body",
+      "kind": "static",
+      "parent": null,
+      "pivot": [
+        200,
+        540
+      ],
+      "files": [
+        "parts/body.svg"
+      ]
+    },
+    {
+      "id": "head",
+      "kind": "static",
+      "parent": "body",
+      "pivot": [
+        200,
+        300
+      ],
+      "files": [
+        "parts/head.svg"
+      ]
+    },
+    {
+      "id": "face",
+      "kind": "static",
+      "parent": "head",
+      "pivot": [
+        200,
+        250
+      ],
+      "files": [
+        "parts/face.svg"
+      ]
+    },
+    {
+      "id": "eye-l",
+      "kind": "eye",
+      "parent": "head",
+      "pivot": [
+        160,
+        226
+      ],
+      "files": [
+        "parts/eye-l-open.svg",
+        "parts/eye-l-half.svg",
+        "parts/eye-l-closed.svg"
+      ]
+    },
+    {
+      "id": "eye-r",
+      "kind": "eye",
+      "parent": "head",
+      "pivot": [
+        240,
+        226
+      ],
+      "files": [
+        "parts/eye-r-open.svg",
+        "parts/eye-r-half.svg",
+        "parts/eye-r-closed.svg"
+      ]
+    },
+    {
+      "id": "lashes",
+      "kind": "static",
+      "parent": "head",
+      "pivot": [
+        200,
+        226
+      ],
+      "files": [
+        "parts/lashes.svg"
+      ]
+    },
+    {
+      "id": "brow-l",
+      "kind": "static",
+      "parent": "head",
+      "pivot": [
+        160,
+        190
+      ],
+      "files": [
+        "parts/brow-l.svg"
+      ]
+    },
+    {
+      "id": "brow-r",
+      "kind": "static",
+      "parent": "head",
+      "pivot": [
+        240,
+        190
+      ],
+      "files": [
+        "parts/brow-r.svg"
+      ]
+    },
+    {
+      "id": "mouth",
+      "kind": "mouth",
+      "parent": "head",
+      "pivot": [
+        200,
+        272
+      ],
+      "files": [
+        "parts/mouth-rest.svg",
+        "parts/mouth-mbp.svg",
+        "parts/mouth-a.svg",
+        "parts/mouth-e.svg",
+        "parts/mouth-o.svg",
+        "parts/mouth-u.svg",
+        "parts/mouth-smile.svg",
+        "parts/mouth-sad.svg",
+        "parts/mouth-surprised.svg",
+        "parts/mouth-thinking.svg"
+      ]
+    },
+    {
+      "id": "arm-l-lower",
+      "kind": "static",
+      "parent": "arm-l-upper",
+      "pivot": [
+        161,
+        354
+      ],
+      "files": [
+        "parts/arm-l-lower.svg"
+      ]
+    },
+    {
+      "id": "arm-l-upper",
+      "kind": "static",
+      "parent": "body",
+      "pivot": [
+        161,
+        320
+      ],
+      "files": [
+        "parts/arm-l-upper.svg"
+      ]
+    },
+    {
+      "id": "arm-r-lower",
+      "kind": "static",
+      "parent": "arm-r-upper",
+      "pivot": [
+        239,
+        354
+      ],
+      "files": [
+        "parts/arm-r-lower.svg"
+      ]
+    },
+    {
+      "id": "arm-r-upper",
+      "kind": "static",
+      "parent": "body",
+      "pivot": [
+        239,
+        320
+      ],
+      "files": [
+        "parts/arm-r-upper.svg"
+      ]
+    }
+  ],
+  "poses": {
+    "idle": {
+      "arm-l-upper": {
+        "rot": 10
+      },
+      "arm-r-upper": {
+        "rot": -10
+      },
+      "arm-l-lower": {
+        "rot": -6
+      },
+      "arm-r-lower": {
+        "rot": 6
+      }
+    },
+    "wave": {
+      "arm-l-upper": {
+        "rot": 10
+      },
+      "arm-r-upper": {
+        "rot": -130
+      },
+      "arm-r-lower": {
+        "rot": -28
+      },
+      "head": {
+        "rot": 3
+      }
+    },
+    "armsUp": {
+      "arm-l-upper": {
+        "rot": 140
+      },
+      "arm-r-upper": {
+        "rot": -140
+      },
+      "arm-l-lower": {
+        "rot": 15
+      },
+      "arm-r-lower": {
+        "rot": -15
+      }
+    }
+  },
+  "expressions": {
+    "neutral": {
+      "mouth": "rest",
+      "lid": 0,
+      "look": [
+        0,
+        0
+      ],
+      "parts": {}
+    },
+    "glad": {
+      "mouth": "smile",
+      "lid": 0,
+      "look": [
+        0,
+        0
+      ],
+      "parts": {
+        "brow-l": {
+          "dy": -5
+        },
+        "brow-r": {
+          "dy": -5
+        }
+      }
+    },
+    "ledsen": {
+      "mouth": "sad",
+      "lid": 0.32,
+      "look": [
+        0,
+        0.7
+      ],
+      "parts": {
+        "brow-l": {
+          "rot": -16,
+          "dy": -2
+        },
+        "brow-r": {
+          "rot": 16,
+          "dy": -2
+        }
+      }
+    },
+    "forvanad": {
+      "mouth": "surprised",
+      "lid": 0,
+      "look": [
+        0,
+        0
+      ],
+      "eyeScale": 1.1,
+      "parts": {
+        "brow-l": {
+          "dy": -12
+        },
+        "brow-r": {
+          "dy": -12
+        }
+      }
+    },
+    "fundersam": {
+      "mouth": "thinking",
+      "lid": 0.18,
+      "look": [
+        0.7,
+        -0.7
+      ],
+      "parts": {
+        "brow-l": {
+          "dy": -9,
+          "rot": -8
+        },
+        "brow-r": {
+          "dy": 3,
+          "rot": -6
+        }
+      }
+    },
+    "skrattar": {
+      "mouth": "smile",
+      "lid": 0,
+      "look": [
+        0,
+        0
+      ],
+      "eyes": "happy",
+      "parts": {
+        "brow-l": {
+          "dy": -7
+        },
+        "brow-r": {
+          "dy": -7
+        }
+      }
+    },
+    "blyg": {
+      "mouth": "rest",
+      "lid": 0.25,
+      "look": [
+        0.6,
+        0.7
+      ],
+      "parts": {
+        "brow-l": {
+          "rot": -6,
+          "dy": -2
+        },
+        "brow-r": {
+          "rot": 6,
+          "dy": -2
+        }
+      }
+    },
+    "stolt": {
+      "mouth": "rest",
+      "lid": 0.35,
+      "look": [
+        0,
+        -0.2
+      ],
+      "parts": {
+        "brow-l": {
+          "dy": -3
+        },
+        "brow-r": {
+          "dy": -3
+        },
+        "head": {
+          "dy": -3
+        }
+      }
+    },
+    "somnig": {
+      "mouth": "rest",
+      "lid": 0.6,
+      "look": [
+        0,
+        0.3
+      ],
+      "parts": {
+        "brow-l": {
+          "dy": 2
+        },
+        "brow-r": {
+          "dy": 2
+        }
+      }
+    },
+    "sover": {
+      "mouth": "rest",
+      "lid": 1,
+      "look": [
+        0,
+        0
+      ],
+      "eyes": "closed",
+      "parts": {
+        "brow-l": {
+          "dy": 3
+        },
+        "brow-r": {
+          "dy": 3
+        }
+      }
+    },
+    "frustrerad": {
+      "mouth": "mbp",
+      "lid": 0.15,
+      "look": [
+        0,
+        0
+      ],
+      "parts": {
+        "brow-l": {
+          "rot": 12,
+          "dy": 2
+        },
+        "brow-r": {
+          "rot": -12,
+          "dy": 2
+        }
+      }
+    }
+  },
+  "palette": {
+    "skin": "#FFE2D2",
+    "hair": "#A9552F",
+    "hairBack": "#93472A",
+    "hairShade": "#7E3B22",
+    "brow": "#7E3B22",
+    "dress": "#4F6FB0",
+    "dressShade": "#405C99",
+    "yoke": "#FFF4E0",
+    "sash": "#96D4F4",
+    "gold": "#F2C14E",
+    "raspberry": "#D9577A",
+    "shoes": "#5B4A8E",
+    "iris": "#4A8CCB",
+    "blush": "#FF9FB3",
+    "mouth": "#D9506A",
+    "tongue": "#FF9FB3"
+  }
+}
