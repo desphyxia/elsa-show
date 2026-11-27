@@ -142,7 +142,7 @@ Lines are capped at 90 characters and 15 words. For calmer moments (godnatt), ra
 
 ## Voices
 
-There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Anna = Bella (stability 0.75), Olof = Charlie, Kristoffer = Chris, narrator = Will. Mamma = Matilda and Pappa = Brian for now, until their voice tasting (`npm run voices -- mamma`, `npm run voices -- pappa`). No audio processing; Olof and the Sven voice are 5% faster, everyone else at natural speed.
+There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Anna = Bella (stability 0.75), Olof = Charlie, Kristoffer = Chris, narrator = Will. Pappa = George. Mamma = Matilda for now, until her voice tasting (`npm run voices -- mamma`). No audio processing; Olof and the Sven voice are 5% faster, everyone else at natural speed.
 `npm run voices -- anna` generates short test lines for that character's candidates and writes `out/voices/index.html`.
 
 ## Other commands

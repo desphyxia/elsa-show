@@ -243,7 +243,7 @@ combination and the details here are our own, as the style guide requires. Keep 
 | Question | Suggestion |
 |---|---|
 | The names of the kingdom, the capital, the castle, the king and the queen | The family decides; change them in `world.json`. Working names: Riket, Hamnstaden, Slottet, Kungen, Drottningen. Ideas for the parents: kung Henrik och drottning Linnea, kung Gustav och drottning Sigrid, kung Erik och drottning Astrid. |
-| Mamma and Pappa in 3D and their voices | The 2D rigs are done (design round: `design/drafts/parents/`, option B for both). Still to do: their 3D versions, and a voice tasting to replace the provisional voices (Matilda, Brian). |
+| Mamma and Pappa in 3D and their voices | The 2D rigs are done (design round: `design/drafts/parents/`, option B for both). Still to do: their 3D versions, and a voice tasting for Mamma (provisional: Matilda). Pappa's voice is George. |
 | Recurring townspeople (baker, lighthouse keeper, castle cook…) | Add 2–3 as non-speaking background characters first; give voices later if episodes need them. |
 | Magical beings beyond Elsa's snow creatures | Tomtar at Storgården; something shy and glowing in Urskogen. Decide per episode. |
 | How Olof survives summer | Iskällaren at night plus Elsa's morning frost coat (section 7). |
