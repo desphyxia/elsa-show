@@ -1605,10 +1605,7 @@
     {
      "type": "move",
      "character": "anna",
-     "to": {
-      "character": "elsa",
-      "side": "left"
-     }
+     "to": 0.5
     },
     {
      "type": "action",
@@ -1997,7 +1994,7 @@
     {
      "type": "move",
      "character": "kristoffer",
-     "to": 0.36,
+     "to": 0.33,
      "gait": "run"
     },
     {
@@ -2482,6 +2479,12 @@
      "text": "Harungarna hade hittat moroten i snön. De visste inte att den var Olofs näsa."
     },
     {
+     "type": "move",
+     "character": "elsa",
+     "to": 0.52,
+     "wait": false
+    },
+    {
      "type": "camera",
      "shot": "auto"
     },
@@ -2537,7 +2540,13 @@
     {
      "type": "move",
      "character": "anna",
-     "to": 0.44,
+     "to": 0.41,
+     "wait": false
+    },
+    {
+     "type": "move",
+     "character": "kristoffer",
+     "to": 0.3,
      "wait": false
     },
     {
