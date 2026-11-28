@@ -11,6 +11,7 @@ import { estimateDuration, fakeTimings, silentWav } from './fake';
 import type { CharTiming, LineContext, TtsLine, VoiceConfig } from './types';
 
 export * from './types';
+export * from './context';
 
 const CACHE_VERSION = 1;
 
@@ -43,24 +44,24 @@ interface Meta {
 }
 
 /** Characters this line would bill if it is not cached yet (0 when cached or fake). */
-export function pendingChars(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean): number {
+export function pendingChars(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean, context?: LineContext): number {
   if (fake) return 0;
   const { post: _post, ...raw } = voice;
-  const key = lineKey(text, raw, fake);
+  const key = lineKey(text, raw, fake, 0, context);
   return fs.existsSync(path.join(cacheRoot, 'tts', `${key}.json`)) ? 0 : [...text].length;
 }
 
 /** Characters a batch would bill, counting each uncached raw take once. */
-export function pendingCharsBatch(cacheRoot: string, items: { text: string; voice: VoiceConfig }[], fake: boolean): number {
+export function pendingCharsBatch(cacheRoot: string, items: { text: string; voice: VoiceConfig; context?: LineContext }[], fake: boolean): number {
   if (fake) return 0;
   const seen = new Set<string>();
   let n = 0;
-  for (const { text, voice } of items) {
+  for (const { text, voice, context } of items) {
     const { post: _post, ...raw } = voice;
-    const key = lineKey(text, raw, fake);
+    const key = lineKey(text, raw, fake, 0, context);
     if (seen.has(key)) continue;
     seen.add(key);
-    n += pendingChars(cacheRoot, text, voice, fake);
+    n += pendingChars(cacheRoot, text, voice, fake, context);
   }
   return n;
 }

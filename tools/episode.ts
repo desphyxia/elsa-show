@@ -16,6 +16,7 @@ import { toWav } from '../src/audio/synth/core';
 import { Script } from '../src/script/schema';
 import { buildTimeline, type LineAudio } from '../src/timeline/build';
 import { getLine, logUsage, pendingCharsBatch } from '../src/tts';
+import { contextFor, lineContexts } from '../src/tts/context';
 import { MODEL_COST, loadEnv } from '../src/tts/elevenlabs';
 import { CAST_VOICES, SVEN_VOICE } from '../src/voices';
 
@@ -60,11 +61,18 @@ const voiceOf = (character: string, special?: string) => {
 };
 /** Everyone who says a line: the speaker, plus any chorus (each in their own voice). */
 const speakersOf = (b: { character: string; chorus?: string[] }) => [b.character, ...(b.chorus ?? []).filter((c) => c !== b.character)];
-const batch = lines.flatMap(({ b }) =>
-  b.type === 'line' ? speakersOf(b).map((who) => ({ text: b.text, voice: voiceOf(who, who === b.character ? b.voice : undefined) })) : [],
+const contexts = lineContexts(script);
+const batch = lines.flatMap(({ b, si, bi }) =>
+  b.type === 'line'
+    ? speakersOf(b).map((who) => {
+        const voice = voiceOf(who, who === b.character ? b.voice : undefined);
+        return { text: b.text, voice, context: contextFor(voice, contexts, si, bi) };
+      })
+    : [],
 );
 const toBill = pendingCharsBatch(CACHE, batch, fake);
-const credits = toBill * (MODEL_COST[batch[0]?.voice.model] ?? 1);
+// each voice bills at its own model's rate
+const credits = batch.reduce((n, j) => n + pendingCharsBatch(CACHE, [j], fake) * (MODEL_COST[j.voice.model] ?? 1), 0);
 console.log(`  ${lines.length} repliker · ${toBill} nya tecken att generera (~${credits} krediter)`);
 if (toBill > CHAR_LIMIT && !flag('--yes')) {
   console.error(`  Stopp: mer än ${CHAR_LIMIT} tecken. Kör igen med --yes för att godkänna.`);
@@ -77,14 +85,15 @@ let billed = 0;
 for (const { b, si, bi } of lines) {
   if (b.type !== 'line') continue;
   for (const who of speakersOf(b)) {
-    const r = await getLine(CACHE, b.text, voiceOf(who, who === b.character ? b.voice : undefined), fake);
+    const voice = voiceOf(who, who === b.character ? b.voice : undefined);
+    const r = await getLine(CACHE, b.text, voice, fake, contextFor(voice, contexts, si, bi));
     billed += r.charsBilled;
     if (r.retakes && r.charsBilled) console.log(`  (omtagning ×${r.retakes}: en utdragen ljudglitch spelades in igen)`);
     audio.set(`${si}:${bi}:${who}`, r);
     console.log(`  ${r.cached ? 'cache' : 'ny   '} ${who.padEnd(10)} ${r.durationSec.toFixed(2)}s  ${b.text}`);
   }
 }
-logUsage(CACHE, { kind: 'episode', script: scriptPath, fake, charsBilled: billed, credits: billed * 0.5 });
+logUsage(CACHE, { kind: 'episode', script: scriptPath, fake, charsBilled: billed });
 console.log(`  Förbrukat denna körning: ${billed} tecken`);
 
 // 4. timeline

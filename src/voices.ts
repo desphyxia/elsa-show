@@ -40,19 +40,29 @@ export function voice(
   return { voiceId: VOICE_IDS[name], name, model, language: LANG, settings: { ...BASE, ...settings }, ...(post ? { post } : {}) };
 }
 
-/** Kristoffer doing his silly "Sven voice": same voice, livelier delivery (chosen: "livlig"). */
-export const SVEN_VOICE = voice('Chris', { stability: 0.3, style: 0.5, speed: 1.05 }); // chosen: the slightly faster version
+/** The steadier model, chosen after the voice A/B test of episode 2: it sounds clearly more Swedish for most voices. */
+export const STEADY_MODEL = 'eleven_multilingual_v2';
+/** Steadier settings on the multilingual model, each line voiced with its neighbours as context. */
+const steady = (name: keyof typeof VOICE_IDS, s: Partial<VoiceSettings> = {}): VoiceConfig => ({
+  ...voice(name, { ...s, stability: s.stability ?? 0.7, similarity_boost: 0.8, style: s.style ?? 0 }, STEADY_MODEL),
+  context: true,
+});
+
+/** Kristoffer doing his silly "Sven voice": same voice, livelier delivery (chosen: "livlig"; steadier model since episode 2). */
+export const SVEN_VOICE = steady('Chris', { stability: 0.55, style: 0.3, speed: 1.05 });
 
 /** The cast (chosen after the voice tasting). */
 export const CAST_VOICES: Record<string, VoiceConfig> = {
   // No pitch or speed processing: shifting pitch moves the voice's formants and makes each line sound like a
   // different person. Consistency comes from a steadier stability setting instead.
-  elsa: voice('Jessica'), // natural speed, unprocessed (chosen after trying Lily)
+  // episode 2's A/B test: Elsa, Olof, Kristoffer, the king and the queen sound more Swedish and steadier on the
+  // multilingual model; Anna stays on the draft model, where she sounded better
+  elsa: steady('Jessica'), // natural speed, unprocessed (chosen after trying Lily)
   anna: voice('Bella', { stability: 0.75 }),
-  olof: voice('Charlie', { speed: 1.05 }), // chosen: the slightly faster version
-  kristoffer: voice('Chris'),
-  mamma: voice('Matilda'), // the queen; chosen after the voice tasting (episode 2)
-  pappa: voice('George'), // the king; chosen
+  olof: steady('Charlie', { speed: 1.05 }), // chosen: the slightly faster version
+  kristoffer: steady('Chris'),
+  mamma: steady('Matilda'), // the queen; chosen after the voice tasting (episode 2)
+  pappa: steady('George'), // the king; chosen
   narrator: voice('Will'),
 };
 

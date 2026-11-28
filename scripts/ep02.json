@@ -626,35 +626,35 @@
           "type": "action",
           "character": "kristoffer",
           "action": "sledRide",
-          "seconds": 14.36,
+          "seconds": 14.04,
           "wait": false
         },
         {
           "type": "action",
           "character": "anna",
           "action": "sledRide",
-          "seconds": 14.36,
+          "seconds": 14.04,
           "wait": false
         },
         {
           "type": "action",
           "character": "elsa",
           "action": "sledRide",
-          "seconds": 14.36,
+          "seconds": 14.04,
           "wait": false
         },
         {
           "type": "action",
           "character": "olof",
           "action": "sledRide",
-          "seconds": 14.36,
+          "seconds": 14.04,
           "wait": false
         },
         {
           "type": "action",
           "character": "sven",
           "action": "sledRide",
-          "seconds": 14.36,
+          "seconds": 14.04,
           "wait": false
         },
         {
@@ -754,7 +754,7 @@
         },
         {
           "type": "pause",
-          "seconds": 1.0781632653061224
+          "seconds": 1.6528571428571428
         },
         {
           "type": "sfx",

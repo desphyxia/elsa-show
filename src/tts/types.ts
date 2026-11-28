@@ -25,6 +25,8 @@ export interface VoiceConfig {
    * character sounds the same from line to line; `strength` (0..1) and `maxShift` limit it.
    */
   post?: { pitch?: number; targetF0?: number; strength?: number; maxShift?: number };
+  /** Voice each line with the lines before and after it in the scene as context (steadier flow; see src/tts/context.ts). */
+  context?: boolean;
 }
 
 export interface CharTiming {
