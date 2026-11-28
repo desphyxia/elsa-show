@@ -133,56 +133,13 @@ function snowflake(x, y, r, col = '#fff') {
   return `<path d="${d}" stroke="${C.ice3}" stroke-width="3.4" stroke-linecap="round"/><path d="${d}" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/>`;
 }
 
-// ---------- the castle (used on several levels, always the same silhouette) ----------
-// A pale stone hall with dark carved wood, slender towers with steep pointed roofs,
-// and Elsa's ice tower on the left: the one silhouette viewers learn to look for.
-function castle(x, y, s = 1, opts = {}) {
-  const S = (v) => v * s;
-  let out = '';
-  const tower = (tx, ty, w, h, roofH, col = C.stone, roofCol = C.roof, ice = false) => {
-    let t = '';
-    if (ice) {
-      t += `<ellipse cx="${f1(tx)}" cy="${f1(ty - h * 0.6)}" rx="${f1(w * 1.6)}" ry="${f1(h * 0.9)}" fill="${C.ice}" opacity="0.55"/>`;
-      t += P(`M${f1(tx - w / 2)} ${f1(ty)} L${f1(tx - w * 0.42)} ${f1(ty - h)} L${f1(tx + w * 0.42)} ${f1(ty - h)} L${f1(tx + w / 2)} ${f1(ty)} Z`, C.ice, 1.8);
-      t += `<path d="M${f1(tx - w * 0.18)} ${f1(ty - 4)} L${f1(tx - w * 0.1)} ${f1(ty - h + 4)} M${f1(tx + w * 0.16)} ${f1(ty - h * 0.3)} L${f1(tx + w * 0.22)} ${f1(ty - h * 0.8)}" stroke="#fff" stroke-width="${f1(S(2))}" stroke-linecap="round"/>`;
-      t += P(`M${f1(tx - w * 0.55)} ${f1(ty - h)} L${f1(tx)} ${f1(ty - h - roofH * 1.25)} L${f1(tx + w * 0.55)} ${f1(ty - h)} Z`, C.ice2, 1.8);
-      t += `<path d="M${f1(tx)} ${f1(ty - h - roofH * 1.25)} l0 ${f1(-S(7))}" ${ol(1.6)}/>` + snowflake(tx, ty - h - roofH * 1.25 - S(10), S(5));
-      t += rect(tx - S(3), ty - h * 0.62, S(6), S(9), C.ice3, S(3), 1.4);
-    } else {
-      t += rect(tx - w / 2, ty - h, w, h, col, 1, 1.8);
-      t += rect(tx + w * 0.05, ty - h, w * 0.45, h, C.stoneShade, 0, 0);
-      t += rect(tx - w / 2, ty - h, w, h, 'none', 1, 1.8);
-      t += P(`M${f1(tx - w * 0.62)} ${f1(ty - h)} L${f1(tx)} ${f1(ty - h - roofH)} L${f1(tx + w * 0.62)} ${f1(ty - h)} Z`, roofCol, 1.8);
-      t += `<path d="M${f1(tx)} ${f1(ty - h - roofH)} l0 ${f1(-S(8))}" ${ol(1.5)}/>` + P(`M${f1(tx)} ${f1(ty - h - roofH - S(8))} l${f1(S(8))} ${f1(S(3))} l${f1(-S(8))} ${f1(S(3))} Z`, C.rasp, 1.2);
-      t += rect(tx - S(2.5), ty - h * 0.7, S(5), S(8), C.woodDark, S(2.5), 1.2);
-    }
-    return t;
-  };
-  // rock rise
-  if (opts.rock !== false) out += P(`M${f1(x - S(70))} ${f1(y + S(14))} Q${f1(x - S(60))} ${f1(y - S(6))} ${f1(x - S(30))} ${f1(y - S(4))} L${f1(x + S(40))} ${f1(y - S(4))} Q${f1(x + S(66))} ${f1(y - S(4))} ${f1(x + S(72))} ${f1(y + S(14))} Z`, C.rock, 1.8);
-  // back towers
-  out += tower(x + S(30), y - S(4), S(14), S(58), S(26));
-  // main hall
-  out += rect(x - S(36), y - S(40), S(72), S(36), C.stone, 2, 2);
-  out += rect(x + S(4), y - S(40), S(32), S(36), C.stoneShade, 0, 0) + rect(x - S(36), y - S(40), S(72), S(36), 'none', 2, 2);
-  out += P(`M${f1(x - S(40))} ${f1(y - S(40))} L${f1(x - S(26))} ${f1(y - S(60))} L${f1(x + S(26))} ${f1(y - S(60))} L${f1(x + S(40))} ${f1(y - S(40))} Z`, C.roof, 2);
-  out += `<path d="M${f1(x - S(38))} ${f1(y - S(41))} L${f1(x + S(38))} ${f1(y - S(41))}" stroke="${C.woodDark}" stroke-width="${f1(S(3))}"/>`;
-  for (const wx of [-26, -14, 14, 26]) out += rect(x + S(wx) - S(3), y - S(30), S(6), S(11), C.yellow, S(3), 1.3);
-  out += P(`M${f1(x - S(8))} ${f1(y - S(4))} L${f1(x - S(8))} ${f1(y - S(16))} Q${f1(x)} ${f1(y - S(26))} ${f1(x + S(8))} ${f1(y - S(16))} L${f1(x + S(8))} ${f1(y - S(4))} Z`, C.woodDark, 1.6);
-  // centre tower and right tower in front, ice tower left
-  out += tower(x, y - S(56), S(16), S(22), S(30));
-  out += tower(x + S(48), y - S(2), S(16), S(46), S(24));
-  out += tower(x - S(50), y - S(2), S(18), S(60), S(26), C.ice, C.ice2, true);
-  return out;
-}
-
 // ---------- icons per place kind ----------
 function icon(kind, x, y, p = {}) {
   const r = rng(Math.round(x * 31 + y * 17));
   switch (kind) {
-    case 'kingdom': return castle(x, y + 8, 0.42);
-    case 'capital': return house(x - 26, y + 14, C.rasp, 0.9) + house(x + 26, y + 16, C.yellow, 0.9) + house(x + 40, y + 6, C.teal, 0.8) + castle(x - 2, y + 6, 0.48);
-    case 'castle': return castle(x, y + 40, 1.25);
+    case 'kingdom': return castleAt(x, y + 6, 0.08, { gate: false });
+    case 'capital': return castleAt(x - 14, y, 0.085, { gate: false }) + house(x + 30, y + 16, C.rasp, 0.9) + house(x + 48, y + 8, C.yellow, 0.8) + house(x + 22, y + 26, C.teal, 0.8);
+    case 'castle': return castleAt(x, y + 6, 0.25);
     case 'cabin': return smoke(x + 7, y - 22) + house(x, y + 8, C.wood, 1.2, C.woodDark, { chimney: true, door: C.woodDark }) + rect(x + 12, y + 2, 7, 6, '#CFEFFC', 1, 1.2);
     case 'hill': return P(`M${x - 26} ${y + 12} Q${x - 10} ${y - 16} ${x + 4} ${y - 14} Q${x + 18} ${y - 12} ${x + 28} ${y + 12} Z`, C.snow, 2) + `<path d="M${x + 6} ${y - 12} Q${x + 20} ${y - 6} ${x + 28} ${y + 12} L${x + 10} ${y + 12} Q${x + 14} ${y} ${x + 6} ${y - 12} Z" fill="${C.shade}"/>` + P(`M${x - 26} ${y + 12} Q${x - 10} ${y - 16} ${x + 4} ${y - 14} Q${x + 18} ${y - 12} ${x + 28} ${y + 12} Z`, 'none', 2);
     case 'forest': return spruce(x - 14, y + 6, 0.8) + spruce(x + 14, y + 8, 0.85) + spruce(x, y + 12, 1);
@@ -608,7 +565,7 @@ function levelCapital() {
 
 // ================= LEVELS 4 AND 5: THE CASTLE =================
 // In their own file: tools/world-maps-castle.cjs (one footprint for the castle map and every floor plan).
-const { levelCastle, levelFloor } = require('./world-maps-castle.cjs')({
+const { levelCastle, levelFloor, castleAt } = require('./world-maps-castle.cjs')({
   C, W, nm, esc, f1, rng, smooth, inPoly, P, circ, rect, ol, spruce, roundTree, house, boat, waves, label, edgeArrow, compass, drawPlaces, frame, snowflake,
 });
 

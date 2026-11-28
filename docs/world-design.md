@@ -152,10 +152,12 @@ outline and the palette in the style guide.
 In stories the parents are the safe home base. The children solve the problems; the parents welcome them home, help a
 little and are proud. Their outfits avoid the film's royal costumes (no dark uniform with gold braid and cape, no film dresses).
 
-**The silhouette** (drawn the same everywhere, by `castle()` in `tools/world-maps.cjs`):
-a pale stone hall with a dark-wood band and carved roof ends, a slim centre tower, two slender towers with steep slate
-roofs and raspberry pennants, and on the left **Istornet**, Elsa's ice tower: a tapering tower of translucent ice
-with a snowflake at its tip and a soft glow at night. It is the one shape viewers learn to look for.
+**The look** (drawn the same everywhere, by `castleView()` in `tools/world-maps-castle.cjs`):
+pale stone walls with a dark-wood band and warm yellow windows under slate roofs: the long main hall, the two wings
+and the low courtyard wall with its gatehouse. A slim centre tower with a raspberry flag rises over the main hall.
+At the corners stand the two round towers: Stjärntornet with a steep slate cone and a pennant, and on the left
+**Istornet**, Elsa's ice tower of translucent ice with a snowflake at its tip and a soft glow at night. It is the one
+shape viewers learn to look for.
 
 **Grounds:** Porten (the gatehouse, where Slottsbacken arrives) · Borggården (cobbled courtyard with the old well)
 · Slottsträdgården (hedges, pond, apple trees, rose arches; the place that shows the season most) · Köksträdgården
@@ -164,23 +166,30 @@ castle's own sledging slope) · Utsikten (a terrace over the roofs and the fjord
 the cliff) · Slottsbryggan.
 
 **One footprint for the whole castle.** The castle is a main hall along the north side and two wings, west and east,
-around the courtyard, which opens to the south. Istornet stands at the north-west corner and Stjärntornet at the
-north-east corner. The castle map (level 4) and all four floor plans (level 5) are drawn from this one footprint
-(`PLAN` in `tools/world-maps-castle.cjs`), so they always agree. Level 4 also agrees with level 3: the castle rise
-has land to the north and west, the town and Slottsbacken to the east, and the fjord only to the south.
+around the courtyard, which opens to the south. **Every part has a corridor down the middle with rooms on both
+sides:** the long corridor runs west to east through the main hall, and each wing has its own corridor running south
+from it. A short middle block between the wings (Entréhallen, upstairs Trapphallen and Balsalen) faces the courtyard.
+Istornet stands at the north-west corner and Stjärntornet at the north-east corner.
+
+This one footprint (`PLAN` in `tools/world-maps-castle.cjs`) draws the castle on **every** map level: as a small
+castle on the world, kingdom and capital maps, larger with its grounds on level 4, and as the four floor plans on
+level 5. On every level you see the same main hall, the same two wings, the courtyard and the two corner towers.
+Level 4 also agrees with level 3: the castle rise has land to the north and west, the town and Slottsbacken to the
+east, and the fjord only to the south.
 
 **Getting around inside:** the grand staircase starts in Entréhallen, reaches Trapphallen on the upper floor and
 goes on up to the attic. The cellar stair runs from Köket down to Iskällaren. Both towers have spiral stairs.
-Hemliga gången leaves Iskällaren for the jetty; Hemliga trappan leads down from the attic into Familjerummet.
+Hemliga gången leaves Iskällaren through the rock for the jetty; Hemliga trappan leads down from the attic into
+Familjerummet.
 
-**Rooms, floor by floor** (main hall from west to east, then the west wing and the east wing):
+**Rooms, floor by floor** (main hall from west to east, then the middle block, the west wing and the east wing):
 
 | Floor | Rooms |
 |---|---|
-| Källaren (cellar) | Gamla förrådet · Matkällaren · Vedboden · west wing: Iskällaren (Kristoffer delivers ice; Olof's cool summer bedroom) · east wing: Julförrådet (the Christmas decorations) · under the courtyard: Brunnskammaren · *Hemliga gången* (secret tunnel to the jetty) |
-| Bottenvåningen (ground) | Stora salen (feasts) · Entréhallen with the grand staircase · Tronsalen · west wing: Köket (the heart of castle life) and Kapprummet (boots and mittens) · east wing: Porträttgalleriet |
-| Övervåningen (upper) | Elsas och Annas rum (the sisters share one room) · Trapphallen · Balsalen (chandelier, painted patterns) with Balkongen over the courtyard · west wing: Mamma och pappas rum, next door to the girls, and Familjerummet (fireplace, cocoa) · east wing: Biblioteket (reading nook) and Gästrummet |
-| Vinden och tornen (attic, towers) | Vinden (under all the roofs: trunks, old toys) · Istornet (Elsa's magic workshop) · Stjärntornet (telescope, roof hatch) · *Hemliga trappan* (attic to family room, behind a bookcase) |
+| Källaren (cellar) | Gamla förrådet · Matkällaren · Vedboden · Källargången (the corridor) · Saftkällaren · west wing: Iskällaren (Olof's cool summer bedroom), Potatiskällaren, Julförrådet · east wing: Sommarförrådet, Skidförrådet · under the courtyard: Brunnskammaren · *Hemliga gången* (secret tunnel to the jetty) |
+| Bottenvåningen (ground) | Stora salen (feasts) · Arbetsrummet (Pappa's study) · Tronsalen · Porträttgalleriet (the corridor) · Entréhallen with the grand staircase · west wing: Köket, Kapprummet, Skafferiet, Matsalen (everyday meals), Verkstaden · east wing: Syrummet (Mamma's embroidery), Blomsterrummet, Vaktrummet, Lekrummet (the long playroom) |
+| Övervåningen (upper) | Elsas och Annas rum (the sisters share one room) · Mamma och pappas rum, next door · Gästrummet · Biblioteket · Långa korridoren (perfect for sliding in socks) · Trapphallen · Balsalen with Balkongen over the courtyard · west wing: Familjerummet (fireplace, cocoa), Badrummet, Pysselrummet, Linneförrådet · east wing: Musikrummet, Lektionsrummet, Sagorummet, Klädkammaren |
+| Vinden och tornen (attic, towers) | Vinden (under every roof: trunks, old toys) · Istornet (Elsa's magic workshop) · Stjärntornet (telescope, roof hatch) · *Hemliga trappan* (attic to family room, behind a bookcase) |
 
 **Inside, the mood follows the rooms.** The royal rooms are grand but warm: polished wood, tapestries, tall windows,
 Nordic painted patterns. The family rooms are small and cosy: rag rugs, cushions, firelight. Istornet is the only
