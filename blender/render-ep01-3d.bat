@@ -7,8 +7,8 @@ setlocal
 cd /d "%~dp0\.."
 set BLENDER=
 for %%P in ("%ProgramFiles%\Blender Foundation\Blender 5.2\blender.exe" "%ProgramFiles%\Blender Foundation\Blender 5.3\blender.exe") do if exist %%P set BLENDER=%%P
-if "%BLENDER%"=="" for /f "delims=" %%B in ('where blender 2^>nul') do set BLENDER="%%B"
-if "%BLENDER%"=="" (
+if not defined BLENDER for /f "delims=" %%B in ('where blender 2^>nul') do set BLENDER="%%B"
+if not defined BLENDER (
   echo Could not find Blender. Install Blender 5.3 from https://www.blender.org/download/ and try again.
   pause
   exit /b 1
