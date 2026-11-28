@@ -47,7 +47,11 @@ nav.levels button { font: 600 .95rem var(--display); color: var(--ink); backgrou
 nav.levels button .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--ice); font-size: .85rem; }
 nav.levels button[aria-current="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
 nav.levels button[aria-current="true"] .n { background: var(--accent-ink); color: var(--accent); }
-nav.levels button:focus-visible, .btn:focus-visible, .chip-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+nav.levels button:focus-visible, .btn:focus-visible, .chip-btn:focus-visible, nav.floors button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+nav.floors { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: -6px; }
+nav.floors span { font-size: .85rem; color: var(--muted); margin-right: 4px; }
+nav.floors button { font: 600 .85rem var(--display); color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 4px 12px; cursor: pointer; }
+nav.floors button[aria-current="true"] { border-color: var(--accent); color: var(--accent); }
 
 .main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
 @media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr); } }
@@ -107,6 +111,7 @@ footer { font-size: .82rem; color: var(--muted); }
   </header>
 
   <nav class="levels" id="levels" aria-label="Map level"></nav>
+  <nav class="floors" id="floors" aria-label="Floor" hidden></nav>
 
   <div class="main">
     <div class="viewer" id="viewer" aria-label="Map">
@@ -145,13 +150,25 @@ $('#names').innerHTML = `Working names until the family chooses: kingdom <b>${WO
 
 // ---- level stepper ----
 const nav = $('#levels');
-for (const l of WORLD.levels) {
+// Levels 1-4 get a button each; level 5 is one button that opens the floor plans, with a floor picker below.
+const floorLevels = WORLD.levels.filter((l) => l.floor);
+for (const l of WORLD.levels.filter((x) => !x.floor)) addLevelButton(l.id, l.n, l.title, l.en);
+addLevelButton('floors', 5, `Inne i ${WORLD.names.castle}`, 'Inside the castle: one floor plan per floor');
+function addLevelButton(id, n, title, en) {
   const b = document.createElement('button');
-  b.type = 'button'; b.dataset.level = l.id;
-  b.innerHTML = `<span class="n">${l.n}</span>${l.title}`;
-  b.title = l.en;
-  b.addEventListener('click', () => go(l.id));
+  b.type = 'button'; b.dataset.level = id;
+  b.innerHTML = `<span class="n">${n}</span>${title}`;
+  b.title = en;
+  b.addEventListener('click', () => go(id === 'floors' ? 'floor-botten' : id));
   nav.append(b);
+}
+const floorNav = $('#floors');
+floorNav.innerHTML = '<span>Våning:</span>';
+for (const l of floorLevels) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.dataset.level = l.id; b.textContent = l.title;
+  b.addEventListener('click', () => go(l.id));
+  floorNav.append(b);
 }
 
 // ---- pan and zoom ----
@@ -250,8 +267,7 @@ function levelIntro(id) {
     kingdom: 'Five regions, each with its own colour and sounds: the capital, the mountains, the forests and lakes, the coast and the farm country. The places already in the show cluster in the forest above the town.',
     capital: 'The royal capital at the head of the fjord. The castle stands on its rocky rise to the west; streets wind down to the square and the harbour.',
     castle: 'The castle and its grounds. Elsa’s ice tower is on the left of the silhouette, in every picture of the castle.',
-    floors: 'Every room, floor by floor. Dashed rooms are secret.',
-  }[id];
+  }[id] ?? `${levelById[id].title}: one floor of the castle. The outside walls, the stairs and the two towers are in the same place on every floor, so you can follow a stair from one plan to the next. Dashed rooms are secret.`;
 }
 
 // ---- place list for the level ----
@@ -277,7 +293,10 @@ function go(id, fromHash) {
   if (!levelById[id]) id = 'kingdom';
   level = id;
   document.querySelectorAll('.map').forEach((m) => (m.hidden = m.dataset.level !== id));
-  nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.level === id)));
+  const isFloor = !!levelById[id].floor;
+  nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.level === id || (isFloor && b.dataset.level === 'floors'))));
+  floorNav.hidden = !isFloor;
+  floorNav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.level === id)));
   reset(false);
   if (selected && placeById[selected]?.level !== id) selected = null;
   renderList(); renderCard();

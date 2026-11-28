@@ -325,7 +325,7 @@ function labelBox(text, x, y, size) { const w = text.length * size * 0.56 + 18, 
 function reservedFor(level, extra = []) {
   const rs = [];
   for (const p of placesOf(level)) {
-    if (p.rect) continue;
+    if (p.rect || p.circ || p.rects) continue;
     const size = p.zoom ? 17 : 14;
     const b = labelBox(nm(p.name), p.x + (p.lx ?? 0), p.y + (p.ly ?? 30), size);
     if (p.zoom) b[2] += 30;
@@ -339,7 +339,7 @@ function drawPlaces(level) {
   let out = '';
   const regions = Object.fromEntries(W.regions.map((r) => [r.id, r]));
   for (const p of placesOf(level)) {
-    if (p.rect) continue;
+    if (p.rect || p.circ || p.rects) continue;
     const ic = icon(p.kind, p.x, p.y, p);
     const lx = p.x + (p.lx ?? 0), ly = p.y + (p.ly ?? 30);
     const reg = regions[p.region];
@@ -606,118 +606,17 @@ function levelCapital() {
   return o + frame(nm('{capital}'), 'The capital and its surroundings', 3);
 }
 
-// ================= LEVEL 4: THE CASTLE AND GROUNDS =================
-function levelCastle() {
-  const r = rng(44);
-  let o = `<g clip-path="url(#clip-castle)"><rect width="1000" height="700" fill="${C.sea}"/>`;
-  const rock = [[60, 40], [400, 20], [760, 40], [1020, 80], [1020, 470], [880, 520], [780, 640], [600, 680], [400, 650], [260, 640], [180, 600], [90, 520], [40, 380], [30, 200]];
-  o += P(smooth(rock), C.rock, 2.6);
-  const top = [[90, 70], [400, 50], [760, 70], [1020, 100], [1020, 440], [870, 480], [760, 590], [600, 630], [420, 600], [280, 580], [190, 540], [110, 470], [70, 330], [70, 180]];
-  o += `<path d="${smooth(top)}" fill="${C.snow}"/><path d="${smooth(top)}" fill="url(#dots-castle)" opacity="0.4"/>`;
-  // the town edge on the right
-  for (let i = 0; i < 6; i++) o += house(940 + (i % 2) * 34, 140 + i * 50, houseCols[i % houseCols.length], 1.1);
-  // Slottsbacken arriving
-  o += `<path d="M1020 400 Q940 400 880 384" fill="none" stroke="${C.stoneShade}" stroke-width="26" stroke-linecap="round"/><path d="M1020 400 Q940 400 880 384" fill="none" stroke="${C.stone}" stroke-width="22" stroke-linecap="round"/>`;
-  // garden walls
-  o += `<path d="${smooth([[120, 120], [520, 100], [900, 120], [900, 440], [780, 560], [560, 590], [300, 560], [150, 470], [110, 300]])}" fill="none" stroke="${C.stoneShade}" stroke-width="10"/>`;
-  o += `<path d="${smooth([[120, 120], [520, 100], [900, 120], [900, 440], [780, 560], [560, 590], [300, 560], [150, 470], [110, 300]])}" fill="none" stroke="${C.stone}" stroke-width="6"/>`;
-  // garden: hedges, pond, apple trees, rose arches
-  o += `<ellipse cx="400" cy="505" rx="58" ry="26" fill="${C.ice}" ${ol(2)}/>` + `<path d="M370 500 q10 -4 20 0 M410 512 q10 -4 20 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-  for (const [x, y, w] of [[250, 470, 60], [530, 470, 50], [280, 560, 70], [470, 560, 80]]) o += rect(x - w / 2, y - 8, w, 16, C.treeShade, 8, 1.8);
-  for (const [x, y] of [[310, 470], [330, 545], [480, 480], [520, 540], [260, 420], [600, 520]]) o += roundTree(x, y, 0.85, C.tree) + circ(x - 4, y - 18, 2.2, C.red, 0) + circ(x + 5, y - 22, 2.2, C.red, 0);
-  for (const [x, y] of [[340, 440], [460, 440]]) o += `<path d="M${x - 12} ${y} q12 -22 24 0" fill="none" stroke="${C.rasp}" stroke-width="4"/><path d="M${x - 12} ${y} q12 -22 24 0" fill="none" ${ol(1.2)}/>`;
-  // kitchen garden beds
-  for (let i = 0; i < 3; i++) o += rect(160 + i * 28, 300, 20, 50, '#C9A57A', 3, 1.6) + `<path d="M${168 + i * 28} 310 l0 30 M${176 + i * 28} 310 l0 30" stroke="${C.treeShade}" stroke-width="3" stroke-dasharray="3 5"/>`;
-  // sledging slope (north-west, outside the wall)
-  o += P('M62 236 Q84 150 150 136 Q214 128 246 236 Z', C.snow, 2) + `<path d="M150 136 Q214 128 246 236 L196 236 Q196 170 150 136 Z" fill="${C.shade}"/>` + P('M62 236 Q84 150 150 136 Q214 128 246 236 Z', 'none', 2) +
-    `<path d="M140 142 Q112 180 92 228" fill="none" stroke="${C.ice2}" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>` + rect(96, 214, 16, 6, C.red, 2, 1.4);
-  // courtyard
-  o += `<path d="M420 300 L690 300 L720 430 L390 430 Z" fill="${C.stone}" ${ol(2)}/><path d="M420 300 L690 300 L720 430 L390 430 Z" fill="url(#dots-castle)" opacity="0.5"/>`;
-  o += circ(545, 400, 12, C.stoneShade, 2) + circ(545, 400, 6, '#4A4F8C', 1.4);
-  // wings
-  o += rect(350, 250, 70, 190, C.stone, 3, 2.2) + P('M346 250 L385 226 L424 250 Z', C.roof, 2) + rect(690, 250, 70, 190, C.stone, 3, 2.2) + P('M686 250 L725 226 L764 250 Z', C.roof, 2);
-  for (let i = 0; i < 5; i++) o += rect(362, 268 + i * 34, 10, 14, C.yellow, 4, 1.3) + rect(738, 268 + i * 34, 10, 14, C.yellow, 4, 1.3);
-  // south wall with balcony and gatehouse to the east
-  o += `<path d="M390 440 L720 440" ${ol(8)}/><path d="M390 440 L720 440" stroke="${C.stone}" stroke-width="5"/>`;
-  o += rect(800, 330, 80, 90, C.stone, 4, 2.2) + P('M796 330 L840 296 L884 330 Z', C.roof, 2) + P('M824 420 L824 386 Q840 368 856 386 L856 420 Z', C.woodDark, 1.8) + `<path d="M760 384 L800 384" ${ol(8)}/><path d="M760 384 L800 384" stroke="${C.stone}" stroke-width="5"/>`;
-  // stables
-  o += rect(680, 480, 110, 50, C.red, 3, 2.2) + P('M676 480 L700 456 L770 456 L794 480 Z', C.roof, 2) + [690, 718, 746].map((x) => P(`M${x} 530 L${x} 506 Q${x + 9} 498 ${x + 18} 506 L${x + 18} 530 Z`, C.woodDark, 1.4)).join('');
-  // the main building with towers (the same silhouette as everywhere)
-  o += castle(545, 300, 2.1, { rock: false });
-  // lookout terrace
-  o += P('M530 600 Q590 640 650 600 L640 590 Q590 620 540 590 Z', C.stone, 1.8) + `<path d="M536 596 Q590 630 646 596" fill="none" stroke="${C.woodDark}" stroke-width="2" stroke-dasharray="2 4"/>`;
-  // cliff stairs and jetty
-  o += `<path d="M300 560 L250 580 L280 600 L220 620 L250 640 L180 662" fill="none" stroke="${C.stoneShade}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 560 L250 580 L280 600 L220 620 L250 640 L180 662" fill="none" stroke="${C.stone}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>`;
-  o += rect(60, 650, 130, 12, C.wood, 2, 2) + house(70, 650, C.red, 1.1, C.woodDark) + boat(150, 684, 0.8, C.ice3);
-  // secret passage
-  o += `<path d="M470 330 Q360 470 300 560 Q240 620 190 655" fill="none" stroke="${C.rasp}" stroke-width="3" stroke-dasharray="4 8" stroke-linecap="round" opacity="0.8"/>`;
-  o += waves(r, 18, [20, 560, 980, 140], (x, y) => inPoly(x, y, rock));
-  o += drawPlaces('castle');
-  o += label('… hemliga gången', 212, 452, { size: 11, stroke: C.rasp, opacity: 0.85 });
-  o += edgeArrow(940, 470, 'ner till Stortorget', '→') + compass(930, 580, 0.75) + `</g>`;
-  return o + frame(nm('{castle}'), 'The castle and its grounds', 4);
-}
-
-// ================= LEVEL 5: FLOOR PLANS =================
-function levelFloors() {
-  let o = `<rect width="1000" height="700" fill="${C.paper}"/>`;
-  const panels = { kallaren: [66, 106], botten: [511, 106], over: [66, 396], torn: [511, 396] }; // 470x312 panels drawn at 90 %
-  const tint = { kallaren: '#E6E6F7', botten: '#FBF1D6', over: '#FBE3EA', torn: '#D8F1EF' };
-  for (const fl of W.floors) {
-    const [px, py] = panels[fl.id];
-    o += `<g transform="translate(${px} ${py}) scale(0.9)">`;
-    o += rect(0, 0, 470, 312, '#fff', 14, 2.4) + rect(0, 0, 470, 44, tint[fl.id], 14, 0) + `<path d="M0 44 L470 44" ${ol(1.6)}/>` + rect(0, 0, 470, 312, 'none', 14, 2.4);
-    o += `<text x="18" y="30" font-size="20" fill="${C.navy}" class="m-big">${esc(fl.name)}</text><text x="452" y="30" text-anchor="end" font-size="12" fill="#5A5E8C">${esc(fl.en)}</text>`;
-    for (const p of W.places.filter((q) => q.floor === fl.id)) {
-      const [x, y, w, h] = p.rect;
-      const fill = p.secret ? '#FFF0F4' : p.id === 'istornet' ? C.ice : tint[fl.id];
-      o += `<g class="place" data-id="${p.id}">` + rect(x, y + 4, w, h - 8, fill, 8, 2, p.secret ? `stroke-dasharray="6 5"` : '');
-      // Short rooms: the furniture shrinks and sits below the room's name.
-      const art = roomArt(p.id, x, y + 4, w, h - 8), ax = x + w / 2, ay = y + 4 + (h - 8) / 2 + 10;
-      o += h >= 60 && h < 100 ? `<g transform="translate(${f1(ax)} ${f1(y + h - 18)}) scale(0.62) translate(${f1(-ax)} ${f1(-ay - 8)})">${art}</g>` : art;
-      const fs = w < 120 ? 13 : 15, thin = h < 60;
-      o += thin ? `<text x="${f1(x + 14)}" y="${f1(y + h / 2 + 5)}" font-size="${fs}" fill="${C.navy}">${esc(nm(p.name))}</text></g>`
-        : `<text x="${f1(x + w / 2)}" y="${f1(y + 28)}" text-anchor="middle" font-size="${fs}" fill="${C.navy}">${esc(nm(p.name))}</text></g>`;
-    }
-    o += `</g>`;
-  }
-  o += `<text x="975" y="90" text-anchor="end" font-size="12" fill="#5A5E8C">streckad = hemlig · dashed = secret</text>`;
-  return o + frame(nm('Inne i {castle}'), 'Inside the castle', 5);
-}
-// little furniture so each room reads at a glance
-function roomArt(id, x, y, w, h) {
-  const cx = x + w / 2, cy = y + h / 2 + 10;
-  switch (id) {
-    case 'iskallaren': return rect(cx - 30, cy - 4, 18, 16, '#fff', 2, 1.4) + rect(cx - 8, cy - 4, 18, 16, C.ice, 2, 1.4) + rect(cx + 14, cy - 4, 18, 16, '#fff', 2, 1.4) + rect(cx - 18, cy - 20, 18, 16, C.ice, 2, 1.4);
-    case 'matkallaren': return [0, 1, 2].map((i) => circ(cx - 30 + i * 30, cy + 4, 10, C.wood, 1.6)).join('') + `<path d="M${cx - 40} ${cy - 16} l80 0" ${ol(2)}/>` + [0, 1, 2, 3].map((i) => rect(cx - 36 + i * 20, cy - 26, 10, 10, [C.rasp, C.yellow, C.orange, C.red][i], 2, 1.2)).join('');
-    case 'gamla-forradet': return rect(cx - 34, cy - 6, 30, 20, C.wood, 3, 1.6) + rect(cx + 2, cy - 2, 34, 6, C.red, 2, 1.4) + `<path d="M${cx + 2} ${cy + 4} q-4 8 4 10 M${cx + 36} ${cy + 4} q4 8 -4 10" fill="none" ${ol(1.4)}/>`;
-    case 'hemliga-gangen': return `<path d="M${x + 150} ${y + h / 2} L${x + w - 130} ${y + h / 2}" stroke="${C.rasp}" stroke-width="2" stroke-dasharray="3 6"/>` + circ(x + 170, y + h / 2, 4, C.yellow, 1.2) + circ(x + w - 150, y + h / 2, 4, C.yellow, 1.2) + `<text x="${x + w - 14}" y="${y + h / 2 + 4}" text-anchor="end" font-size="11" fill="#B8405F">→ Slottsbryggan</text>`;
-    case 'entrehallen': return `<path d="M${cx - 30} ${cy + 24} Q${cx - 40} ${cy - 6} ${cx} ${cy - 10} Q${cx + 40} ${cy - 6} ${cx + 30} ${cy + 24}" fill="none" stroke="${C.wood}" stroke-width="8"/>` + `<path d="M${cx - 10} ${cy + 26} l20 0" ${ol(3)}/>`;
-    case 'tronsalen': return `<path d="M${cx} ${cy + 60} L${cx} ${cy - 10}" stroke="${C.rasp}" stroke-width="16" opacity="0.5"/>` + P(`M${cx - 14} ${cy - 14} L${cx - 14} ${cy - 40} Q${cx} ${cy - 52} ${cx + 14} ${cy - 40} L${cx + 14} ${cy - 14} Z`, C.ice2, 1.8) + snowflake(cx, cy - 36, 6) + rect(cx - 16, cy - 16, 32, 8, C.yellow, 2, 1.6);
-    case 'stora-salen': return rect(cx - 14, cy - 40, 28, 110, C.wood, 6, 1.8) + [0, 1, 2, 3, 4].map((i) => circ(cx - 22, cy - 30 + i * 22, 5, C.stoneShade, 1.2) + circ(cx + 22, cy - 30 + i * 22, 5, C.stoneShade, 1.2)).join('');
-    case 'koket': return rect(x + 12, y + 30, 36, 24, C.roof, 3, 1.6) + circ(x + 22, y + 36, 3, C.orange, 0) + circ(x + 38, y + 36, 3, C.orange, 0) + rect(cx + 6, y + 34, 40, 16, C.wood, 3, 1.4) + circ(cx + 26, y + 30, 6, '#D9822E', 1.3);
-    case 'portrattgalleriet': return [0, 1, 2, 3, 4, 5].map((i) => rect(x + 170 + i * 44, y + h / 2 - 8, 16, 16, [C.ice2, C.rasp, C.yellow, C.teal][i % 4], 2, 1.3)).join('');
-    case 'balsalen': return circ(cx, cy - 4, 26, 'none', 2) + [0, 1, 2, 3, 4, 5].map((i) => circ(cx + Math.cos(i) * 26, cy - 4 + Math.sin(i) * 26, 4, C.yellow, 1.2)).join('') + circ(cx, cy - 4, 8, C.ice, 1.6) + `<path d="M${x + 14} ${y + h - 14} L${x + w - 14} ${y + h - 14}" stroke="${C.wood}" stroke-width="3" stroke-dasharray="10 6"/>`;
-    case 'balkongen': return `<path d="M${x + 100} ${y + h / 2} L${x + w - 16} ${y + h / 2}" stroke="${C.woodDark}" stroke-width="2" stroke-dasharray="2 4"/>`;
-    case 'biblioteket': return [0, 1, 2, 3, 4].map((i) => rect(x + 12 + i * 8, y + 32, 6, 22, [C.rasp, C.teal, C.yellow, C.ice3, C.red][i], 1, 1)).join('') + rect(cx + 6, cy + 10, 36, 16, C.pink, 6, 1.4);
-    case 'familjerummet': return P(`M${cx - 18} ${y + h - 6} L${cx - 18} ${cy + 6} Q${cx} ${cy - 10} ${cx + 18} ${cy + 6} L${cx + 18} ${y + h - 6} Z`, C.stoneShade, 1.8) + P(`M${cx - 6} ${y + h - 10} q6 -18 12 0 Z`, C.orange, 1.2) + `<ellipse cx="${cx}" cy="${cy - 18}" rx="30" ry="8" fill="${C.rasp}" opacity="0.35"/>`;
-    case 'systrarnas-rum': return rect(cx - 62, cy - 14, 34, 22, C.ice2, 6, 1.6) + snowflake(cx - 45, cy - 24, 6) + `<ellipse cx="${cx}" cy="${cy}" rx="18" ry="8" fill="${C.yellow}" opacity="0.6"/>` +
-      rect(cx + 28, cy - 14, 34, 22, C.rasp, 6, 1.6) + `<path d="M${cx + 32} ${cy + 2} q10 -8 26 -2" fill="none" stroke="${C.yellow}" stroke-width="3"/>`;
-    case 'foraldrarnas-rum': return rect(cx - 30, cy - 12, 44, 26, C.rasp, 6, 1.6) + rect(cx - 30, cy - 12, 44, 8, '#fff', 4, 1.4) + P(`M${cx - 34} ${cy - 14} Q${cx - 8} ${cy - 30} ${cx + 18} ${cy - 14}`, 'none', 2) + rect(cx + 34, cy - 10, 30, 20, C.ice, 4, 1.4);
-    case 'brunnskammaren': return circ(x + w - 80, y + h / 2, 14, C.stoneShade, 1.8) + circ(x + w - 80, y + h / 2, 7, '#4A4F8C', 1.4) + `<path d="M${x + w - 80} ${y + h / 2 - 7} l0 -14" ${ol(1.4)}/>`;
-    case 'gastrummet': return rect(x + w - 70, y + h / 2 - 7, 30, 14, C.tree, 4, 1.4);
-    case 'istornet': return `<ellipse cx="${cx}" cy="${cy}" rx="44" ry="70" fill="#fff" opacity="0.5"/>` + `<path d="M${cx} ${cy + 60} q-30 -20 0 -40 q30 -20 0 -40 q-30 -20 0 -40" fill="none" stroke="${C.ice3}" stroke-width="4" stroke-linecap="round"/>` + snowflake(cx + 26, cy - 40, 9) + snowflake(cx - 28, cy + 20, 7);
-    case 'vinden': return P(`M${x + 12} ${y + h - 6} L${cx} ${y + 34} L${x + w - 12} ${y + h - 6}`, 'none', 2) + rect(cx - 40, cy + 20, 28, 18, C.wood, 3, 1.4) + circ(cx + 26, cy + 26, 10, C.red, 1.4) + circ(cx, cy - 18, 12, C.ice, 1.6);
-    case 'stjarntornet': return `<path d="M${cx - 20} ${cy + 30} L${cx + 14} ${cy - 20}" ${ol(6)}/><path d="M${cx - 20} ${cy + 30} L${cx + 14} ${cy - 20}" stroke="${C.yellow}" stroke-width="3"/>` + [0, 1, 2].map((i) => `<path d="M${cx - 30 + i * 28} ${y + 44 + (i % 2) * 10} l0 8 M${cx - 34 + i * 28} ${y + 48 + (i % 2) * 10} l8 0" stroke="${C.yellow}" stroke-width="2.4" stroke-linecap="round"/>`).join('');
-    case 'hemliga-trappan': return `<path d="M${x + 150} ${y + h / 2 + 6} l20 0 l0 -6 l20 0 l0 -6 l20 0" fill="none" stroke="${C.rasp}" stroke-width="2" stroke-dasharray="3 4"/><text x="${x + w - 14}" y="${y + h / 2 + 4}" text-anchor="end" font-size="11" fill="#B8405F">vinden → familjerummet</text>`;
-    default: return '';
-  }
-}
+// ================= LEVELS 4 AND 5: THE CASTLE =================
+// In their own file: tools/world-maps-castle.cjs (one footprint for the castle map and every floor plan).
+const { levelCastle, levelFloor } = require('./world-maps-castle.cjs')({
+  C, W, nm, esc, f1, rng, smooth, inPoly, P, circ, rect, ol, spruce, roundTree, house, boat, waves, label, edgeArrow, compass, drawPlaces, frame, snowflake,
+});
 
 // ---------- build ----------
-const LEVELS = [
-  ['world', levelWorld], ['kingdom', levelKingdom], ['capital', levelCapital], ['castle', levelCastle], ['floors', levelFloors],
-];
+// One map per level; level 5 is one floor plan per floor (5a cellar … 5d attic and towers).
+const DRAW = { world: levelWorld, kingdom: levelKingdom, capital: levelCapital, castle: levelCastle };
+const LEVELS = W.levels.map((l) => [l.id, l.floor ? () => levelFloor(l.floor) : DRAW[l.id]]);
+const fileOf = (lv) => (lv.floor ? `5${'abcd'[W.floors.findIndex((f) => f.id === lv.floor)]}-${lv.floor}` : `${lv.n}-${lv.id}`);
 const outDir = path.join(WORLD_DIR, 'maps');
 fs.mkdirSync(outDir, { recursive: true });
 const svgs = {};
@@ -725,7 +624,7 @@ for (const [id, fn] of LEVELS) {
   const lv = W.levels.find((l) => l.id === id);
   const svg = svgDoc(id, fn(), `${nm(lv.name)} – ${lv.en}`);
   svgs[id] = svg;
-  const file = path.join(outDir, `${lv.n}-${id}.svg`);
+  const file = path.join(outDir, `${fileOf(lv)}.svg`);
   fs.writeFileSync(file, svg);
   console.log('wrote', path.relative(ROOT, file));
 }
@@ -752,7 +651,7 @@ if (process.argv.includes('--png')) {
       await page.setContent(`<!doctype html><html><head><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet"></head><body style="margin:0">${svgs[id]}</body></html>`);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
-      const file = path.join(outDir, `${lv.n}-${id}.png`);
+      const file = path.join(outDir, `${fileOf(lv)}.png`);
       await (await page.$('svg')).screenshot({ path: file });
       console.log('wrote', path.relative(ROOT, file));
     }
