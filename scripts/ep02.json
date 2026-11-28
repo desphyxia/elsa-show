@@ -260,7 +260,8 @@
           "type": "line",
           "character": "anna",
           "text": "Det snöar…",
-          "expression": "forvanad"
+          "expression": "forvanad",
+          "take": 2
         },
         {
           "type": "music",
@@ -321,7 +322,8 @@
           "text": "God jul, Anna.",
           "expression": "glad",
           "action": "hug",
-          "toward": "anna"
+          "toward": "anna",
+          "take": 2
         },
         {
           "type": "line",
@@ -516,7 +518,8 @@
           "character": "olof",
           "text": "God jul! God jul! God jul allihop!",
           "action": "dance",
-          "expression": "skrattar"
+          "expression": "skrattar",
+          "take": 1
         },
         {
           "type": "line",
@@ -552,14 +555,16 @@
           "character": "kristoffer",
           "text": "Alla? På en pulka?",
           "expression": "forvanad",
-          "toward": "anna"
+          "toward": "anna",
+          "take": 3
         },
         {
           "type": "line",
           "character": "anna",
           "text": "Alla!",
           "expression": "skrattar",
-          "action": "clap"
+          "action": "clap",
+          "take": 1
         },
         {
           "type": "magic",
@@ -626,35 +631,35 @@
           "type": "action",
           "character": "kristoffer",
           "action": "sledRide",
-          "seconds": 14.04,
+          "seconds": 19.87,
           "wait": false
         },
         {
           "type": "action",
           "character": "anna",
           "action": "sledRide",
-          "seconds": 14.04,
+          "seconds": 19.87,
           "wait": false
         },
         {
           "type": "action",
           "character": "elsa",
           "action": "sledRide",
-          "seconds": 14.04,
+          "seconds": 19.87,
           "wait": false
         },
         {
           "type": "action",
           "character": "olof",
           "action": "sledRide",
-          "seconds": 14.04,
+          "seconds": 19.87,
           "wait": false
         },
         {
           "type": "action",
           "character": "sven",
           "action": "sledRide",
-          "seconds": 14.04,
+          "seconds": 19.87,
           "wait": false
         },
         {
@@ -683,13 +688,15 @@
           "type": "line",
           "character": "kristoffer",
           "text": "Det här kommer inte att gå bra.",
-          "expression": "frustrerad"
+          "expression": "frustrerad",
+          "take": 3
         },
         {
           "type": "line",
           "character": "anna",
           "text": "Kör!",
-          "expression": "skrattar"
+          "expression": "skrattar",
+          "take": 1
         },
         {
           "type": "sfx",
@@ -889,7 +896,8 @@
           "type": "line",
           "character": "olof",
           "text": "Igen! Igen!",
-          "expression": "skrattar"
+          "expression": "skrattar",
+          "take": 3
         },
         {
           "type": "camera",
@@ -930,7 +938,8 @@
           "type": "line",
           "character": "kristoffer",
           "text": "Typiskt.",
-          "expression": "frustrerad"
+          "expression": "frustrerad",
+          "take": 2
         },
         {
           "type": "action",
@@ -963,7 +972,8 @@
           "type": "line",
           "character": "kristoffer",
           "text": "Nej. Det är… förmiddag.",
-          "expression": "fundersam"
+          "expression": "fundersam",
+          "take": 1
         },
         {
           "type": "line",
@@ -1317,7 +1327,8 @@
           "character": "pappa",
           "text": "Nu!",
           "expression": "skrattar",
-          "action": "clap"
+          "action": "clap",
+          "take": 1
         },
         {
           "type": "music",
@@ -2133,7 +2144,8 @@
           "character": "kristoffer",
           "text": "Jag smakar bara.",
           "expression": "glad",
-          "action": "munch"
+          "action": "munch",
+          "take": 2
         },
         {
           "type": "camera",
@@ -2663,7 +2675,8 @@
           "type": "line",
           "character": "elsa",
           "text": "Godnatt, Anna. God jul.",
-          "expression": "sover"
+          "expression": "sover",
+          "take": 3
         },
         {
           "type": "expression",
