@@ -44,24 +44,24 @@ interface Meta {
 }
 
 /** Characters this line would bill if it is not cached yet (0 when cached or fake). */
-export function pendingChars(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean, context?: LineContext): number {
+export function pendingChars(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean, context?: LineContext, take = 0): number {
   if (fake) return 0;
   const { post: _post, ...raw } = voice;
-  const key = lineKey(text, raw, fake, 0, context);
+  const key = lineKey(text, raw, fake, take, context);
   return fs.existsSync(path.join(cacheRoot, 'tts', `${key}.json`)) ? 0 : [...text].length;
 }
 
 /** Characters a batch would bill, counting each uncached raw take once. */
-export function pendingCharsBatch(cacheRoot: string, items: { text: string; voice: VoiceConfig; context?: LineContext }[], fake: boolean): number {
+export function pendingCharsBatch(cacheRoot: string, items: { text: string; voice: VoiceConfig; context?: LineContext; take?: number }[], fake: boolean): number {
   if (fake) return 0;
   const seen = new Set<string>();
   let n = 0;
-  for (const { text, voice, context } of items) {
+  for (const { text, voice, context, take } of items) {
     const { post: _post, ...raw } = voice;
-    const key = lineKey(text, raw, fake, 0, context);
+    const key = lineKey(text, raw, fake, take ?? 0, context);
     if (seen.has(key)) continue;
     seen.add(key);
-    n += pendingChars(cacheRoot, text, voice, fake, context);
+    n += pendingChars(cacheRoot, text, voice, fake, context, take ?? 0);
   }
   return n;
 }
@@ -177,21 +177,23 @@ const MAX_RETAKES = 4;
  * Get a line; post-processing (pitch) is applied to a cached raw take, so variants never re-bill.
  * Glitchy takes are re-recorded with a new seed (up to MAX_RETAKES) and the most normal take is used.
  * Deterministic: later runs pick the same take from the cache without billing.
+ * `take` starts from a chosen take instead of the first (a script's `take`, picked by tools/voice-takes.ts).
  */
 export async function getLine(
   cacheRoot: string,
   text: string,
   voice: VoiceConfig,
   fake: boolean,
-  context?: LineContext
+  context?: LineContext,
+  first = 0
 ): Promise<TtsLine & { retakes: number; glitchy: boolean }> {
   const { post, ...raw } = voice;
-  let best = await getRawLine(cacheRoot, text, raw, fake, 0, context);
+  let best = await getRawLine(cacheRoot, text, raw, fake, first, context);
   let charsBilled = best.charsBilled;
   let retakes = 0;
   let worst = fake ? 0 : oddness(cacheRoot, best);
   if (worst > 1) {
-    for (let take = 1; take <= MAX_RETAKES; take++) {
+    for (let take = first + 1; take <= first + MAX_RETAKES; take++) {
       const r = await getRawLine(cacheRoot, text, raw, fake, take, context);
       charsBilled += r.charsBilled;
       retakes++;

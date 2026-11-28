@@ -44,6 +44,8 @@ const Line = z.object({
   expression: ExpressionId.optional(),
   action: ActionId.optional(),
   toward: Toward.optional(),
+  /** Which recorded take to use (0 = the first). Set when the best of several takes was picked (tools/voice-takes.ts). */
+  take: z.number().int().min(0).max(30).optional(),
   /** Silence after the line, seconds (default: settings.gapAfterLine). */
   pauseAfter: z.number().min(0).max(5).optional(),
 });

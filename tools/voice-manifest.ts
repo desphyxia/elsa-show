@@ -19,8 +19,8 @@ for (const [si, sc] of s.scenes.entries()) for (const [bi, b] of sc.beats.entrie
     if (seen.has(key)) continue;
     seen.add(key);
     const ctx = contextFor(v, contexts, si, bi);
-    if (pendingChars(CACHE, b.text, v, false, ctx)) throw new Error('not cached: ' + key);
-    const r = await getLine(CACHE, b.text, v, false, ctx);
+    if (pendingChars(CACHE, b.text, v, false, ctx, b.take)) throw new Error('not cached: ' + key);
+    const r = await getLine(CACHE, b.text, v, false, ctx, b.take);
     if (r.charsBilled) throw new Error('billed!');
     out.push({ character: sven ? 'kristoffer (Sven-röst)' : w, voice: v.name, scene: si, text: b.text, audio: `${CACHE}/${r.audio}`, dur: r.durationSec, retakes: r.retakes, chorus: (b.chorus ?? []).length > 0 });
   }

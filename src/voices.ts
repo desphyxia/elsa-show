@@ -56,14 +56,14 @@ export const CAST_VOICES: Record<string, VoiceConfig> = {
   // No pitch or speed processing: shifting pitch moves the voice's formants and makes each line sound like a
   // different person. Consistency comes from a steadier stability setting instead.
   // episode 2's A/B test: Elsa, Olof, Kristoffer, the king and the queen sound more Swedish and steadier on the
-  // multilingual model; Anna stays on the draft model, where she sounded better
+  // multilingual model, and so does the narrator; Anna stays on the draft model, where she sounded better
   elsa: steady('Jessica'), // natural speed, unprocessed (chosen after trying Lily)
   anna: voice('Bella', { stability: 0.75 }),
   olof: steady('Charlie', { speed: 1.05 }), // chosen: the slightly faster version
   kristoffer: steady('Chris'),
   mamma: steady('Matilda'), // the queen; chosen after the voice tasting (episode 2)
   pappa: steady('George'), // the king; chosen
-  narrator: voice('Will'),
+  narrator: steady('Will'), // moved to the steadier model too, after listening (episode 2)
 };
 
 export type Candidate = keyof typeof VOICE_IDS | { label: string; v: VoiceConfig };

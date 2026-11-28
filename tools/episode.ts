@@ -66,7 +66,7 @@ const batch = lines.flatMap(({ b, si, bi }) =>
   b.type === 'line'
     ? speakersOf(b).map((who) => {
         const voice = voiceOf(who, who === b.character ? b.voice : undefined);
-        return { text: b.text, voice, context: contextFor(voice, contexts, si, bi) };
+        return { text: b.text, voice, context: contextFor(voice, contexts, si, bi), take: b.take };
       })
     : [],
 );
@@ -86,7 +86,7 @@ for (const { b, si, bi } of lines) {
   if (b.type !== 'line') continue;
   for (const who of speakersOf(b)) {
     const voice = voiceOf(who, who === b.character ? b.voice : undefined);
-    const r = await getLine(CACHE, b.text, voice, fake, contextFor(voice, contexts, si, bi));
+    const r = await getLine(CACHE, b.text, voice, fake, contextFor(voice, contexts, si, bi), b.take);
     billed += r.charsBilled;
     if (r.retakes && r.charsBilled) console.log(`  (omtagning ×${r.retakes}: en utdragen ljudglitch spelades in igen)`);
     audio.set(`${si}:${bi}:${who}`, r);
