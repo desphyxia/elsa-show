@@ -72,16 +72,27 @@ export function pace(line: Pick<TtsLine, 'timings'>): number {
 
 /**
  * Longest single letter in a take, in seconds. A known TTS glitch stretches one sound for 1–3 s
- * (normal letters last < 0.25 s). Intentionally long sounds are ignored: runs of the same letter
- * ("Wiii", "Zzz", "Hmm") and the letter right before an ellipsis or a dash.
+ * (normal letters last < 0.25 s). Intentionally long sounds are ignored: runs of three or more of the
+ * same letter ("Wiii", "Zzz"), a doubled letter in a short sound word ("Hmm", "Mm"), and the letter
+ * right before an ellipsis or a dash. A doubled letter in an ordinary word ("till", "alla") is checked.
  */
 export function longestLetter(line: Pick<TtsLine, 'timings'>): number {
   const t = line.timings;
+  const isLetter = (k: number) => /\p{L}/u.test(t[k]?.char ?? '');
+  const same = (k: number, c: string) => t[k]?.char.toLowerCase() === c;
   let worst = 0;
   for (let i = 0; i < t.length; i++) {
     const c = t[i].char.toLowerCase();
     if (!/\p{L}/u.test(c)) continue;
-    const run = t[i - 1]?.char.toLowerCase() === c || t[i + 1]?.char.toLowerCase() === c;
+    let a = i;
+    let b = i;
+    while (same(a - 1, c)) a--;
+    while (same(b + 1, c)) b++;
+    let w0 = i;
+    let w1 = i;
+    while (isLetter(w0 - 1)) w0--;
+    while (isLetter(w1 + 1)) w1++;
+    const run = b - a + 1 >= 3 || (b > a && w1 - w0 + 1 <= 3);
     const beforePause = /[…—-]/.test(t[i + 1]?.char ?? '');
     if (run || beforePause) continue;
     worst = Math.max(worst, t[i].end - t[i].start);
@@ -95,6 +106,8 @@ export function isGlitchy(line: Pick<TtsLine, 'timings'>, _text?: string): boole
 
 const LOUD = 0.1; // frame RMS above this is voice, not a pause (speech peaks around 0.3-0.6)
 const MAX_LOUD_PAUSE = 0.5;
+const VOICED = 0.04; // quieter sound that is still a voice (breaths and room tone stay below)
+const MAX_VOICED_IN_PAUSE = 0.5;
 
 /**
  * Longest stretch of loud sound inside one pause, in seconds. The other known TTS glitch: the aligner
@@ -102,10 +115,20 @@ const MAX_LOUD_PAUSE = 0.5;
  * Pauses right after an intentional run of letters ("Wiii!", "Zzz…") are ignored.
  */
 export function loudPause(line: Pick<TtsLine, 'timings'>, samples: Float32Array, sr = 16000): number {
+  return pauseSound(line, samples, sr).loud;
+}
+
+/**
+ * What is heard inside the pauses: the longest stretch of loud sound (`loud`) and, per pause, the total
+ * time of any voice at all (`voiced`): extra words mumbled into a pause ("Nej, nej! [nej]") are quieter
+ * and come in short bits, so they show up there.
+ */
+export function pauseSound(line: Pick<TtsLine, 'timings'>, samples: Float32Array, sr = 16000): { loud: number; voiced: number } {
   const t = line.timings;
   const isLetter = (c: string) => /\p{L}/u.test(c);
   const frame = Math.floor(0.05 * sr);
   let worst = 0;
+  let voicedWorst = 0;
   for (let i = 0; i < t.length; ) {
     if (isLetter(t[i].char)) {
       i++;
@@ -119,22 +142,30 @@ export function loudPause(line: Pick<TtsLine, 'timings'>, samples: Float32Array,
       const a = Math.floor(t[i].start * sr);
       const b = Math.min(samples.length, Math.floor(t[j - 1].end * sr));
       let run = 0;
+      let voiced = 0;
+      // the first and last 0.1 s of a pause may still hold the end/start of a word
+      const inner0 = a + Math.floor(0.1 * sr);
+      const inner1 = b - Math.floor(0.1 * sr);
       for (let k = a; k + frame <= b; k += frame) {
         let e = 0;
         for (let m = k; m < k + frame; m++) e += samples[m] * samples[m];
-        run = Math.sqrt(e / frame) > LOUD ? run + 0.05 : 0;
+        const rms = Math.sqrt(e / frame);
+        run = rms > LOUD ? run + 0.05 : 0;
         worst = Math.max(worst, run);
+        if (rms > VOICED && k >= inner0 && k + frame <= inner1) voiced += 0.05;
       }
+      voicedWorst = Math.max(voicedWorst, voiced);
     }
     i = j;
   }
-  return worst;
+  return { loud: worst, voiced: voicedWorst };
 }
 
 /** How odd a real take sounds: 0 is clean; above 1 is a glitch (a stretched letter or a loud pause). */
 export function oddness(cacheRoot: string, line: Pick<TtsLine, 'timings' | 'audio'>): number {
   const samples = decodeMono16k(path.join(cacheRoot, line.audio));
-  return Math.max(longestLetter(line) / 0.6, loudPause(line, samples) / MAX_LOUD_PAUSE);
+  const p = pauseSound(line, samples);
+  return Math.max(longestLetter(line) / 0.6, p.loud / MAX_LOUD_PAUSE, p.voiced / MAX_VOICED_IN_PAUSE);
 }
 
 const MAX_RETAKES = 4;
