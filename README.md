@@ -145,7 +145,7 @@ Lines are capped at 90 characters and 15 words. For calmer moments (godnatt), ra
 
 ## Voices
 
-There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Anna = Bella (stability 0.75), Olof = Charlie, Kristoffer = Chris, narrator = Will. the king (`pappa`) = George, the queen (`mamma`) = Matilda. No audio processing; Olof and the Sven voice are 5% faster, everyone else at natural speed.
+There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Anna = Bella (stability 0.75), Olof = Charlie, Kristoffer = Chris, narrator = Will, the king (`pappa`) = George, the queen (`mamma`) = Matilda. Since episode 2, Elsa, Olof, Kristoffer (and his Sven voice), the king and the queen use `eleven_multilingual_v2` with steadier settings, and each of their lines is voiced with the lines before and after it in the scene as context (`src/tts/context.ts`): they sounded clearly more Swedish that way (`docs/audio/ep02/rösttest-ab.html`). Anna and the narrator stay on `eleven_turbo_v2_5`. That model costs 1 credit per character instead of 0.5. No audio processing; Olof and the Sven voice are 5% faster, everyone else at natural speed. To check how Swedish and how steady the voices sound, run `tools/voice-manifest.ts` and `tools/voice-check.py` (see their headers).
 `npm run voices -- anna` generates short test lines for that character's candidates and writes `out/voices/index.html`.
 
 ## Other commands
