@@ -2,14 +2,14 @@
 rem Elsas Vinterland, episode 1 in 3D, rendered on this computer's graphics card.
 rem Double-click to start. Close the window to pause; double-click again to carry on where it stopped.
 rem First time? Run  blender\render-ep01-3d.bat test  for an 11-second check (look and speed).
-rem Needs Blender 5.2 LTS (https://www.blender.org/download/lts/).
+rem Needs Blender 5.3 or 5.2 LTS (https://www.blender.org/download/).
 setlocal
 cd /d "%~dp0\.."
 set BLENDER=
 for %%P in ("%ProgramFiles%\Blender Foundation\Blender 5.2\blender.exe" "%ProgramFiles%\Blender Foundation\Blender 5.3\blender.exe") do if exist %%P set BLENDER=%%P
 if "%BLENDER%"=="" for /f "delims=" %%B in ('where blender 2^>nul') do set BLENDER="%%B"
 if "%BLENDER%"=="" (
-  echo Could not find Blender. Install Blender 5.2 LTS from https://www.blender.org/download/lts/ and try again.
+  echo Could not find Blender. Install Blender 5.3 from https://www.blender.org/download/ and try again.
   pause
   exit /b 1
 )

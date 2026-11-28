@@ -193,9 +193,11 @@ npx tsx tools/frames3d-to-mp4.ts out/ep01.timeline.json --every 2   # -> out/3d/
 ```
 - `--mode preview` renders on this machine's CPU (slow; for checks). `--frames 100,200` renders just those frames.
 - Rendering keeps frames already done, so it can be stopped and started again (`--redo` to start over).
+- `--dry` poses every frame (characters, props, magic) without rendering: it finds a crash in minutes per scene
+  instead of halfway through a night's render. Run it after changing the 3D code.
 
 **The final episode on a graphics card** (the family computer's RTX 2060 Super):
-1. Install Blender 5.2 LTS and get this repository (it contains everything needed: `blender/episodes/ep01/`
+1. Install Blender 5.3 (5.2 LTS works too) and get this repository (it contains everything needed: `blender/episodes/ep01/`
    holds the episode's motion and its mixed sound, so no Node, voices or API keys are needed there).
 2. First a quick check: run `blender\render-ep01-3d.bat test` (or `blender/render-ep01-3d.sh test`). It renders
    the first 11 seconds in full quality to `out/3d/ep01-test.mp4` and prints the seconds per frame
@@ -205,7 +207,7 @@ npx tsx tools/frames3d-to-mp4.ts out/ep01.timeline.json --every 2   # -> out/3d/
    then puts frames and sound together into `out/3d/elsas-vinterland-ep01-3d.mp4`.
 4. To refresh the package after changing the script: run the first two commands above, then
    `npx tsx tools/frames3d-to-mp4.ts out/ep01.timeline.json --audio-only blender/episodes/ep01/audio.m4a`
-   and `gzip -9 -c out/ep01.motion3d.json > blender/episodes/ep01/motion3d.json.gz`.
+   and `gzip -9 -n -c out/ep01.motion3d.json > blender/episodes/ep01/motion3d.json.gz`.
 
 **What is where** (`blender/`):
 
