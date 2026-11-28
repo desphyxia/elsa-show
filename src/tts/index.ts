@@ -8,15 +8,17 @@ import { pitchShift } from '../audio/ffmpeg';
 import { decodeMono16k, medianF0 } from '../audio/pitch';
 import { synthesizeWithTimestamps } from './elevenlabs';
 import { estimateDuration, fakeTimings, silentWav } from './fake';
-import type { CharTiming, TtsLine, VoiceConfig } from './types';
+import type { CharTiming, LineContext, TtsLine, VoiceConfig } from './types';
 
 export * from './types';
 
 const CACHE_VERSION = 1;
 
-export function lineKey(text: string, voice: VoiceConfig, fake: boolean, take = 0): string {
+export function lineKey(text: string, voice: VoiceConfig, fake: boolean, take = 0, context?: LineContext): string {
   const payload = JSON.stringify({
     ...(take ? { take } : {}),
+    // only lines voiced with their neighbours get a different key, so every existing take stays valid
+    ...(context?.previous || context?.next ? { context } : {}),
     v: CACHE_VERSION,
     fake,
     text,
@@ -175,15 +177,21 @@ const MAX_RETAKES = 4;
  * Glitchy takes are re-recorded with a new seed (up to MAX_RETAKES) and the most normal take is used.
  * Deterministic: later runs pick the same take from the cache without billing.
  */
-export async function getLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean): Promise<TtsLine & { retakes: number; glitchy: boolean }> {
+export async function getLine(
+  cacheRoot: string,
+  text: string,
+  voice: VoiceConfig,
+  fake: boolean,
+  context?: LineContext
+): Promise<TtsLine & { retakes: number; glitchy: boolean }> {
   const { post, ...raw } = voice;
-  let best = await getRawLine(cacheRoot, text, raw, fake, 0);
+  let best = await getRawLine(cacheRoot, text, raw, fake, 0, context);
   let charsBilled = best.charsBilled;
   let retakes = 0;
   let worst = fake ? 0 : oddness(cacheRoot, best);
   if (worst > 1) {
     for (let take = 1; take <= MAX_RETAKES; take++) {
-      const r = await getRawLine(cacheRoot, text, raw, fake, take);
+      const r = await getRawLine(cacheRoot, text, raw, fake, take, context);
       charsBilled += r.charsBilled;
       retakes++;
       const odd = oddness(cacheRoot, r);
@@ -218,10 +226,10 @@ function applyPost<T extends TtsLine>(cacheRoot: string, base: T, post: VoiceCon
   return { ...base, audio: rel };
 }
 
-async function getRawLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean, take: number): Promise<TtsLine> {
+async function getRawLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean, take: number, context?: LineContext): Promise<TtsLine> {
   const dir = path.join(cacheRoot, 'tts');
   fs.mkdirSync(dir, { recursive: true });
-  const key = lineKey(text, voice, fake, take);
+  const key = lineKey(text, voice, fake, take, context);
   const metaFile = path.join(dir, `${key}.json`);
   if (fs.existsSync(metaFile)) {
     const m = JSON.parse(fs.readFileSync(metaFile, 'utf8')) as Meta;
@@ -237,7 +245,7 @@ async function getRawLine(cacheRoot: string, text: string, voice: VoiceConfig, f
     audioRel = `tts/${key}.wav`;
     fs.writeFileSync(path.join(cacheRoot, audioRel), silentWav(durationSec));
   } else {
-    const r = await synthesizeWithTimestamps(text, voice, take ? 1000 + take : undefined);
+    const r = await synthesizeWithTimestamps(text, voice, take ? 1000 + take : undefined, context);
     audioRel = `tts/${key}.mp3`;
     fs.writeFileSync(path.join(cacheRoot, audioRel), r.audio);
     const mm = await parseBuffer(r.audio, { mimeType: 'audio/mpeg' }, { duration: true });

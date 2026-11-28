@@ -6,6 +6,12 @@ export interface VoiceSettings {
   speed?: number; // 0.7 .. 1.2
 }
 
+/** The text around a line (the lines before and after it), so the voice keeps the flow of the scene. */
+export interface LineContext {
+  previous?: string;
+  next?: string;
+}
+
 export interface VoiceConfig {
   voiceId: string;
   /** Display name, for logs only. */
