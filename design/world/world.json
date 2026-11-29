@@ -242,7 +242,7 @@
       ],
       "lx": -18,
       "ly": 26,
-      "desc": "The round, open hill below the cabin where the friends meet and play. From the top you can see the castle's ice tower."
+      "desc": "The round, open hill below the cabin where the friends meet and play. From the top you can see the castle's ice tower. The castle is on the horizon to the south-west, above the town's roofs."
     },
     {
       "id": "granskogen",
@@ -282,7 +282,7 @@
       ],
       "lx": -54,
       "ly": 10,
-      "desc": "The long sledging slope from the hill country down to the town. Elsa's ice slides end here."
+      "desc": "The long sledging slope from the hill country down to the town. Elsa's ice slides end here. The castle stands across the bay, beside the town far below."
     },
     {
       "id": "baecken",
@@ -572,10 +572,14 @@
       "x": 255,
       "y": 235,
       "zoom": "castle",
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 92,
-      "desc": "The royal family's home on its rocky rise: the king, the queen, Elsa and Anna. Elsa's ice tower makes it visible from almost everywhere in town."
+      "desc": "The royal family's home on its rocky rise: the king, the queen, Elsa and Anna. In the show it is seen from the garden in front of the gate, with both wings, the courtyard wall and Elsa's ice tower. It is also on the horizon from Snökullen and Backen.",
+      "bg": [
+        "slottet",
+        "slottet-night"
+      ]
     },
     {
       "id": "slottsbacken",

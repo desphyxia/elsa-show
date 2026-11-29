@@ -2,7 +2,7 @@
 // the characters' ground (depth 1) and a little foreground framing (in front).
 import type { Background } from './index';
 import {
-  DAY, NIGHT, aurora, bigTrunk, cabin, clouds, cornerBranch, cottage, f, fence, hills, line, mound, pine, pineRow,
+  DAY, NIGHT, aurora, bigTrunk, cabin, castleFar, castleFront, clouds, cornerBranch, cottage, f, fence, hills, line, mound, pine, pineRow,
   rock, sky, smoke, snowfall, stars, sunOrMoon, woodpile, type Pal,
 } from './kit';
 
@@ -31,6 +31,8 @@ function snowyHill(p: Pal, id: string, name: string): Background {
         depth: 0.3,
         draw: () =>
           `<path d="M-200 640 Q300 520 640 600 Q980 500 1300 590 Q1620 520 2400 600 V1300 H-200Z" fill="${p.far}" ${line(p)}/>` +
+          // the castle on the horizon to the south-west, above the town (docs/world-design.md §8)
+          castleFar(p, 800, 566, 0.62) + cottage(p, 960, 586, 0.26) + cottage(p, 1030, 580, 0.24) + cottage(p, 1095, 584, 0.25) +
           cottage(p, 1610, 600, 0.9) + pine(p, 1470, 650, 0.75) + pine(p, 1790, 650, 0.95) + pine(p, 1880, 670, 0.7),
       },
       { depth: 0.6, draw: () => pine(p, 250, 700, 1.0) + pine(p, 110, 720, 0.8) + pine(p, 2080, 720, 0.9) + pine(p, 2330, 700, 1.05) },
@@ -247,10 +249,12 @@ function hill(): Background {
         depth: 0.3,
         draw: (t, span) =>
           hills(p, span, 720, 20, p.far, 51) +
-          // the village far below, with Kristoffer's cabin smoking
-          cottage(p, 1500, 735, 0.45) + cottage(p, 1640, 740, 0.4) + cottage(p, 1790, 732, 0.5) + smoke(p, t, 1810, 670, 0.5) + pineRow(p, span, 745, 260, 0.35, 0.5, 52),
+          // the town far below, with the castle on its rise beside it
+          castleFar(p, 1400, 730, 0.56) +
+          cottage(p, 1570, 736, 0.45) + cottage(p, 1650, 740, 0.4) + cottage(p, 1790, 732, 0.5) + smoke(p, t, 1810, 670, 0.5) +
+          pineRow(p, span, 745, 260, 0.35, 0.5, 52, (x) => x > 1230 && x < 1530),
       },
-      { depth: 0.6, draw: (_t, span) => pineRow(p, span, 820, 300, 0.9, 1.2, 53, (x) => x < 900) },
+      { depth: 0.6, draw: (_t, span) => pineRow(p, span, 820, 300, 0.9, 1.2, 53, (x) => x < 900 || (x > 1150 && x < 1600)) },
       {
         depth: 1,
         draw: (t, span) => {
@@ -264,6 +268,56 @@ function hill(): Background {
           );
         },
       },
+      frontSnow(p),
+    ],
+  };
+}
+
+// ---------------------------------------------------------------- Slottet (seen from the south, in front of the gate)
+function castlePlace(p: Pal, id: string, name: string): Background {
+  // plan x 120-880 -> screen x0..x0+1520, then shrunk to 80 % around the centre tower so the whole castle fits
+  const k = 2.0, base = 800, cx = 1240, s = 0.8, x0 = cx - (500 - 120) * k;
+  const gate = cx + (x0 + (580 - 120) * k - cx) * s; // where the gate ends up on screen
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.3,
+    magicLight: p.night ? 1 : 0.5,
+    layers: [
+      skyLayer(p, `${id}-sky`, [2240, 150]),
+      // the wooded hillside behind the castle (north)
+      { depth: 0.25, draw: (_t, span) => hills(p, span, 560, 26, p.far, 61) + pineRow(p, span, 590, 120, 0.5, 0.75, 62) },
+      {
+        depth: 0.55,
+        draw: (_t, span) =>
+          `<path d="M-200 ${base - 4} Q${span * 0.3} ${base - 14} ${span * 0.55} ${base - 4} Q${span * 0.8} ${base + 4} ${span + 200} ${base - 6} V1300 H-200Z" fill="${p.snow}" ${line(p)}/>` +
+          `<g transform="translate(${cx} ${base}) scale(${s}) translate(${-cx} ${-base})">${castleFront(p, x0, k, base)}</g>`,
+      },
+      {
+        depth: 0.8,
+        draw: () => {
+          // the garden in front of the courtyard wall: snowy hedges, apple trees, lanterns by the path
+          const lantern = (x: number) =>
+            (p.night ? `<circle cx="${x}" cy="${742}" r="70" fill="${p.window}" opacity="0.22"/>` : '') +
+            `<g ${line(p, 3)}><rect x="${x - 5}" y="760" width="10" height="110" fill="#5A4A52"/><rect x="${x - 16}" y="722" width="32" height="40" rx="7" fill="${p.window}"/><path d="M${x - 20} 722 h40 l-8 -14 h-24Z" fill="#5A4A52"/></g>`;
+          return (
+            `<g ${line(p)}><rect x="120" y="800" width="420" height="70" rx="34" fill="${p.pine}"/><rect x="1830" y="800" width="520" height="70" rx="34" fill="${p.pine}"/></g>` +
+            `<path d="M130 806 Q330 784 530 806 M1840 806 Q2090 784 2340 806" stroke="${p.snow}" stroke-width="16" stroke-linecap="round" fill="none"/>` +
+            pine(p, 2480, 860, 1.05) + pine(p, -20, 860, 1.0) + lantern(gate - 110) + lantern(gate + 110)
+          );
+        },
+      },
+      {
+        depth: 1,
+        draw: (t, span) =>
+          hills(p, span, 860, 10, p.snow, 63, 700) +
+          // the gravel path from the gate, and Slottsbacken leading away east towards town
+          `<path d="M${gate - 40} 862 Q${gate - 60} 930 ${gate - 130} 1010 L${gate + 150} 1010 Q${gate + 80} 930 ${gate + 40} 862Z" fill="${p.snowShade}" opacity="0.75"/>` +
+          `<path d="M${gate + 60} 990 Q${gate + 400} 930 2700 930" fill="none" stroke="${p.snowShade}" stroke-width="60" stroke-linecap="round" opacity="0.75"/>` +
+          snowfall(t, span, p.night ? 18 : 30, p.night ? 0.8 : 0.9),
+      },
+      { depth: 1.3, front: true, draw: () => mound(p, -60, 1110, 520, 110) + mound(p, 2380, 1110, 520, 100) },
       frontSnow(p),
     ],
   };
@@ -295,5 +349,7 @@ export const PLACES: Background[] = [
   stream(),
   bigSpruce(),
   hill(),
+  castlePlace(DAY, 'slottet', 'Slottet'),
+  castlePlace(NIGHT, 'slottet-night', 'Slottet på kvällen'),
   title,
 ];
