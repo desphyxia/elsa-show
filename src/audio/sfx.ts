@@ -233,7 +233,9 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
     lowpass(x, 500);
     lowpass(x, 500);
   });
-  let out = scale(wind, place === 'hill' ? 0.9 : 0.55);
+  // indoors the wind is only a faint murmur outside the windows
+  const indoors = place.startsWith('systrarnas-rum');
+  let out = scale(wind, place === 'hill' ? 0.9 : indoors ? 0.12 : 0.55);
   if (place === 'stream') {
     // a trickling stream: band-passed noise with gentle random gurgles
     const water = noiseBurst(seed + 1, seconds, (t) => 0.6 + 0.4 * Math.abs(Math.sin(t * 3.1) * Math.sin(t * 1.7)), (x) => bandpass(x, 1100, 0.6));

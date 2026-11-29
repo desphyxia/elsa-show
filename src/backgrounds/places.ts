@@ -323,6 +323,150 @@ function castlePlace(p: Pal, id: string, name: string): Background {
   };
 }
 
+// ---------------------------------------------------------------- Elsas och Annas rum (indoors)
+// The sisters' shared room on the upper floor, at the north-west corner by Istornet (docs/world-design.md §6).
+// Seen facing the north wall: Elsa's side on the left (by the little door to the ice tower stair), Anna's on
+// the right. The windows look out on the hillside behind the castle.
+function sistersRoom(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const R = {
+    elsaWall: n ? '#56629C' : '#DCEFFB',
+    annaWall: n ? '#6C5F95' : '#FCE6D4',
+    stencil: n ? '#6C79B4' : '#FFFFFF',
+    wainscot: n ? '#5E4F6E' : '#C9A57A',
+    beam: n ? '#4A3F5E' : '#B08868',
+    floor: n ? '#5E5274' : '#E3C29A',
+    board: n ? '#514666' : '#CFA97E',
+    wood: n ? '#6E5A70' : '#B08868',
+    elsaQuilt: n ? '#5C7FC0' : '#96D4F4',
+    annaQuilt: n ? '#9A4A78' : '#D9577A',
+    linen: n ? '#AEB4D6' : '#FFFFFF',
+    elsaCurtain: n ? '#7F9BD0' : '#BFE3F7',
+    annaCurtain: n ? '#9A4A78' : '#E7849F',
+    lamp: p.window,
+    ice: n ? '#9FC3EE' : '#CFEFFC',
+  };
+  const W1 = [470, 650], W2 = [1770, 1950]; // the two windows (x from-to), arched tops
+  const winTop = 250, winBot = 620, wallBot = 830, floorY = 870;
+  const winHole = ([a, b]: number[]) => { const r = (b - a) / 2; return `M${a} ${winBot} V${winTop + r} A${r} ${r} 0 0 1 ${b} ${winTop + r} V${winBot}Z`; };
+  const L = (w = 3) => line(p, w);
+  const bed = (x0: number, x1: number, quilt: string, messy: boolean) => {
+    const top = floorY - 180;
+    let b = `<g ${L()}>`;
+    b += `<rect x="${x0}" y="${top - 70}" width="34" height="${floorY - top + 70}" rx="14" fill="${R.wood}"/>`; // headboard
+    b += `<rect x="${x1 - 30}" y="${top - 10}" width="30" height="${floorY - top + 10}" rx="12" fill="${R.wood}"/>`; // footboard
+    b += `<rect x="${x0 + 20}" y="${top + 20}" width="${x1 - x0 - 40}" height="44" rx="10" fill="${R.linen}"/>`; // mattress
+    b += messy
+      ? `<path d="M${x0 + 120} ${top + 12} Q${x0 + 200} ${top - 30} ${x0 + 280} ${top + 6} Q${x1 - 120} ${top - 24} ${x1 - 40} ${top + 18} L${x1 - 26} ${floorY - 50} Q${(x0 + x1) / 2} ${floorY - 30} ${x0 + 150} ${floorY - 46}Z" fill="${quilt}"/>` +
+        `<ellipse cx="${x0 + 96}" cy="${top - 2}" rx="56" ry="24" fill="${R.linen}" transform="rotate(-14 ${x0 + 96} ${top - 2})"/>`
+      : `<path d="M${x0 + 150} ${top + 14} H${x1 - 34} L${x1 - 30} ${floorY - 44} Q${(x0 + x1) / 2 + 60} ${floorY - 34} ${x0 + 150} ${floorY - 44}Z" fill="${quilt}"/>` +
+        `<path d="M${x0 + 150} ${top + 14} H${x1 - 34}" stroke="${R.linen}" stroke-width="12"/>` +
+        `<ellipse cx="${x0 + 92}" cy="${top + 4}" rx="56" ry="22" fill="${R.linen}"/>`;
+    b += `</g>`;
+    return b;
+  };
+  const curtains = ([a, b]: number[], col: string, dots: string) => {
+    let c = `<g ${L()}>`;
+    for (const side of [-1, 1]) {
+      const x = side < 0 ? a - 18 : b + 18;
+      c += `<path d="M${x - 34 * side} ${winTop - 20} Q${x + 20 * side} ${winTop + 120} ${x - 6 * side} ${winBot - 120} Q${x + 30 * side} ${winBot - 40} ${x + 6 * side} ${winBot + 60} L${x - 40 * side} ${winBot + 60} Q${x - 30 * side} ${winBot - 60} ${x - 50 * side} ${winBot - 140} Q${x - 60 * side} ${winTop + 120} ${x - 34 * side} ${winTop - 20}Z" fill="${col}"/>`;
+      for (let k = 0; k < 4; k++) c += `<circle cx="${x - 22 * side}" cy="${winTop + 40 + k * 90}" r="6" fill="${dots}" stroke="none"/>`;
+    }
+    return c + `<path d="M${a - 70} ${winTop - 22} H${b + 70}" stroke="${R.wood}" stroke-width="10" stroke-linecap="round"/></g>`;
+  };
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.3,
+    magicLight: n ? 1 : 0.7,
+    layers: [
+      // outside the windows: the hillside behind the castle
+      {
+        depth: 0.3,
+        draw: (t, span) =>
+          sky(p, `${id}-sky`, span) + (n ? stars(t, span, 520, 60) + aurora(t, span) : '') + sunOrMoon(p, 1880, 330) +
+          hills(p, span, 560, 30, p.snow, 71) + pineRow(p, span, 590, 140, 0.55, 0.8, 72),
+      },
+      // the room: walls with the windows cut out, curtains, door, pictures, beds
+      {
+        depth: 0.92,
+        draw: (_t, span) => {
+          const right = span + 200;
+          let o = `<path fill-rule="evenodd" d="M-200 -200 H980 V${wallBot} H-200Z ${winHole(W1)}" fill="${R.elsaWall}" ${L()}/>`;
+          o += `<path fill-rule="evenodd" d="M980 -200 H${right} V${wallBot} H980Z ${winHole(W2)}" fill="${R.annaWall}" ${L()}/>`;
+          // stencils: snowflakes on Elsa's side, little flowers on Anna's
+          for (let y = 120; y < 700; y += 140) for (let x = -120 + ((y / 140) % 2) * 70; x < 960; x += 140) {
+            if (x > W1[0] - 80 && x < W1[1] + 80 && y > winTop - 40) continue;
+            o += `<path d="M${x} ${y - 12} V${y + 12} M${x - 10} ${y - 6} L${x + 10} ${y + 6} M${x - 10} ${y + 6} L${x + 10} ${y - 6}" stroke="${R.stencil}" stroke-width="3" stroke-linecap="round" opacity="0.8"/>`;
+          }
+          for (let y = 120; y < 700; y += 140) for (let x = 1060 + ((y / 140) % 2) * 70; x < right; x += 140) {
+            if ((x > W2[0] - 80 && x < W2[1] + 80 && y > winTop - 40) || (x > 2040 && x < 2390 && y > 200 && y < 600)) continue;
+            o += `<g stroke="none" opacity="0.7"><circle cx="${x}" cy="${y}" r="5" fill="${n ? '#8E7FB8' : '#F2C14E'}"/>${[0, 1, 2, 3].map((k) => `<circle cx="${x + 9 * Math.cos(k * 1.57)}" cy="${y + 9 * Math.sin(k * 1.57)}" r="5" fill="${n ? '#8E7FB8' : '#F4A6B8'}"/>`).join('')}</g>`;
+          }
+          // window frames and frost on Elsa's panes
+          for (const w of [W1, W2]) o += `<path d="${winHole(w)} M${(w[0] + w[1]) / 2} ${winTop} V${winBot} M${w[0]} ${winTop + 230} H${w[1]}" fill="none" stroke="${R.wood}" stroke-width="12" stroke-linejoin="round"/><path d="${winHole(w)}" fill="none" ${L()}/>`;
+          o += `<path d="M${W1[0] + 14} ${winBot - 10} q20 -40 50 -30 M${W1[1] - 14} ${winBot - 10} q-20 -40 -50 -30 M${W1[0] + 14} ${winTop + 130} q24 10 30 40" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9"/>`;
+          o += curtains(W1, R.elsaCurtain, '#FFFFFF') + curtains(W2, R.annaCurtain, n ? '#C9A3D0' : '#F2C14E');
+          // the little door to the ice tower stair, with a soft frosty glow
+          o += `<ellipse cx="90" cy="640" rx="170" ry="230" fill="#CFEFFC" opacity="${n ? 0.3 : 0.45}"/>` +
+            `<path d="M20 ${wallBot} V560 Q20 470 90 470 Q160 470 160 560 V${wallBot}Z" fill="${R.ice}" ${L()}/>` +
+            `<path d="M48 ${wallBot - 20} V570 Q48 506 90 506 Q132 506 132 570 V${wallBot - 20}" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.8"/>` +
+            `<circle cx="140" cy="690" r="8" fill="#5FA8D6" ${L(2)}/>`;
+          // Elsa's shelf with books and a snow globe; a little family picture
+          o += `<g ${L()}><rect x="760" y="380" width="170" height="14" rx="4" fill="${R.wood}"/>` +
+            [0, 1, 2, 3].map((k) => `<rect x="${772 + k * 20}" y="${322 + (k % 2) * 6}" width="16" height="${58 - (k % 2) * 6}" rx="3" fill="${['#96D4F4', '#5FA8D6', '#FFFFFF', '#BFE3F7'][k]}"/>`).join('') +
+            `<circle cx="890" cy="352" r="24" fill="#E8F6FF" opacity="0.9"/><rect x="872" y="372" width="36" height="10" rx="3" fill="${R.wood}"/>` +
+            `<rect x="270" y="300" width="120" height="96" rx="8" fill="${R.wood}"/><rect x="282" y="312" width="96" height="72" rx="4" fill="${n ? '#8C97C8' : '#FFF9EF'}"/>` +
+            [300, 324, 346, 364].map((x, k) => `<circle cx="${x}" cy="${350 - (k < 2 ? 6 : 0)}" r="${k < 2 ? 9 : 7}" fill="${['#5A3A2A', '#A9552F', '#F8F0DC', '#D2703F'][k]}"/>`).join('') + `</g>`;
+          // Anna's side: a picture-book map of the kingdom, a drawing, and bunting
+          o += `<g ${L()} transform="translate(-70 0)"><rect x="2140" y="220" width="320" height="230" rx="8" fill="${R.wood}"/><rect x="2156" y="236" width="288" height="198" rx="4" fill="${n ? '#8C97C8' : '#A9DCF2'}"/>` +
+            `<path d="M2230 260 Q2330 248 2420 262 L2430 420 L2200 420 Q2220 380 2196 340 Q2230 300 2230 260Z" fill="${n ? '#B9BFDC' : '#FCFEFF'}"/>` +
+            `<path d="M2250 300 l20 -26 l20 26 M2300 290 l18 -24 l18 24 M2350 300 l18 -24 l18 24" fill="${n ? '#9AA1C8' : '#D9DBF0'}"/>` +
+            `<circle cx="2290" cy="370" r="8" fill="#D9577A"/><path d="M2330 400 q20 -10 40 0" fill="none" stroke="#5FA8D6" stroke-width="5"/>` +
+            `<rect x="2180" y="500" width="110" height="80" rx="4" fill="${n ? '#B9BFDC' : '#FFFFFF'}" transform="rotate(-6 2235 540)"/>` +
+            `<path d="M2200 560 l20 -26 l20 18 l26 -30 l24 38" fill="none" stroke="#3FB0A8" stroke-width="5" transform="rotate(-6 2235 540)"/></g>`;
+          o += `<path d="M1080 150 Q1400 210 1700 150" fill="none" ${L(2)}/>` +
+            Array.from({ length: 9 }, (_, k) => { const x = 1100 + k * 66, y = 150 + 60 * Math.sin((k / 8) * Math.PI) - 4; return `<path d="M${x} ${y} l26 0 l-13 34Z" fill="${['#D9577A', '#F2C14E', '#3FB0A8'][k % 3]}" ${L(2)}/>`; }).join('');
+          // ceiling beam and wainscot
+          o += `<rect x="-200" y="-200" width="${right + 200}" height="250" fill="${R.beam}" ${L()}/>` +
+            `<rect x="-200" y="${wallBot - 130}" width="${right + 200}" height="130" fill="${R.wainscot}" ${L()}/>` +
+            `<path d="M-200 ${wallBot - 110} H${right}" stroke="${n ? '#4A3F5E' : '#B08868'}" stroke-width="6"/>`;
+          // the beds against the wall, and the nightstand with its lamp between them
+          o += bed(260, 860, R.elsaQuilt, false) + bed(1540, 2140, R.annaQuilt, true);
+          o += `<g ${L()}><rect x="1110" y="${floorY - 130}" width="150" height="130" rx="10" fill="${R.wood}"/><rect x="1130" y="${floorY - 96}" width="110" height="36" rx="6" fill="${n ? '#5E4F6E' : '#C99A6B'}"/>` +
+            `<rect x="1170" y="${floorY - 190}" width="30" height="60" rx="8" fill="${R.lamp}"/><path d="M1150 ${floorY - 190} h70 l-14 -44 h-42Z" fill="${n ? '#F6C945' : '#FFF4E0'}"/></g>` +
+            (n ? `<circle cx="1185" cy="${floorY - 210}" r="140" fill="${R.lamp}" opacity="0.22"/><circle cx="1185" cy="${floorY - 210}" r="60" fill="${R.lamp}" opacity="0.3"/>` : '');
+          // Anna's boots kicked off by her bed; Elsa's slippers neatly paired
+          o += `<g ${L(2)}><path d="M2160 ${floorY} l0 -40 q20 0 20 18 l18 6 l0 16Z" fill="#8A5A3B"/><path d="M2220 ${floorY} l12 -36 q20 4 16 22 l18 10 l-6 12Z" fill="#8A5A3B"/>` +
+            `<ellipse cx="900" cy="${floorY - 6}" rx="26" ry="10" fill="#96D4F4"/><ellipse cx="950" cy="${floorY - 6}" rx="26" ry="10" fill="#96D4F4"/></g>`;
+          return o;
+        },
+      },
+      // the floor: boards and a striped rag rug
+      {
+        depth: 1,
+        draw: (_t, span) => {
+          let o = `<rect x="-200" y="${wallBot}" width="${span + 400}" height="${1300 - wallBot}" fill="${R.floor}" ${line(p)}/>`;
+          for (let y = wallBot + 34; y < 1300; y += 40 + (y - wallBot) * 0.12) o += `<path d="M-200 ${f(y)} H${span + 200}" stroke="${R.board}" stroke-width="4"/>`;
+          o += `<ellipse cx="1190" cy="980" rx="560" ry="70" fill="${n ? '#7A6A9E' : '#FFF4E0'}" ${line(p)}/>` +
+            [0.85, 0.65, 0.45].map((k, i) => `<ellipse cx="1190" cy="980" rx="${f(560 * k)}" ry="${f(70 * k)}" fill="none" stroke="${['#D9577A', '#F2C14E', '#3FB0A8'][i]}" stroke-width="10" opacity="${n ? 0.6 : 0.9}"/>`).join('');
+          if (n) o += `<path d="M${W1[0]} ${wallBot} L${W1[0] - 120} 1100 L${W1[1] + 60} 1100 L${W1[1]} ${wallBot}Z M${W2[0]} ${wallBot} L${W2[0] - 120} 1100 L${W2[1] + 60} 1100 L${W2[1]} ${wallBot}Z" fill="#CFEFFC" opacity="0.08"/>`;
+          return o;
+        },
+      },
+      // in front: the corner of the toy chest and a pile of books
+      {
+        depth: 1.3,
+        front: true,
+        draw: () =>
+          `<g ${line(p, 4)}><rect x="-80" y="960" width="300" height="180" rx="14" fill="${R.wood}"/><path d="M-80 1000 H220" stroke="${n ? '#4A3F5E' : '#8E6A4E'}" stroke-width="6"/>` +
+          `<rect x="2380" y="1030" width="170" height="34" rx="6" fill="#5FA8D6"/><rect x="2396" y="996" width="150" height="34" rx="6" fill="#D9577A"/><rect x="2370" y="962" width="160" height="34" rx="6" fill="#F2C14E"/></g>`,
+      },
+    ],
+  };
+}
+
 // ---------------------------------------------------------------- Title
 const title: Background = {
   id: 'title-night',
@@ -351,5 +495,7 @@ export const PLACES: Background[] = [
   hill(),
   castlePlace(DAY, 'slottet', 'Slottet'),
   castlePlace(NIGHT, 'slottet-night', 'Slottet på kvällen'),
+  sistersRoom(DAY, 'systrarnas-rum', 'Elsas och Annas rum'),
+  sistersRoom(NIGHT, 'systrarnas-rum-night', 'Elsas och Annas rum på kvällen'),
   title,
 ];

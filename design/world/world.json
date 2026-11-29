@@ -1367,8 +1367,12 @@
         240,
         100
       ],
-      "status": "planned",
-      "desc": "The sisters share one big room at the corner by Istornet. Elsa's side is calm blue with frost-flower curtains; Anna's side is warm and colourful, with maps on the wall and a bed that is never made. A small door leads to the ice tower stair."
+      "status": "built",
+      "desc": "The sisters share one big room at the corner by Istornet. Elsa's side is calm blue with frost-flower curtains; Anna's side is warm and colourful, with maps on the wall and a bed that is never made. A small door leads to the ice tower stair.",
+      "bg": [
+        "systrarnas-rum",
+        "systrarnas-rum-night"
+      ]
     },
     {
       "id": "foraldrarnas-rum",
