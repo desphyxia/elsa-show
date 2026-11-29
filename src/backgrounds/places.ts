@@ -467,6 +467,223 @@ function sistersRoom(p: Pal, id: string, name: string): Background {
   };
 }
 
+// ---------------------------------------------------------------- shared bits for rooms
+const archHole = (a: number, b: number, top: number, bot: number) => { const r = (b - a) / 2; return `M${a} ${bot} V${top + r} A${r} ${r} 0 0 1 ${b} ${top + r} V${bot}Z`; };
+function windowFrame(p: Pal, a: number, b: number, top: number, bot: number, wood: string): string {
+  const r = (b - a) / 2;
+  return `<path d="${archHole(a, b, top, bot)} M${(a + b) / 2} ${top} V${bot} M${a} ${top + r + (bot - top - r) * 0.45} H${b}" fill="none" stroke="${wood}" stroke-width="12" stroke-linejoin="round"/><path d="${archHole(a, b, top, bot)}" fill="none" ${line(p)}/>` +
+    `<rect x="${a - 24}" y="${bot}" width="${b - a + 48}" height="18" rx="6" fill="${wood}" ${line(p)}/>`;
+}
+function boardFloor(p: Pal, span: number, top: number, fill: string, board: string): string {
+  let o = `<rect x="-200" y="${top}" width="${span + 400}" height="${1300 - top}" fill="${fill}" ${line(p)}/>`;
+  for (let y = top + 34; y < 1300; y += 40 + (y - top) * 0.12) o += `<path d="M-200 ${f(y)} H${span + 200}" stroke="${board}" stroke-width="4"/>`;
+  return o;
+}
+/** A slowly swaying flame (no flicker): style guide §12. */
+function flame(t: number, x: number, y: number, s: number, seed: number): string {
+  const sw = 6 * Math.sin(t * 1.3 + seed) * s, h = (70 + 8 * Math.sin(t * 0.9 + seed * 2)) * s;
+  return `<path d="M${f(x - 26 * s)} ${f(y)} Q${f(x - 30 * s)} ${f(y - h * 0.5)} ${f(x + sw)} ${f(y - h)} Q${f(x + 30 * s)} ${f(y - h * 0.5)} ${f(x + 26 * s)} ${f(y)}Z" fill="#F6C945" stroke="#EE9B3A" stroke-width="${f(4 * s)}" stroke-linejoin="round"/>` +
+    `<path d="M${f(x - 12 * s)} ${f(y)} Q${f(x - 12 * s)} ${f(y - h * 0.3)} ${f(x + sw * 0.6)} ${f(y - h * 0.55)} Q${f(x + 12 * s)} ${f(y - h * 0.3)} ${f(x + 12 * s)} ${f(y)}Z" fill="#FFF4E0" stroke="none"/>`;
+}
+
+// ---------------------------------------------------------------- Köket (indoors)
+// The kitchen in the north-west corner of the ground floor, facing the north wall: the kitchen-garden door on the
+// left (west), the big stove in the middle, the cellar door and the pantry on the right (east).
+function kitchen(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const K = {
+    wall: n ? '#6B5E8A' : '#F8E7C0', tile: n ? '#8A8FC0' : '#FFFFFF', tileBlue: n ? '#5C7FC0' : '#5FA8D6',
+    beam: n ? '#4A3F5E' : '#B08868', wood: n ? '#6E5A70' : '#B08868', woodDark: n ? '#4A3F5E' : '#8A5A3B',
+    stove: n ? '#3F4B78' : '#5C6F8F', copper: n ? '#B0704A' : '#D9822E', floor: n ? '#6A5876' : '#E8B48F', tileLine: n ? '#5A4A66' : '#D09A78',
+    curtain: n ? '#9A4A78' : '#D9577A', plate: n ? '#B9BFDC' : '#FFFFFF',
+  };
+  const wallBot = 830, floorY = 870, W1 = [430, 610], W2 = [1830, 2010], winTop = 260, winBot = 600;
+  const L = (w = 3) => line(p, w);
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.3,
+    magicLight: n ? 1 : 0.7,
+    layers: [
+      {
+        depth: 0.3,
+        draw: (t, span) => sky(p, `${id}-sky`, span) + (n ? stars(t, span, 520, 60) + aurora(t, span) : '') + sunOrMoon(p, 1900, 330) + hills(p, span, 560, 30, p.snow, 81) + pineRow(p, span, 590, 140, 0.55, 0.8, 82),
+      },
+      {
+        depth: 0.92,
+        draw: (t, span) => {
+          const right = span + 200;
+          let o = `<path fill-rule="evenodd" d="M-200 -200 H${right} V${wallBot} H-200Z ${archHole(W1[0], W1[1], winTop, winBot)} ${archHole(W2[0], W2[1], winTop, winBot)}" fill="${K.wall}" ${L()}/>`;
+          // a band of blue-and-white tiles round the room
+          for (let x = -180; x < right; x += 44) o += `<rect x="${x}" y="${wallBot - 150}" width="40" height="40" rx="4" fill="${K.tile}" ${L(2)}/><circle cx="${x + 20}" cy="${wallBot - 130}" r="8" fill="none" stroke="${K.tileBlue}" stroke-width="4"/>`;
+          for (const [a, b] of [W1, W2]) o += windowFrame(p, a, b, winTop, winBot, K.wood);
+          // checked curtains (short ones, as in a kitchen)
+          for (const [a, b] of [W1, W2]) o += `<g ${L()}><path d="M${a - 40} ${winTop + 40} H${b + 40} V${winTop + 110} Q${(a + b) / 2} ${winTop + 150} ${a - 40} ${winTop + 110}Z" fill="${K.curtain}"/>` +
+            Array.from({ length: 5 }, (_, i) => `<rect x="${a - 30 + i * ((b - a + 60) / 5)}" y="${winTop + 50}" width="16" height="16" fill="#FFFFFF" stroke="none" opacity="0.8"/>`).join('') + `</g>`;
+          // the kitchen-garden door, with a basket of carrots
+          o += `<g ${L()}><path d="M40 ${wallBot} V420 Q40 380 80 380 H200 Q240 380 240 420 V${wallBot}Z" fill="${K.woodDark}"/><rect x="90" y="430" width="100" height="90" rx="10" fill="${n ? '#2E3A6E' : '#CFEBFA'}"/>` +
+            `<path d="M140 430 V520 M90 475 H190" stroke="${K.wood}" stroke-width="6"/><circle cx="210" cy="640" r="9" fill="#F2C14E"/>` +
+            `<path d="M260 ${wallBot} l10 -70 h110 l10 70Z" fill="#C99A6B"/>` + [290, 320, 350].map((x) => `<path d="M${x} ${wallBot - 70} l8 -40 l8 40Z" fill="#EE9B3A"/>`).join('') + `</g>`;
+          // herbs drying from the beam
+          o += Array.from({ length: 6 }, (_, i) => `<path d="M${700 + i * 40} 60 V${130 + (i % 2) * 20}" stroke="${K.woodDark}" stroke-width="3"/><path d="M${700 + i * 40} ${130 + (i % 2) * 20} l-12 30 l12 -8 l12 8Z" fill="${n ? '#4F8C7E' : '#78C29A'}" ${L(2)}/>`).join('');
+          // the stove: hood and chimney to the ceiling, the iron range, copper pots
+          o += `<g ${L()}><path d="M940 ${wallBot - 320} L1000 160 H1360 L1420 ${wallBot - 320}Z" fill="${K.tile}"/>` +
+            Array.from({ length: 4 }, (_, r) => Array.from({ length: 6 }, (_, c) => `<circle cx="${1010 + c * 62 + (r % 2) * 20}" cy="${210 + r * 80}" r="10" fill="none" stroke="${K.tileBlue}" stroke-width="4"/>`).join('')).join('') +
+            `<rect x="960" y="${wallBot - 330}" width="440" height="20" rx="6" fill="${K.woodDark}"/>` +
+            `<rect x="940" y="${wallBot - 220}" width="480" height="${floorY - wallBot + 220}" rx="14" fill="${K.stove}"/>` +
+            `<rect x="980" y="${wallBot - 150}" width="160" height="110" rx="10" fill="${n ? '#2E3A6E' : '#4A5A78'}"/><rect x="1220" y="${wallBot - 150}" width="160" height="110" rx="10" fill="${n ? '#2E3A6E' : '#4A5A78'}"/>` +
+            `<rect x="1000" y="${wallBot - 120}" width="120" height="56" rx="8" fill="#EE9B3A" opacity="${n ? 0.95 : 0.7}"/>` +
+            `<path d="M960 ${wallBot - 232} H1400" stroke="#9AA3B8" stroke-width="10" stroke-linecap="round"/></g>` +
+            (n ? `<ellipse cx="1060" cy="${wallBot - 90}" rx="170" ry="80" fill="#F6C945" opacity="0.25"/>` : '');
+          // a pot on the stove with slow steam, and copper pans on the rail
+          o += `<g ${L()}><path d="M1220 ${wallBot - 232} v-50 h120 v50Z" fill="${K.copper}"/><path d="M1206 ${wallBot - 282} h148" stroke="${K.woodDark}" stroke-width="8" stroke-linecap="round"/></g>` + smoke(p, t, 1270, wallBot - 300, 0.5);
+          o += `<path d="M760 ${wallBot - 380} H920" stroke="${K.woodDark}" stroke-width="8" stroke-linecap="round"/>` +
+            [780, 830, 880].map((x, i) => `<g ${L()}><path d="M${x} ${wallBot - 380} v14" stroke="${K.woodDark}" stroke-width="3"/><circle cx="${x}" cy="${wallBot - 336 + i * 6}" r="${22 + i * 4}" fill="${K.copper}"/></g>`).join('');
+          // plate rack with folk plates
+          o += `<g ${L()}><rect x="1480" y="330" width="300" height="16" rx="4" fill="${K.wood}"/><rect x="1480" y="470" width="300" height="16" rx="4" fill="${K.wood}"/>` +
+            [0, 1, 2, 3].map((i) => `<circle cx="${1520 + i * 74}" cy="296" r="32" fill="${K.plate}"/><circle cx="${1520 + i * 74}" cy="296" r="16" fill="none" stroke="${['#D9577A', '#3FB0A8', '#F2C14E', '#5FA8D6'][i]}" stroke-width="6"/>`).join('') +
+            [0, 1, 2, 3, 4].map((i) => `<rect x="${1500 + i * 56}" y="${404 + (i % 2) * 8}" width="36" height="${62 - (i % 2) * 8}" rx="8" fill="${['#FFF4E0', '#96D4F4', '#FFF4E0', '#F4A6B8', '#FFF4E0'][i]}"/>`).join('') + `</g>`;
+          // the baking table with buns and the cook's bun tin
+          o += `<g ${L()}><rect x="1460" y="${floorY - 120}" width="420" height="26" rx="8" fill="${K.wood}"/><rect x="1480" y="${floorY - 96}" width="22" height="96" fill="${K.woodDark}"/><rect x="1838" y="${floorY - 96}" width="22" height="96" fill="${K.woodDark}"/>` +
+            `<rect x="1520" y="${floorY - 150}" width="180" height="30" rx="8" fill="#9AA3B8"/>` + [1550, 1600, 1650].map((x) => `<circle cx="${x}" cy="${floorY - 156}" r="20" fill="#E0A93A"/><path d="M${x - 10} ${floorY - 158} q10 -8 20 0" fill="none" stroke="#B07A2E" stroke-width="3"/>`).join('') +
+            `<rect x="1740" y="${floorY - 190}" width="100" height="70" rx="12" fill="#5FA8D6"/><path d="M1740 ${floorY - 170} h100" stroke="#FFFFFF" stroke-width="5"/></g>`;
+          // the cellar door and the open pantry on the right
+          o += `<g ${L()}><path d="M2090 ${wallBot} V560 Q2090 520 2140 520 Q2190 520 2190 560 V${wallBot}Z" fill="${K.woodDark}"/><circle cx="2172" cy="680" r="7" fill="#F2C14E"/>` +
+            `<path d="M2250 ${wallBot} V400 H2440 V${wallBot}Z" fill="${n ? '#3E3554' : '#E9D3A8'}"/>` +
+            [460, 560, 660].map((y) => `<path d="M2260 ${y} H2430" stroke="${K.wood}" stroke-width="8"/>`).join('') +
+            [2280, 2320, 2370, 2410].map((x, i) => `<rect x="${x - 12}" y="${440 - (i % 2) * 8}" width="24" height="${20 + (i % 2) * 8}" rx="4" fill="${['#D9577A', '#F2C14E', '#E0A93A', '#FFF4E0'][i]}"/>`).join('') +
+            `<circle cx="2300" cy="536" r="18" fill="#F6E7B0"/><circle cx="2370" cy="640" r="16" fill="#E0A93A"/></g>`;
+          // the ceiling beam and a hanging lamp
+          o += `<rect x="-200" y="-200" width="${right + 200}" height="260" fill="${K.beam}" ${L()}/>` +
+            `<path d="M640 60 V150" stroke="${K.woodDark}" stroke-width="4"/><path d="M600 190 Q640 140 680 190Z" fill="${n ? '#F6C945' : '#FFF4E0'}" ${L()}/>` +
+            (n ? `<circle cx="640" cy="200" r="130" fill="#F6C945" opacity="0.18"/>` : '');
+          return o;
+        },
+      },
+      {
+        depth: 1,
+        draw: (_t, span) => {
+          let o = `<rect x="-200" y="${wallBot}" width="${span + 400}" height="${1300 - wallBot}" fill="${K.floor}" ${line(p)}/>`;
+          for (let y = wallBot + 40; y < 1300; y += 60) o += `<path d="M-200 ${y} H${span + 200}" stroke="${K.tileLine}" stroke-width="4"/>`;
+          for (let x = -200; x < span + 200; x += 160) o += `<path d="M${x} ${wallBot} L${x - 60} 1300" stroke="${K.tileLine}" stroke-width="4"/>`;
+          if (n) o += `<ellipse cx="1080" cy="960" rx="420" ry="60" fill="#F6C945" opacity="0.1"/>`;
+          return o;
+        },
+      },
+      {
+        depth: 1.3,
+        front: true,
+        draw: () =>
+          `<g ${line(p, 4)}><path d="M-60 1140 Q-70 1000 60 990 Q190 1000 190 1140Z" fill="#FFF4E0"/><path d="M10 1010 q50 -30 100 0" fill="none"/>` +
+          `<rect x="2340" y="1010" width="240" height="120" rx="20" fill="#C99A6B"/>` + [2380, 2430, 2480, 2530].map((x) => `<circle cx="${x}" cy="1000" r="22" fill="#C99A6B"/><circle cx="${x}" cy="1000" r="8" fill="none" stroke="#9C7148" stroke-width="3"/>`).join('') + `</g>`,
+      },
+    ],
+  };
+}
+
+// ---------------------------------------------------------------- Familjerummet (indoors)
+// The family's sitting room in the west wing of the upper floor, facing the west wall: the windows look out over
+// the slope and the fjord. The fireplace in the middle, Pappa's armchair and Mamma's rocking chair either side,
+// and the bookcase that hides the secret stair (it stands slightly open).
+function familyRoom(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const F = {
+    wall: n ? '#6A5A8E' : '#F3D9C4', panel: n ? '#5A4A70' : '#E2BFA6', border: n ? '#7A6A9E' : '#FFF4E0',
+    beam: n ? '#4A3F5E' : '#B08868', wood: n ? '#6E5A70' : '#B08868', woodDark: n ? '#4A3F5E' : '#8A5A3B',
+    stone: n ? '#9AA1C8' : '#F1EEE6', stoneShade: n ? '#8088B4' : '#DCD6C8', floor: n ? '#5E5274' : '#D9B48C', board: n ? '#514666' : '#C49A70',
+    chairPappa: n ? '#3F5C99' : '#5C7FC0', chairMamma: n ? '#7558A0' : '#B9A2D8', cushion: n ? '#9A4A78' : '#D9577A',
+  };
+  const wallBot = 830, floorY = 870, W1 = [380, 560], W2 = [1760, 1940], winTop = 250, winBot = 610;
+  const L = (w = 3) => line(p, w);
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.3,
+    magicLight: n ? 1 : 0.7,
+    layers: [
+      // west, out of the windows: the slope down to the fjord and the far shore
+      {
+        depth: 0.3,
+        draw: (t, span) =>
+          sky(p, `${id}-sky`, span) + (n ? stars(t, span, 520, 60) + aurora(t, span) : '') + sunOrMoon(p, 1840, 330) +
+          hills(p, span, 520, 20, p.far, 91) +
+          `<rect x="-200" y="540" width="${span + 400}" height="60" fill="${p.water[0]}" ${line(p)}/><path d="M-200 562 H${span + 200}" stroke="${p.water[1]}" stroke-width="6" stroke-dasharray="40 60"/>` +
+          hills(p, span, 600, 16, p.snow, 92) + pineRow(p, span, 640, 260, 0.5, 0.7, 93),
+      },
+      {
+        depth: 0.92,
+        draw: (t, span) => {
+          const right = span + 200;
+          let o = `<path fill-rule="evenodd" d="M-200 -200 H${right} V${wallBot} H-200Z ${archHole(W1[0], W1[1], winTop, winBot)} ${archHole(W2[0], W2[1], winTop, winBot)}" fill="${F.wall}" ${L()}/>`;
+          // painted folk border under the ceiling: little flowers and leaves
+          o += `<rect x="-200" y="60" width="${right + 200}" height="70" fill="${F.border}" ${L()}/>`;
+          for (let x = -160; x < right; x += 90) o += `<g stroke="none"><circle cx="${x}" cy="95" r="12" fill="${['#D9577A', '#F2C14E', '#3FB0A8'][Math.abs(Math.round(x / 90)) % 3]}"/><circle cx="${x}" cy="95" r="4" fill="#FFF4E0"/><ellipse cx="${x + 30}" cy="100" rx="14" ry="6" fill="#78C29A"/><ellipse cx="${x - 30}" cy="90" rx="14" ry="6" fill="#78C29A"/></g>`;
+          // panelled lower wall
+          o += `<rect x="-200" y="${wallBot - 160}" width="${right + 200}" height="160" fill="${F.panel}" ${L()}/>`;
+          for (let x = -160; x < right; x += 180) o += `<rect x="${x}" y="${wallBot - 136}" width="140" height="110" rx="10" fill="none" stroke="${F.woodDark}" stroke-width="3" opacity="0.5"/>`;
+          for (const [a, b] of [W1, W2]) o += windowFrame(p, a, b, winTop, winBot, F.wood);
+          for (const [a, b] of [W1, W2]) for (const side of [-1, 1]) {
+            const x = side < 0 ? a - 30 : b + 30;
+            o += `<path d="M${x - 30 * side} ${winTop - 20} Q${x + 10 * side} ${winTop + 200} ${x - 4 * side} ${winBot + 40} L${x - 40 * side} ${winBot + 40} Q${x - 40 * side} ${winTop + 200} ${x - 30 * side} ${winTop - 20}Z" fill="${F.cushion}" ${L()}/>`;
+          }
+          // the fireplace, the family portrait above it, candlesticks on the mantel
+          o += `<g ${L()}><rect x="1000" y="${wallBot - 340}" width="380" height="${floorY - wallBot + 340}" rx="16" fill="${F.stone}"/>` +
+            `<rect x="1220" y="${wallBot - 340}" width="160" height="${floorY - wallBot + 340}" rx="0" fill="${F.stoneShade}" stroke="none"/>` +
+            `<rect x="1000" y="${wallBot - 340}" width="380" height="${floorY - wallBot + 340}" rx="16" fill="none"/>` +
+            `<rect x="970" y="${wallBot - 360}" width="440" height="30" rx="8" fill="${F.wood}"/>` +
+            `<path d="M1070 ${floorY} V${wallBot - 200} Q1190 ${wallBot - 290} 1310 ${wallBot - 200} V${floorY}Z" fill="#3E3238"/></g>` +
+            `<ellipse cx="1190" cy="${floorY - 50}" rx="105" ry="62" fill="#EE9B3A" opacity="${n ? 0.55 : 0.35}"/>` +
+            `<g ${L(3)}><path d="M1110 ${floorY - 20} H1270" stroke="#8A5A3B" stroke-width="16" stroke-linecap="round"/></g>` +
+            flame(t, 1150, floorY - 26, 1, 1) + flame(t, 1200, floorY - 26, 1.25, 2) + flame(t, 1245, floorY - 26, 0.9, 3) +
+            `<g ${L()}><rect x="1060" y="${wallBot - 610}" width="260" height="200" rx="10" fill="${F.wood}"/><rect x="1078" y="${wallBot - 592}" width="224" height="164" rx="6" fill="${n ? '#8C97C8' : '#FFF9EF'}"/>` +
+            [[1130, 8, '#5A3A2A'], [1180, 6, '#A9552F'], [1222, -2, '#F8F0DC'], [1260, -2, '#D2703F']].map(([x, dy, col]) => `<circle cx="${x}" cy="${wallBot - 520 - (dy as number)}" r="${(dy as number) > 0 ? 22 : 17}" fill="${col}"/><path d="M${(x as number) - 22} ${wallBot - 436} Q${x} ${wallBot - 500} ${(x as number) + 22} ${wallBot - 436}Z" fill="${['#3F5C99', '#4F6FB0', '#96D4F4', '#6B4A8E'][[1130, 1180, 1222, 1260].indexOf(x as number)]}"/>`).join('') +
+            `<path d="M1112 ${wallBot - 560} l10 -16 l10 10 l10 -16 l10 16 l10 -10 l10 16Z" fill="#F2C14E"/>` +
+            [1010, 1370].map((x) => `<rect x="${x - 8}" y="${wallBot - 420}" width="16" height="60" rx="4" fill="#FFF4E0"/>` + flame(0, x, wallBot - 420, 0.25, x)).join('') + `</g>`;
+          // Pappa's armchair (left) and Mamma's rocking chair with the knitting basket (right)
+          o += `<g ${L()}><path d="M690 ${floorY - 20} V${floorY - 260} Q690 ${floorY - 320} 760 ${floorY - 320} H880 Q950 ${floorY - 320} 950 ${floorY - 260} V${floorY - 20}Z" fill="${F.chairPappa}"/>` +
+            `<rect x="660" y="${floorY - 170}" width="60" height="150" rx="24" fill="${F.chairPappa}"/><rect x="920" y="${floorY - 170}" width="60" height="150" rx="24" fill="${F.chairPappa}"/>` +
+            `<rect x="720" y="${floorY - 150}" width="200" height="60" rx="18" fill="${F.cushion}"/><rect x="700" y="${floorY - 24}" width="16" height="24" fill="${F.woodDark}"/><rect x="924" y="${floorY - 24}" width="16" height="24" fill="${F.woodDark}"/></g>`;
+          o += `<g ${L()}><path d="M1480 ${floorY - 180} V${floorY - 380} Q1480 ${floorY - 420} 1520 ${floorY - 420} H1600 Q1640 ${floorY - 420} 1640 ${floorY - 380} V${floorY - 180}" fill="${F.wood}"/>` +
+            [1510, 1545, 1580, 1612].map((x) => `<path d="M${x} ${floorY - 400} V${floorY - 200}" stroke="${F.woodDark}" stroke-width="5"/>`).join('') +
+            `<rect x="1460" y="${floorY - 190}" width="210" height="40" rx="14" fill="${F.chairMamma}"/><path d="M1470 ${floorY - 150} V${floorY - 30} M1660 ${floorY - 150} V${floorY - 30}" stroke="${F.woodDark}" stroke-width="10"/>` +
+            `<path d="M1420 ${floorY - 30} Q1565 ${floorY + 10} 1710 ${floorY - 30}" fill="none" stroke="${F.woodDark}" stroke-width="12" stroke-linecap="round"/>` +
+            `<path d="M1700 ${floorY} l10 -50 h80 l10 50Z" fill="#C99A6B"/><circle cx="1730" cy="${floorY - 56}" r="14" fill="#D9577A"/><circle cx="1762" cy="${floorY - 52}" r="12" fill="#3FB0A8"/><path d="M1730 ${floorY - 70} l24 -40 M1762 ${floorY - 64} l-6 -44" stroke="#C9A57A" stroke-width="4"/></g>`;
+          // the bookcase, standing slightly open: a dark gap at its edge and one book pulled out
+          o += `<g ${L()}><path d="M2380 ${wallBot} V300 H2400 V${wallBot}Z" fill="#2E2838"/>` +
+            `<rect x="2120" y="290" width="260" height="${floorY - 290}" rx="8" fill="${F.wood}" transform="rotate(-1.2 2120 ${floorY})"/>` +
+            [380, 500, 620, 740].map((y) => `<path d="M2136 ${y} H2364" stroke="${F.woodDark}" stroke-width="8" transform="rotate(-1.2 2120 ${floorY})"/>`).join('') +
+            [330, 450, 570, 690].map((y, r) => Array.from({ length: 8 }, (_, i) => `<rect x="${2142 + i * 27}" y="${y + (i % 3) * 4}" width="22" height="${46 - (i % 3) * 4}" rx="3" fill="${['#D9577A', '#3FB0A8', '#F2C14E', '#5FA8D6', '#EE9B3A', '#B9A2D8'][(i + r) % 6]}" transform="rotate(-1.2 2120 ${floorY})"/>`).join('')).join('') +
+            `<rect x="2290" y="450" width="22" height="46" rx="3" fill="#C8453C" transform="rotate(-14 2290 496)"/></g>`;
+          // ceiling beam and a lamp hanging from it
+          o += `<rect x="-200" y="-200" width="${right + 200}" height="260" fill="${F.beam}" ${L()}/>` +
+            `<path d="M560 60 V170" stroke="${F.woodDark}" stroke-width="4"/><path d="M510 220 Q560 160 610 220Z" fill="${n ? '#F6C945' : '#FFF4E0'}" ${L()}/>` +
+            (n ? `<circle cx="560" cy="230" r="140" fill="#F6C945" opacity="0.18"/>` : '');
+          return o;
+        },
+      },
+      {
+        depth: 1,
+        draw: (_t, span) =>
+          boardFloor(p, span, wallBot, F.floor, F.board) +
+          `<rect x="760" y="930" width="880" height="110" rx="20" fill="${n ? '#7A6A9E' : '#FFF4E0'}" ${line(p)}/>` +
+          ['#D9577A', '#F2C14E', '#3FB0A8', '#5FA8D6'].map((c, i) => `<path d="M790 ${952 + i * 22} H1610" stroke="${c}" stroke-width="10" opacity="${n ? 0.6 : 0.9}"/>`).join('') +
+          (n ? `<ellipse cx="1190" cy="960" rx="520" ry="80" fill="#F6C945" opacity="0.12"/>` : ''),
+      },
+      // in front: the corner of the low table with the board game and two cups of cocoa
+      {
+        depth: 1.3,
+        front: true,
+        draw: () =>
+          `<g ${line(p, 4)}><rect x="-120" y="990" width="420" height="40" rx="12" fill="${F.wood}"/><rect x="-80" y="1030" width="30" height="120" fill="${F.woodDark}"/><rect x="250" y="1030" width="30" height="120" fill="${F.woodDark}"/>` +
+          `<rect x="-40" y="960" width="160" height="34" rx="6" fill="#FFF4E0"/>` + [0, 1, 2, 3].map((i) => `<rect x="${-30 + i * 36}" y="${966}" width="18" height="18" fill="${['#D9577A', '#3FB0A8', '#F2C14E', '#5FA8D6'][i]}" stroke="none"/>`).join('') +
+          `<rect x="170" y="940" width="46" height="50" rx="10" fill="#D9577A"/><path d="M216 950 q20 0 20 16 q0 16 -20 16" fill="none"/><rect x="236" y="944" width="40" height="46" rx="10" fill="#5FA8D6"/></g>`,
+      },
+    ],
+  };
+}
+
 // ---------------------------------------------------------------- Title
 const title: Background = {
   id: 'title-night',
@@ -497,5 +714,9 @@ export const PLACES: Background[] = [
   castlePlace(NIGHT, 'slottet-night', 'Slottet på kvällen'),
   sistersRoom(DAY, 'systrarnas-rum', 'Elsas och Annas rum'),
   sistersRoom(NIGHT, 'systrarnas-rum-night', 'Elsas och Annas rum på kvällen'),
+  kitchen(DAY, 'koket', 'Köket'),
+  kitchen(NIGHT, 'koket-night', 'Köket på kvällen'),
+  familyRoom(DAY, 'familjerummet', 'Familjerummet'),
+  familyRoom(NIGHT, 'familjerummet-night', 'Familjerummet på kvällen'),
   title,
 ];
