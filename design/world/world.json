@@ -85,11 +85,36 @@
       "parent": "capital"
     },
     {
-      "id": "floors",
+      "id": "floor-kallaren",
       "n": 5,
-      "name": "Inne i {castle}",
-      "en": "Inside the castle: floor plans",
-      "parent": "castle"
+      "name": "Källaren",
+      "en": "Inside the castle: cellar",
+      "parent": "castle",
+      "floor": "kallaren"
+    },
+    {
+      "id": "floor-botten",
+      "n": 5,
+      "name": "Bottenvåningen",
+      "en": "Inside the castle: ground floor",
+      "parent": "castle",
+      "floor": "botten"
+    },
+    {
+      "id": "floor-over",
+      "n": 5,
+      "name": "Övervåningen",
+      "en": "Inside the castle: upper floor",
+      "parent": "castle",
+      "floor": "over"
+    },
+    {
+      "id": "floor-torn",
+      "n": 5,
+      "name": "Vinden och tornen",
+      "en": "Inside the castle: attic and towers",
+      "parent": "castle",
+      "floor": "torn"
     }
   ],
   "places": [
@@ -813,13 +838,13 @@
       "name": "Huvudbyggnaden",
       "en": "The main building",
       "kind": "mainhall",
-      "x": 545,
-      "y": 250,
-      "zoom": "floors",
+      "x": 528,
+      "y": 205,
+      "zoom": "floor-botten",
       "status": "planned",
       "lx": 0,
-      "ly": 52,
-      "desc": "The castle itself: pale stone, dark carved wood, tall windows. Open it to see every room."
+      "ly": 0,
+      "desc": "The castle itself: a main hall and two wings around the courtyard, each with a corridor down the middle and rooms on both sides. Open it to see the plan of every floor."
     },
     {
       "id": "istornet-ext",
@@ -827,11 +852,11 @@
       "name": "Istornet",
       "en": "Elsa's ice tower",
       "kind": "icetower",
-      "x": 440,
-      "y": 200,
+      "x": 300,
+      "y": 190,
       "status": "planned",
-      "lx": -140,
-      "ly": 10,
+      "lx": 64,
+      "ly": 60,
       "desc": "The tower Elsa grew from ice. It glows softly at night and is the castle's signature, visible from all over the kingdom's heart."
     },
     {
@@ -840,11 +865,11 @@
       "name": "Stjärntornet",
       "en": "The Star Tower",
       "kind": "tower",
-      "x": 646,
-      "y": 230,
+      "x": 756,
+      "y": 190,
       "status": "planned",
-      "lx": 150,
-      "ly": -10,
+      "lx": 92,
+      "ly": 60,
       "desc": "The slim tower with the telescope at the top, for stars and northern lights."
     },
     {
@@ -853,11 +878,11 @@
       "name": "Borggården",
       "en": "The Courtyard",
       "kind": "courtyard",
-      "x": 545,
-      "y": 370,
+      "x": 528,
+      "y": 356,
       "status": "planned",
       "lx": 0,
-      "ly": 4,
+      "ly": 0,
       "desc": "The cobbled courtyard with the old well. Festivals, snowball fights and the royal sleigh."
     },
     {
@@ -866,12 +891,12 @@
       "name": "Porten",
       "en": "The Gate",
       "kind": "gate",
-      "x": 845,
-      "y": 380,
+      "x": 590,
+      "y": 500,
       "status": "planned",
       "lx": 0,
       "ly": 42,
-      "desc": "The arched gatehouse where Slottsbacken arrives from town. The friendly guards wave everyone in."
+      "desc": "The arched gatehouse in the courtyard wall, where Slottsbacken arrives from town. The friendly guards have their little room inside it and wave everyone in."
     },
     {
       "id": "slottstradgarden",
@@ -879,11 +904,11 @@
       "name": "Slottsträdgården",
       "en": "The Castle Garden",
       "kind": "garden",
-      "x": 400,
-      "y": 500,
+      "x": 440,
+      "y": 556,
       "status": "planned",
       "lx": 0,
-      "ly": 48,
+      "ly": 40,
       "desc": "Hedges, a pond, apple trees and rose arches. The season shows most here: blossom, roses, apples, snow sculptures."
     },
     {
@@ -892,12 +917,12 @@
       "name": "Köksträdgården",
       "en": "The Kitchen Garden",
       "kind": "vegpatch",
-      "x": 200,
-      "y": 330,
+      "x": 246,
+      "y": 272,
       "status": "planned",
       "lx": 0,
-      "ly": 34,
-      "desc": "Carrots (guarded from Sven), herbs and berry bushes, right outside the kitchen door."
+      "ly": 44,
+      "desc": "Carrots (guarded from Sven), herbs and berry bushes, right outside the kitchen in the north-west corner."
     },
     {
       "id": "stallet",
@@ -905,12 +930,12 @@
       "name": "Stallet",
       "en": "The Stables",
       "kind": "stables",
-      "x": 730,
-      "y": 520,
+      "x": 880,
+      "y": 430,
       "status": "planned",
       "lx": 0,
-      "ly": 42,
-      "desc": "Horses, the royal sleigh, and a stall with Sven's name on it for overnight visits."
+      "ly": 50,
+      "desc": "Horses, the royal sleigh, and a stall with Sven's name on it for overnight visits. Right by the road in from the gate."
     },
     {
       "id": "kalkbacken",
@@ -918,12 +943,12 @@
       "name": "Kälkbacken",
       "en": "The Sledging Slope",
       "kind": "sledhill",
-      "x": 160,
-      "y": 190,
+      "x": 890,
+      "y": 96,
       "status": "planned",
       "lx": 0,
-      "ly": 52,
-      "desc": "The castle's own steep little slope behind the garden wall. Elsa tops it up with fresh snow."
+      "ly": 50,
+      "desc": "The castle's own steep little slope on the hillside behind the castle, straight out from the boot room's back door. Elsa tops it up with fresh snow."
     },
     {
       "id": "utsikten",
@@ -931,8 +956,8 @@
       "name": "Utsikten",
       "en": "The Lookout",
       "kind": "lookout",
-      "x": 590,
-      "y": 610,
+      "x": 690,
+      "y": 622,
       "status": "planned",
       "lx": 0,
       "ly": 30,
@@ -944,11 +969,11 @@
       "name": "Klipptrappan",
       "en": "The Cliff Stairs",
       "kind": "stairs",
-      "x": 250,
-      "y": 590,
+      "x": 296,
+      "y": 618,
       "status": "planned",
-      "lx": 0,
-      "ly": 30,
+      "lx": -100,
+      "ly": 4,
       "desc": "Zigzag stairs cut into the rock, down to the castle jetty."
     },
     {
@@ -957,329 +982,664 @@
       "name": "Slottsbryggan",
       "en": "The Castle Jetty",
       "kind": "jetty",
-      "x": 105,
-      "y": 650,
+      "x": 96,
+      "y": 668,
       "status": "planned",
-      "lx": 60,
-      "ly": 6,
+      "lx": 104,
+      "ly": 0,
       "desc": "The jetty and boathouse at the foot of the cliff."
     },
     {
-      "id": "iskallaren",
-      "level": "floors",
+      "id": "gamla-forradet",
+      "level": "floor-kallaren",
       "floor": "kallaren",
-      "name": "Iskällaren",
-      "en": "The Ice Cellar",
+      "name": "Gamla förrådet",
+      "en": "The Old Store",
       "rect": [
-        20,
-        60,
-        150,
-        110
+        120,
+        300,
+        100,
+        200
       ],
       "status": "planned",
-      "desc": "Where Kristoffer delivers ice blocks. Cold all year: Olof's cool summer bedroom."
+      "desc": "Old sledges, costumes and boxes nobody has opened for years. Behind the crates is the door to the secret passage."
     },
     {
       "id": "matkallaren",
-      "level": "floors",
+      "level": "floor-kallaren",
       "floor": "kallaren",
       "name": "Matkällaren",
       "en": "The Larder",
       "rect": [
+        410,
+        160,
         180,
-        60,
-        130,
-        110
+        100
       ],
       "status": "planned",
       "desc": "Shelves of jam, cheeses and barrels of apples. The carrot sacks are here."
     },
     {
-      "id": "gamla-forradet",
-      "level": "floors",
+      "id": "vedboden",
+      "level": "floor-kallaren",
       "floor": "kallaren",
-      "name": "Gamla förrådet",
-      "en": "The Old Store",
+      "name": "Vedboden",
+      "en": "The Woodshed",
       "rect": [
-        320,
-        60,
-        140,
-        110
+        590,
+        160,
+        290,
+        100
       ],
       "status": "planned",
-      "desc": "Old sledges, costumes and boxes nobody has opened for years."
+      "desc": "Firewood stacked to the ceiling for all the castle's fireplaces. It smells of resin."
+    },
+    {
+      "id": "kallargangen",
+      "level": "floor-kallaren",
+      "floor": "kallaren",
+      "name": "Källargången",
+      "en": "The Cellar Passage",
+      "rect": [
+        120,
+        260,
+        760,
+        40
+      ],
+      "status": "planned",
+      "corridor": true,
+      "desc": "The long, cool passage under the main hall, lit by lanterns. Every cellar room opens onto it."
+    },
+    {
+      "id": "saftkallaren",
+      "level": "floor-kallaren",
+      "floor": "kallaren",
+      "name": "Saftkällaren",
+      "en": "The Juice Cellar",
+      "rect": [
+        360,
+        300,
+        280,
+        100
+      ],
+      "status": "planned",
+      "desc": "Rows of bottles of elderflower and lingonberry juice, and jars of jam. A short passage leads to the well chamber."
+    },
+    {
+      "id": "iskallaren",
+      "level": "floor-kallaren",
+      "floor": "kallaren",
+      "name": "Iskällaren",
+      "en": "The Ice Cellar",
+      "rect": [
+        120,
+        160,
+        290,
+        100
+      ],
+      "status": "planned",
+      "desc": "Right under the kitchen: where Kristoffer delivers ice blocks. Cold all year, so it is Olof's cool summer bedroom. The cellar stair comes down here."
+    },
+    {
+      "id": "potatiskallaren",
+      "level": "floor-kallaren",
+      "floor": "kallaren",
+      "name": "Potatiskällaren",
+      "en": "The Potato Cellar",
+      "rect": [
+        120,
+        500,
+        100,
+        160
+      ],
+      "status": "planned",
+      "desc": "Sacks of potatoes, carrots and turnips in sand. Sven knows exactly where the carrots are."
+    },
+    {
+      "id": "julforradet",
+      "level": "floor-kallaren",
+      "floor": "kallaren",
+      "name": "Julförrådet",
+      "en": "The Christmas Store",
+      "rect": [
+        260,
+        300,
+        100,
+        180
+      ],
+      "status": "planned",
+      "desc": "Boxes of Christmas decorations, straw goats and the big star. Opening it every December is a family tradition."
+    },
+    {
+      "id": "sommarforradet",
+      "level": "floor-kallaren",
+      "floor": "kallaren",
+      "name": "Sommarförrådet",
+      "en": "The Summer Store",
+      "rect": [
+        640,
+        300,
+        100,
+        360
+      ],
+      "status": "planned",
+      "desc": "Everything for summer, waiting for it: rowing oars, parasols, kites and Olof's sunhat."
+    },
+    {
+      "id": "skidforradet",
+      "level": "floor-kallaren",
+      "floor": "kallaren",
+      "name": "Skidförrådet",
+      "en": "The Ski Store",
+      "rect": [
+        780,
+        300,
+        100,
+        360
+      ],
+      "status": "planned",
+      "desc": "Skis, sledges, skates and kick-sledges for the whole family, and a wax bench."
+    },
+    {
+      "id": "brunnskammaren",
+      "level": "floor-kallaren",
+      "floor": "kallaren",
+      "name": "Brunnskammaren",
+      "en": "The Well Chamber",
+      "circ": [
+        500,
+        530,
+        40
+      ],
+      "status": "planned",
+      "desc": "The round stone chamber at the bottom of the courtyard well, reached by a short passage from the juice cellar. Shout up the shaft and the whole courtyard hears an echo."
     },
     {
       "id": "hemliga-gangen",
-      "level": "floors",
+      "level": "floor-kallaren",
       "floor": "kallaren",
       "name": "Hemliga gången",
       "en": "The Secret Passage",
       "rect": [
-        20,
-        180,
-        440,
-        50
+        64,
+        420,
+        56,
+        30
       ],
       "status": "planned",
       "secret": true,
-      "desc": "A lantern-lit tunnel from the cellar down through the rock to the jetty. Anna found it; it's the sisters' secret."
+      "desc": "A lantern-lit tunnel from behind the crates in the old store, out through the rock and down to the jetty. Anna found it; it's the sisters' secret."
     },
     {
-      "id": "brunnskammaren",
-      "level": "floors",
+      "id": "verkstaden",
+      "level": "floor-kallaren",
       "floor": "kallaren",
-      "name": "Brunnskammaren",
-      "en": "The Well Chamber",
+      "name": "Verkstaden",
+      "en": "The Workshop",
       "rect": [
-        20,
-        240,
-        440,
-        56
+        260,
+        480,
+        100,
+        180
       ],
       "status": "planned",
-      "desc": "The cool stone room at the bottom of the courtyard well. Shout up the shaft and the whole courtyard hears an echo."
-    },
-    {
-      "id": "entrehallen",
-      "level": "floors",
-      "floor": "botten",
-      "name": "Entréhallen",
-      "en": "The Entrance Hall",
-      "rect": [
-        170,
-        150,
-        130,
-        110
-      ],
-      "status": "planned",
-      "desc": "Big doors from the courtyard, a stone floor and the grand staircase curving up."
-    },
-    {
-      "id": "tronsalen",
-      "level": "floors",
-      "floor": "botten",
-      "name": "Tronsalen",
-      "en": "The Throne Room",
-      "rect": [
-        310,
-        60,
-        150,
-        200
-      ],
-      "status": "planned",
-      "desc": "Where {king} and {queen} listen to the townspeople. Tall windows, banners and two thrones carved with snowflakes. Elsa and Anna sit on the steps."
+      "desc": "Tools, a workbench and sledges being mended. Kristoffer fixes things here."
     },
     {
       "id": "stora-salen",
-      "level": "floors",
+      "level": "floor-botten",
       "floor": "botten",
       "name": "Stora salen",
       "en": "The Great Hall",
       "rect": [
-        20,
-        60,
-        140,
-        200
+        120,
+        300,
+        240,
+        360
       ],
       "status": "planned",
-      "desc": "The long feast hall with one huge table, where the whole family and half the town eat Christmas dinner."
+      "desc": "The great feast hall fills the whole west wing: one huge table for Christmas dinner and half the town, a fireplace big enough to walk into, and the kitchen just across the corridor. Doors open to the entrance hall and the courtyard."
     },
     {
-      "id": "koket",
-      "level": "floors",
+      "id": "arbetsrummet",
+      "level": "floor-botten",
       "floor": "botten",
-      "name": "Köket",
-      "en": "The Kitchen",
+      "name": "Arbetsrummet",
+      "en": "The Study",
       "rect": [
-        170,
-        60,
-        130,
-        80
+        680,
+        160,
+        200,
+        100
       ],
       "status": "planned",
-      "desc": "The big warm kitchen with a giant stove, copper pots and the cook's bun tin. The heart of castle life."
+      "desc": "Pappa's study in the north-east corner: maps of the kingdom, a big globe and a desk with a quill. The girls are allowed to spin the globe."
+    },
+    {
+      "id": "tronsalen",
+      "level": "floor-botten",
+      "floor": "botten",
+      "name": "Tronsalen",
+      "en": "The Throne Room",
+      "rect": [
+        640,
+        300,
+        240,
+        360
+      ],
+      "status": "planned",
+      "desc": "The throne room fills the whole east wing: tall windows on both sides, banners, and a long red carpet from the great doors to two thrones carved with snowflakes on a dais at the south end. Kungen and Drottningen listen to the townspeople here; Elsa and Anna sit on the steps."
     },
     {
       "id": "portrattgalleriet",
-      "level": "floors",
+      "level": "floor-botten",
       "floor": "botten",
       "name": "Porträttgalleriet",
       "en": "The Portrait Gallery",
       "rect": [
-        20,
-        268,
-        440,
-        36
-      ],
-      "status": "planned",
-      "desc": "A long corridor of portraits of kings and queens from long ago, several in very silly hats. Anna gives them all nicknames."
-    },
-    {
-      "id": "balsalen",
-      "level": "floors",
-      "floor": "over",
-      "name": "Balsalen",
-      "en": "The Ballroom",
-      "rect": [
-        20,
-        60,
-        200,
-        150
-      ],
-      "status": "planned",
-      "desc": "High ceiling, a great chandelier, polished wooden floor and painted Nordic patterns. The king and queen open every ball with a dance. Opens onto the balcony."
-    },
-    {
-      "id": "balkongen",
-      "level": "floors",
-      "floor": "over",
-      "name": "Balkongen",
-      "en": "The Balcony",
-      "rect": [
-        20,
-        218,
-        200,
+        120,
+        260,
+        760,
         40
       ],
       "status": "planned",
-      "desc": "The royal balcony over the courtyard and the town, for waving at festivals."
+      "corridor": true,
+      "desc": "The long corridor through the main hall, lined with portraits of kings and queens from long ago, several in very silly hats. Anna gives them all nicknames."
     },
     {
-      "id": "biblioteket",
-      "level": "floors",
-      "floor": "over",
-      "name": "Biblioteket",
-      "en": "The Library",
+      "id": "entrehallen",
+      "level": "floor-botten",
+      "floor": "botten",
+      "name": "Entréhallen",
+      "en": "The Entrance Hall",
       "rect": [
-        230,
-        60,
-        110,
-        80
+        360,
+        300,
+        280,
+        100
       ],
       "status": "planned",
-      "desc": "Shelves to the ceiling, a rolling ladder, and a window-seat reading nook with cushions."
+      "desc": "Big doors from the courtyard, a stone floor and the grand staircase. Double doors lead west into Stora salen and east into Tronsalen."
     },
     {
-      "id": "familjerummet",
-      "level": "floors",
-      "floor": "over",
-      "name": "Familjerummet",
-      "en": "The Family Room",
+      "id": "koket",
+      "level": "floor-botten",
+      "floor": "botten",
+      "name": "Köket",
+      "en": "The Kitchen",
       "rect": [
-        350,
-        60,
-        110,
-        80
+        120,
+        160,
+        210,
+        100
       ],
       "status": "planned",
-      "desc": "The family's own cosy sitting room: fireplace, rag rugs, board games and cocoa. Pappa reads aloud in the evenings; Mamma sings."
+      "desc": "The big warm kitchen in the north-west corner: a giant stove, copper pots and the cook's bun tin. Across the corridor from Stora salen, a door to the kitchen garden, and the cellar stair down to the ice cellar."
+    },
+    {
+      "id": "kapprummet",
+      "level": "floor-botten",
+      "floor": "botten",
+      "name": "Kapprummet",
+      "en": "The Boot Room",
+      "rect": [
+        420,
+        160,
+        110,
+        100
+      ],
+      "status": "planned",
+      "desc": "Where everyone stamps off the snow: rows of boots, mittens drying, Olof's scarf on its own hook. Its back door opens onto the hillside behind the castle."
+    },
+    {
+      "id": "skafferiet",
+      "level": "floor-botten",
+      "floor": "botten",
+      "name": "Skafferiet",
+      "en": "The Pantry",
+      "rect": [
+        330,
+        160,
+        90,
+        100
+      ],
+      "status": "planned",
+      "desc": "Shelves of bread, cheese and buns, right next to the kitchen."
+    },
+    {
+      "id": "matsalen",
+      "level": "floor-botten",
+      "floor": "botten",
+      "name": "Matsalen",
+      "en": "The Breakfast Room",
+      "rect": [
+        530,
+        160,
+        150,
+        100
+      ],
+      "status": "planned",
+      "desc": "The small dining room where the family eats every day. Stora salen is only for feasts."
+    },
+    {
+      "id": "syrummet",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Syrummet",
+      "en": "The Sewing Room",
+      "rect": [
+        640,
+        480,
+        100,
+        180
+      ],
+      "status": "planned",
+      "desc": "Mamma's embroidery room: a loom, baskets of yarn and the flower patterns for the girls' dresses."
+    },
+    {
+      "id": "lekrummet",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Lekrummet",
+      "en": "The Playroom",
+      "rect": [
+        260,
+        480,
+        100,
+        180
+      ],
+      "status": "planned",
+      "desc": "The playroom: a wooden castle, a rocking horse and a dolls' house, right next to the craft room."
     },
     {
       "id": "systrarnas-rum",
-      "level": "floors",
+      "level": "floor-over",
       "floor": "over",
       "name": "Elsas och Annas rum",
       "en": "Elsa and Anna's room",
       "rect": [
-        230,
-        148,
-        230,
-        78
+        120,
+        160,
+        240,
+        100
       ],
       "status": "planned",
-      "desc": "The sisters share one big room. Elsa's side is calm blue with frost-flower curtains; Anna's side is warm and colourful, with maps on the wall and a bed that is never made. They whisper across the room after lights out. A small door leads to the ice tower stair."
+      "desc": "The sisters share one big room at the corner by Istornet. Elsa's side is calm blue with frost-flower curtains; Anna's side is warm and colourful, with maps on the wall and a bed that is never made. A small door leads to the ice tower stair."
     },
     {
       "id": "foraldrarnas-rum",
-      "level": "floors",
+      "level": "floor-over",
       "floor": "over",
       "name": "Mamma och pappas rum",
       "en": "The parents' room",
       "rect": [
-        230,
-        234,
-        230,
-        68
+        360,
+        160,
+        200,
+        100
       ],
       "status": "planned",
-      "desc": "The king and queen's bedroom, right next door to the girls' room, so any bad dream is only a few steps from a hug. A big bed with an embroidered canopy, and a window seat facing the fjord."
+      "desc": "The king and queen's bedroom, right next door to the girls' room, so any bad dream is only a few steps from a hug. A big bed with an embroidered canopy, and a window seat facing the hill."
     },
     {
       "id": "gastrummet",
-      "level": "floors",
+      "level": "floor-over",
       "floor": "over",
       "name": "Gästrummet",
       "en": "The Guest Room",
       "rect": [
-        20,
-        266,
-        200,
-        36
+        560,
+        160,
+        140,
+        100
       ],
       "status": "planned",
       "desc": "Where Kristoffer sleeps on stormy nights (Sven sleeps in the stables, under protest)."
     },
     {
+      "id": "biblioteket",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Biblioteket",
+      "en": "The Library",
+      "rect": [
+        700,
+        160,
+        180,
+        100
+      ],
+      "status": "planned",
+      "desc": "Shelves to the ceiling, a rolling ladder and a window-seat reading nook. The princesses have their lessons here. A door leads to Stjärntornet's stair."
+    },
+    {
+      "id": "langa-korridoren",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Långa korridoren",
+      "en": "The Long Corridor",
+      "rect": [
+        120,
+        260,
+        760,
+        40
+      ],
+      "status": "planned",
+      "corridor": true,
+      "desc": "The upper corridor with a long striped rug: perfect for sliding in socks. Every bedroom opens onto it."
+    },
+    {
+      "id": "trapphallen",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Trapphallen",
+      "en": "The Landing",
+      "rect": [
+        360,
+        300,
+        110,
+        100
+      ],
+      "status": "planned",
+      "desc": "The landing at the top of the grand staircase; a narrower stair goes on up to the attic."
+    },
+    {
+      "id": "balsalen",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Balsalen",
+      "en": "The Ballroom",
+      "rect": [
+        470,
+        300,
+        170,
+        100
+      ],
+      "status": "planned",
+      "desc": "A great chandelier, polished wooden floor and painted Nordic patterns. The king and queen open every ball with a dance. Opens onto the balcony over the courtyard."
+    },
+    {
+      "id": "balkongen",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Balkongen",
+      "en": "The Balcony",
+      "rect": [
+        490,
+        400,
+        130,
+        30
+      ],
+      "status": "planned",
+      "desc": "The royal balcony over the courtyard and the town, for waving at festivals."
+    },
+    {
+      "id": "familjerummet",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Familjerummet",
+      "en": "The Family Room",
+      "rect": [
+        120,
+        300,
+        100,
+        200
+      ],
+      "status": "planned",
+      "desc": "The family's own cosy sitting room: fireplace, rag rugs, board games and cocoa. Pappa reads aloud in the evenings; Mamma sings. Hemliga trappan comes out behind the bookcase."
+    },
+    {
+      "id": "badrummet",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Badrummet",
+      "en": "The Bathroom",
+      "rect": [
+        120,
+        500,
+        100,
+        160
+      ],
+      "status": "planned",
+      "desc": "A big tub on lion feet, rubber ducks and towels warming by the stove."
+    },
+    {
+      "id": "pysselrummet",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Pysselrummet",
+      "en": "The Craft Room",
+      "rect": [
+        260,
+        300,
+        100,
+        180
+      ],
+      "status": "planned",
+      "desc": "Paper, glue, paint and glitter: where the girls make cards, crowns and paper snowflakes."
+    },
+    {
+      "id": "musikrummet",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Musikrummet",
+      "en": "The Music Room",
+      "rect": [
+        640,
+        300,
+        100,
+        180
+      ],
+      "status": "planned",
+      "desc": "A piano, a fiddle and a harp. Mamma sings here, and Olof tries every instrument."
+    },
+    {
+      "id": "sagorummet",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Sagorummet",
+      "en": "The Story Room",
+      "rect": [
+        780,
+        300,
+        100,
+        180
+      ],
+      "status": "planned",
+      "desc": "A reading tent full of cushions and a shelf of fairy-tale books. Bedtime stories happen here."
+    },
+    {
+      "id": "kladkammaren",
+      "level": "floor-over",
+      "floor": "over",
+      "name": "Klädkammaren",
+      "en": "The Dressing Room",
+      "rect": [
+        780,
+        480,
+        100,
+        180
+      ],
+      "status": "planned",
+      "desc": "Rails of dresses, capes and costumes. Dressing up is allowed."
+    },
+    {
+      "id": "vinden",
+      "level": "floor-torn",
+      "floor": "torn",
+      "name": "Vinden",
+      "en": "The Attic",
+      "rects": [
+        [
+          120,
+          160,
+          760,
+          140
+        ],
+        [
+          360,
+          300,
+          280,
+          100
+        ],
+        [
+          120,
+          300,
+          240,
+          360
+        ],
+        [
+          640,
+          300,
+          240,
+          360
+        ]
+      ],
+      "status": "planned",
+      "desc": "The attic runs under every roof of the castle: dusty trunks, old toys, a rocking horse and round windows. Treasure hunts start here."
+    },
+    {
+      "id": "hemliga-trappan",
+      "level": "floor-torn",
+      "floor": "torn",
+      "name": "Hemliga trappan",
+      "en": "The Secret Stair",
+      "rect": [
+        140,
+        380,
+        60,
+        60
+      ],
+      "status": "planned",
+      "secret": true,
+      "desc": "A narrow stair inside the walls from the attic down to the family room, behind a bookcase."
+    },
+    {
       "id": "istornet",
-      "level": "floors",
+      "level": "floor-torn",
       "floor": "torn",
       "name": "Istornet",
       "en": "The Ice Tower",
-      "rect": [
-        20,
-        60,
-        130,
-        200
+      "circ": [
+        120,
+        160,
+        58
       ],
       "status": "planned",
       "desc": "Elsa's magic workshop: walls of glowing ice, frost patterns and a spiral stair of ice. She practises calm magic here, often with Mamma sitting beside her."
     },
     {
-      "id": "vinden",
-      "level": "floors",
-      "floor": "torn",
-      "name": "Vinden",
-      "en": "The Attic",
-      "rect": [
-        160,
-        60,
-        160,
-        200
-      ],
-      "status": "planned",
-      "desc": "Dusty trunks, old toys, a rocking horse and the round window. Treasure hunts start here."
-    },
-    {
       "id": "stjarntornet",
-      "level": "floors",
+      "level": "floor-torn",
       "floor": "torn",
       "name": "Stjärntornet",
       "en": "The Star Tower",
-      "rect": [
-        330,
-        60,
-        130,
-        200
+      "circ": [
+        880,
+        160,
+        50
       ],
       "status": "planned",
       "desc": "The observatory: a brass telescope, star charts and a hatch in the roof that opens to the night sky."
-    },
-    {
-      "id": "hemliga-trappan",
-      "level": "floors",
-      "floor": "torn",
-      "name": "Hemliga trappan",
-      "en": "The Secret Stair",
-      "rect": [
-        20,
-        268,
-        440,
-        34
-      ],
-      "status": "planned",
-      "secret": true,
-      "desc": "A narrow stair inside the walls from the attic down to the family room, behind a bookcase."
     }
   ],
   "floors": [
@@ -1300,8 +1660,8 @@
     },
     {
       "id": "torn",
-      "name": "Tornen och vinden",
-      "en": "Towers and attic"
+      "name": "Vinden och tornen",
+      "en": "Attic and towers"
     }
   ]
 }
