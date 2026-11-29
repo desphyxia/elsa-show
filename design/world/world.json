@@ -1277,8 +1277,12 @@
         210,
         100
       ],
-      "status": "planned",
-      "desc": "The big warm kitchen in the north-west corner: a giant stove, copper pots and the cook's bun tin. Across the corridor from Stora salen, a door to the kitchen garden, and the cellar stair down to the ice cellar."
+      "status": "built",
+      "desc": "The big warm kitchen in the north-west corner: a giant stove, copper pots and the cook's bun tin. Across the corridor from Stora salen, a door to the kitchen garden, and the cellar stair down to the ice cellar.",
+      "bg": [
+        "koket",
+        "koket-night"
+      ]
     },
     {
       "id": "kapprummet",
@@ -1492,8 +1496,12 @@
         100,
         200
       ],
-      "status": "planned",
-      "desc": "The family's own cosy sitting room: fireplace, rag rugs, board games and cocoa. Pappa reads aloud in the evenings; Mamma sings. Hemliga trappan comes out behind the bookcase."
+      "status": "built",
+      "desc": "The family's own cosy sitting room: fireplace, rag rugs, board games and cocoa. Pappa reads aloud in the evenings; Mamma sings. Hemliga trappan comes out behind the bookcase.",
+      "bg": [
+        "familjerummet",
+        "familjerummet-night"
+      ]
     },
     {
       "id": "badrummet",
