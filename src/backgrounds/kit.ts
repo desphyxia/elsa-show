@@ -248,3 +248,139 @@ export function bigTrunk(p: Pal, x: number, w: number): string {
     `<path d="M${x + w / 2 + 40} 222 q22 -14 42 -28 q-6 22 -42 28Z M${x - w / 2 - 36} 380 q-22 -14 -40 -30 q6 24 40 30Z" fill="${p.snow}"/></g>`
   );
 }
+
+// ---------------------------------------------------------------- The castle (docs/world-design.md §6)
+// The same castle as on every map: a main hall with a centre tower, two wings around a courtyard that opens to
+// the south, Istornet (ice) at the north-west corner and Stjärntornet (slate) at the north-east corner.
+const castlePal = (p: Pal) => ({
+  stone: p.night ? '#AEB4D6' : '#F1EEE6',
+  shade: p.night ? '#9AA1C8' : '#DCD6C8',
+  roof: p.night ? '#4E5B8C' : '#7183AA',
+  roofShade: p.night ? '#3F4B78' : '#5C6E95',
+  band: p.night ? '#5A4A52' : '#6B4A33',
+  ice: p.night ? '#9FC3EE' : '#CFEFFC',
+  iceRoof: p.night ? '#7FB0E6' : '#9BD9F7',
+  flag: '#D9577A',
+});
+
+/** A round tower: wall from y0 (base) up to yTop, cone roof up to yTip. Ice towers glow softly. */
+function roundTower(p: Pal, cx: number, r: number, y0: number, yTop: number, yTip: number, ice: boolean, w = 3): string {
+  const c = castlePal(p);
+  const wall = ice ? c.ice : c.stone, roof = ice ? c.iceRoof : c.roof;
+  let o = '';
+  if (ice) o += `<ellipse cx="${f(cx)}" cy="${f((y0 + yTop) / 2)}" rx="${f(r * 2.2)}" ry="${f((y0 - yTip) * 0.6)}" fill="#CFEFFC" opacity="${p.night ? 0.35 : 0.4}" stroke="none"/>`;
+  o += `<path d="M${f(cx - r)} ${f(yTop)} L${f(cx - r)} ${f(y0)} L${f(cx + r)} ${f(y0)} L${f(cx + r)} ${f(yTop)}Z" fill="${wall}" ${line(p, w)}/>`;
+  if (!ice) o += `<rect x="${f(cx + r * 0.2)}" y="${f(yTop)}" width="${f(r * 0.8 - w / 2)}" height="${f(y0 - yTop)}" fill="${c.shade}" stroke="none"/>`;
+  else o += `<path d="M${f(cx - r * 0.45)} ${f(y0 - 10)} L${f(cx - r * 0.35)} ${f(yTop + 12)}" stroke="#FFFFFF" stroke-width="${f(r * 0.12)}" stroke-linecap="round"/>`;
+  for (const k of [0.35, 0.68]) {
+    const wy = y0 - (y0 - yTop) * k;
+    o += `<rect x="${f(cx - r * 0.18)}" y="${f(wy - r * 0.26)}" width="${f(r * 0.36)}" height="${f(r * 0.52)}" rx="${f(r * 0.18)}" fill="${ice ? (p.night ? '#E8F6FF' : '#5FA8D6') : p.window}" ${line(p, w * 0.8)}/>`;
+  }
+  o += `<path d="M${f(cx - r - r * 0.18)} ${f(yTop)} L${f(cx)} ${f(yTip)} L${f(cx + r + r * 0.18)} ${f(yTop)} Q${f(cx)} ${f(yTop + r * 0.25)} ${f(cx - r - r * 0.18)} ${f(yTop)}Z" fill="${roof}" ${line(p, w)}/>`;
+  o += `<path d="M${f(cx)} ${f(yTip)} l0 ${f(-r * 0.4)}" ${line(p, w)}/>`;
+  if (ice) {
+    const sr = r * 0.32, sy = yTip - r * 0.4 - sr;
+    let d = '';
+    for (let i = 0; i < 3; i++) { const a = (i * Math.PI) / 3; d += `M${f(cx - Math.cos(a) * sr)} ${f(sy - Math.sin(a) * sr)} L${f(cx + Math.cos(a) * sr)} ${f(sy + Math.sin(a) * sr)} `; }
+    o += `<path d="${d}" stroke="#5FA8D6" stroke-width="${f(r * 0.14)}" stroke-linecap="round"/><path d="${d}" stroke="#FFFFFF" stroke-width="${f(r * 0.06)}" stroke-linecap="round"/>`;
+  } else o += `<path d="M${f(cx)} ${f(yTip - r * 0.4)} l${f(r * 0.5)} ${f(r * 0.18)} l${f(-r * 0.5)} ${f(r * 0.18)}Z" fill="${c.flag}" ${line(p, w * 0.8)}/>`;
+  return o;
+}
+
+/** A wall block with a slate roof seen from the long side, a dark-wood band and rows of warm windows. */
+function hallBlock(p: Pal, x0: number, x1: number, yBase: number, yEave: number, yRidge: number, rows: number[], w = 3): string {
+  const c = castlePal(p);
+  let o = `<rect x="${f(x0)}" y="${f(yEave)}" width="${f(x1 - x0)}" height="${f(yBase - yEave)}" fill="${c.stone}" ${line(p, w)}/>`;
+  o += `<path d="M${f(x0)} ${f(yEave + 10)} H${f(x1)}" stroke="${c.band}" stroke-width="${f(w * 2)}"/>`;
+  const n = Math.max(2, Math.round((x1 - x0) / 70));
+  for (const ry of rows) for (let i = 0; i < n; i++) {
+    const cx = x0 + ((i + 0.5) * (x1 - x0)) / n;
+    o += `<rect x="${f(cx - 11)}" y="${f(ry - 18)}" width="22" height="36" rx="10" fill="${p.window}" ${line(p, w * 0.8)}/>`;
+  }
+  o += `<path d="M${f(x0 - 14)} ${f(yEave)} L${f(x0 + 40)} ${f(yRidge)} L${f(x1 - 40)} ${f(yRidge)} L${f(x1 + 14)} ${f(yEave)}Z" fill="${c.roof}" ${line(p, w)}/>`;
+  o += `<path d="M${f(x0 + 40)} ${f(yRidge)} L${f(x1 - 40)} ${f(yRidge)}" stroke="${c.roofShade}" stroke-width="${f(w * 2)}" stroke-linecap="round"/>`;
+  return o;
+}
+
+/** A wing seen end-on: a gable facing the viewer. */
+function gableBlock(p: Pal, x0: number, x1: number, yBase: number, yEave: number, yRidge: number, rows: number[], w = 3): string {
+  const c = castlePal(p);
+  const cx = (x0 + x1) / 2;
+  let o = `<rect x="${f(x0)}" y="${f(yEave)}" width="${f(x1 - x0)}" height="${f(yBase - yEave)}" fill="${c.stone}" ${line(p, w)}/>`;
+  o += `<rect x="${f(cx + (x1 - x0) * 0.1)}" y="${f(yEave)}" width="${f((x1 - x0) * 0.4 - w / 2)}" height="${f(yBase - yEave)}" fill="${c.shade}" stroke="none"/>`;
+  o += `<path d="M${f(x0)} ${f(yEave + 10)} H${f(x1)}" stroke="${c.band}" stroke-width="${f(w * 2)}"/>`;
+  const n = Math.max(2, Math.round((x1 - x0) / 90));
+  for (const ry of rows) for (let i = 0; i < n; i++) {
+    const wx = x0 + ((i + 0.5) * (x1 - x0)) / n;
+    o += `<rect x="${f(wx - 13)}" y="${f(ry - 22)}" width="26" height="44" rx="12" fill="${p.window}" ${line(p, w * 0.8)}/>`;
+  }
+  o += `<path d="M${f(x0 - 18)} ${f(yEave)} L${f(cx)} ${f(yRidge)} L${f(x1 + 18)} ${f(yEave)}Z" fill="${c.stone}" ${line(p, w)}/>`;
+  o += `<path d="M${f(x0 - 18)} ${f(yEave)} L${f(cx)} ${f(yRidge)} L${f(x1 + 18)} ${f(yEave)}" fill="none" stroke="${c.roof}" stroke-width="${f(w * 5)}" stroke-linejoin="round"/>`;
+  o += `<path d="M${f(x0 - 18)} ${f(yEave)} L${f(cx)} ${f(yRidge)} L${f(x1 + 18)} ${f(yEave)}" fill="none" ${line(p, w)}/>`;
+  o += `<circle cx="${f(cx)}" cy="${f(yEave - (yEave - yRidge) * 0.42)}" r="${f((x1 - x0) * 0.06)}" fill="${p.window}" ${line(p, w * 0.8)}/>`;
+  // carved roof-end at the top of the gable
+  o += `<path d="M${f(cx)} ${f(yRidge)} q-14 -18 -4 -34 M${f(cx)} ${f(yRidge)} q14 -18 4 -34" fill="none" stroke="${c.band}" stroke-width="${f(w * 1.6)}" stroke-linecap="round"/>`;
+  return o;
+}
+
+/**
+ * The castle far away on the horizon, seen from the hills north-east of town (Snökullen, Backen):
+ * the back of the main hall, the east wing nearest, Stjärntornet on the left and Istornet on the right.
+ * (x, y) = the middle of its base; s = 1 is about 360 px wide.
+ */
+export function castleFar(p: Pal, x: number, y: number, s: number): string {
+  const c = castlePal(p);
+  const w = 3 / s;
+  return (
+    `<g transform="translate(${f(x)} ${f(y)}) scale(${s})">` +
+    `<path d="M-230 16 Q-200 -14 -150 -10 L170 -10 Q220 -12 236 16Z" fill="${p.rock}" ${line(p, w)}/>` +
+    roundTower(p, 150, 26, -10, -170, -250, true, w) +
+    hallBlock(p, -130, 150, -10, -100, -150, [-60], w) +
+    `<rect x="-14" y="-210" width="28" height="64" fill="${c.stone}" ${line(p, w)}/><path d="M-20 -210 L0 -262 L20 -210Z" fill="${c.roof}" ${line(p, w)}/>` +
+    `<path d="M0 -262 l0 -16" ${line(p, w)}/><path d="M0 -278 l18 7 l-18 7Z" fill="${c.flag}" ${line(p, w * 0.8)}/>` +
+    hallBlock(p, -200, -60, 6, -60, -96, [-30], w) +
+    roundTower(p, -130, 24, -10, -150, -222, false, w) +
+    `</g>`
+  );
+}
+
+/**
+ * The castle seen from the south, from the garden in front of the gate: both wings end-on, the courtyard wall
+ * with the gatehouse between them, the main hall and its centre tower behind, the two round towers at the back
+ * corners (Istornet left, Stjärntornet right). Plan x (docs: 120-880) maps to screen x0 + (x - 120) * k.
+ */
+export function castleFront(p: Pal, x0: number, k: number, base: number): string {
+  const c = castlePal(p);
+  const X = (px: number) => x0 + (px - 120) * k;
+  let o = '';
+  // the two round towers at the back corners
+  o += roundTower(p, X(120), 64, base - 300, base - 640, base - 800, true);
+  o += roundTower(p, X(880), 54, base - 300, base - 600, base - 740, false);
+  // the main hall at the back, with its centre tower
+  o += hallBlock(p, X(150), X(850), base - 260, base - 520, base - 600, [base - 470, base - 380]);
+  o += `<rect x="${f(X(500) - 40)}" y="${f(base - 700)}" width="80" height="110" fill="${c.stone}" ${line(p)}/>` +
+    `<rect x="${f(X(500) - 11)}" y="${f(base - 676)}" width="22" height="36" rx="10" fill="${p.window}" ${line(p, 2.4)}/>` +
+    `<path d="M${f(X(500) - 54)} ${f(base - 700)} L${f(X(500))} ${f(base - 830)} L${f(X(500) + 54)} ${f(base - 700)}Z" fill="${c.roof}" ${line(p)}/>` +
+    `<path d="M${f(X(500))} ${f(base - 830)} l0 -40" ${line(p)}/><path d="M${f(X(500))} ${f(base - 870)} l44 16 l-44 16Z" fill="${c.flag}" ${line(p, 2.4)}/>`;
+  // the middle block facing the courtyard: Balsalen's tall windows and the balcony, Entréhallen's doors
+  o += hallBlock(p, X(360), X(640), base - 120, base - 400, base - 450, [base - 330]);
+  o += `<path d="M${f(X(490))} ${f(base - 268)} H${f(X(620))}" stroke="${c.band}" stroke-width="10" stroke-linecap="round"/>` +
+    Array.from({ length: 9 }, (_, i) => `<path d="M${f(X(490) + i * ((X(620) - X(490)) / 8))} ${f(base - 268)} v26" stroke="${c.band}" stroke-width="5"/>`).join('') +
+    `<path d="M${f(X(490))} ${f(base - 242)} H${f(X(620))}" stroke="${c.band}" stroke-width="6"/>`;
+  o += `<path d="M${f(X(500) - 50)} ${f(base - 120)} L${f(X(500) - 50)} ${f(base - 200)} Q${f(X(500))} ${f(base - 250)} ${f(X(500) + 50)} ${f(base - 200)} L${f(X(500) + 50)} ${f(base - 120)}Z" fill="${c.band}" ${line(p)}/>`;
+  // the wings, end-on
+  o += gableBlock(p, X(120), X(360), base, base - 330, base - 520, [base - 250, base - 120]);
+  o += gableBlock(p, X(640), X(880), base, base - 330, base - 520, [base - 250, base - 120]);
+  // the low courtyard wall and the gatehouse (towards the east, as on the map)
+  o += `<rect x="${f(X(360))}" y="${f(base - 100)}" width="${f(X(640) - X(360))}" height="100" fill="${c.stone}" ${line(p)}/>` +
+    `<path d="M${f(X(360))} ${f(base - 100)} H${f(X(640))}" stroke="${p.snow}" stroke-width="14" stroke-linecap="round"/>`;
+  const gx = X(580);
+  o += `<rect x="${f(gx - 80)}" y="${f(base - 230)}" width="160" height="230" fill="${c.stone}" ${line(p)}/>` +
+    `<path d="M${f(gx - 98)} ${f(base - 230)} L${f(gx)} ${f(base - 330)} L${f(gx + 98)} ${f(base - 230)}Z" fill="${c.roof}" ${line(p)}/>` +
+    `<path d="M${f(gx - 46)} ${f(base)} L${f(gx - 46)} ${f(base - 110)} Q${f(gx)} ${f(base - 170)} ${f(gx + 46)} ${f(base - 110)} L${f(gx + 46)} ${f(base)}Z" fill="${c.band}" ${line(p)}/>` +
+    `<path d="M${f(gx)} ${f(base - 150)} V${f(base)}" stroke="${p.night ? '#3E3238' : '#4E3524'}" stroke-width="4"/>` +
+    `<circle cx="${f(gx)}" cy="${f(base - 200)}" r="14" fill="${p.window}" ${line(p, 2.4)}/>`;
+  // night: warm light spilling from the windows onto the snow
+  if (p.night) o += `<ellipse cx="${f(X(500))}" cy="${f(base + 10)}" rx="${f((X(880) - X(120)) * 0.55)}" ry="40" fill="${p.window}" opacity="0.12" stroke="none"/>`;
+  return o;
+}

@@ -218,23 +218,23 @@ evening (open to change).
 ## 8. What you see from each built place
 
 The six built backgrounds are side views. Their far layers should show the right neighbours, so the places stay
-consistent with the map. Most of this is not in the backgrounds yet; it's the first building work (section 9).
+consistent with the map. The castle is on the horizon of Snökullen and Backen (built); the rest is still to do.
 
 | Place (background) | Looking | On the horizon |
 |---|---|---|
-| Snökullen (`snowy-hill`) | south-west | the town's roofs, the fjord's glint, **the castle and its ice tower** small on the right |
+| Snökullen (`snowy-hill`) | south-west | **the castle** (built): seen from the north-east, so Stjärntornet is on the left and Istornet on the right, with the town's roofs beside it |
 | Kristoffers stuga (`cabin`) | north | the mountains, with Issjön's ridge behind the cabin |
 | Granskogen (`forest`) | east | only forest; light through the trunks; the big spruce's tip far right |
 | Bäcken (`stream`) | north-east | forest and, on clear days, Frusna forsen as a white streak on the mountain |
 | Stora granen (`big-spruce`) | north | Harängen opening on the right; the mountains far off |
-| Backen (`hill`) | south-west | the whole town below, the harbour and **the castle** across the bay |
+| Backen (`hill`) | south-west | the town below and **the castle** (built) across the bay, the same way round as from Snökullen |
 
 ## 9. Building it: the order
 
 The world is built only as episodes need it. Suggested order, by how much it helps recognition:
 
-1. **Put the castle on the horizon** of `snowy-hill` and `hill`: one far-layer silhouette, which ties the home valley to the town.
-2. **`castle-exterior`**: the castle from Stortorget, with the ice tower. It becomes the most recognisable shot in the show.
+1. ~~**Put the castle on the horizon** of `snowy-hill` and `hill`~~ **Done:** `castleFar()` in `src/backgrounds/kit.ts`.
+2. ~~**The castle from outside**~~ **Done:** `slottet` and `slottet-night`, the castle from the garden in front of the gate, seen from the south as on the level-4 map: both wings end-on, the courtyard wall with the gatehouse, the main hall with its centre tower, Istornet on the left and Stjärntornet on the right (`castleFront()` in `src/backgrounds/kit.ts`). The town's clock tower chimes far away in its place sound. A view of the castle from Stortorget comes with `stortorget` (step 3).
 3. **`stortorget`** (with the ice rink in winter) and **`hamnen`**: the town's two big outdoor stages.
 4. **Castle interiors** for everyday episodes: `koket`, `systrarnas-rum`, `familjerummet`, then `istornet`.
 5. **`issjon`**, Kristoffer's workplace, and **`slottstradgarden`**, which shows the seasons best.

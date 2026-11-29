@@ -256,6 +256,16 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < c.length && o + i < n; i++) out[o + i] += c[i] * 0.2;
     }
   }
+  if (place === 'slottet' || place === 'slottet-night') {
+    // the town's clock tower chiming far away now and then: the capital's sound (docs/world-design.md §4)
+    for (let t = 4; t < seconds; t += 18) {
+      [349.23, 440, 523.25].forEach((hz, k) => {
+        const bell = partials(hz, 2.4, [[1, 1, 1.1], [2.76, 0.35, 0.45], [5.4, 0.15, 0.2]], 0.004, k);
+        const o = Math.round((t + k * 0.7) * SR);
+        for (let i = 0; i < bell.length && o + i < n; i++) out[o + i] += bell[i] * 0.03;
+      });
+    }
+  }
   if (place === 'forest' || place === 'big-spruce') {
     // a small winter bird now and then: "tsi-tsi"
     const rnd = noiseGen(seed + 4);
