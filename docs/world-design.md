@@ -168,7 +168,8 @@ the cliff) · Slottsbryggan.
 **One footprint for the whole castle.** The castle is a main hall along the north side and two wings, west and east,
 around the courtyard, which opens to the south. **Every part has a corridor down the middle with rooms on both
 sides:** the long corridor runs west to east through the main hall, and each wing has its own corridor running south
-from it. A short middle block between the wings (Entréhallen, upstairs Trapphallen and Balsalen) faces the courtyard.
+from it. On the ground floor the two wings are instead the two great halls: **Stora salen fills the west wing and
+Tronsalen the east wing**, with double doors from the long corridor and from Entréhallen between them. A short middle block between the wings (Entréhallen, upstairs Trapphallen and Balsalen) faces the courtyard.
 Istornet stands at the north-west corner and Stjärntornet at the north-east corner.
 
 This one footprint (`PLAN` in `tools/world-maps-castle.cjs`) draws the castle on **every** map level: as a small
@@ -186,9 +187,9 @@ Familjerummet.
 
 | Floor | Rooms |
 |---|---|
-| Källaren (cellar) | Gamla förrådet · Matkällaren · Vedboden · Källargången (the corridor) · Saftkällaren · west wing: Iskällaren (Olof's cool summer bedroom), Potatiskällaren, Julförrådet · east wing: Sommarförrådet, Skidförrådet · under the courtyard: Brunnskammaren · *Hemliga gången* (secret tunnel to the jetty) |
-| Bottenvåningen (ground) | Stora salen (feasts) · Arbetsrummet (Pappa's study) · Tronsalen · Porträttgalleriet (the corridor) · Entréhallen with the grand staircase · west wing: Köket, Kapprummet, Skafferiet, Matsalen (everyday meals), Verkstaden · east wing: Syrummet (Mamma's embroidery), Blomsterrummet, Vaktrummet, Lekrummet (the long playroom) |
-| Övervåningen (upper) | Elsas och Annas rum (the sisters share one room) · Mamma och pappas rum, next door · Gästrummet · Biblioteket · Långa korridoren (perfect for sliding in socks) · Trapphallen · Balsalen with Balkongen over the courtyard · west wing: Familjerummet (fireplace, cocoa), Badrummet, Pysselrummet, Linneförrådet · east wing: Musikrummet, Lektionsrummet, Sagorummet, Klädkammaren |
+| Källaren (cellar) | Iskällaren (under the kitchen; Olof's cool summer bedroom) · Matkällaren · Vedboden · Källargången (the corridor) · Saftkällaren · west wing: Gamla förrådet (the secret passage starts behind its crates), Potatiskällaren, Julförrådet, Verkstaden · east wing: Sommarförrådet, Skidförrådet · under the courtyard: Brunnskammaren · *Hemliga gången* (secret tunnel to the jetty) |
+| Bottenvåningen (ground) | Köket · Skafferiet · Kapprummet (back door to the hillside) · Matsalen (everyday meals) · Arbetsrummet (Pappa's study) · Porträttgalleriet (the corridor) · Entréhallen with the grand staircase · **the whole west wing: Stora salen**, the feast hall across the corridor from the kitchen · **the whole east wing: Tronsalen**, with the red carpet to the thrones at the south end |
+| Övervåningen (upper) | Elsas och Annas rum (the sisters share one room) · Mamma och pappas rum, next door · Gästrummet · Biblioteket (lessons happen here) · Långa korridoren (perfect for sliding in socks) · Trapphallen · Balsalen with Balkongen over the courtyard · west wing: Familjerummet (fireplace, cocoa), Badrummet, Pysselrummet, Lekrummet · east wing: Musikrummet, Syrummet (Mamma's embroidery), Sagorummet, Klädkammaren |
 | Vinden och tornen (attic, towers) | Vinden (under every roof: trunks, old toys) · Istornet (Elsa's magic workshop) · Stjärntornet (telescope, roof hatch) · *Hemliga trappan* (attic to family room, behind a bookcase) |
 
 **Inside, the mood follows the rooms.** The royal rooms are grand but warm: polished wood, tapestries, tall windows,

@@ -15,6 +15,8 @@ module.exports = function castleLevels(K) {
     yard: [360, 400, 280, 260], corridors: [[120, 260, 760, 40], [220, 300, 40, 360], [740, 300, 40, 360]],
     ice: [120, 160, 58], star: [880, 160, 50], well: [500, 530],
   };
+  // On the ground floor the two wings are Stora salen and Tronsalen, so only the main corridor runs there.
+  const corridorsOn = (fid) => (fid === 'botten' ? PLAN.corridors.slice(0, 1) : PLAN.corridors);
   const OUTLINE = 'M120 160 L880 160 L880 660 L640 660 L640 400 L360 400 L360 660 L120 660 Z';
   const CENTER = [500, 410];
 
@@ -101,7 +103,7 @@ module.exports = function castleLevels(K) {
     o += `<path d="${smooth([[-20, -20], [1020, -20], [1020, 120], [860, 136], [700, 104], [540, 118], [380, 98], [220, 116], [-20, 104]])}" fill="${C.tree}" opacity="0.35"/>`;
     for (let i = 0; i < 34; i++) {
       const x = 330 + i * 20 + r() * 10, y = 26 + r() * 46;
-      if (x < 940) o += spruce(x, y, 0.6);
+      if (x < 820) o += spruce(x, y, 0.6);
     }
     for (const [x, y] of [[50, 380], [86, 440], [40, 510]]) o += spruce(x, y, 0.75);
     // south: the fjord (the harbour lies south-east, beyond the right edge)
@@ -120,10 +122,10 @@ module.exports = function castleLevels(K) {
     const road = 'M1020 560 Q900 566 820 540 Q720 506 600 508';
     o += `<path d="${road}" fill="none" stroke="${C.stoneShade}" stroke-width="26" stroke-linecap="round"/><path d="${road}" fill="none" stroke="${C.stone}" stroke-width="21" stroke-linecap="round"/>`;
     // Kälkbacken on the west slope
-    o += P('M140 300 Q160 214 214 206 Q268 202 292 300 Z', C.snow, 2) + `<path d="M214 206 Q268 202 292 300 L252 300 Q252 236 214 206 Z" fill="${C.shade}"/>` + P('M140 300 Q160 214 214 206 Q268 202 292 300 Z', 'none', 2) +
-      `<path d="M206 212 Q176 246 160 292" fill="none" stroke="${C.ice2}" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>` + rect(162, 280, 16, 6, C.red, 2, 1.4);
+    o += P('M826 140 Q846 64 896 58 Q946 56 966 140 Z', C.snow, 2) + `<path d="M896 58 Q946 56 966 140 L930 140 Q928 84 896 58 Z" fill="${C.shade}"/>` + P('M826 140 Q846 64 896 58 Q946 56 966 140 Z', 'none', 2) +
+      `<path d="M888 64 Q858 96 846 134" fill="none" stroke="${C.ice2}" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>` + rect(846, 122, 16, 6, C.red, 2, 1.4);
     // kitchen garden, outside the kitchen in the west wing
-    for (let i = 0; i < 3; i++) o += rect(206 + i * 30, 434, 20, 50, '#C9A57A', 3, 1.6) + `<path d="M${214 + i * 30} 444 l0 30 M${222 + i * 30} 444 l0 30" stroke="${C.treeShade}" stroke-width="3" stroke-dasharray="3 5"/>`;
+    for (let i = 0; i < 3; i++) o += rect(200 + i * 28, 252, 20, 46, '#C9A57A', 3, 1.6) + `<path d="M${208 + i * 28} 262 l0 26 M${216 + i * 28} 262 l0 26" stroke="${C.treeShade}" stroke-width="3" stroke-dasharray="3 5"/>`;
     // the castle garden, between the courtyard wall and the cliff
     o += `<ellipse cx="440" cy="562" rx="54" ry="22" fill="${C.ice}" ${ol(2)}/>` + `<path d="M414 558 q10 -4 20 0 M450 568 q10 -4 20 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`;
     for (const [x, y, w] of [[300, 534, 60], [330, 606, 70], [700, 586, 60]]) o += rect(x - w / 2, y - 8, w, 16, C.treeShade, 8, 1.8);
@@ -154,14 +156,14 @@ module.exports = function castleLevels(K) {
   // Extra doors (outside doors and between rooms); every room also gets a door onto its corridor.
   const EXTRA_DOORS = {
     kallaren: [[500, 400, 'h'], [120, 435, 'v']],
-    botten: [[500, 400, 'h', 46], [120, 400, 'v'], [120, 600, 'v'], [360, 600, 'v'], [640, 600, 'v']],
+    botten: [[500, 400, 'h', 46], [360, 350, 'v', 40], [640, 350, 'v', 40], [240, 300, 'h', 44], [760, 300, 'h', 44], [360, 600, 'v'], [640, 600, 'v'], [120, 238, 'v'], [475, 160, 'h']],
     over: [[470, 350, 'v'], [555, 400, 'h', 40]],
     torn: [],
   };
   // Stairs: the grand staircase (ground -> upper -> attic) and the cellar stair from the kitchen.
   const STAIRS = {
-    kallaren: [[132, 334, 36, 56, 'upp', 'up']],
-    botten: [[368, 330, 38, 64, 'upp', 'up'], [132, 334, 36, 56, 'ner', 'down']],
+    kallaren: [[290, 198, 34, 52, 'upp', 'up', true]],
+    botten: [[368, 330, 38, 64, 'upp', 'up'], [290, 198, 34, 52, 'ner', 'down', true]],
     over: [[368, 330, 38, 64, 'ner · upp', 'both']],
     torn: [[368, 330, 38, 64, 'ner', 'down']],
   };
@@ -170,6 +172,7 @@ module.exports = function castleLevels(K) {
   function corridorDoor(p) {
     if (p.corridor || p.circ || p.rects || p.secret || p.id === 'balkongen') return null;
     const [x, y, w, h] = p.rect, cx = x + w / 2, cy = y + h / 2;
+    if (h >= 300 && w >= 200) return null; // the great halls have their own double doors
     if (y === 160) return [cx, 260, 'h'];
     if (y === 300 && x >= 360 && x + w <= 640) return p.id === 'balsalen' ? null : [cx, 300, 'h'];
     if (x === 120) return [220, cy, 'v'];
@@ -178,21 +181,21 @@ module.exports = function castleLevels(K) {
     if (x === 780) return [780, cy, 'v'];
     return null;
   }
-  function windows(rooms) {
+  function windows(rooms, fid) {
     const w = [];
+    const along = (a0, a1, step = 90) => { const n = Math.max(1, Math.round((a1 - a0) / step)); return Array.from({ length: n }, (_, i) => a0 + ((i + 0.5) * (a1 - a0)) / n); };
     for (const p of rooms) {
       if (!p.rect || p.corridor) continue;
-      const [x, y, rw, rh] = p.rect, cx = x + rw / 2, cy = y + rh / 2;
-      if (y === 160 && cx > 190 && cx < 810) w.push([cx, 160, 'h']);
-      if (y === 160 && cx <= 190) w.push([cx + 40, 160, 'h']);
-      if (y === 160 && cx >= 810) w.push([cx - 40, 160, 'h']);
-      if (x === 120 && y >= 300) w.push([120, cy, 'v']);
-      if (x + rw === 880 && y >= 300) w.push([880, cy, 'v']);
-      if (y + rh === 660) w.push([cx, 660, 'h']);
-      if (x === 260 && y + rh > 400) w.push([360, Math.max(cy, 440), 'v']);
-      if (x === 640 && y + rh > 400) w.push([640, Math.max(cy, 440), 'v']);
+      const [x, y, rw, rh] = p.rect;
+      if (y === 160) for (const cx of along(Math.max(x, 190), Math.min(x + rw, 810))) w.push([cx, 160, 'h']);
+      if (x === 120 && y >= 300) for (const cy of along(y, y + rh)) w.push([120, cy, 'v']);
+      if (x + rw === 880 && y >= 300) for (const cy of along(y, y + rh)) w.push([880, cy, 'v']);
+      if (y + rh === 660) for (const cx of along(x, x + rw, 100)) w.push([cx, 660, 'h']);
+      if (x + rw === 360 && y + rh > 400) for (const cy of along(Math.max(y, 400) + 10, y + rh - 80)) w.push([360, cy, 'v']);
+      if (x === 640 && y + rh > 400) for (const cy of along(Math.max(y, 400) + 10, y + rh - 80)) w.push([640, cy, 'v']);
     }
-    w.push([120, 280, 'v'], [880, 280, 'v'], [240, 660, 'h'], [760, 660, 'h']);
+    w.push([120, 280, 'v'], [880, 280, 'v']);
+    if (fid !== 'botten') w.push([240, 660, 'h'], [760, 660, 'h']);
     return w;
   }
 
@@ -214,7 +217,7 @@ module.exports = function castleLevels(K) {
       } else o += `<text x="500" y="540" text-anchor="middle" font-size="13" fill="#9BA6C4">${fid === 'over' ? 'öppet ner mot Borggården' : 'Borggården, långt ner'}</text>`;
     }
     // corridors: one floor for the main corridor and both wing corridors (attic: all one room)
-    if (fid !== 'torn') for (const [x, y, w, h] of PLAN.corridors) o += rect(x, y, w, h, hall, 0, 0);
+    if (fid !== 'torn') for (const [x, y, w, h] of corridorsOn(fid)) o += rect(x, y, w, h, hall, 0, 0);
     if (fid !== 'torn') o += runner(fid);
     // room floors
     const shapes = (p) => (p.rects ? p.rects : p.rect ? [p.rect] : []);
@@ -230,7 +233,7 @@ module.exports = function castleLevels(K) {
     for (const p of rooms.filter((q) => q.corridor)) {
       const [x, y, w, h] = p.rect;
       o += `<g class="place" data-id="${p.id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>` +
-        PLAN.corridors.slice(1).map(([cx, cy, cw, ch]) => `<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="transparent"/>`).join('') + `</g>`;
+        corridorsOn(fid).slice(1).map(([cx, cy, cw, ch]) => `<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="transparent"/>`).join('') + `</g>`;
     }
     // towers below the top floor: a spiral stair (in the cellar, solid foundations)
     if (fid !== 'torn') for (const [cx, cy, cr] of [PLAN.ice, PLAN.star]) {
@@ -248,7 +251,7 @@ module.exports = function castleLevels(K) {
     }
     if (fid === 'kallaren') o += rect(486, 396, 28, 96, tint, 0, 0) + `<path d="M486 400 L486 492 M514 400 L514 492" ${ol(5)}/>`;
     o += `<path d="${OUTLINE}" fill="none" ${ol(11)}/>`;
-    if (fid !== 'kallaren') for (const [x, y, d] of windows(rooms)) o += d === 'h' ? rect(x - 14, y - 3, 28, 6, C.ice2, 2, 0) : rect(x - 3, y - 14, 6, 28, C.ice2, 2, 0);
+    if (fid !== 'kallaren') for (const [x, y, d] of windows(rooms, fid)) o += d === 'h' ? rect(x - 14, y - 3, 28, 6, C.ice2, 2, 0) : rect(x - 3, y - 14, 6, 28, C.ice2, 2, 0);
     const doors = rooms.map(corridorDoor).filter(Boolean).concat(EXTRA_DOORS[fid]);
     for (const [x, y, d, w = 26] of doors) o += door(x, y, d, w, fid === 'kallaren' && d === 'h' && y === 400 ? tint : hall);
     for (const s of STAIRS[fid]) o += stair(...s);
@@ -269,7 +272,8 @@ module.exports = function castleLevels(K) {
   // A long striped rug down every corridor: the corridors read as one connected path.
   function runner(fid) {
     const col = { kallaren: '#C9C6E6', botten: '#E8B9A8', over: '#F2B8C9' }[fid];
-    return `<g opacity="0.75"><rect x="140" y="273" width="720" height="14" rx="4" fill="${col}"/><rect x="233" y="287" width="14" height="356" rx="4" fill="${col}"/><rect x="753" y="287" width="14" height="356" rx="4" fill="${col}"/></g>`;
+    const wings = fid === 'botten' ? '' : `<rect x="233" y="287" width="14" height="356" rx="4" fill="${col}"/><rect x="753" y="287" width="14" height="356" rx="4" fill="${col}"/>`;
+    return `<g opacity="0.75"><rect x="140" y="273" width="720" height="14" rx="4" fill="${col}"/>${wings}</g>`;
   }
 
   function roomName(p, fid, x, y, w, h) {
@@ -298,13 +302,13 @@ module.exports = function castleLevels(K) {
       : `<path d="M${x} ${y - w / 2} L${x + w * 0.7} ${y - w / 2} A${w * 0.7} ${w * 0.7} 0 0 1 ${x} ${y - w / 2 + w * 0.7}" fill="none" stroke="${C.navy}" stroke-width="1.5" stroke-dasharray="3 3"/>`;
     return gap + swing;
   }
-  function stair(x, y, w, h, text, dir) {
+  function stair(x, y, w, h, text, dir, labelLeft) {
     let s = rect(x, y, w, h, '#FFFFFF', 3, 2);
     for (let yy = y + 8; yy < y + h - 3; yy += 8) s += `<path d="M${x + 3} ${yy} L${x + w - 3} ${yy}" stroke="${C.navy}" stroke-width="1.3"/>`;
     const ax = x + w / 2;
     if (dir === 'up' || dir === 'both') s += `<path d="M${ax} ${y + h - 6} L${ax} ${y + 10}" ${ol(2.2)}/><path d="M${ax - 5} ${y + 18} L${ax} ${y + 9} L${ax + 5} ${y + 18}" fill="none" ${ol(2.2)}/>`;
     if (dir === 'down') s += `<path d="M${ax} ${y + 8} L${ax} ${y + h - 10}" ${ol(2.2)}/><path d="M${ax - 5} ${y + h - 18} L${ax} ${y + h - 9} L${ax + 5} ${y + h - 18}" fill="none" ${ol(2.2)}/>`;
-    return s + `<text x="${ax + w / 2 + 6}" y="${y + h - 4}" font-size="10.5" fill="#5A5E8C">${text}</text>`;
+    return s + (labelLeft ? `<text x="${x - 5}" y="${y + h - 4}" text-anchor="end" font-size="10.5" fill="#5A5E8C">${text}</text>` : `<text x="${ax + w / 2 + 6}" y="${y + h - 4}" font-size="10.5" fill="#5A5E8C">${text}</text>`);
   }
   function spiral(cx, cy, r) {
     let s = circ(cx, cy, r, '#FFFFFF', 1.6);
@@ -326,30 +330,30 @@ module.exports = function castleLevels(K) {
     const bed = (bx, by, col, bw = 34, bh = 24) => rect(bx, by, bw, bh, col, 6, 1.6) + rect(bx, by, bw, 9, '#fff', 4, 1.3);
     const shelf = (sx, sy, n, cols) => Array.from({ length: n }, (_, i) => rect(sx + i * 8, sy, 6, 20, cols[i % cols.length], 1, 1)).join('');
     switch (id) {
-      case 'gamla-forradet': return rect(cx - 60, cy - 8, 40, 26, C.wood, 3, 1.8) + rect(cx - 6, cy, 50, 8, C.red, 2, 1.6) + `<path d="M${cx - 6} ${cy + 8} q-6 10 6 12 M${cx + 44} ${cy + 8} q6 10 -6 12" fill="none" ${ol(1.6)}/>` + circ(cx + 60, cy + 2, 10, C.yellow, 1.4);
+      case 'gamla-forradet': return rect(cx - 30, cy - 34, 40, 26, C.wood, 3, 1.8) + rect(cx - 26, cy + 10, 50, 8, C.red, 2, 1.6) + `<path d="M${cx - 26} ${cy + 18} q-6 10 6 12 M${cx + 24} ${cy + 18} q6 10 -6 12" fill="none" ${ol(1.6)}/>` + circ(cx + 24, cy - 26, 9, C.yellow, 1.4) + rect(x + 6, 404, 22, 22, '#C9A57A', 2, 1.4) + rect(x + 6, 444, 22, 22, '#C9A57A', 2, 1.4);
       case 'matkallaren': return [0, 1, 2, 3].map((i) => circ(cx - 54 + i * 36, cy + 14, 12, C.wood, 1.8)).join('') + `<path d="M${cx - 70} ${cy - 10} l140 0" ${ol(2.2)}/>` + [0, 1, 2, 3, 4, 5].map((i) => rect(cx - 66 + i * 23, cy - 22, 11, 12, [C.rasp, C.yellow, C.orange, C.red][i % 4], 2, 1.2)).join('');
       case 'vedboden': return [0, 1, 2].map((r) => [0, 1, 2, 3, 4, 5].map((i) => circ(cx - 55 + i * 22 + (r % 2) * 11, cy + 18 - r * 15, 8, '#C9A57A', 1.5) + circ(cx - 55 + i * 22 + (r % 2) * 11, cy + 18 - r * 15, 3, C.wood, 0)).join('')).join('');
       case 'saftkallaren': return `<path d="M${cx - 70} ${cy + 18} l140 0" ${ol(2.2)}/>` + [0, 1, 2, 3, 4, 5, 6].map((i) => rect(cx - 64 + i * 19, cy - 8, 10, 26, [C.rasp, '#F6E7B0', C.red][i % 3], 3, 1.3)).join('');
-      case 'iskallaren': return rect(cx - 26, cy + 34, 20, 18, '#fff', 2, 1.5) + rect(cx - 4, cy + 34, 20, 18, C.ice, 2, 1.5) + rect(cx - 15, cy + 16, 20, 18, C.ice, 2, 1.5) + bed(cx - 22, cy + 66, C.ice2, 44, 20);
+      case 'iskallaren': return rect(x + 70, cy, 20, 18, '#fff', 2, 1.5) + rect(x + 92, cy, 20, 18, C.ice, 2, 1.5) + rect(x + 81, cy - 18, 20, 18, C.ice, 2, 1.5) + rect(x + 124, cy + 4, 20, 18, '#fff', 2, 1.5) + rect(x + 146, cy + 4, 20, 18, C.ice, 2, 1.5) + `<ellipse cx="${x + 220}" cy="${cy + 14}" rx="30" ry="9" fill="${C.ice2}" opacity="0.7"/>`;
       case 'potatiskallaren': return [0, 1, 2].map((i) => P(`M${cx - 36 + i * 26} ${cy + 26} q-10 -2 -8 -18 q2 -10 8 -10 q6 0 8 10 q2 16 -8 18 Z`, '#C9A57A', 1.5)).join('') + `<path d="M${cx + 20} ${cy - 6} l14 -4 l-2 10 Z" fill="${C.orange}" ${ol(1.2)}/>`;
-      case 'julforradet': return rect(cx - 26, cy - 60, 36, 30, C.red, 3, 1.8) + `<path d="M${cx - 8} ${cy - 60} l0 30 M${cx - 26} ${cy - 45} l36 0" stroke="${C.yellow}" stroke-width="4"/>` + P(`M${cx} ${cy + 6} l7 14 l15 2 l-11 10 l3 15 l-14 -7 l-14 7 l3 -15 l-11 -10 l15 -2 Z`, C.yellow, 1.6) + rect(cx - 20, cy + 70, 40, 26, C.wood, 3, 1.6);
+      case 'julforradet': return rect(cx - 30, cy - 46, 34, 28, C.red, 3, 1.8) + `<path d="M${cx - 13} ${cy - 46} l0 28 M${cx - 30} ${cy - 32} l34 0" stroke="${C.yellow}" stroke-width="4"/>` + P(`M${cx + 18} ${cy - 10} l6 12 l13 2 l-10 9 l3 13 l-12 -6 l-12 6 l3 -13 l-10 -9 l13 -2 Z`, C.yellow, 1.6);
       case 'sommarforradet': return P(`M${cx - 30} ${cy - 40} Q${cx} ${cy - 70} ${cx + 30} ${cy - 40} Z`, C.rasp, 1.6) + `<path d="M${cx} ${cy - 40} l0 50" ${ol(2)}/>` + P(`M${cx - 20} ${cy + 40} l20 -26 l20 26 l-20 26 Z`, C.yellow, 1.6) + `<path d="M${cx} ${cy + 92} q10 10 0 20 q-10 10 0 20" fill="none" stroke="${C.teal}" stroke-width="2"/>`;
       case 'skidforradet': return [0, 1, 2].map((i) => `<path d="M${cx - 24 + i * 20} ${cy - 70} L${cx - 24 + i * 20} ${cy + 30} q0 10 8 8" fill="none" stroke="${[C.red, C.ice3, C.yellow][i]}" stroke-width="5" stroke-linecap="round"/>`).join('') + rect(cx - 26, cy + 60, 52, 10, C.red, 3, 1.6) + `<path d="M${cx - 26} ${cy + 70} q-6 10 6 12 M${cx + 26} ${cy + 70} q6 10 -6 12" fill="none" ${ol(1.6)}/>`;
       case 'brunnskammaren': return circ(x + w / 2, y + h / 2, 12, '#4A4F8C', 1.8);
       case 'hemliga-gangen': return `<path d="M${x + 6} ${y + h / 2} L${x + w - 4} ${y + h / 2}" stroke="${C.rasp}" stroke-width="2.4" stroke-dasharray="3 6"/>` + circ(x + 22, y + h / 2, 4, C.yellow, 1.2);
-      case 'stora-salen': return rect(cx - 90, cy - 10, 180, 20, C.wood, 8, 1.8) + [0, 1, 2, 3, 4, 5, 6].map((i) => circ(cx - 78 + i * 26, cy - 18, 5, C.stoneShade, 1.2) + circ(cx - 78 + i * 26, cy + 18, 5, C.stoneShade, 1.2)).join('');
+      case 'stora-salen': return rect(cx - 16, y + 52, 32, h - 92, C.wood, 10, 1.8) + Array.from({ length: 9 }, (_, i) => circ(cx - 28, y + 70 + i * 28, 6, C.stoneShade, 1.2) + circ(cx + 28, y + 70 + i * 28, 6, C.stoneShade, 1.2)).join('') + rect(x + 8, y + 130, 24, 70, C.stoneShade, 3, 1.8) + P(`M${x + 14} ${y + 180} q6 -16 12 0 Z`, C.orange, 1.2) + [0, 1, 2].map((i) => circ(cx, y + 90 + i * 100, 10, C.yellow, 1.4) + circ(cx, y + 90 + i * 100, 4, '#fff', 1)).join('');
       case 'arbetsrummet': return rect(cx - 60, cy - 4, 56, 24, C.wood, 3, 1.6) + circ(cx + 40, cy + 6, 16, C.ice, 1.6) + `<path d="M${cx + 24} ${cy + 6} l32 0 M${cx + 40} ${cy - 10} q8 16 0 32" fill="none" ${ol(1.2)}/>` + `<path d="M${cx - 50} ${cy - 2} l14 -14" ${ol(1.6)}/>`;
-      case 'tronsalen': return `<path d="M${cx} ${y + h - 6} L${cx} ${cy - 2}" stroke="${C.rasp}" stroke-width="22" opacity="0.45"/>` + [-20, 20].map((d) => P(`M${cx + d - 14} ${cy - 2} L${cx + d - 14} ${cy - 24} Q${cx + d} ${cy - 34} ${cx + d + 14} ${cy - 24} L${cx + d + 14} ${cy - 2} Z`, C.ice2, 1.8) + snowflake(cx + d, cy - 18, 5)).join('');
+      case 'tronsalen': return `<path d="M${cx} ${y + 40} L${cx} ${y + h - 78}" stroke="${C.rasp}" stroke-width="36" opacity="0.45"/>` + rect(cx - 70, y + h - 84, 140, 52, C.stoneShade, 6, 1.8) + [-28, 28].map((d) => P(`M${cx + d - 20} ${y + h - 44} L${cx + d - 20} ${y + h - 80} Q${cx + d} ${y + h - 96} ${cx + d + 20} ${y + h - 80} L${cx + d + 20} ${y + h - 44} Z`, C.ice2, 2) + snowflake(cx + d, y + h - 70, 8) + rect(cx + d - 22, y + h - 48, 44, 9, C.yellow, 3, 1.6)).join('') + [0, 1, 2, 3].map((i) => P(`M${x + 16} ${y + 50 + i * 60} l18 0 l0 34 l-9 -7 l-9 7 Z`, [C.rasp, C.ice3][i % 2], 1.4) + P(`M${x + w - 34} ${y + 50 + i * 60} l18 0 l0 34 l-9 -7 l-9 7 Z`, [C.ice3, C.rasp][i % 2], 1.4) + circ(cx - 60, y + 66 + i * 60, 7, C.stone, 1.4) + circ(cx + 60, y + 66 + i * 60, 7, C.stone, 1.4)).join('');
       case 'entrehallen': return `<path d="M${cx} ${y + h - 6} L${cx} ${cy - 6}" stroke="${C.rasp}" stroke-width="22" opacity="0.45"/>` + circ(cx + 70, cy, 13, C.yellow, 1.6) + circ(cx + 70, cy, 5, '#fff', 1.2);
-      case 'koket': return rect(x + w - 56, y + 104, 44, 30, C.roof, 4, 1.8) + circ(x + w - 44, y + 114, 4, C.orange, 0) + circ(x + w - 24, y + 114, 4, C.orange, 0) + rect(cx - 30, cy + 56, 56, 22, C.wood, 4, 1.6) + circ(cx - 2, cy + 50, 8, '#D9822E', 1.4);
-      case 'kapprummet': return [0, 1, 2].map((i) => P(`M${x + 16 + i * 26} ${cy + 40} l0 -14 q8 0 8 8 l6 0 l0 6 Z`, [C.wood, C.red, C.teal][i], 1.4)).join('') + `<path d="M${x + 12} ${cy - 10} l${w - 24} 0" ${ol(2)}/>` + [0, 1, 2].map((i) => circ(x + 26 + i * 24, cy, 6, [C.rasp, C.ice2, C.yellow][i], 1.2)).join('');
+      case 'koket': return rect(x + 62, y + 52, 42, 30, C.roof, 4, 1.8) + circ(x + 74, y + 62, 4, C.orange, 0) + circ(x + 92, y + 62, 4, C.orange, 0) + rect(x + 112, y + 58, 44, 20, C.wood, 4, 1.6) + circ(x + 134, y + 54, 7, '#D9822E', 1.3);
+      case 'kapprummet': return `<path d="M${x + 12} ${y + 40} l${w - 24} 0" ${ol(2)}/>` + [0, 1, 2].map((i) => circ(x + 30 + i * 25, y + 48, 6, [C.rasp, C.ice2, C.yellow][i], 1.2)).join('') + [0, 1, 2].map((i) => P(`M${x + 20 + i * 26} ${y + 88} l0 -14 q8 0 8 8 l6 0 l0 6 Z`, [C.wood, C.red, C.teal][i], 1.4)).join('');
       case 'skafferiet': return shelf(cx - 30, cy - 6, 8, [C.yellow, '#C9A57A', C.orange, '#F6E7B0']);
-      case 'matsalen': return circ(cx, cy + 6, 22, C.wood, 1.8) + [0, 1, 2, 3].map((i) => circ(cx + Math.cos(i * 1.57) * 32, cy + 6 + Math.sin(i * 1.57) * 32, 6, C.stoneShade, 1.2)).join('');
+      case 'matsalen': return circ(cx, cy + 4, 16, C.wood, 1.8) + [0, 1, 2, 3].map((i) => circ(cx + Math.cos(i * 1.57) * 26, cy + 4 + Math.sin(i * 1.57) * 26, 5, C.stoneShade, 1.2)).join('');
       case 'verkstaden': return rect(cx - 36, cy - 2, 72, 16, C.wood, 2, 1.6) + `<path d="M${cx - 24} ${cy - 2} l8 -16 M${cx + 10} ${cy - 2} l0 -14 l10 0" fill="none" ${ol(2)}/>` + rect(cx - 30, cy + 30, 52, 8, C.red, 2, 1.4);
       case 'syrummet': return rect(cx - 30, cy - 10, 36, 30, C.wood, 2, 1.6) + `<path d="M${cx - 26} ${cy - 4} l28 0 M${cx - 26} ${cy + 4} l28 0 M${cx - 26} ${cy + 12} l28 0" stroke="${C.rasp}" stroke-width="2"/>` + circ(cx + 22, cy + 4, 9, C.yellow, 1.4) + circ(cx + 22, cy + 26, 8, C.teal, 1.4);
       case 'blomsterrummet': return [0, 1, 2].map((i) => rect(cx - 34 + i * 26, cy + 8, 16, 14, '#C8643B', 2, 1.4) + circ(cx - 26 + i * 26, cy, 8, [C.rasp, C.yellow, C.pink][i], 1.3)).join('');
       case 'vaktrummet': return rect(cx - 26, cy - 4, 52, 30, C.wood, 3, 1.6) + rect(cx - 12, cy + 2, 24, 18, '#fff', 1, 1.2) + `<path d="M${cx} ${cy + 2} l0 18 M${cx - 12} ${cy + 11} l24 0" stroke="${C.navy}" stroke-width="1"/>` + circ(cx + 34, cy - 16, 7, C.roof, 1.4);
-      case 'lekrummet': return P(`M${cx - 26} ${cy - 40} l0 -24 l10 0 l0 8 l8 0 l0 -8 l16 0 l0 8 l8 0 l0 -8 l10 0 l0 24 Z`, C.ice2, 1.6) + P(`M${cx - 20} ${cy + 10} q10 -26 30 -14 l8 -8 l5 5 l-8 8 q12 12 -8 18 Z`, '#C9A57A', 1.6) + rect(cx - 30, cy + 50, 60, 40, C.pink, 4, 1.6) + P(`M${cx - 30} ${cy + 50} L${cx} ${cy + 32} L${cx + 30} ${cy + 50} Z`, C.rasp, 1.6) + [0, 1, 2].map((i) => circ(cx - 24 + i * 24, cy + 120, 10, [C.yellow, C.teal, C.pink][i], 1.4)).join('');
+      case 'lekrummet': return P(`M${cx - 24} ${cy - 34} l0 -22 l10 0 l0 8 l8 0 l0 -8 l12 0 l0 8 l8 0 l0 -8 l10 0 l0 22 Z`, C.ice2, 1.6) + P(`M${cx - 20} ${cy + 12} q10 -26 30 -14 l8 -8 l5 5 l-8 8 q12 12 -8 18 Z`, '#C9A57A', 1.6) + rect(cx - 22, cy + 42, 44, 30, C.pink, 4, 1.6) + P(`M${cx - 22} ${cy + 42} L${cx} ${cy + 28} L${cx + 22} ${cy + 42} Z`, C.rasp, 1.6);
       case 'systrarnas-rum': return bed(x + 16, cy - 10, C.ice2, 46, 28) + snowflake(x + 39, cy + 30, 6) + bed(x + w - 62, cy - 10, C.rasp, 46, 28) + `<path d="M${x + w - 56} ${cy + 10} q12 -8 34 -2" fill="none" stroke="${C.yellow}" stroke-width="3"/>` + `<ellipse cx="${cx}" cy="${cy + 6}" rx="22" ry="10" fill="${C.yellow}" opacity="0.6"/>`;
       case 'foraldrarnas-rum': return bed(cx - 36, cy - 12, C.ice3, 72, 34) + P(`M${cx - 42} ${cy - 16} Q${cx} ${cy - 34} ${cx + 42} ${cy - 16}`, 'none', 2);
       case 'gastrummet': return bed(cx - 24, cy - 8, C.tree, 48, 28);
