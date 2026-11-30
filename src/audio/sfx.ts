@@ -234,7 +234,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
     lowpass(x, 500);
   });
   // indoors the wind is only a faint murmur outside the windows
-  const indoors = /^(systrarnas-rum|koket|familjerummet)/.test(place);
+  const indoors = /^(systrarnas-rum|koket|familjerummet|istornet)/.test(place);
   let out = scale(wind, place === 'hill' ? 0.9 : indoors ? 0.12 : 0.55);
   if (place === 'stream') {
     // a trickling stream: band-passed noise with gentle random gurgles
@@ -266,6 +266,16 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
         const o = Math.round((t + k * 0.7) * SR);
         for (let i = 0; i < bell.length && o + i < n; i++) out[o + i] += bell[i] * 0.03;
       });
+    }
+  }
+  if (place.startsWith('istornet')) {
+    // icicles chiming softly now and then, high and glassy
+    const rnd = noiseGen(seed + 6);
+    for (let t = 1.5; t < seconds; t += 4 + Math.abs(rnd()) * 5) {
+      const hz = [1396.9, 1760, 2093][Math.floor(Math.abs(rnd()) * 3) % 3];
+      const ding = partials(hz, 1.6, [[1, 1, 0.6], [2.76, 0.3, 0.25]], 0.002, Math.round(t));
+      const o = Math.round(t * SR);
+      for (let i = 0; i < ding.length && o + i < n; i++) out[o + i] += ding[i] * 0.025;
     }
   }
   if (place === 'forest' || place === 'big-spruce') {

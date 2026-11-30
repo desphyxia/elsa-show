@@ -1640,8 +1640,12 @@
         160,
         58
       ],
-      "status": "planned",
-      "desc": "Elsa's magic workshop: walls of glowing ice, frost patterns and a spiral stair of ice. She practises calm magic here, often with Mamma sitting beside her."
+      "status": "built",
+      "desc": "Elsa's magic workshop: walls of glowing ice, frost patterns and a spiral stair of ice. She practises calm magic here, often with Mamma sitting beside her.",
+      "bg": [
+        "istornet",
+        "istornet-night"
+      ]
     },
     {
       "id": "stjarntornet",
