@@ -19,6 +19,11 @@ export interface Background {
   ground: number;
   /** Optional terrain: ground height (fraction of height) at stage x (in screen widths). */
   groundAt?: (x: number) => number;
+  /**
+   * How far the place reaches up above the screen, in screen heights (a long hill whose top is high up):
+   * the camera rises and sinks to keep everyone in the picture. Default 0.
+   */
+  top?: number;
   /** Stage width in screen widths (wider places let the camera pan). Default 1. */
   width?: number;
   /** How strongly magic light shows here (night 1, bright day lower, so it doesn't haze out). */
@@ -81,6 +86,7 @@ export interface CameraView {
 export const BACKGROUNDS: Record<string, Background> = Object.fromEntries(PLACES.map((p) => [p.id, p]));
 
 export const stageWidth = (bg: Background) => bg.width ?? 1;
+export const stageTop = (bg: Background) => bg.top ?? 0;
 export const groundAt = (bg: Background, x: number) => bg.groundAt?.(x) ?? bg.ground;
 
 /** A layer's transform for a parallax depth d, through the camera. */

@@ -227,7 +227,7 @@ consistent with the map. The castle is on the horizon of Snökullen and Backen (
 | Granskogen (`forest`) | east | only forest; light through the trunks; the big spruce's tip far right |
 | Bäcken (`stream`) | north-east | forest and, on clear days, Frusna forsen as a white streak on the mountain |
 | Stora granen (`big-spruce`) | north | Harängen opening on the right; the mountains far off |
-| Backen (`hill`) | south-west | the town below and **the castle** (built) across the bay, the same way round as from Snökullen |
+| Backen (`hill`, and the whole slope `backen`) | south-west | the town below and **the castle** (built) across the bay, the same way round as from Snökullen |
 
 ## 9. Building it: the order
 

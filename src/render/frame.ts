@@ -14,7 +14,8 @@ import { renderFx } from '../fx/render';
 import { rand } from '../motion/core';
 import { cameraAt, cameraTransform } from './camera';
 import { apply, chainMatrix, handPoint, mul, rotate, scale, svgMatrix, translate, type Mat } from './geom';
-import { bodyAt, bodyTurn, motionTracks, presenceAt, sceneAt, seedFor, stageScale } from './motion-cache';
+import { bodyAt, bodyTurn, motionTracks, presenceAt, propStateAt, sceneAt, seedFor, stageScale } from './motion-cache';
+export { propStateAt };
 
 export { STAGE_SCALE } from './motion-cache';
 const EXPR_BLEND = 4; // frames
@@ -136,6 +137,9 @@ export function renderFrame(tl: Timeline, frame: number): string {
       const [px, py] = body.pivot ?? [fx, rig.ground];
       // place the frame so the feet sit on the ground (or on the ice); mirror; then lift/rotate/squash around the pivot
       let M = mul(translate(cx - fx * s, groundY + yOff - rig.ground * s + body.lift * s), scale(s));
+      // sitting in a sled on a slope: tilted with it
+      const tilt = tracks.get(rig.id)?.tilt[frame] ?? 0;
+      if (tilt) M = mul(M, rotate(tilt, fx, rig.ground));
       if (mirror) M = mul(M, mul(translate(fx, 0), mul(scale(-1, 1), translate(-fx, 0))));
       const pop = pres.pop;
       M = mul(M, mul(translate(px, py), mul(rotate(body.rot), mul(scale(body.sx * pop, body.sy * pop), translate(-px, -py)))));
@@ -183,7 +187,7 @@ export function renderFrame(tl: Timeline, frame: number): string {
     } else if (st.follow) {
       // riding along with a character on the ground, tilted with the terrain under it
       const tr = tracks.get(st.follow.character);
-      const fx = tr?.x[frame];
+      const fx = tr?.flatX[frame];
       if (fx === undefined || Number.isNaN(fx)) continue;
       z = tr!.z[frame];
       const dz = depthAt(bg, z);
@@ -251,18 +255,6 @@ function screenOverlay(glow: ReturnType<typeof renderFx>['glow'], cam: ReturnTyp
     out += `<g filter="url(#bokeh)" opacity="${(0.28 * m).toFixed(3)}">${bokeh}</g>`;
   }
   return out;
-}
-
-/** A prop's state at a frame, gliding between states when the script asks for a tween. */
-export function propStateAt(events: PropState[], frame: number): PropState | null {
-  let i = -1;
-  for (let k = 0; k < events.length; k++) if (events[k].from <= frame) i = k;
-  if (i < 0) return null;
-  const cur = events[i];
-  const prev = events[i - 1];
-  if (!prev || !cur.tween || frame >= cur.from + cur.tween || cur.attach || prev.attach) return cur;
-  const u = easeInOut((frame - cur.from) / cur.tween);
-  return { ...cur, x: lerp(prev.x, cur.x, u), z: lerp(prev.z ?? 0, cur.z ?? 0, u), y: lerp(prev.y, cur.y, u), scale: lerp(prev.scale, cur.scale, u), rot: lerp(prev.rot, cur.rot, u) };
 }
 
 /**

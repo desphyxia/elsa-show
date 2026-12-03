@@ -98,9 +98,9 @@
 
 ---
 
-## SCEN 2. PULKABACKEN, FÖRMIDDAG
+## SCEN 2. BACKEN, FÖRMIDDAG
 
-*Solen skiner på pulkabacken vid Snökullen, där den gamla pulkan gick sönder i julas. Långt borta syns slottet. Överst i backen står den nya pulkan, lång och röd med guldmönster och sju säten.*
+*Solen skiner på Backen, den långa pulkabacken ner mot staden. Högst upp står en skylt: BACKEN. Långt där nere ligger staden, och slottet på andra sidan viken. Vid kanten står den nya pulkan, lång och röd med guldmönster och sju säten.*
 
 **BERÄTTARE:** Kommer du ihåg pulkan med plats för sju? Nu ska den åka för första gången.
 
@@ -375,7 +375,8 @@ Avsnittet finns som `scripts/ep03.json` och renderas med `npm run episode -- scr
 |---|---|
 | Nya miljöer: Slottsträdgården med dammen, på dagen och på kvällen (`slottstradgarden`, `slottstradgarden-night`) | `src/backgrounds/places.ts` |
 | Nya miljöer: Stjärntornet, på dagen och på kvällen (`stjarntornet`, `stjarntornet-night`) | `src/backgrounds/places.ts` |
-| Miljöer som redan fanns: Elsas och Annas rum (`systrarnas-rum`) och pulkabacken från avsnitt 2 (`snowy-hill-slope`) | `src/backgrounds/places.ts` |
+| Miljöer som redan fanns: Elsas och Annas rum (`systrarnas-rum`) | `src/backgrounds/places.ts` |
+| Backen byggd som en riktig pulkabacke (`backen`): toppen högt upp, en lång och brant backe, slätten nedanför; kameran följer med upp och ner | `src/backgrounds/places.ts`, `src/render/camera.ts` |
 | Rekvisita: tårtan, Olofs ask, skridskorna, snölyktorna, planetkikaren och vyerna genom kikaren | `src/props/birthday.ts`, översikt i `design/sheets/props.png` |
 | Pulkan för sju, paketet och pulkåkningen | från avsnitt 2 (`src/props/christmas.ts`, `sledRide`, `follow`) |
 | Rörelser: åka skridskor (`skate`) och vingla (`teeter`); `hold` låter en handling stå kvar till scenens slut (Anna somnar i fönstersätet) | `src/motion/` |

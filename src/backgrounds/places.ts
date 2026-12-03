@@ -293,6 +293,81 @@ function hill(): Background {
   };
 }
 
+// ---------------------------------------------------------------- Backen: the long sledging slope
+/**
+ * The long sledging slope from the hill country down towards the town (Backen on the map). It starts on a
+ * flat top high above the screen, drops steeply and runs out on a long flat at the bottom: the camera rises
+ * and sinks with the riders. Ground heights are fractions of the screen height (negative = above the screen).
+ * The slope is straight in the middle with long, gentle bends at both ends, so a long sled lies flat on it.
+ */
+export const BACKEN = { top: -0.15, bottom: 0.9, x0: 0.62, x3: 2.5, bend: 0.8, width: 3.6 };
+export const backenGround = (x: number) => {
+  const { top, bottom, x0, x3, bend } = BACKEN;
+  const s = (bottom - top) / (x3 - x0 - bend); // drop per stage width on the straight part
+  if (x <= x0) return top;
+  if (x >= x3) return bottom;
+  if (x < x0 + bend) return top + (s * (x - x0) ** 2) / (2 * bend);
+  if (x > x3 - bend) return bottom - (s * (x3 - x) ** 2) / (2 * bend);
+  return top + (s * bend) / 2 + s * (x - x0 - bend);
+};
+function sledHill(): Background {
+  const p = DAY;
+  const gy = (x: number) => backenGround(x / 1920) * 1080; // design px
+  const profile = (dy: number, x0 = -200, x1 = BACKEN.width * 1920 + 200) => {
+    const pts: string[] = [];
+    for (let x = x0; x <= x1; x += 30) pts.push(`${x} ${f(gy(x) + dy)}`);
+    return pts.join(' L');
+  };
+  return {
+    id: 'backen',
+    name: 'Backen',
+    ground: 0.9,
+    groundAt: backenGround,
+    width: BACKEN.width,
+    top: 0.9 - BACKEN.top,
+    magicLight: 0.55,
+    layers: [
+      skyLayer(p, 'backen-sky', [2300, 150]),
+      // far away and far below: the bay, the town and the castle across it, the hill country behind
+      {
+        depth: 0.12,
+        draw: (t, span) =>
+          hills(p, span, 560, 40, '#E4F0FA', 61, 700) +
+          `<path d="M-200 700 Q600 660 1400 690 Q2000 670 ${span + 200} 690 V1300 H-200Z" fill="#BFE3F7" ${line(p)}/>` +
+          `<path d="M200 712 h260 M900 724 h340 M1700 716 h220" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>` +
+          castleFar(p, 1500, 690, 0.5) +
+          cottage(p, 1200, 696, 0.34) + cottage(p, 1270, 700, 0.3) + cottage(p, 1340, 694, 0.36) + smoke(p, t, 1350, 650, 0.4) +
+          hills(p, span, 760, 26, p.far, 62) +
+          pineRow(p, span, 780, 220, 0.3, 0.45, 63),
+      },
+      // the slope: snow, a shaded back edge, pines along the top and down the side, the sled tracks
+      {
+        depth: 1,
+        draw: (t, span) => {
+          let o = `<path d="M${profile(-70)} V1300 H-200Z" fill="${p.snowShade}" ${line(p)}/>`;
+          // pines standing a little further back on the hill, rooted just above the slope's edge
+          for (const [x, sc] of [[60, 1.3], [330, 1.0], [700, 1.15], [1180, 1.0], [1700, 0.95], [2300, 1.1], [2900, 0.9], [3500, 1.05], [4200, 0.95], [5000, 1.1], [5600, 0.9], [6400, 1.0]] as const)
+            o += pine(p, x, f(gy(x) - 50), sc);
+          o += `<path d="M${profile(0)} V1300 H-200Z" fill="${p.snow}" ${line(p)}/>`;
+          // sled tracks down the slope, and soft lines in the snow
+          o += `<path d="M${profile(46, 900, 6400)}" fill="none" stroke="${p.snowShade}" stroke-width="12" stroke-linecap="round"/>`;
+          o += `<path d="M${profile(74, 1400, 6000)}" fill="none" stroke="${p.snowShade}" stroke-width="8" stroke-linecap="round" opacity="0.7"/>`;
+          // a wooden sign at the top: Backen
+          o += `<g ${line(p)}><rect x="1272" y="${f(gy(1280) - 190)}" width="16" height="190" rx="5" fill="#A9774E"/>` +
+            `<path d="M1180 ${f(gy(1280) - 250)} h200 l26 34 l-26 34 h-200Z" fill="#C99A6B"/></g>` +
+            `<text x="1270" y="${f(gy(1280) - 205)}" text-anchor="middle" font-family="'Baloo 2','Trebuchet MS','DejaVu Sans',sans-serif" font-size="40" font-weight="800" fill="#5A3A2A">BACKEN</text>`;
+          // at the bottom: a little fence where the flat begins, and a snowman someone built
+          o += fence(p, 5200, 6300, f(gy(5200) + 20));
+          o += `<g ${line(p)}><circle cx="5050" cy="${f(gy(5050) - 50)}" r="56" fill="#FFFFFF"/><circle cx="5050" cy="${f(gy(5050) - 140)}" r="40" fill="#FFFFFF"/><path d="M5050 ${f(gy(5050) - 140)} l40 8 l-40 6Z" fill="#F08A3C"/><circle cx="5038" cy="${f(gy(5050) - 152)}" r="5" fill="${p.line}"/></g>`;
+          return o + snowfall(t, span, 40, 0.9);
+        },
+      },
+      { depth: 1.3, front: true, draw: () => mound(p, 5600, 1110, 520, 100) + mound(p, 7000, 1110, 600, 110) },
+      frontSnow(p),
+    ],
+  };
+}
+
 // ---------------------------------------------------------------- Slottet (seen from the south, in front of the gate)
 function castlePlace(p: Pal, id: string, name: string): Background {
   // plan x 120-880 -> screen x0..x0+1520, then shrunk to 80 % around the centre tower so the whole castle fits
@@ -979,6 +1054,7 @@ export const PLACES: Background[] = [
   hill(),
   castlePlace(DAY, 'slottet', 'Slottet'),
   castlePlace(NIGHT, 'slottet-night', 'Slottet på kvällen'),
+  sledHill(),
   sistersRoom(DAY, 'systrarnas-rum', 'Elsas och Annas rum'),
   sistersRoom(NIGHT, 'systrarnas-rum-night', 'Elsas och Annas rum på kvällen'),
   kitchen(DAY, 'koket', 'Köket'),

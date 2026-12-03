@@ -968,7 +968,7 @@
       ]
     },
     {
-      "background": "snowy-hill-slope",
+      "background": "backen",
       "cast": [
         {
           "character": "anna",
@@ -1282,62 +1282,62 @@
         {
           "type": "camera",
           "shot": "follow",
-          "on": "anna"
+          "on": "pappa"
         },
         {
           "type": "move",
           "character": "anna",
-          "to": 1.55,
+          "to": 2.85,
           "gait": "slide",
-          "seconds": 3.6,
+          "seconds": 5.2,
           "wait": false
         },
         {
           "type": "move",
           "character": "elsa",
-          "to": 1.486,
+          "to": 2.786,
           "gait": "slide",
-          "seconds": 3.6,
+          "seconds": 5.2,
           "wait": false
         },
         {
           "type": "move",
           "character": "olof",
-          "to": 1.422,
+          "to": 2.722,
           "gait": "slide",
-          "seconds": 3.6,
+          "seconds": 5.2,
           "wait": false
         },
         {
           "type": "move",
           "character": "kristoffer",
-          "to": 1.358,
+          "to": 2.658,
           "gait": "slide",
-          "seconds": 3.6,
+          "seconds": 5.2,
           "wait": false
         },
         {
           "type": "move",
           "character": "mamma",
-          "to": 1.294,
+          "to": 2.594,
           "gait": "slide",
-          "seconds": 3.6,
+          "seconds": 5.2,
           "wait": false
         },
         {
           "type": "move",
           "character": "pappa",
-          "to": 1.23,
+          "to": 2.53,
           "gait": "slide",
-          "seconds": 3.6,
+          "seconds": 5.2,
           "wait": false
         },
         {
           "type": "move",
           "character": "sven",
-          "to": 1.166,
+          "to": 2.466,
           "gait": "slide",
-          "seconds": 3.6,
+          "seconds": 5.2,
           "wait": false
         },
         {
@@ -1355,7 +1355,7 @@
         },
         {
           "type": "pause",
-          "seconds": 2.2
+          "seconds": 3.8000000000000003
         },
         {
           "type": "camera",

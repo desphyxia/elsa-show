@@ -239,8 +239,7 @@
         "snowy-hill-slope"
       ],
       "episodes": [
-        "ep01",
-        "ep03"
+        "ep01"
       ],
       "lx": -18,
       "ly": 26,
@@ -277,14 +276,16 @@
       "y": 350,
       "status": "built",
       "bg": [
-        "hill"
+        "hill",
+        "backen"
       ],
       "episodes": [
-        "ep01"
+        "ep01",
+        "ep03"
       ],
       "lx": -54,
       "ly": 10,
-      "desc": "The long sledging slope from the hill country down to the town. Elsa's ice slides end here. The castle stands across the bay, beside the town far below."
+      "desc": "The long sledging slope from the hill country down to the town: a flat top with a signpost, a long, steep run and a flat at the bottom. Elsa's ice slides end here. The castle stands across the bay, beside the town far below."
     },
     {
       "id": "baecken",

@@ -461,3 +461,37 @@ test('depth: further in is smaller and drawn behind; a bed carries whoever lies 
   // a surface the place does not have is an error
   assert.throws(() => Script.parse({ ...s, scenes: [{ ...s.scenes[0], cast: [{ character: 'anna', x: 0.5, on: 'soffa' }] }] }));
 });
+
+test('a tall place: the camera rises to the top of Backen and rides down with the sled, riders tilted in it', async () => {
+  const { motionTracks } = await import('../src/render/motion-cache');
+  const { cameraAt } = await import('../src/render/camera');
+  const riders = ['anna', 'elsa'] as const;
+  const s = Script.parse({
+    title: 'backen',
+    scenes: [
+      {
+        background: 'backen',
+        cast: [{ character: 'anna', x: 0.5 }, { character: 'elsa', x: 0.43 }],
+        beats: [
+          { type: 'prop', id: 'pulka', prop: 'new-sled', x: 0.34, layer: 'front' },
+          { type: 'prop', id: 'pulka', follow: { character: 'anna', dx: -0.16 }, layer: 'front' },
+          ...riders.map((c) => ({ type: 'action' as const, character: c, action: 'sledRide' as const, seconds: 12, wait: false })),
+          { type: 'pause', seconds: 1 },
+          { type: 'camera', shot: 'follow', on: 'anna' },
+          ...riders.map((c) => ({ type: 'move' as const, character: c, to: (c === 'anna' ? 0.5 : 0.43) + 2.3, gait: 'slide' as const, seconds: 5, wait: false })),
+          { type: 'pause', seconds: 6 },
+        ],
+      },
+    ],
+  });
+  const tl = buildTimeline(s, () => fakeAudio('x'));
+  const atTop = cameraAt(tl, [], 10, 0);
+  const atBottom = cameraAt(tl, [], tl.durationInFrames - 1, 0);
+  assert.ok(atTop.cy < -300, `camera up at the top (cy ${atTop.cy})`);
+  assert.ok(Math.abs(atBottom.cy - 540) < 30, `camera down at the bottom (cy ${atBottom.cy})`);
+  const mid = tl.moves[0].from + Math.round(tl.moves[0].durationInFrames / 2);
+  const tr = motionTracks(tl);
+  assert.ok(tr.get('elsa')!.tilt[mid] > 10 && tr.get('anna')!.tilt[mid] > 10); // tilted down the slope
+  assert.equal(tr.get('elsa')!.tilt[10], 0); // flat on the top
+  assertWellFormed(renderFrame(tl, mid), 'backen ride');
+});

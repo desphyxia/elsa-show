@@ -4,13 +4,14 @@
 import { BACKGROUNDS, depthAt, groundAt } from '../backgrounds';
 import { CHARACTERS } from '../characters';
 import { DRIFT_SINK, surfaceY, wobbleBall } from '../fx';
+import { easeInOut, lerp } from '../motion/core';
 import {
   accel, actionFrame, arms, gaitFrame, idleLayer, overridePose, scalePose, springTrack, stance, talkGesture,
   type ActionFrame, type Pose,
 } from '../motion';
 import { mergePoses } from '../rig/render';
 import type { CharacterRig } from '../rig/types';
-import { DEPTH_DISTANCE, type Timeline } from '../timeline/build';
+import { DEPTH_DISTANCE, type PropState, type Timeline } from '../timeline/build';
 
 /** Stage scale: character frame units -> 1080p pixels (times the rig's sceneScale). */
 export const STAGE_SCALE = 1.6;
@@ -136,6 +137,10 @@ export interface Track {
   heading: Int8Array;
   /** Vertical offset (stage px, negative = up) when standing on an ice structure. */
   yOff: Float32Array;
+  /** Tilt in degrees (sitting in a sled on a slope). */
+  tilt: Float32Array;
+  /** x before riders are seated along a tilted sled (what a sled that follows this character goes by). */
+  flatX: Float32Array;
   springs: { part: string; rot: Float32Array }[];
 }
 
@@ -222,8 +227,9 @@ function buildTracks(tl: Timeline): Map<string, Track> {
       yOff[f] = y;
       lastScene = sc.from;
     }
-    tracks.set(id, { x, z, turn: new Float32Array(N), heading, yOff, springs: [] });
+    tracks.set(id, { x, z, turn: new Float32Array(N), heading, yOff, tilt: new Float32Array(N), flatX: x.slice(), springs: [] });
   }
+  sledRiders(tl, tracks);
   // 2) smoothed turning: walking direction > explicit facing > toward whoever speaks
   for (const [id, tr] of tracks) {
     const k = 1 - Math.exp(-1 / tl.fps / 0.12);
@@ -299,4 +305,55 @@ export function bodyTurn(track: number, ov: Body['overrides']): number {
   if (ov.face === undefined) return track;
   const w = ov.faceW ?? 1;
   return track + (ov.face - track) * w;
+}
+
+/** A prop's state at a frame, gliding between states when the script asks for a tween. */
+export function propStateAt(events: PropState[], frame: number): PropState | null {
+  let i = -1;
+  for (let k = 0; k < events.length; k++) if (events[k].from <= frame) i = k;
+  if (i < 0) return null;
+  const cur = events[i];
+  const prev = events[i - 1];
+  if (!prev || !cur.tween || frame >= cur.from + cur.tween || cur.attach || prev.attach) return cur;
+  const u = easeInOut((frame - cur.from) / cur.tween);
+  return { ...cur, x: lerp(prev.x, cur.x, u), z: lerp(prev.z ?? 0, cur.z ?? 0, u), y: lerp(prev.y, cur.y, u), scale: lerp(prev.scale, cur.scale, u), rot: lerp(prev.rot, cur.rot, u) };
+}
+
+
+/**
+ * Riders sitting in a sled that follows the slope (a prop with `follow` + tilt): a rigid sled on a slope is
+ * shorter across the picture than on the flat, and its back end is higher up. Each rider keeps their place in
+ * the sled (their offset from its middle on the flat) and sits along its tilted line, tilted with it.
+ */
+function sledRiders(tl: Timeline, tracks: Map<string, Track>) {
+  const W = tl.width;
+  const H = tl.height;
+  tl.props.forEach((pr) => {
+    const sc = tl.scenes[pr.scene];
+    if (!sc || !pr.events.some((e) => e.follow?.tilt)) return;
+    const bg = BACKGROUNDS[sc.background];
+    if (!bg.groundAt) return;
+    const riding = tl.actions.filter((a) => a.action === 'sledRide' && a.from >= sc.from && a.from < sc.from + sc.durationInFrames);
+    for (let f = sc.from; f < sc.from + sc.durationInFrames && f < tl.durationInFrames; f++) {
+      const st = propStateAt(pr.events, f);
+      if (!st?.visible || !st.follow?.tilt) continue;
+      const lead = tracks.get(st.follow.character);
+      if (!lead || Number.isNaN(lead.flatX[f])) continue;
+      const px = lead.flatX[f] + st.follow.dx;
+      const a = Math.atan2((groundAt(bg, px + 0.02) - groundAt(bg, px - 0.02)) * H, 0.04 * W);
+      if (Math.abs(a) < 1e-4) continue;
+      const Xc = px * W;
+      const Yc = groundAt(bg, px) * H;
+      for (const r of riding) {
+        if (f < r.from || f > r.from + r.durationInFrames) continue;
+        const tr = tracks.get(r.character);
+        if (!tr || Number.isNaN(tr.x[f])) continue;
+        const D = (tr.x[f] - px) * W;
+        if (Math.abs(D) > 0.5 * W) continue;
+        tr.x[f] = (Xc + D * Math.cos(a)) / W;
+        tr.yOff[f] = Yc + D * Math.sin(a) - bg.ground * H;
+        tr.tilt[f] = (a * 180) / Math.PI;
+      }
+    }
+  });
 }
