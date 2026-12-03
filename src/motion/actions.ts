@@ -200,8 +200,10 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
     }
     case 'fallLaugh':
     case 'sitDown': {
-      // plop down on the bum (front view: squash down, feet kick up)
-      const down = keyedN(u, [[0, 0], [0.18, 1], [0.82, 1], [1, 0]]);
+      // plop down on the bum (front view: squash down, feet kick up). A long sit (falling asleep in a chair)
+      // keeps the plop quick: at most 0.3 s down and 0.3 s up again.
+      const r = Math.min(0.18, 0.3 / dur);
+      const down = keyedN(u, [[0, 0], [r, 1], [1 - r, 1], [1, 0]]);
       out.sy = 1 - 0.18 * down;
       out.sx = 1 + 0.06 * down;
       const kick = a === 'fallLaugh' ? Math.abs(Math.sin(TAU * 2.5 * t)) : 0.4;
@@ -226,9 +228,9 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
         out.expression = 'skrattar';
         out.mouth = Math.sin(TAU * 5 * t) > 0 ? 'smile' : 'a';
         out.add = mergePoses(out.add, { [head]: { rot: 4 * Math.sin(TAU * 5 * t) * down } });
-      } else {
+      } else if (dur <= 3) {
         out.expression = u < 0.35 ? 'forvanad' : 'glad';
-      }
+      } // a long sit (settling down, falling asleep) keeps the face the script gives
       break;
     }
     case 'think': {

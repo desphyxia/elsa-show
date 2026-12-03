@@ -76,13 +76,13 @@ To change a line, edit the text in the JSON and run the same command again. You 
 |---|---|
 | characters | `elsa`, `anna`, `olof`, `kristoffer`, `sven` (Sven doesn't talk), `mamma`, `pappa`; `narrator` for voice-over lines |
 | backgrounds | `snowy-hill` (Snökullen) |
-| gaits (`move`) | `walk`, `run`, `tiptoe`, `hop`, `slide`, `trot`, `gallop`. Each body type does its own version: Olof hops, Sven trots and gallops. |
-| actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag` `crossEyes` (looking at your own nose). If a character can't do one, they do the closest thing instead. |
+| gaits (`move`) | `walk`, `run`, `tiptoe`, `hop`, `slide`, `trot`, `gallop`, `skate`. Each body type does its own version: Olof hops, Sven trots and gallops, and on skates Olof and Sven just slide. |
+| actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` (give it `seconds` to stay seated, e.g. falling asleep in a chair) `headOff` `tailWag` `crossEyes` (looking at your own nose) `bounce` `flopBack` `unwrap` `holdUp` `shakeGlobe` `sledRide` (sit on a sled; give it `seconds` for the whole ride) `headHop` `teeter` (wobbling for balance on new skates). If a character can't do one, they do the closest thing instead. |
 | expressions | `neutral` `glad` `ledsen` `forvanad` `fundersam` `skrattar` `blyg` `stolt` `somnig` (sleepy, still blinks) `sover` (asleep: eyes shut, no blinking) `frustrerad` |
-| magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble` |
-| places (`background`) | `snowy-hill`, `snowy-hill-night`, `cabin` (Kristoffers stuga), `cabin-night` (Kvällsstugan), `forest` (Granskogen, wide), `stream` (Bäcken), `big-spruce` (Stora granen), `hill` (Backen: hilltop + slope), `slottet` (Slottet, from the garden in front of the gate; wide), `slottet-night` (Slottet på kvällen), `systrarnas-rum` (Elsas och Annas rum; wide, indoors), `systrarnas-rum-night` (the same at bedtime), `koket` / `koket-night` (Köket), `familjerummet` / `familjerummet-night` (Familjerummet, with the fire), `title-night` |
+| magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble` `frostStar` `iceStar` `frostBreath` `globeSnow` |
+| places (`background`) | `snowy-hill`, `snowy-hill-night`, `cabin` (Kristoffers stuga), `cabin-night` (Kvällsstugan), `forest` (Granskogen, wide), `stream` (Bäcken), `big-spruce` (Stora granen), `hill` (Backen: hilltop + slope), `slottet` (Slottet, from the garden in front of the gate; wide), `slottet-night` (Slottet på kvällen), `systrarnas-rum` (Elsas och Annas rum; wide, indoors), `systrarnas-rum-night` (the same at bedtime), `koket` / `koket-night` (Köket), `familjerummet` / `familjerummet-night` (Familjerummet, with the fire), `snowy-hill-slope` (Snökullen's sled slope), `slottstradgarden` / `slottstradgarden-night` (Slottsträdgården with the pond; wide), `stjarntornet` / `stjarntornet-night` (Stjärntornet, the observatory with the roof hatch; one screen wide so the view through the telescope is centred), `title-night` |
 | camera shots (`camera` beat) | `auto` (frames everyone), `wide`, `group` (+`on: [..]`), `medium`/`close`/`follow` (+`on: "anna"`) |
-| props (`prop` beat) | `carrot`, `christmas-carrot`, `carrot-basket`, `pine-cone`, `mitten`, `hat`, `sled`, `lantern`, `cocoa`, `hare-snowman`, `drake-med-paraply`, plus any you add (see `docs/prop-generator.md`) |
+| props (`prop` beat) | `carrot`, `christmas-carrot`, `carrot-basket`, `pine-cone`, `mitten`, `hat`, `sled`, `lantern`, `cocoa`, `hare-snowman`, `drake-med-paraply`; Christmas props in `src/props/christmas.ts` (sleds, presents, hats, the snow globe…); birthday props in `src/props/birthday.ts` (the cake, skates and skate blades, snow lanterns, the planet telescope and the views through it, Stjärntornet's roof hatch, a blanket); plus any you add (see `docs/prop-generator.md`) |
 | more characters | `snowhare` (made by magic), `harunge1`–`harunge3` (the hare kids) |
 
 Magic: `{ "type": "magic", "character": "elsa", "spell": "iceBridge", "id": "bro", "from": 0.32, "to": 0.78 }`.
@@ -100,16 +100,18 @@ Places, camera and props:
 - **Wide places** let the camera pan: `forest` is 1.7 screens wide, and characters' x positions go up to the place's width.
 - **Terrain:** on `hill`, characters stand on the hilltop and follow the slope.
 - **Transitions:** each scene opens with a snowflake transition (`"transition": "snowflake" | "fade" | "cut"`).
-- **Camera:** the camera frames everyone automatically and follows walkers. It never crops the scene much: it pushes in at most 15 % (`MAX_ZOOM` in `src/render/camera.ts`), and everyone on stage stays in the picture. `group`, `medium` and `close` (`{ "type": "camera", "shot": "close", "on": "sven" }`) lean the framing toward that character; `auto` leans toward whoever is talking when not everyone fits; `wide` shows the whole screen width; `follow` tracks a walker.
+- **Camera:** the camera frames everyone automatically and follows walkers. It never crops the scene: it doesn't push in (`MAX_ZOOM` in `src/render/camera.ts` is 1), so on a wide place it pans instead. `group`, `medium` and `close` (`{ "type": "camera", "shot": "close", "on": "sven" }`) lean the framing toward that character; `auto` leans toward whoever is talking when not everyone fits; `wide` shows the whole screen width; `follow` tracks a walker.
 - **Props:**
   - Place one: `{ "type": "prop", "id": "korg", "prop": "carrot-basket", "x": 0.5 }`.
   - Hold one: `{ "type": "prop", "id": "julmorot", "prop": "christmas-carrot", "attach": { "character": "sven", "part": "head", "at": [222, 322] } }`.
+  - Turn a held prop with `attach.rot` (a cake held level, a telescope held out).
+  - Ride along: `follow: { character, dx }` keeps a sled under its riders.
   - Move, drop or hide: use `x`/`height`/`tween`, `drop: true` or `hide: true`.
 - **Example:** `scripts/reels/world-reel.json`. Overview sheets: `design/sheets/places.png` (`npx tsx tools/places-sheet.ts && node tools/render-sheets.cjs places`) and `design/sheets/props.png`.
 - **The world:** every place the show can go (castle, capital, kingdom, neighbour lands) is designed in `docs/world-design.md`, with five map levels drawn from `design/world/world.json` (`node tools/world-maps.cjs --png`; clickable atlas: `design/world/atlas.html`).
 
 Sound, made in code (free; `src/audio`):
-- **Music:** cues are `theme` (the intro jingle), `morning`, `mystery`, `magic` and `lullaby`, all original and in F major. Change music with `{ "type": "music", "cue": "mystery" }`; it plays until the next music beat. Without music beats, a cue is chosen per place.
+- **Music:** cues are `theme` (the intro jingle), `morning`, `mystery`, `magic`, `lullaby`, `birthday` (a festive fanfare) and `waltz` (a skating waltz), all original and in F major. Change music with `{ "type": "music", "cue": "mystery" }`; it plays until the next music beat. Without music beats, a cue is chosen per place.
 - **Effects, automatically:** footsteps for every gait (Sven's hooves jingle his collar bell), sounds for actions (munching, sniffing, landings in the snow, claps), magic (chimes, a glassy clink per bridge block, swishes) and scene transitions.
 - **Place sound:** wind, the trickling stream, birds in the forest, the crackle at the evening cabin.
 - **Extra effects** when the script wants them: `{ "type": "sfx", "sound": "snort", "character": "sven" }`. Available sounds are in `src/audio/sfx-names.ts`.
@@ -117,6 +119,7 @@ Sound, made in code (free; `src/audio`):
 - **Caching:** the soundtrack is cached by the timeline's content. `--no-sound` gives voices only.
 - **The intro:** `npm run episode -- scripts/intro.json`.
 - **Episode 1:** `npm run episode -- scripts/ep01.json` (intro, title card and all 11 scenes of "Var är Olofs morot?", about 6½ minutes).
+- **Episode 3:** `npm run episode -- scripts/ep03.json` ("Grattis, Anna!", about 7 minutes; the script is `docs/episode-3-script.md`).
 
 Move targets:
 - a number (an x position)

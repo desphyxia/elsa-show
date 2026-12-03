@@ -1,0 +1,3801 @@
+{
+  "title": "Grattis, Anna!",
+  "settings": {
+    "sceneGap": 0.6
+  },
+  "scenes": [
+    {
+      "background": "title-night",
+      "transition": "cut",
+      "cast": [
+        {
+          "character": "elsa",
+          "x": 0.5,
+          "expression": "glad"
+        },
+        {
+          "character": "anna",
+          "x": -0.25,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": 1.25,
+          "expression": "glad"
+        },
+        {
+          "character": "kristoffer",
+          "x": -0.35,
+          "expression": "glad"
+        },
+        {
+          "character": "sven",
+          "x": 1.4,
+          "expression": "glad"
+        }
+      ],
+      "beats": [
+        {
+          "type": "music",
+          "cue": "theme"
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "magic",
+          "character": "elsa",
+          "spell": "frostWriting",
+          "text": "Elsas Vinterland",
+          "at": 0.5,
+          "height": 0.15,
+          "toward": "right"
+        },
+        {
+          "type": "magic",
+          "character": "elsa",
+          "spell": "snowflakes",
+          "toward": "right",
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.32,
+          "gait": "run",
+          "wait": false
+        },
+        {
+          "type": "pause",
+          "seconds": 0.9
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "jump",
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 0.66,
+          "gait": "hop"
+        },
+        {
+          "type": "action",
+          "character": "olof",
+          "action": "wave",
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 0.17,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.85,
+          "gait": "trot"
+        },
+        {
+          "type": "sfx",
+          "sound": "snort",
+          "character": "sven"
+        },
+        {
+          "type": "action",
+          "character": "sven",
+          "action": "prance",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "elsa",
+          "action": "wave",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "wave",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "kristoffer",
+          "action": "wave",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "olof",
+          "action": "dance"
+        },
+        {
+          "type": "pause",
+          "seconds": 1.4
+        }
+      ]
+    },
+    {
+      "background": "title-night",
+      "transition": "fade",
+      "cast": [
+        {
+          "character": "elsa",
+          "x": 0.3,
+          "expression": "glad"
+        },
+        {
+          "character": "anna",
+          "x": 0.7,
+          "expression": "glad"
+        }
+      ],
+      "beats": [
+        {
+          "type": "music",
+          "cue": "birthday"
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "magic",
+          "character": "elsa",
+          "spell": "frostWriting",
+          "text": "Grattis, Anna!",
+          "at": 0.5,
+          "height": 0.15,
+          "toward": "right"
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "jump",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "elsa",
+          "action": "clap"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.8
+        }
+      ]
+    },
+    {
+      "background": "systrarnas-rum",
+      "cast": [
+        {
+          "character": "sven",
+          "x": -0.5,
+          "expression": "glad"
+        },
+        {
+          "character": "kristoffer",
+          "x": -0.38,
+          "expression": "glad"
+        },
+        {
+          "character": "pappa",
+          "x": -0.29,
+          "expression": "glad"
+        },
+        {
+          "character": "mamma",
+          "x": -0.12,
+          "expression": "glad"
+        },
+        {
+          "character": "elsa",
+          "x": 0.5,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": -0.2,
+          "expression": "glad"
+        },
+        {
+          "character": "anna",
+          "x": 0.83,
+          "expression": "sover"
+        }
+      ],
+      "beats": [
+        {
+          "type": "music",
+          "cue": "lullaby"
+        },
+        {
+          "type": "prop",
+          "id": "tarta",
+          "attach": {
+            "character": "mamma",
+            "part": "arm-r-lower",
+            "at": [
+              239,
+              402
+            ],
+            "rot": -65
+          },
+          "scale": 0.8,
+          "prop": "birthday-cake"
+        },
+        {
+          "type": "prop",
+          "id": "skridskor",
+          "prop": "skates",
+          "attach": {
+            "character": "sven",
+            "part": "head",
+            "at": [
+              222,
+              427.0
+            ]
+          },
+          "scale": 0.7
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "sfx",
+          "sound": "snore",
+          "character": "anna",
+          "volume": 0.4
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Det är tidigt på morgonen, och Anna sover fortfarande."
+        },
+        {
+          "type": "face",
+          "character": "elsa",
+          "toward": "right"
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Men Elsa är vaken. För i dag är en alldeles särskild dag."
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": "off-left",
+          "gait": "tiptoe",
+          "seconds": 3.2
+        },
+        {
+          "type": "pause",
+          "seconds": 0.8
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.63,
+          "gait": "tiptoe",
+          "seconds": 4.0,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": 0.71,
+          "seconds": 4.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 0.55,
+          "gait": "tiptoe",
+          "seconds": 4.4,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "pappa",
+          "to": 0.45,
+          "gait": "tiptoe",
+          "seconds": 4.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 0.33,
+          "gait": "tiptoe",
+          "seconds": 4.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.2,
+          "gait": "tiptoe",
+          "seconds": 4.8
+        },
+        {
+          "type": "camera",
+          "shot": "auto"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Var tysta, allihop! Hon får inte vakna!",
+          "expression": "forvanad",
+          "toward": "kristoffer"
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Olof. Det är ju meningen att hon ska vakna.",
+          "expression": "fundersam",
+          "toward": "olof"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Jaha!",
+          "expression": "forvanad",
+          "action": "surprised"
+        },
+        {
+          "type": "face",
+          "character": "olof",
+          "toward": "right"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Vakna, Anna!",
+          "expression": "skrattar",
+          "action": "jump"
+        },
+        {
+          "type": "music",
+          "cue": "birthday"
+        },
+        {
+          "type": "expression",
+          "character": "anna",
+          "expression": "forvanad"
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "surprised"
+        },
+        {
+          "type": "face",
+          "character": "anna",
+          "toward": "left"
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Grattis på födelsedagen, Anna!",
+          "chorus": [
+            "mamma",
+            "pappa",
+            "olof",
+            "kristoffer"
+          ],
+          "expression": "skrattar"
+        },
+        {
+          "type": "action",
+          "character": "sven",
+          "action": "prance",
+          "wait": false
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Det är ju min födelsedag!",
+          "expression": "skrattar",
+          "action": "jump"
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Hurra! Hurra! Hurra!",
+          "chorus": [
+            "mamma",
+            "pappa",
+            "olof",
+            "kristoffer"
+          ],
+          "expression": "skrattar",
+          "action": "clap"
+        },
+        {
+          "type": "action",
+          "character": "pappa",
+          "action": "laugh",
+          "seconds": 1.6
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": {
+            "character": "anna",
+            "side": "left",
+            "gap": 0.06
+          },
+          "seconds": 1.0
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "anna",
+            "mamma",
+            "elsa"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "Blås ut ljusen, hjärtat. Och önska dig något tyst.",
+          "expression": "glad",
+          "toward": "anna"
+        },
+        {
+          "type": "expression",
+          "character": "anna",
+          "expression": "fundersam"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.8
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "blow"
+        },
+        {
+          "type": "sfx",
+          "sound": "whoosh",
+          "character": "anna",
+          "volume": 0.5
+        },
+        {
+          "type": "prop",
+          "id": "tarta",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "tarta-slackt",
+          "attach": {
+            "character": "mamma",
+            "part": "arm-r-lower",
+            "at": [
+              239,
+              402
+            ],
+            "rot": -65
+          },
+          "scale": 0.8,
+          "prop": "birthday-cake-out"
+        },
+        {
+          "type": "action",
+          "character": "elsa",
+          "action": "clap",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "mamma",
+          "action": "clap",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "pappa",
+          "action": "clap",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "olof",
+          "action": "clap",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "kristoffer",
+          "action": "clap",
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "sven",
+          "action": "prance",
+          "wait": false
+        },
+        {
+          "type": "pause",
+          "seconds": 1.2
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "anna",
+            "elsa",
+            "olof"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Nu vill jag öppna paket!",
+          "expression": "skrattar",
+          "action": "jump"
+        },
+        {
+          "type": "prop",
+          "id": "tarta-slackt",
+          "hide": true
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": 0.5,
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": {
+            "character": "anna",
+            "side": "left",
+            "gap": 0.07
+          },
+          "gait": "hop",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "prop",
+          "id": "ask",
+          "attach": {
+            "character": "olof",
+            "part": "arm-r",
+            "at": [
+              298,
+              430
+            ]
+          },
+          "prop": "present-drip"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Mitt först! Jag har slagit in det själv.",
+          "expression": "stolt",
+          "toward": "anna"
+        },
+        {
+          "type": "prop",
+          "id": "ask",
+          "attach": {
+            "character": "anna",
+            "part": "arm-r-lower",
+            "at": [
+              237,
+              398
+            ]
+          }
+        },
+        {
+          "type": "sfx",
+          "sound": "swish",
+          "character": "anna"
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "unwrap"
+        },
+        {
+          "type": "prop",
+          "id": "ask",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "vatten",
+          "attach": {
+            "character": "anna",
+            "part": "arm-r-lower",
+            "at": [
+              237,
+              398
+            ]
+          },
+          "prop": "box-water"
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "anna",
+            "olof"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Det är… vatten?",
+          "expression": "forvanad"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Nej, nej, det är en snöboll! Eller… det var en snöboll.",
+          "expression": "fundersam",
+          "action": "think"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Den har visst smält lite.",
+          "expression": "ledsen"
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "anna",
+            "olof",
+            "elsa"
+          ]
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.66,
+          "seconds": 0.8
+        },
+        {
+          "type": "face",
+          "character": "elsa",
+          "toward": "right"
+        },
+        {
+          "type": "magic",
+          "character": "elsa",
+          "spell": "frostBreath",
+          "toward": "anna",
+          "at": 0.81,
+          "height": 0.68
+        },
+        {
+          "type": "prop",
+          "id": "vatten",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "snoboll",
+          "attach": {
+            "character": "anna",
+            "part": "arm-r-lower",
+            "at": [
+              237,
+              398
+            ]
+          },
+          "prop": "box-snowball"
+        },
+        {
+          "type": "sfx",
+          "sound": "sparkle",
+          "character": "anna",
+          "volume": 0.8
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Så där. Som ny.",
+          "expression": "glad"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Precis som jag hade tänkt!",
+          "expression": "stolt",
+          "action": "dance"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Tack, Olof! Det är den finaste snöbollen jag har fått.",
+          "expression": "glad",
+          "action": "holdUp"
+        },
+        {
+          "type": "prop",
+          "id": "snoboll",
+          "hide": true
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 0.58,
+          "gait": "hop",
+          "seconds": 1.0,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.5,
+          "seconds": 1.4,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": {
+            "character": "anna",
+            "side": "left",
+            "gap": 0.16
+          },
+          "gait": "trot",
+          "seconds": 2.2,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 0.42,
+          "seconds": 2.0
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "anna",
+            "sven",
+            "kristoffer"
+          ]
+        },
+        {
+          "type": "sfx",
+          "sound": "snort",
+          "character": "sven"
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Från mig och Sven. Jag har slipat dem själv.",
+          "expression": "stolt",
+          "toward": "anna"
+        },
+        {
+          "type": "prop",
+          "id": "skridskor",
+          "attach": {
+            "character": "anna",
+            "part": "arm-r-lower",
+            "at": [
+              237,
+              398
+            ]
+          }
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "holdUp",
+          "seconds": 1.2
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Skridskor! Men… jag kan inte åka skridskor.",
+          "expression": "fundersam"
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Det är jättelätt! Fråga mig!",
+          "voice": "sven-voice",
+          "expression": "skrattar"
+        },
+        {
+          "type": "action",
+          "character": "sven",
+          "action": "nod",
+          "expression": "stolt"
+        },
+        {
+          "type": "prop",
+          "id": "skridskor",
+          "hide": true
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.2,
+          "gait": "trot",
+          "seconds": 2.0,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.68,
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "face",
+          "character": "anna",
+          "toward": "left"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Elsa, vad har du för paket?",
+          "expression": "glad",
+          "toward": "elsa"
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Mitt paket går inte att slå in. Du får det i eftermiddag.",
+          "expression": "glad",
+          "action": "shrug"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Och ni då?",
+          "expression": "fundersam",
+          "toward": "mamma"
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "Vårt paket får du i kväll.",
+          "expression": "glad"
+        },
+        {
+          "type": "line",
+          "character": "pappa",
+          "text": "För det fungerar bara när det är mörkt.",
+          "expression": "glad",
+          "action": "nod"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Bara när det är mörkt? Vad kan det vara?",
+          "expression": "fundersam",
+          "action": "think"
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Vad tror du? Något som bara fungerar när det är mörkt…",
+          "pauseAfter": 1.2
+        },
+        {
+          "type": "line",
+          "character": "pappa",
+          "text": "Men först… ska vi prova den nya pulkan!",
+          "expression": "skrattar",
+          "action": "point",
+          "toward": "right"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Pulkan!",
+          "expression": "skrattar",
+          "action": "jump"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.4
+        }
+      ]
+    },
+    {
+      "background": "snowy-hill-slope",
+      "cast": [
+        {
+          "character": "anna",
+          "x": 0.5,
+          "expression": "glad"
+        },
+        {
+          "character": "elsa",
+          "x": 0.24,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": 0.2,
+          "expression": "glad"
+        },
+        {
+          "character": "kristoffer",
+          "x": 0.12,
+          "expression": "neutral"
+        },
+        {
+          "character": "mamma",
+          "x": -0.05,
+          "expression": "glad"
+        },
+        {
+          "character": "pappa",
+          "x": -0.18,
+          "expression": "glad"
+        },
+        {
+          "character": "sven",
+          "x": -0.3,
+          "expression": "glad"
+        }
+      ],
+      "beats": [
+        {
+          "type": "music",
+          "cue": "morning"
+        },
+        {
+          "type": "prop",
+          "id": "pulka",
+          "prop": "new-sled",
+          "x": 0.3347,
+          "scale": 1.0,
+          "layer": "front"
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Kommer du ihåg pulkan med plats för sju?"
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Nu ska den åka för första gången."
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Födelsedagsbarnet sitter längst fram!",
+          "expression": "skrattar",
+          "action": "point",
+          "toward": "right"
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.436,
+          "seconds": 2.2,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 0.372,
+          "seconds": 2.2,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 0.308,
+          "seconds": 2.2,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": 0.244,
+          "seconds": 2.2,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "pappa",
+          "to": 0.18,
+          "seconds": 2.2,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.05600000000000001,
+          "gait": "trot",
+          "seconds": 2.4
+        },
+        {
+          "type": "prop",
+          "id": "pulka",
+          "follow": {
+            "character": "anna",
+            "dx": -0.1653
+          },
+          "layer": "front"
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "sledRide",
+          "seconds": 20,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "elsa",
+          "action": "sledRide",
+          "seconds": 20,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "olof",
+          "action": "sledRide",
+          "seconds": 20,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "kristoffer",
+          "action": "sledRide",
+          "seconds": 20,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "mamma",
+          "action": "sledRide",
+          "seconds": 20,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "pappa",
+          "action": "sledRide",
+          "seconds": 20,
+          "wait": false
+        },
+        {
+          "type": "face",
+          "character": "sven",
+          "toward": "right"
+        },
+        {
+          "type": "sfx",
+          "sound": "creak",
+          "character": "pappa",
+          "volume": 0.6
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "anna",
+            "elsa",
+            "olof",
+            "kristoffer",
+            "mamma",
+            "pappa",
+            "sven"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Kör!",
+          "expression": "skrattar",
+          "action": "point",
+          "toward": "right"
+        },
+        {
+          "type": "pause",
+          "seconds": 1.4
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Kör, sa jag!",
+          "expression": "frustrerad"
+        },
+        {
+          "type": "line",
+          "character": "pappa",
+          "text": "Jag tror att kungen är lite tung.",
+          "expression": "skrattar"
+        },
+        {
+          "type": "action",
+          "character": "pappa",
+          "action": "laugh",
+          "seconds": 1.2,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.08600000000000001,
+          "gait": "trot",
+          "seconds": 0.6
+        },
+        {
+          "type": "sfx",
+          "sound": "snort",
+          "character": "sven"
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.55,
+          "gait": "slide",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.486,
+          "gait": "slide",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 0.422,
+          "gait": "slide",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 0.358,
+          "gait": "slide",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": 0.294,
+          "gait": "slide",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "pappa",
+          "to": 0.23,
+          "gait": "slide",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.136,
+          "gait": "trot",
+          "seconds": 1.6
+        },
+        {
+          "type": "sfx",
+          "sound": "boing",
+          "character": "sven"
+        },
+        {
+          "type": "action",
+          "character": "sven",
+          "action": "sledRide",
+          "seconds": 20,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.166,
+          "seconds": 0.3
+        },
+        {
+          "type": "sfx",
+          "sound": "whoosh",
+          "character": "anna"
+        },
+        {
+          "type": "camera",
+          "shot": "follow",
+          "on": "anna"
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 1.55,
+          "gait": "slide",
+          "seconds": 3.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 1.486,
+          "gait": "slide",
+          "seconds": 3.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 1.422,
+          "gait": "slide",
+          "seconds": 3.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 1.358,
+          "gait": "slide",
+          "seconds": 3.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": 1.294,
+          "gait": "slide",
+          "seconds": 3.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "pappa",
+          "to": 1.23,
+          "gait": "slide",
+          "seconds": 3.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 1.166,
+          "gait": "slide",
+          "seconds": 3.6,
+          "wait": false
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Wiiiiiii!",
+          "chorus": [
+            "anna",
+            "olof",
+            "kristoffer",
+            "mamma",
+            "pappa"
+          ],
+          "expression": "skrattar"
+        },
+        {
+          "type": "pause",
+          "seconds": 2.2
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Vi kom hela vägen ner!",
+          "expression": "skrattar"
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Och pulkan är hel.",
+          "expression": "forvanad"
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Typiskt bra.",
+          "expression": "stolt",
+          "action": "nod"
+        },
+        {
+          "type": "line",
+          "character": "pappa",
+          "text": "Igen! Igen!",
+          "expression": "skrattar"
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "olof",
+            "pappa"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Hörde ni? Kungen sa \"igen\"! Det brukar ju jag säga!",
+          "expression": "forvanad"
+        },
+        {
+          "type": "camera",
+          "shot": "auto"
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "En gång till. Sedan väntar Elsas paket.",
+          "expression": "glad"
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Och så åkte de en gång till. Och en gång till. Och en gång till."
+        },
+        {
+          "type": "pause",
+          "seconds": 0.4
+        }
+      ]
+    },
+    {
+      "background": "slottstradgarden",
+      "cast": [
+        {
+          "character": "elsa",
+          "x": 0.16,
+          "expression": "glad"
+        },
+        {
+          "character": "anna",
+          "x": 0.06,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": -0.1,
+          "expression": "glad"
+        },
+        {
+          "character": "kristoffer",
+          "x": -0.22,
+          "expression": "glad"
+        },
+        {
+          "character": "sven",
+          "x": -0.32,
+          "expression": "glad"
+        },
+        {
+          "character": "mamma",
+          "x": -0.42,
+          "expression": "glad"
+        },
+        {
+          "character": "pappa",
+          "x": -0.5,
+          "expression": "glad"
+        }
+      ],
+      "beats": [
+        {
+          "type": "music",
+          "cue": "morning"
+        },
+        {
+          "type": "prop",
+          "id": "snotacke",
+          "prop": "pond-snow",
+          "x": 0.7,
+          "scale": 3
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.22,
+          "seconds": 1.4,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.12,
+          "seconds": 1.4
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Nu är det dags för mitt paket.",
+          "expression": "glad",
+          "toward": "anna"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Här? Men här finns ju bara snö.",
+          "expression": "fundersam",
+          "action": "lookAround"
+        },
+        {
+          "type": "face",
+          "character": "elsa",
+          "toward": "right"
+        },
+        {
+          "type": "action",
+          "character": "elsa",
+          "action": "breathe"
+        },
+        {
+          "type": "music",
+          "cue": "magic"
+        },
+        {
+          "type": "magic",
+          "character": "elsa",
+          "spell": "frostWave",
+          "toward": "right",
+          "from": 0.26,
+          "to": 1.14,
+          "wait": false
+        },
+        {
+          "type": "prop",
+          "id": "snotacke",
+          "x": 1.2,
+          "scale": 0.2,
+          "tween": 2.2
+        },
+        {
+          "type": "pause",
+          "seconds": 2.2
+        },
+        {
+          "type": "prop",
+          "id": "snotacke",
+          "hide": true
+        },
+        {
+          "type": "sfx",
+          "sound": "sparkle",
+          "character": "elsa",
+          "volume": 0.8
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.4,
+          "gait": "run",
+          "seconds": 1.0
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "En isbana!",
+          "expression": "forvanad",
+          "action": "jump"
+        },
+        {
+          "type": "face",
+          "character": "anna",
+          "toward": "left"
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Grattis, Anna. Den är din.",
+          "expression": "glad"
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "hug",
+          "toward": "elsa"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Tack! Nu kan jag prova skridskorna!",
+          "expression": "skrattar"
+        },
+        {
+          "type": "music",
+          "cue": "morning"
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 0.52,
+          "gait": "hop",
+          "seconds": 2.4,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 0.64,
+          "seconds": 2.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.8,
+          "gait": "trot",
+          "seconds": 2.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": 0.96,
+          "seconds": 3.0,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "pappa",
+          "to": 1.1,
+          "seconds": 3.2
+        },
+        {
+          "type": "face",
+          "character": "mamma",
+          "toward": "left"
+        },
+        {
+          "type": "face",
+          "character": "pappa",
+          "toward": "left"
+        },
+        {
+          "type": "camera",
+          "shot": "auto"
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "Snart blir det mörkt. Hur ska vi se isen då?",
+          "expression": "fundersam",
+          "action": "think"
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "Jag vet. Vi bygger snölyktor runt isen!",
+          "expression": "glad",
+          "action": "point",
+          "toward": "left"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Vad är en snölykta?",
+          "expression": "fundersam",
+          "toward": "mamma"
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "Man rullar snöbollar och lägger dem i en ring. Stora längst ner.",
+          "expression": "glad"
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "Sedan mindre och mindre. Och inuti tänder man ett ljus.",
+          "expression": "glad"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Snöbollar! Det är ju min bästa sort!",
+          "expression": "skrattar",
+          "action": "dance"
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.2,
+          "seconds": 1.4,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.08,
+          "seconds": 1.4,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 0.66,
+          "seconds": 1.0,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.82,
+          "gait": "trot",
+          "seconds": 1.0,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 0.46,
+          "gait": "hop",
+          "seconds": 1.0
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "shapeSnow",
+          "seconds": 2.4,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "elsa",
+          "action": "shapeSnow",
+          "seconds": 2.4,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "kristoffer",
+          "action": "shapeSnow",
+          "seconds": 2.4,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "mamma",
+          "action": "shapeSnow",
+          "seconds": 2.4,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "pappa",
+          "action": "shapeSnow",
+          "seconds": 2.4,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "sven",
+          "action": "dig",
+          "seconds": 2.4,
+          "wait": false
+        },
+        {
+          "type": "sfx",
+          "sound": "scoop",
+          "character": "anna",
+          "volume": 0.7
+        },
+        {
+          "type": "pause",
+          "seconds": 0.8
+        },
+        {
+          "type": "sfx",
+          "sound": "scoop",
+          "character": "mamma",
+          "volume": 0.7
+        },
+        {
+          "type": "pause",
+          "seconds": 0.8
+        },
+        {
+          "type": "sfx",
+          "sound": "scoop",
+          "character": "kristoffer",
+          "volume": 0.7
+        },
+        {
+          "type": "pause",
+          "seconds": 0.8
+        },
+        {
+          "type": "prop",
+          "id": "halv",
+          "prop": "snow-lantern-half",
+          "x": 0.34,
+          "height": -0.057,
+          "layer": "front"
+        },
+        {
+          "type": "prop",
+          "id": "lykta-a",
+          "prop": "snow-lantern",
+          "x": 0.5,
+          "height": 0.053
+        },
+        {
+          "type": "prop",
+          "id": "lykta-b",
+          "prop": "snow-lantern",
+          "x": 0.9,
+          "height": 0.053
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "olof",
+            "anna",
+            "kristoffer"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Vilken snöboll ska ligga högst upp? Den stora eller den lilla?",
+          "pauseAfter": 1.4
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 0.58,
+          "gait": "hop",
+          "seconds": 0.8
+        },
+        {
+          "type": "prop",
+          "id": "jatteboll",
+          "attach": {
+            "character": "olof",
+            "part": "arm-r",
+            "at": [
+              298,
+              430
+            ]
+          },
+          "scale": 1.7,
+          "prop": "snowball-big"
+        },
+        {
+          "type": "sfx",
+          "sound": "roll",
+          "character": "olof",
+          "volume": 0.7
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 0.43,
+          "gait": "hop",
+          "seconds": 1.8
+        },
+        {
+          "type": "face",
+          "character": "olof",
+          "toward": "left"
+        },
+        {
+          "type": "action",
+          "character": "olof",
+          "action": "castUp"
+        },
+        {
+          "type": "prop",
+          "id": "jatteboll",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "halv",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "rasad",
+          "prop": "snow-lantern-fallen",
+          "x": 0.34,
+          "height": -0.057,
+          "layer": "front"
+        },
+        {
+          "type": "sfx",
+          "sound": "pomf",
+          "character": "olof"
+        },
+        {
+          "type": "expression",
+          "character": "olof",
+          "expression": "forvanad"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.5
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Den stora?",
+          "expression": "forvanad"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Den lilla, Olof! Den lilla ska ligga högst upp!",
+          "expression": "skrattar",
+          "action": "laugh"
+        },
+        {
+          "type": "prop",
+          "id": "rasad",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "halv",
+          "x": 0.34
+        },
+        {
+          "type": "prop",
+          "id": "pytteboll",
+          "attach": {
+            "character": "olof",
+            "part": "arm-r",
+            "at": [
+              298,
+              430
+            ]
+          },
+          "prop": "snowball-tiny"
+        },
+        {
+          "type": "action",
+          "character": "olof",
+          "action": "holdUp",
+          "seconds": 1.0
+        },
+        {
+          "type": "prop",
+          "id": "pytteboll",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "halv",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta-c",
+          "prop": "snow-lantern",
+          "x": 0.34,
+          "height": -0.057,
+          "layer": "front"
+        },
+        {
+          "type": "sfx",
+          "sound": "pling",
+          "character": "olof",
+          "volume": 0.7
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Ta-da!",
+          "expression": "stolt",
+          "action": "dance"
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "prop",
+          "id": "lykta0",
+          "prop": "snow-lantern",
+          "x": 0.3,
+          "height": 0.0236
+        },
+        {
+          "type": "prop",
+          "id": "lykta2",
+          "prop": "snow-lantern",
+          "x": 0.7,
+          "height": 0.0602
+        },
+        {
+          "type": "prop",
+          "id": "lykta4",
+          "prop": "snow-lantern",
+          "x": 1.08,
+          "height": 0.0287
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f1",
+          "prop": "snow-lantern",
+          "x": 0.66,
+          "height": -0.084,
+          "layer": "front",
+          "rot": -9
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f2",
+          "prop": "snow-lantern",
+          "x": 0.98,
+          "height": -0.0693,
+          "layer": "front"
+        },
+        {
+          "type": "prop",
+          "id": "lykta-s0",
+          "prop": "snow-lantern",
+          "x": 0.21,
+          "height": 0.0
+        },
+        {
+          "type": "prop",
+          "id": "lykta-s1",
+          "prop": "snow-lantern",
+          "x": 1.19,
+          "height": 0.0
+        },
+        {
+          "type": "sfx",
+          "sound": "sparkle",
+          "volume": 0.5
+        },
+        {
+          "type": "pause",
+          "seconds": 1.0
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": {
+            "character": "pappa",
+            "side": "right",
+            "gap": 0.04
+          },
+          "seconds": 2.4
+        },
+        {
+          "type": "face",
+          "character": "anna",
+          "toward": "left"
+        },
+        {
+          "type": "face",
+          "character": "pappa",
+          "toward": "right"
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "anna",
+            "pappa"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Är ert paket en snölykta? Den fungerar ju bara när det är mörkt!",
+          "expression": "fundersam",
+          "toward": "pappa"
+        },
+        {
+          "type": "line",
+          "character": "pappa",
+          "text": "Nej. Men du är nära.",
+          "expression": "glad",
+          "action": "nod"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        }
+      ]
+    },
+    {
+      "background": "slottstradgarden-night",
+      "cast": [
+        {
+          "character": "sven",
+          "x": -0.15,
+          "expression": "glad"
+        },
+        {
+          "character": "kristoffer",
+          "x": 0.32,
+          "expression": "glad"
+        },
+        {
+          "character": "pappa",
+          "x": 1.32,
+          "expression": "glad"
+        },
+        {
+          "character": "mamma",
+          "x": 0.2,
+          "expression": "glad"
+        },
+        {
+          "character": "anna",
+          "x": 0.22,
+          "expression": "glad"
+        },
+        {
+          "character": "elsa",
+          "x": 0.12,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": 0.03,
+          "expression": "glad"
+        }
+      ],
+      "beats": [
+        {
+          "type": "music",
+          "cue": "lullaby"
+        },
+        {
+          "type": "prop",
+          "id": "lykta0",
+          "prop": "snow-lantern",
+          "x": 0.3,
+          "height": 0.0236
+        },
+        {
+          "type": "prop",
+          "id": "lykta1",
+          "prop": "snow-lantern",
+          "x": 0.5,
+          "height": 0.053
+        },
+        {
+          "type": "prop",
+          "id": "lykta2",
+          "prop": "snow-lantern",
+          "x": 0.7,
+          "height": 0.0602
+        },
+        {
+          "type": "prop",
+          "id": "lykta3",
+          "prop": "snow-lantern",
+          "x": 0.9,
+          "height": 0.053
+        },
+        {
+          "type": "prop",
+          "id": "lykta4",
+          "prop": "snow-lantern",
+          "x": 1.08,
+          "height": 0.0287
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f0",
+          "prop": "snow-lantern",
+          "x": 0.34,
+          "height": -0.057,
+          "layer": "front"
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f1",
+          "prop": "snow-lantern",
+          "x": 0.66,
+          "height": -0.084,
+          "layer": "front",
+          "rot": -9
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f2",
+          "prop": "snow-lantern",
+          "x": 0.98,
+          "height": -0.0693,
+          "layer": "front"
+        },
+        {
+          "type": "prop",
+          "id": "lykta-s0",
+          "prop": "snow-lantern",
+          "x": 0.21,
+          "height": 0.0
+        },
+        {
+          "type": "prop",
+          "id": "lykta-s1",
+          "prop": "snow-lantern",
+          "x": 1.19,
+          "height": 0.0
+        },
+        {
+          "type": "prop",
+          "id": "lykta0-ljus",
+          "prop": "snow-lantern-lit",
+          "x": 0.3,
+          "height": 0.0236,
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta1-ljus",
+          "prop": "snow-lantern-lit",
+          "x": 0.5,
+          "height": 0.053,
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta2-ljus",
+          "prop": "snow-lantern-lit",
+          "x": 0.7,
+          "height": 0.0602,
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta3-ljus",
+          "prop": "snow-lantern-lit",
+          "x": 0.9,
+          "height": 0.053,
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta4-ljus",
+          "prop": "snow-lantern-lit",
+          "x": 1.08,
+          "height": 0.0287,
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f0-ljus",
+          "prop": "snow-lantern-lit",
+          "x": 0.34,
+          "height": -0.057,
+          "hide": true,
+          "layer": "front"
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f1-ljus",
+          "prop": "snow-lantern-lit",
+          "x": 0.66,
+          "height": -0.084,
+          "hide": true,
+          "layer": "front",
+          "rot": -9
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f2-ljus",
+          "prop": "snow-lantern-lit",
+          "x": 0.98,
+          "height": -0.0693,
+          "hide": true,
+          "layer": "front"
+        },
+        {
+          "type": "prop",
+          "id": "lykta-s0-ljus",
+          "prop": "snow-lantern-lit",
+          "x": 0.21,
+          "height": 0.0,
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta-s1-ljus",
+          "prop": "snow-lantern-lit",
+          "x": 1.19,
+          "height": 0.0,
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta",
+          "attach": {
+            "character": "mamma",
+            "part": "arm-r-lower",
+            "at": [
+              239,
+              402
+            ]
+          },
+          "scale": 0.9,
+          "prop": "lantern"
+        },
+        {
+          "type": "prop",
+          "id": "skena-anna-l",
+          "prop": "skate-blade",
+          "attach": {
+            "character": "anna",
+            "part": "foot-l",
+            "at": [
+              174,
+              564
+            ]
+          }
+        },
+        {
+          "type": "prop",
+          "id": "skena-anna-r",
+          "prop": "skate-blade",
+          "attach": {
+            "character": "anna",
+            "part": "foot-r",
+            "at": [
+              226,
+              564
+            ]
+          }
+        },
+        {
+          "type": "prop",
+          "id": "skena-kristoffer-l",
+          "prop": "skate-blade",
+          "attach": {
+            "character": "kristoffer",
+            "part": "leg-l",
+            "at": [
+              178,
+              564
+            ]
+          }
+        },
+        {
+          "type": "prop",
+          "id": "skena-kristoffer-r",
+          "prop": "skate-blade",
+          "attach": {
+            "character": "kristoffer",
+            "part": "leg-r",
+            "at": [
+              222,
+              564
+            ]
+          }
+        },
+        {
+          "type": "prop",
+          "id": "skena-elsa-l",
+          "prop": "skate-blade",
+          "attach": {
+            "character": "elsa",
+            "part": "foot-l",
+            "at": [
+              174,
+              564
+            ]
+          }
+        },
+        {
+          "type": "prop",
+          "id": "skena-elsa-r",
+          "prop": "skate-blade",
+          "attach": {
+            "character": "elsa",
+            "part": "foot-r",
+            "at": [
+              226,
+              564
+            ]
+          }
+        },
+        {
+          "type": "prop",
+          "id": "skena-pappa-l",
+          "prop": "skate-blade",
+          "attach": {
+            "character": "pappa",
+            "part": "leg-l",
+            "at": [
+              178,
+              564
+            ]
+          }
+        },
+        {
+          "type": "prop",
+          "id": "skena-pappa-r",
+          "prop": "skate-blade",
+          "attach": {
+            "character": "pappa",
+            "part": "leg-r",
+            "at": [
+              222,
+              564
+            ]
+          }
+        },
+        {
+          "type": "camera",
+          "shot": "follow",
+          "on": "mamma"
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": 1.2,
+          "seconds": 6.0,
+          "wait": false
+        },
+        {
+          "type": "prop",
+          "id": "lykta-s0",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta-s0-ljus",
+          "hide": false,
+          "x": 0.21,
+          "height": 0.0
+        },
+        {
+          "type": "sfx",
+          "sound": "pling",
+          "character": "mamma",
+          "volume": 0.4
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        },
+        {
+          "type": "prop",
+          "id": "lykta0",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta0-ljus",
+          "hide": false,
+          "x": 0.3,
+          "height": 0.0236
+        },
+        {
+          "type": "sfx",
+          "sound": "pling",
+          "character": "mamma",
+          "volume": 0.4
+        },
+        {
+          "type": "pause",
+          "seconds": 0.24
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f0",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f0-ljus",
+          "hide": false,
+          "x": 0.34,
+          "height": -0.057
+        },
+        {
+          "type": "sfx",
+          "sound": "pling",
+          "character": "mamma",
+          "volume": 0.4
+        },
+        {
+          "type": "pause",
+          "seconds": 0.96
+        },
+        {
+          "type": "prop",
+          "id": "lykta1",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta1-ljus",
+          "hide": false,
+          "x": 0.5,
+          "height": 0.053
+        },
+        {
+          "type": "sfx",
+          "sound": "pling",
+          "character": "mamma",
+          "volume": 0.4
+        },
+        {
+          "type": "pause",
+          "seconds": 0.96
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f1",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f1-ljus",
+          "hide": false,
+          "x": 0.66,
+          "height": -0.084
+        },
+        {
+          "type": "sfx",
+          "sound": "pling",
+          "character": "mamma",
+          "volume": 0.4
+        },
+        {
+          "type": "pause",
+          "seconds": 0.24
+        },
+        {
+          "type": "prop",
+          "id": "lykta2",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta2-ljus",
+          "hide": false,
+          "x": 0.7,
+          "height": 0.0602
+        },
+        {
+          "type": "sfx",
+          "sound": "pling",
+          "character": "mamma",
+          "volume": 0.4
+        },
+        {
+          "type": "pause",
+          "seconds": 1.2
+        },
+        {
+          "type": "prop",
+          "id": "lykta3",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta3-ljus",
+          "hide": false,
+          "x": 0.9,
+          "height": 0.053
+        },
+        {
+          "type": "sfx",
+          "sound": "pling",
+          "character": "mamma",
+          "volume": 0.4
+        },
+        {
+          "type": "pause",
+          "seconds": 0.48
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f2",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta-f2-ljus",
+          "hide": false,
+          "x": 0.98,
+          "height": -0.0693
+        },
+        {
+          "type": "sfx",
+          "sound": "pling",
+          "character": "mamma",
+          "volume": 0.4
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        },
+        {
+          "type": "prop",
+          "id": "lykta4",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta4-ljus",
+          "hide": false,
+          "x": 1.08,
+          "height": 0.0287
+        },
+        {
+          "type": "sfx",
+          "sound": "pling",
+          "character": "mamma",
+          "volume": 0.4
+        },
+        {
+          "type": "pause",
+          "seconds": 0.66
+        },
+        {
+          "type": "prop",
+          "id": "lykta-s1",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "lykta-s1-ljus",
+          "hide": false,
+          "x": 1.19,
+          "height": 0.0
+        },
+        {
+          "type": "sfx",
+          "sound": "pling",
+          "character": "mamma",
+          "volume": 0.4
+        },
+        {
+          "type": "pause",
+          "seconds": 0.2
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Nu var det mörkt. Och snölyktorna lyste som små hus av snö."
+        },
+        {
+          "type": "prop",
+          "id": "lykta",
+          "hide": true
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Åh, vad fint!",
+          "expression": "forvanad"
+        },
+        {
+          "type": "music",
+          "cue": "waltz"
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "anna",
+            "kristoffer",
+            "elsa"
+          ]
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.34,
+          "gait": "tiptoe",
+          "seconds": 1.6
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "teeter",
+          "expression": "forvanad"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Hjälp! Isen rör sig!",
+          "expression": "forvanad",
+          "action": "teeter"
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 0.46,
+          "gait": "skate",
+          "seconds": 1.4
+        },
+        {
+          "type": "face",
+          "character": "kristoffer",
+          "toward": "left"
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Isen står still. Det är du som rör dig.",
+          "expression": "glad"
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Små steg. Lite böjda knän. Som en pingvin.",
+          "expression": "glad",
+          "action": "nod"
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.42,
+          "gait": "tiptoe",
+          "seconds": 2.0
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "teeter",
+          "seconds": 1.4
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.74,
+          "gait": "skate",
+          "seconds": 2.6,
+          "wait": false
+        },
+        {
+          "type": "pause",
+          "seconds": 1.2
+        },
+        {
+          "type": "camera",
+          "shot": "follow",
+          "on": "anna"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Jag åker! Jag åker skridskor!",
+          "expression": "skrattar"
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "sven",
+            "kristoffer"
+          ]
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.04,
+          "gait": "trot",
+          "seconds": 1.4
+        },
+        {
+          "type": "sfx",
+          "sound": "whoosh",
+          "character": "sven",
+          "volume": 0.6
+        },
+        {
+          "type": "move",
+          "character": "sven",
+          "to": 0.3,
+          "gait": "slide",
+          "pose": "onBack",
+          "seconds": 1.6
+        },
+        {
+          "type": "sfx",
+          "sound": "boing",
+          "character": "sven"
+        },
+        {
+          "type": "action",
+          "character": "sven",
+          "action": "sitDown",
+          "seconds": 4.0,
+          "wait": false
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Jättelätt, sa du?",
+          "expression": "skrattar",
+          "toward": "sven"
+        },
+        {
+          "type": "expression",
+          "character": "sven",
+          "expression": "stolt"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.8
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "olof",
+            "elsa"
+          ]
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 0.16,
+          "gait": "skate",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Jag vill också! Men jag har inga skridskor.",
+          "expression": "ledsen",
+          "toward": "elsa"
+        },
+        {
+          "type": "face",
+          "character": "elsa",
+          "toward": "left"
+        },
+        {
+          "type": "magic",
+          "character": "elsa",
+          "spell": "snowflakes",
+          "toward": "olof"
+        },
+        {
+          "type": "sfx",
+          "sound": "shimmer",
+          "character": "olof",
+          "volume": 0.6
+        },
+        {
+          "type": "face",
+          "character": "olof",
+          "toward": "right"
+        },
+        {
+          "type": "camera",
+          "shot": "follow",
+          "on": "olof"
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 1.08,
+          "gait": "slide",
+          "pose": "armsUp",
+          "seconds": 3.0,
+          "wait": false
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Wiii! Jag är en skridskogubbe!",
+          "expression": "skrattar"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "mamma",
+            "pappa"
+          ]
+        },
+        {
+          "type": "face",
+          "character": "pappa",
+          "toward": "left"
+        },
+        {
+          "type": "face",
+          "character": "mamma",
+          "toward": "left"
+        },
+        {
+          "type": "action",
+          "character": "pappa",
+          "action": "holdHand",
+          "toward": "mamma",
+          "seconds": 4.6,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "mamma",
+          "action": "holdHand",
+          "toward": "pappa",
+          "seconds": 4.6,
+          "wait": false
+        },
+        {
+          "type": "pause",
+          "seconds": 0.4
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": 0.86,
+          "gait": "skate",
+          "seconds": 3.8,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "pappa",
+          "to": 0.98,
+          "gait": "skate",
+          "seconds": 3.8,
+          "wait": false
+        },
+        {
+          "type": "pause",
+          "seconds": 2.0
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "elsa",
+            "anna"
+          ]
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.6,
+          "gait": "skate",
+          "seconds": 2.4
+        },
+        {
+          "type": "face",
+          "character": "elsa",
+          "toward": "right"
+        },
+        {
+          "type": "face",
+          "character": "anna",
+          "toward": "left"
+        },
+        {
+          "type": "action",
+          "character": "elsa",
+          "action": "holdHand",
+          "toward": "anna",
+          "seconds": 6.0,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "holdHand",
+          "toward": "elsa",
+          "seconds": 6.0,
+          "wait": false
+        },
+        {
+          "type": "pause",
+          "seconds": 0.4
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.5,
+          "gait": "skate",
+          "seconds": 3.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.64,
+          "gait": "skate",
+          "seconds": 3.6,
+          "wait": false
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Du är jätteduktig, Anna.",
+          "expression": "glad",
+          "toward": "anna"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Det är för att du håller mig i handen.",
+          "expression": "glad",
+          "toward": "elsa"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "elsa",
+            "anna",
+            "mamma",
+            "pappa"
+          ]
+        },
+        {
+          "type": "expression",
+          "character": "anna",
+          "expression": "forvanad"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Titta! Där är en stjärna som inte blinkar.",
+          "expression": "forvanad",
+          "action": "point",
+          "toward": "right"
+        },
+        {
+          "type": "face",
+          "character": "mamma",
+          "toward": "left"
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "Den som inte blinkar är ingen stjärna. Det är en planet.",
+          "expression": "glad",
+          "toward": "anna"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "En planet? Jag vill se en planet på riktigt.",
+          "expression": "fundersam"
+        },
+        {
+          "type": "line",
+          "character": "pappa",
+          "text": "Nu är det mörkt. Nu är det dags för vårt paket.",
+          "expression": "skrattar",
+          "toward": "mamma"
+        },
+        {
+          "type": "prop",
+          "id": "langt",
+          "attach": {
+            "character": "mamma",
+            "part": "arm-r-lower",
+            "at": [
+              239,
+              402
+            ]
+          },
+          "scale": 0.9,
+          "prop": "present-long"
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": {
+            "character": "anna",
+            "side": "right",
+            "gap": 0.04
+          },
+          "gait": "skate",
+          "seconds": 1.4
+        },
+        {
+          "type": "face",
+          "character": "mamma",
+          "toward": "left"
+        },
+        {
+          "type": "action",
+          "character": "mamma",
+          "action": "holdUp",
+          "toward": "anna",
+          "seconds": 1.0
+        },
+        {
+          "type": "prop",
+          "id": "langt",
+          "attach": {
+            "character": "anna",
+            "part": "arm-r-lower",
+            "at": [
+              237,
+              398
+            ]
+          },
+          "scale": 0.9
+        },
+        {
+          "type": "sfx",
+          "sound": "swish",
+          "character": "anna"
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "unwrap"
+        },
+        {
+          "type": "prop",
+          "id": "langt",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "kikare",
+          "attach": {
+            "character": "anna",
+            "part": "arm-r-lower",
+            "at": [
+              237,
+              398
+            ],
+            "rot": -90
+          },
+          "scale": 1.2,
+          "prop": "telescope"
+        },
+        {
+          "type": "sfx",
+          "sound": "sparkle",
+          "character": "anna",
+          "volume": 0.7
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "En kikare!",
+          "expression": "forvanad",
+          "action": "holdUp"
+        },
+        {
+          "type": "prop",
+          "id": "kikare",
+          "attach": {
+            "character": "anna",
+            "part": "arm-r-lower",
+            "at": [
+              237,
+              398
+            ],
+            "rot": 0
+          },
+          "scale": 1.2
+        },
+        {
+          "type": "line",
+          "character": "pappa",
+          "text": "En planetkikare. Med den kan man se planeterna.",
+          "expression": "glad"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "På riktigt?",
+          "expression": "forvanad"
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "Och vet du var man ser dem allra bäst?",
+          "expression": "glad"
+        },
+        {
+          "type": "face",
+          "character": "anna",
+          "toward": "right"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Stjärntornet!",
+          "expression": "skrattar",
+          "action": "point",
+          "toward": "right"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        }
+      ]
+    },
+    {
+      "background": "stjarntornet-night",
+      "cast": [
+        {
+          "character": "pappa",
+          "x": 0.37,
+          "expression": "glad"
+        },
+        {
+          "character": "anna",
+          "x": 0.5,
+          "expression": "glad"
+        },
+        {
+          "character": "elsa",
+          "x": 0.2,
+          "expression": "glad"
+        },
+        {
+          "character": "olof",
+          "x": 0.1,
+          "expression": "glad"
+        },
+        {
+          "character": "kristoffer",
+          "x": 0.62,
+          "expression": "glad"
+        },
+        {
+          "character": "mamma",
+          "x": 0.76,
+          "expression": "glad"
+        }
+      ],
+      "beats": [
+        {
+          "type": "music",
+          "cue": "magic"
+        },
+        {
+          "type": "prop",
+          "id": "lucka",
+          "prop": "roof-hatch",
+          "x": 0.5,
+          "height": 0.696,
+          "scale": 1.6
+        },
+        {
+          "type": "prop",
+          "id": "kikare",
+          "attach": {
+            "character": "anna",
+            "part": "arm-r-lower",
+            "at": [
+              237,
+              398
+            ]
+          },
+          "scale": 1.2,
+          "prop": "telescope"
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Det här är Stjärntornet, slottets högsta torn. Närmast himlen."
+        },
+        {
+          "type": "face",
+          "character": "pappa",
+          "toward": "right"
+        },
+        {
+          "type": "line",
+          "character": "pappa",
+          "text": "Stjärntornet har aldrig haft någon kikare. Förrän nu.",
+          "expression": "stolt",
+          "toward": "anna"
+        },
+        {
+          "type": "face",
+          "character": "pappa",
+          "toward": "left"
+        },
+        {
+          "type": "action",
+          "character": "pappa",
+          "action": "dig",
+          "seconds": 2.6,
+          "wait": false
+        },
+        {
+          "type": "sfx",
+          "sound": "creak",
+          "character": "pappa",
+          "volume": 0.8
+        },
+        {
+          "type": "prop",
+          "id": "lucka",
+          "x": 0.655,
+          "tween": 2.6
+        },
+        {
+          "type": "pause",
+          "seconds": 2.6
+        },
+        {
+          "type": "sfx",
+          "sound": "chime",
+          "character": "pappa",
+          "volume": 0.6
+        },
+        {
+          "type": "expression",
+          "character": "anna",
+          "expression": "forvanad"
+        },
+        {
+          "type": "expression",
+          "character": "elsa",
+          "expression": "forvanad"
+        },
+        {
+          "type": "expression",
+          "character": "olof",
+          "expression": "forvanad"
+        },
+        {
+          "type": "expression",
+          "character": "kristoffer",
+          "expression": "forvanad"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        },
+        {
+          "type": "move",
+          "character": "pappa",
+          "to": 0.88,
+          "seconds": 2.4,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.31,
+          "seconds": 2.0,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "olof",
+          "to": 0.12,
+          "gait": "hop",
+          "seconds": 1.0
+        },
+        {
+          "type": "pause",
+          "seconds": 1.0
+        },
+        {
+          "type": "face",
+          "character": "anna",
+          "toward": "right"
+        },
+        {
+          "type": "prop",
+          "id": "kikare",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "stativ",
+          "prop": "telescope-stand",
+          "x": 0.4,
+          "scale": 1.1
+        },
+        {
+          "type": "sfx",
+          "sound": "clink",
+          "character": "anna",
+          "volume": 0.6
+        },
+        {
+          "type": "expression",
+          "character": "elsa",
+          "expression": "glad"
+        },
+        {
+          "type": "expression",
+          "character": "olof",
+          "expression": "glad"
+        },
+        {
+          "type": "expression",
+          "character": "kristoffer",
+          "expression": "glad"
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "anna",
+            "elsa"
+          ]
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "sniff",
+          "seconds": 0.8
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "prop",
+          "id": "vy",
+          "prop": "scope-view-jupiter",
+          "x": 0.5,
+          "height": 0.4,
+          "scale": 5,
+          "layer": "front"
+        },
+        {
+          "type": "sfx",
+          "sound": "shimmer",
+          "volume": 0.6
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Den är randig! Och bredvid finns fyra små prickar!",
+          "expression": "forvanad"
+        },
+        {
+          "type": "line",
+          "character": "pappa",
+          "text": "Det är Jupiter, den största planeten av alla.",
+          "expression": "glad"
+        },
+        {
+          "type": "line",
+          "character": "pappa",
+          "text": "Och prickarna är Jupiters månar.",
+          "expression": "glad"
+        },
+        {
+          "type": "prop",
+          "id": "vy",
+          "hide": true
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "olof",
+            "elsa"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Fyra månar? Vi har bara en!",
+          "expression": "forvanad",
+          "action": "surprised"
+        },
+        {
+          "type": "camera",
+          "shot": "auto"
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "Titta nu där borta. På den lite gula.",
+          "expression": "glad",
+          "action": "point",
+          "toward": "right"
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "prop",
+          "id": "vy2",
+          "prop": "scope-view-saturn",
+          "x": 0.5,
+          "height": 0.4,
+          "scale": 5,
+          "layer": "front"
+        },
+        {
+          "type": "sfx",
+          "sound": "shimmer",
+          "volume": 0.6
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Den har en ring!",
+          "expression": "forvanad"
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "Det är Saturnus. Ringen är gjord av is och sten.",
+          "expression": "glad"
+        },
+        {
+          "type": "prop",
+          "id": "vy2",
+          "hide": true
+        },
+        {
+          "type": "camera",
+          "shot": "auto"
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Is? Den ringen hade jag gärna gjort själv.",
+          "expression": "glad"
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "olof",
+            "pappa"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Är det sommar på Saturnus?",
+          "expression": "fundersam",
+          "toward": "pappa"
+        },
+        {
+          "type": "line",
+          "character": "pappa",
+          "text": "Nej, Olof. Där är det jättekallt hela tiden.",
+          "expression": "glad"
+        },
+        {
+          "type": "line",
+          "character": "olof",
+          "text": "Då flyttar jag dit på sommaren!",
+          "expression": "skrattar",
+          "action": "dance"
+        },
+        {
+          "type": "line",
+          "character": "kristoffer",
+          "text": "Det blir en lång promenad.",
+          "expression": "fundersam"
+        },
+        {
+          "type": "camera",
+          "shot": "auto"
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "laugh",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "elsa",
+          "action": "laugh",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "olof",
+          "action": "laugh",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "kristoffer",
+          "action": "laugh",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "mamma",
+          "action": "laugh",
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "action",
+          "character": "pappa",
+          "action": "laugh",
+          "seconds": 2.2
+        },
+        {
+          "type": "music",
+          "cue": "lullaby"
+        },
+        {
+          "type": "prop",
+          "id": "stativ",
+          "hide": true
+        },
+        {
+          "type": "prop",
+          "id": "kikare",
+          "attach": {
+            "character": "anna",
+            "part": "arm-r-lower",
+            "at": [
+              237,
+              398
+            ]
+          },
+          "scale": 1.2,
+          "prop": "telescope"
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.84,
+          "seconds": 2.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "kristoffer",
+          "to": 0.28,
+          "seconds": 2.4,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "pappa",
+          "to": 0.42,
+          "seconds": 2.4,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": 0.56,
+          "seconds": 2.4,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "elsa",
+          "to": 0.69,
+          "seconds": 2.6
+        },
+        {
+          "type": "expression",
+          "character": "anna",
+          "expression": "somnig"
+        },
+        {
+          "type": "face",
+          "character": "elsa",
+          "toward": "right"
+        },
+        {
+          "type": "face",
+          "character": "anna",
+          "toward": "left"
+        },
+        {
+          "type": "face",
+          "character": "mamma",
+          "toward": "right"
+        },
+        {
+          "type": "camera",
+          "shot": "group",
+          "on": [
+            "anna",
+            "elsa"
+          ]
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Elsa? Det här var den bästa födelsedagen någonsin.",
+          "expression": "somnig",
+          "toward": "elsa"
+        },
+        {
+          "type": "line",
+          "character": "elsa",
+          "text": "Grattis, lillasyster.",
+          "expression": "glad"
+        },
+        {
+          "type": "line",
+          "character": "anna",
+          "text": "Får vi titta på planeterna i morgon också?",
+          "expression": "somnig"
+        },
+        {
+          "type": "line",
+          "character": "mamma",
+          "text": "Planeterna är kvar i morgon också, hjärtat.",
+          "expression": "glad"
+        },
+        {
+          "type": "action",
+          "character": "anna",
+          "action": "sitDown",
+          "seconds": 20,
+          "wait": false
+        },
+        {
+          "type": "pause",
+          "seconds": 0.6
+        },
+        {
+          "type": "expression",
+          "character": "anna",
+          "expression": "sover"
+        },
+        {
+          "type": "sfx",
+          "sound": "snore",
+          "character": "anna",
+          "volume": 0.3
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": 0.72,
+          "seconds": 1.4
+        },
+        {
+          "type": "prop",
+          "id": "filt",
+          "prop": "blanket",
+          "x": 0.84,
+          "height": 0.06,
+          "scale": 1.4,
+          "layer": "front"
+        },
+        {
+          "type": "sfx",
+          "sound": "swish",
+          "character": "mamma",
+          "volume": 0.4
+        },
+        {
+          "type": "move",
+          "character": "mamma",
+          "to": 0.58,
+          "seconds": 1.2,
+          "wait": false
+        },
+        {
+          "type": "camera",
+          "shot": "wide"
+        },
+        {
+          "type": "pause",
+          "seconds": 0.8
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Titta upp mot himlen i kväll. Ser du en stjärna som inte blinkar?",
+          "pauseAfter": 0.8
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Då kanske det är en planet.",
+          "pauseAfter": 0.8
+        },
+        {
+          "type": "line",
+          "character": "narrator",
+          "text": "Grattis, Anna. Och godnatt.",
+          "pauseAfter": 1.6
+        },
+        {
+          "type": "pause",
+          "seconds": 1.6
+        }
+      ]
+    }
+  ]
+}

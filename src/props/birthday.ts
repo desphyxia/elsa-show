@@ -164,7 +164,7 @@ const saturn =
 // ---------------------------------------------------------------- Stjärntornet's roof hatch, and a blanket
 /**
  * The sliding hatch in Stjärntornet's roof (wooden boards, a brass handle). It covers the opening exactly at
- * x 0.575, height 0.696, scale 1.6; slide it to x 0.73 (tween) to open it.
+ * x 0.5, height 0.696, scale 1.6; slide it to x 0.655 (tween) to open it.
  */
 const roofHatch =
   `<g ${O}><rect x="-70" y="-128" width="140" height="128" rx="4" fill="#8A5A3B"/></g>` +

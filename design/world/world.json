@@ -235,10 +235,12 @@
       "status": "built",
       "bg": [
         "snowy-hill",
-        "snowy-hill-night"
+        "snowy-hill-night",
+        "snowy-hill-slope"
       ],
       "episodes": [
-        "ep01"
+        "ep01",
+        "ep03"
       ],
       "lx": -18,
       "ly": 26,
@@ -874,7 +876,7 @@
       "status": "planned",
       "lx": 92,
       "ly": 60,
-      "desc": "The slim tower with the telescope at the top, for stars and northern lights."
+      "desc": "The slim, tallest tower, with the observatory at the top, for stars, planets and northern lights."
     },
     {
       "id": "borggarden",
@@ -910,10 +912,17 @@
       "kind": "garden",
       "x": 440,
       "y": 556,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 40,
-      "desc": "Hedges, a pond, apple trees and rose arches. The season shows most here: blossom, roses, apples, snow sculptures."
+      "desc": "Hedges, a pond, apple trees and rose arches south of the castle. The season shows most here: blossom, roses, apples, snow sculptures. In winter Elsa sweeps the pond into a skating rink, ringed by snow lanterns.",
+      "bg": [
+        "slottstradgarden",
+        "slottstradgarden-night"
+      ],
+      "episodes": [
+        "ep03"
+      ]
     },
     {
       "id": "kokstradgarden",
@@ -1376,6 +1385,9 @@
       "bg": [
         "systrarnas-rum",
         "systrarnas-rum-night"
+      ],
+      "episodes": [
+        "ep03"
       ]
     },
     {
@@ -1654,8 +1666,15 @@
         160,
         50
       ],
-      "status": "planned",
-      "desc": "The observatory: a brass telescope, star charts and a hatch in the roof that opens to the night sky."
+      "status": "built",
+      "desc": "The observatory at the top of the tallest tower: star charts, a moon map, a celestial globe, a window seat with cushions and a big hatch in the roof that a crank slides open to the night sky. It never had a telescope until Anna got her planet telescope for her birthday (episode 3).",
+      "bg": [
+        "stjarntornet",
+        "stjarntornet-night"
+      ],
+      "episodes": [
+        "ep03"
+      ]
     }
   ],
   "floors": [

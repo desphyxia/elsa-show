@@ -804,7 +804,7 @@ function castleGarden(p: Pal, id: string, name: string): Background {
 // charts on the curved wall, a celestial globe, a bookshelf, a window seat with cushions, the spiral stair coming up
 // through the floor, and the cone roof with a hatch in it. The hatch itself is a prop (`roof-hatch`), so the king can
 // slide it open in a scene; behind it the sky. Through the windows at night: Jupiter (bright, steady) and Saturn.
-export const HATCH = { x0: 964, x1: 1244, top: -40, bottom: 250 };
+export const HATCH = { x0: 820, x1: 1100, top: -40, bottom: 250 };
 function starTower(p: Pal, id: string, name: string): Background {
   const n = p.night;
   const T = {
@@ -813,13 +813,13 @@ function starTower(p: Pal, id: string, name: string): Background {
     chart: n ? '#B9BFDC' : '#FFF4E0', ink: n ? '#3F4B78' : '#5C6E95', brass: n ? '#C9A35A' : '#F2C14E', globe: n ? '#3F5C99' : '#5C7FC0',
     cushion: n ? '#9A4A78' : '#D9577A', cushion2: n ? '#3F8C88' : '#3FB0A8',
   };
-  const wallBot = 830, floorY = 870, W1 = [250, 400], W2 = [1760, 1910], winTop = 300, winBot = 620;
+  const wallBot = 830, floorY = 870, W1 = [250, 400], W2 = [1520, 1670], winTop = 300, winBot = 620;
   const L = (w = 3) => line(p, w);
   const planets = () =>
     !n ? '' :
       // Jupiter high in the hatch, Saturn low in the right-hand window: steady light, no twinkle
-      `<circle cx="1130" cy="80" r="20" fill="#FFF8E1" opacity="0.18"/><circle cx="1130" cy="80" r="9" fill="#FFF8E1"/>` +
-      `<circle cx="1852" cy="420" r="14" fill="#F2D58A" opacity="0.18"/><circle cx="1852" cy="420" r="6" fill="#F2D58A"/>`;
+      `<circle cx="990" cy="80" r="20" fill="#FFF8E1" opacity="0.18"/><circle cx="990" cy="80" r="9" fill="#FFF8E1"/>` +
+      `<circle cx="1612" cy="420" r="14" fill="#F2D58A" opacity="0.18"/><circle cx="1612" cy="420" r="6" fill="#F2D58A"/>`;
   // a star chart: parchment with a constellation (stars joined by thin lines); shapes in a 0..1 box
   const CONSTELLATIONS: Record<string, { pts: [number, number][]; path: number[] }> = {
     // Karlavagnen (the Plough): the wagon and its shaft
@@ -841,7 +841,7 @@ function starTower(p: Pal, id: string, name: string): Background {
     id,
     name,
     ground: 0.9,
-    width: 1.15,
+    width: 1,
     magicLight: n ? 1 : 0.7,
     layers: [
       // the sky outside the windows and above the hatch
@@ -856,7 +856,7 @@ function starTower(p: Pal, id: string, name: string): Background {
         depth: 1,
         draw: (_t, span) => {
           const right = span + 200;
-          const mid = (1920 * 1.15) / 2; // the middle of the stage, under the hatch
+          const mid = 960; // the middle of the room, under the hatch
           // the planets sit in this layer, behind the wall, so they stay in the hatch and the window as the camera moves
           let o = planets();
           o += `<path fill-rule="evenodd" d="M-200 250 H${right} V${wallBot} H-200Z ${archHole(W1[0], W1[1], winTop, winBot)} ${archHole(W2[0], W2[1], winTop, winBot)}" fill="${T.wall}" ${L()}/>`;
@@ -868,9 +868,9 @@ function starTower(p: Pal, id: string, name: string): Background {
           }
           for (const [a, b] of [W1, W2]) o += windowFrame(p, a, b, winTop, winBot, T.wood);
           // star charts and a moon map
-          o += chart(520, 330, 220, 160, 'karlavagnen') + chart(1400, 300, 190, 140, 'cassiopeja') + chart(1430, 470, 150, 120, 'orion');
-          o += `<g ${L()}><rect x="790" y="420" width="140" height="140" rx="8" fill="${T.chart}"/><circle cx="860" cy="490" r="48" fill="${n ? '#D9DEF0' : '#FFFFFF'}"/></g>` +
-            `<g fill="${n ? '#B3BFE2' : '#DCEBF7'}" stroke="${T.ink}" stroke-width="2"><circle cx="844" cy="474" r="10"/><circle cx="876" cy="500" r="8"/><circle cx="850" cy="512" r="5"/></g>`;
+          o += chart(520, 330, 220, 160, 'karlavagnen') + chart(1180, 300, 190, 140, 'cassiopeja') + chart(1370, 420, 120, 110, 'orion');
+          o += `<g ${L()}><rect x="790" y="400" width="140" height="140" rx="8" fill="${T.chart}"/><circle cx="860" cy="470" r="48" fill="${n ? '#D9DEF0' : '#FFFFFF'}"/></g>` +
+            `<g fill="${n ? '#B3BFE2' : '#DCEBF7'}" stroke="${T.ink}" stroke-width="2"><circle cx="844" cy="454" r="10"/><circle cx="876" cy="480" r="8"/><circle cx="850" cy="492" r="5"/></g>`;
           // the bookshelf, left of the stair
           o += `<g ${L()}><rect x="470" y="560" width="200" height="270" rx="6" fill="${T.wood}"/>` +
             [610, 690, 770].map((y) => `<rect x="480" y="${y}" width="180" height="10" fill="${T.woodDark}"/>`).join('') +
@@ -880,12 +880,12 @@ function starTower(p: Pal, id: string, name: string): Background {
           o += (n ? `<circle cx="570" cy="520" r="170" fill="${p.window}" opacity="0.16"/><circle cx="570" cy="520" r="70" fill="${p.window}" opacity="0.22"/>` : '') +
             `<g ${L()}><rect x="550" y="510" width="40" height="50" rx="12" fill="${p.window}"/><path d="M546 510 h48 l-8 -16 h-32Z" fill="${T.woodDark}"/><rect x="544" y="556" width="52" height="8" rx="3" fill="${T.brass}"/></g>`;
           // the celestial globe on its stand, with a brass ring
-          o += `<g ${L()}><path d="M1290 ${floorY} L1320 ${floorY - 90} L1350 ${floorY}" fill="none" stroke="${T.woodDark}" stroke-width="10"/><path d="M1290 ${floorY} L1320 ${floorY - 90} L1350 ${floorY}" fill="none"/>` +
-            `<circle cx="1320" cy="${floorY - 160}" r="66" fill="${T.globe}"/><ellipse cx="1320" cy="${floorY - 160}" rx="78" ry="22" fill="none" stroke="${T.brass}" stroke-width="8" transform="rotate(-20 1320 ${floorY - 160})"/></g>` +
-            [[-30, -30], [20, -46], [10, 10], [-20, 20], [36, -6]].map(([dx, dy]) => `<circle cx="${1320 + dx}" cy="${floorY - 160 + dy}" r="4" fill="#FFF4E0"/>`).join('');
+          o += `<g ${L()}><path d="M1250 ${floorY} L1280 ${floorY - 90} L1310 ${floorY}" fill="none" stroke="${T.woodDark}" stroke-width="10"/><path d="M1250 ${floorY} L1280 ${floorY - 90} L1310 ${floorY}" fill="none"/>` +
+            `<circle cx="1280" cy="${floorY - 160}" r="66" fill="${T.globe}"/><ellipse cx="1280" cy="${floorY - 160}" rx="78" ry="22" fill="none" stroke="${T.brass}" stroke-width="8" transform="rotate(-20 1280 ${floorY - 160})"/></g>` +
+            [[-30, -30], [20, -46], [10, 10], [-20, 20], [36, -6]].map(([dx, dy]) => `<circle cx="${1280 + dx}" cy="${floorY - 160 + dy}" r="4" fill="#FFF4E0"/>`).join('');
           // the window seat under the right-hand window, with cushions (where Anna falls asleep)
-          o += `<g ${L()}><rect x="1680" y="${floorY - 120}" width="320" height="120" rx="10" fill="${T.wood}"/><rect x="1670" y="${floorY - 140}" width="340" height="30" rx="12" fill="${T.cushion}"/>` +
-            `<ellipse cx="1730" cy="${floorY - 162}" rx="50" ry="30" fill="${T.cushion2}"/><ellipse cx="1950" cy="${floorY - 160}" rx="46" ry="28" fill="#F2C14E"/></g>`;
+          o += `<g ${L()}><rect x="1440" y="${floorY - 120}" width="320" height="120" rx="10" fill="${T.wood}"/><rect x="1430" y="${floorY - 140}" width="340" height="30" rx="12" fill="${T.cushion}"/>` +
+            `<ellipse cx="1490" cy="${floorY - 162}" rx="50" ry="30" fill="${T.cushion2}"/><ellipse cx="1710" cy="${floorY - 160}" rx="46" ry="28" fill="#F2C14E"/></g>`;
           // the cone roof from inside: ribs meeting above the hatch; the hatch opening shows the sky
           o += `<path fill-rule="evenodd" d="M-200 -200 H${right} V250 Q${mid} 200 -200 250Z M${HATCH.x0} ${HATCH.top} H${HATCH.x1} V${HATCH.bottom - 30} H${HATCH.x0}Z" fill="${T.roof}" ${L()}/>`;
           for (let i = -6; i <= 6; i++) {
@@ -898,14 +898,14 @@ function starTower(p: Pal, id: string, name: string): Background {
           o += `<g ${L()}><rect x="${HATCH.x0 - 20}" y="${HATCH.top - 10}" width="20" height="${HATCH.bottom - HATCH.top - 20}" fill="${T.woodDark}"/><rect x="${HATCH.x1}" y="${HATCH.top - 10}" width="20" height="${HATCH.bottom - HATCH.top - 20}" fill="${T.woodDark}"/>` +
             `<rect x="${HATCH.x0 - 20}" y="${HATCH.bottom - 34}" width="${HATCH.x1 - HATCH.x0 + 360}" height="16" rx="6" fill="${T.brass}"/></g>`;
           // the brass crank on the wall that opens the hatch
-          o += `<g ${L()}><circle cx="880" cy="300" r="26" fill="${T.brass}"/><path d="M880 300 L910 270" stroke="${T.woodDark}" stroke-width="10"/><circle cx="912" cy="268" r="9" fill="${T.woodDark}"/></g>`;
+          o += `<g ${L()}><circle cx="720" cy="300" r="26" fill="${T.brass}"/><path d="M720 300 L750 270" stroke="${T.woodDark}" stroke-width="10"/><circle cx="752" cy="268" r="9" fill="${T.woodDark}"/></g>`;
           o += `<path d="M-200 250 Q${mid} 200 ${right} 250" fill="none" stroke="${T.woodDark}" stroke-width="18"/>`;
           // wainscot
           o += `<rect x="-200" y="${wallBot - 110}" width="${right + 200}" height="110" fill="${T.woodDark}" opacity="0.35"/><path d="M-200 ${wallBot - 110} H${right}" stroke="${T.woodDark}" stroke-width="6"/>`;
           // the floor, a round rug with a star, and the stair opening with its rail
           o += boardFloor(p, span, wallBot, T.floor, T.board);
-          o += `<ellipse cx="${f(mid + 40)}" cy="960" rx="420" ry="60" fill="${n ? '#3F4B78' : '#5C6E95'}" ${L()}/><ellipse cx="${f(mid + 40)}" cy="960" rx="330" ry="44" fill="none" stroke="#F2C14E" stroke-width="6"/>` +
-            `<path d="M${f(mid + 40)} 930 l10 22 l24 2 l-18 14 l6 22 l-22 -12 l-22 12 l6 -22 l-18 -14 l24 -2Z" fill="#F2C14E" stroke="${p.line}" stroke-width="2"/>`;
+          o += `<ellipse cx="${f(mid)}" cy="960" rx="420" ry="60" fill="${n ? '#3F4B78' : '#5C6E95'}" ${L()}/><ellipse cx="${f(mid)}" cy="960" rx="330" ry="44" fill="none" stroke="#F2C14E" stroke-width="6"/>` +
+            `<path d="M${f(mid)} 930 l10 22 l24 2 l-18 14 l6 22 l-22 -12 l-22 12 l6 -22 l-18 -14 l24 -2Z" fill="#F2C14E" stroke="${p.line}" stroke-width="2"/>`;
           // the stair opening: the top steps of the spiral stair curving down out of sight
           o += `<ellipse cx="150" cy="905" rx="170" ry="38" fill="${n ? '#2E2846' : '#6E5A50'}" ${L()}/>` +
             `<path d="M20 905 Q90 888 170 896 L176 912 Q96 906 28 920Z M60 922 Q130 908 220 918 L222 932 Q140 926 70 938Z" fill="${T.wood}" ${L(2)}/>`;
@@ -913,10 +913,10 @@ function starTower(p: Pal, id: string, name: string): Background {
           return o;
         },
       },
-      // in front: the spiral stair's railing coming up through the floor on the left
+      // the spiral stair's railing coming up through the floor on the left (behind the characters, so nothing
+      // covers the view through the telescope)
       {
-        depth: 1.25,
-        front: true,
+        depth: 1,
         draw: () =>
           `<g ${line(p, 3)}>` +
           [-20, 60, 140, 220, 290].map((x) => `<rect x="${x}" y="${f(880 - 64 * Math.sin(((x + 60) / 360) * Math.PI))}" width="16" height="260" rx="6" fill="${T.wood}"/>`).join('') +

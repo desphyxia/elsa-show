@@ -1,6 +1,6 @@
 # Avsnitt 3: Grattis, Anna!
 
-*Manus, utkast 1. Cirka 5½ minut. Efter Elsas idéer: Annas födelsedag och paketen, nya pulkan, snölyktor, skridskor och en planetkikare till Stjärntornet.*
+*Manus, utkast 1. Cirka 7 minuter. Efter Elsas idéer: Annas födelsedag och paketen, nya pulkan, snölyktor, skridskor och en planetkikare till Stjärntornet.*
 
 **Medverkande:** BERÄTTARE · ELSA · ANNA · OLOF · KRISTOFFER · DROTTNINGEN (Hiduna) · KUNGEN (Agnarr) · SVEN (pratar inte, fnyser och visar med öronen)
 
@@ -24,7 +24,7 @@
 
 **BERÄTTARE:** Men Elsa är vaken. För i dag är en alldeles särskild dag.
 
-*Elsa smyger på tå ut genom dörren. Strax smyger hon in igen, och efter henne kommer alla: drottningen med en tårta med tända ljus, kungen, Kristoffer, Olof och Sven. Alla på tå.*
+*Elsa smyger på tå ut genom dörren. Strax smyger hon in igen, och efter henne kommer alla: drottningen med en tårta med fem tända ljus, kungen, Kristoffer, Olof och Sven. Alla på tå.*
 
 **OLOF:** *(viskar högt)* Var tysta, allihop! Hon får inte vakna!
 
@@ -68,7 +68,7 @@
 
 **ANNA:** Tack, Olof! Det är den finaste snöbollen jag har fått.
 
-*Sven trampar fram. I hornen hänger ett par skridskor med röda snören.*
+*Sven trampar fram. I munnen bär han ett par skridskor med röda snören.*
 
 **KRISTOFFER:** Från mig och Sven. Jag har slipat dem själv.
 
@@ -98,9 +98,9 @@
 
 ---
 
-## SCEN 2. BACKEN, FÖRMIDDAG
+## SCEN 2. PULKABACKEN, FÖRMIDDAG
 
-*Solen skiner på Backen. Långt nere syns staden och slottet. Överst i backen står den nya pulkan, lång och röd med guldmönster och sju säten.*
+*Solen skiner på pulkabacken vid Snökullen, där den gamla pulkan gick sönder i julas. Långt borta syns slottet. Överst i backen står den nya pulkan, lång och röd med guldmönster och sju säten.*
 
 **BERÄTTARE:** Kommer du ihåg pulkan med plats för sju? Nu ska den åka för första gången.
 
@@ -208,11 +208,11 @@
 
 **ANNA:** Jag åker! Jag åker skridskor!
 
-*Sven kliver ut på isen. Alla fyra benen glider åt varsitt håll, och han snurrar runt och landar på rygg med benen i luften. [BOING]*
+*Sven kliver ut på isen. Alla fyra benen glider åt varsitt håll, och han glider iväg på rygg med benen i luften och landar på rumpan. [BOING]*
 
 **KRISTOFFER:** Jättelätt, sa du?
 
-*Sven ligger kvar på rygg och ser nöjd ut.*
+*Sven sitter kvar på isen och ser nöjd ut.*
 
 **OLOF:** Jag vill också! Men jag har inga skridskor.
 
@@ -284,7 +284,7 @@
 
 **KRISTOFFER:** Det blir en lång promenad.
 
-*Alla skrattar. Kungen skrattar mest. Anna gäspar stort och kryper upp i fönstersätet.*
+*Alla skrattar. Kungen skrattar mest. Anna gäspar stort och går bort till fönstersätet.*
 
 **ANNA:** *(sömnig)* Elsa? Det här var den bästa födelsedagen någonsin.
 
@@ -294,7 +294,7 @@
 
 **DROTTNINGEN:** Planeterna är kvar i morgon också, hjärtat.
 
-*Anna somnar med kikaren i famnen. Drottningen lägger en filt över henne.*
+*Anna sätter sig i fönstersätet och somnar med kikaren i famnen. Drottningen lägger en filt över henne.*
 
 **BERÄTTARE:** Titta upp mot himlen i kväll. Ser du en stjärna som inte blinkar?
 
@@ -361,9 +361,11 @@ Snölyktor kan ni också bygga på riktigt, med ett värmeljus i en burk inuti.
 
 **Till tittaren:** berättaren frågar "Vad tror du? Något som bara fungerar när det är mörkt…", "Vilken snöboll ska ligga högst upp?" och ber tittaren titta upp mot himlen i kväll.
 
-**Längd:** 89 repliker. Avsnitt 1 hade 96 repliker och blev ungefär 6½ minut, så avsnitt 3 landar troligen kring 5½ minut. Om det blir för långt är det lättast att korta på två ställen: Olofs viskande i scen 1 och "Fyra månar?" i scen 5.
+**Längd:** 100 repliker. Avsnitt 1 hade 96 repliker och blev ungefär 6½ minut. En provrendering utan röster blir knappt 7 minuter, så avsnitt 3 landar troligen kring 7 minuter. Om det blir för långt är det lättast att korta på två ställen: Olofs viskande i scen 1 och "Fyra månar?" i scen 5.
 
 **Namn:** som i avsnitt 2 säger flickorna "kungen" och "drottningen", aldrig "mamma" och "pappa".
+
+**Tårtan** har fem ljus, men hur gammal Anna blir sägs aldrig i avsnittet.
 
 ## Byggt för 2D
 
@@ -373,8 +375,8 @@ Avsnittet finns som `scripts/ep03.json` och renderas med `npm run episode -- scr
 |---|---|
 | Nya miljöer: Slottsträdgården med dammen, på dagen och på kvällen (`slottstradgarden`, `slottstradgarden-night`) | `src/backgrounds/places.ts` |
 | Nya miljöer: Stjärntornet, på dagen och på kvällen (`stjarntornet`, `stjarntornet-night`) | `src/backgrounds/places.ts` |
-| Miljöer som redan fanns: Elsas och Annas rum (`systrarnas-rum`) och Backen (`hill`) | `src/backgrounds/places.ts` |
+| Miljöer som redan fanns: Elsas och Annas rum (`systrarnas-rum`) och pulkabacken från avsnitt 2 (`snowy-hill-slope`) | `src/backgrounds/places.ts` |
 | Rekvisita: tårtan, Olofs ask, skridskorna, snölyktorna, planetkikaren och vyerna genom kikaren | `src/props/birthday.ts`, översikt i `design/sheets/props.png` |
 | Pulkan för sju, paketet och pulkåkningen | från avsnitt 2 (`src/props/christmas.ts`, `sledRide`, `follow`) |
-| Rörelser: åka skridskor (`skate`) och vingla (`teeter`) | `src/motion/` |
+| Rörelser: åka skridskor (`skate`) och vingla (`teeter`); `sitDown` kan vara länge (Anna somnar i fönstersätet) | `src/motion/` |
 | Musik: födelsedagsmusiken (`birthday`) och en skridskovals (`waltz`) | `src/audio/music.ts` |
