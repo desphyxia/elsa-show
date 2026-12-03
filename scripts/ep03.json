@@ -268,6 +268,22 @@
           "shot": "wide"
         },
         {
+          "type": "action",
+          "character": "anna",
+          "action": "flopBack",
+          "seconds": 28.0,
+          "wait": false
+        },
+        {
+          "type": "prop",
+          "id": "tacke",
+          "prop": "duvet-anna",
+          "x": 0.84,
+          "height": -0.1,
+          "scale": 1.0,
+          "layer": "front"
+        },
+        {
           "type": "sfx",
           "sound": "snore",
           "character": "anna",
@@ -392,9 +408,22 @@
           "expression": "forvanad"
         },
         {
+          "type": "prop",
+          "id": "tacke",
+          "x": 0.97,
+          "height": -0.2,
+          "rot": 40,
+          "tween": 0.5
+        },
+        {
           "type": "action",
           "character": "anna",
           "action": "surprised"
+        },
+        {
+          "type": "prop",
+          "id": "tacke",
+          "hide": true
         },
         {
           "type": "face",

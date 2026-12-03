@@ -18,7 +18,7 @@
 
 ## SCEN 1. ELSAS OCH ANNAS RUM, MORGON
 
-*Anna sover i sin stökiga säng. Elsa är redan vaken.*
+*Anna sover i sin stökiga säng, med täcket uppdraget till hakan. Elsa är redan vaken.*
 
 **BERÄTTARE:** Det är tidigt på morgonen, och Anna sover fortfarande.
 
@@ -32,7 +32,7 @@
 
 **OLOF:** Jaha! *(ropar)* Vakna, Anna!
 
-*[Födelsedagsmusik] Anna sätter sig upp med ett ryck. Håret står åt alla håll.*
+*[Födelsedagsmusik] Anna sätter sig upp med ett ryck och sparkar av sig täcket. Håret står åt alla håll.*
 
 **ALLA:** Grattis på födelsedagen, Anna!
 

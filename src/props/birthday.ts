@@ -170,6 +170,16 @@ const roofHatch =
   `<g ${O}><rect x="-70" y="-128" width="140" height="128" rx="4" fill="#8A5A3B"/></g>` +
   `<path d="M-35 -126 V-2 M0 -126 V-2 M35 -126 V-2" stroke="#5A3E2B" stroke-width="4"/>` +
   `<g ${D}><rect x="-66" y="-30" width="132" height="10" rx="3" fill="#F2C14E"/><circle cx="50" cy="-70" r="7" fill="#F2C14E"/></g>`;
+/**
+ * Anna's rumpled pink duvet, pulled up to her chin: put it in front of her (layer front) while she lies in bed
+ * (the flopBack action), and kick it off when she wakes. About x her + 0.01, height -0.1, scale 1 (it reaches
+ * below the bottom of the picture).
+ */
+const duvetAnna =
+  `<g ${O}><path d="M-150 0 Q-160 -60 -146 -130 Q-140 -176 -96 -184 Q-40 -196 0 -180 Q50 -198 100 -180 Q150 -170 152 -120 Q160 -60 150 0Z" fill="#D9577A"/></g>` +
+  `<path d="M-128 -156 Q-60 -176 0 -160 Q60 -178 130 -152" fill="none" stroke="#FFF4E0" stroke-width="12" stroke-linecap="round"/>` +
+  `<path d="M-80 -110 Q-70 -60 -84 -20 M40 -120 Q56 -70 44 -20" fill="none" stroke="#D9405A" stroke-width="5" stroke-linecap="round"/>` +
+  `<g fill="#FF9FB3"><circle cx="-110" cy="-80" r="7"/><circle cx="90" cy="-96" r="7"/><circle cx="-10" cy="-50" r="7"/><circle cx="110" cy="-34" r="6"/><circle cx="-40" cy="-120" r="6"/></g>`;
 /** A soft knitted blanket, draped (put it in front of someone sleeping). */
 const blanket =
   `<g ${O}><path d="M-110 0 Q-118 -60 -80 -78 Q-30 -96 20 -84 Q80 -94 108 -66 Q122 -30 110 0Z" fill="#5C8C9A"/></g>` +
@@ -197,4 +207,5 @@ export const BIRTHDAY_PROPS: Record<string, Prop> = {
   'scope-view-saturn': { id: 'scope-view-saturn', name: 'Saturnus i kikaren', svg: scopeView(saturn) },
   'roof-hatch': { id: 'roof-hatch', name: 'takluckan i Stjärntornet', svg: roofHatch },
   blanket: { id: 'blanket', name: 'filt', svg: blanket },
+  'duvet-anna': { id: 'duvet-anna', name: 'Annas täcke', svg: duvetAnna },
 };

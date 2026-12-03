@@ -476,8 +476,11 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
       break;
     }
     case 'flopBack': {
-      // falls back onto the pillow as if fainting: sinks down behind the quilt, tips back, arms out, eyes closed
-      const down = keyedN(u, [[0, 0], [0.2, 1], [0.88, 1], [1, 0]]);
+      // falls back onto the pillow as if fainting: sinks down behind the quilt, tips back, arms out, eyes closed.
+      // A long one (asleep in bed when the scene opens, then up with a start) lies down and sits up quickly.
+      const r1 = dur > 4 ? 0.4 / dur : 0.2;
+      const r2 = dur > 4 ? 0.36 / dur : 0.12;
+      const down = keyedN(u, [[0, 0], [r1, 1], [1 - r2, 1], [1, 0]]);
       out.lift = 130 * down;
       out.rot = -dir * 9 * down;
       out.target = arms(rig, 95, 20, -95, -20);

@@ -58,7 +58,7 @@ const Action = z.object({
   /** Who/where the gesture is aimed at (point, hug, holdHand, highFive…). Default: the nearest character. */
   toward: Toward.optional(),
   /** Override the action's length (e.g. hold a thinking pose, or stay seated on a sled for a whole ride). */
-  seconds: z.number().min(0.3).max(20).optional(),
+  seconds: z.number().min(0.3).max(60).optional(),
   /** Wait for the action to finish before the next beat (default true). */
   wait: z.boolean().default(true),
   /**
