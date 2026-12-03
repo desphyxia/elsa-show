@@ -704,6 +704,228 @@ function familyRoom(p: Pal, id: string, name: string): Background {
   };
 }
 
+// ---------------------------------------------------------------- Slottsträdgården (episode 3)
+// The castle garden south of the castle (docs/world-design.md §6), looking north: the castle behind the hedges with
+// Istornet on the left and Stjärntornet on the right, bare apple trees, rose arches under snow, and in the middle
+// the pond, frozen in winter. Characters can stand on the ice (it lies on the ground line). A snow cover on the pond
+// is a prop (`pond-snow`), so Elsa's magic can sweep it away in a scene.
+export const POND = { cx: 0.7, rx: 0.46, y: 985, ry: 78 }; // centre and half-width in stage widths; y, ry in design px
+function castleGarden(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const G = {
+    hedge: p.pine, hedgeShade: p.pineShade, bark: n ? '#6A5A66' : '#9C7A5C', arch: n ? '#8C97B8' : '#FFFFFF',
+    ice: n ? '#6F8FC8' : '#BFE6F7', iceLight: n ? '#8FAEE0' : '#E8F6FF', iceDeep: n ? '#5A79B8' : '#96D4F4', rose: n ? '#9A4A78' : '#D9577A',
+  };
+  const L = (w = 3) => line(p, w);
+  const cx = POND.cx * 1920, rx = POND.rx * 1920;
+  // a bare apple tree: a short trunk, a round crown of crooked branches with snow along them
+  const appleTree = (x: number, y: number, s: number) => {
+    let br = '';
+    const arms: [number, number, number, number][] = [[-70, -150, -110, -210], [-30, -170, -40, -250], [20, -175, 50, -255], [60, -150, 120, -200], [-90, -120, -150, -140], [90, -125, 150, -150]];
+    for (const [x1, y1, x2, y2] of arms) br += `<path d="M0 -100 Q${x1} ${y1} ${x2} ${y2}" fill="none" stroke="${G.bark}" stroke-width="14" stroke-linecap="round"/><path d="M${(x1 + x2) / 2 - 12} ${(y1 + y2) / 2 - 8} Q${(x1 + x2) / 2} ${(y1 + y2) / 2 - 20} ${x2} ${y2 - 6}" fill="none" stroke="${p.snow}" stroke-width="9" stroke-linecap="round"/>`;
+    return `<g transform="translate(${f(x)} ${f(y)}) scale(${s})"><g ${L(4)}><path d="M-16 0 Q-10 -60 -6 -100 H6 Q10 -60 16 0Z" fill="${G.bark}"/></g>${br}</g>`;
+  };
+  // a wooden rose arch with snow on top and a few winter rose hips
+  const roseArch = (x: number, y: number, s: number) =>
+    `<g transform="translate(${f(x)} ${f(y)}) scale(${s})" ${L(4)}>` +
+    `<path d="M-90 0 V-170 Q-90 -260 0 -260 Q90 -260 90 -170 V0" fill="none" stroke="${G.bark}" stroke-width="18"/>` +
+    `<path d="M-90 0 V-170 Q-90 -260 0 -260 Q90 -260 90 -170 V0" fill="none" stroke="${p.line}" stroke-width="3"/>` +
+    `<path d="M-104 -176 Q-100 -282 0 -284 Q100 -282 104 -176 Q92 -196 92 -172 Q86 -250 0 -262 Q-86 -250 -92 -172 Q-92 -196 -104 -176Z" fill="${p.snow}"/>` +
+    [[-90, -120], [-84, -60], [88, -140], [90, -80], [40, -262], [-50, -258]].map(([hx, hy]) => `<circle cx="${hx}" cy="${hy}" r="9" fill="${G.rose}"/>`).join('') +
+    `</g>`;
+  // a clipped hedge with a white cap of snow
+  const hedge = (x0: number, x1: number, y: number, h: number) =>
+    `<g ${L()}><rect x="${x0}" y="${y - h}" width="${x1 - x0}" height="${h + 10}" rx="${h / 2.4}" fill="${G.hedge}"/></g>` +
+    `<rect x="${x0 + h * 0.3}" y="${y - h * 0.5}" width="${x1 - x0 - h * 0.6}" height="${h * 0.4}" rx="${h * 0.2}" fill="${G.hedgeShade}"/>` +
+    `<path d="M${x0 + 6} ${y - h + 18} Q${x0 + 10} ${y - h - 14} ${x0 + 50} ${y - h - 10} H${x1 - 50} Q${x1 - 10} ${y - h - 14} ${x1 - 6} ${y - h + 18} Q${(x0 + x1) / 2} ${y - h + 4} ${x0 + 6} ${y - h + 18}Z" fill="${p.snow}" ${L()}/>`;
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.4,
+    magicLight: n ? 1 : 0.55,
+    layers: [
+      skyLayer(p, `${id}-sky`, [2300, 160]),
+      // the wooded hillside behind the castle (north)
+      { depth: 0.2, draw: (_t, span) => hills(p, span, 520, 24, p.far, 101) + pineRow(p, span, 548, 120, 0.45, 0.65, 102) },
+      // the castle from the garden: the same front view as `slottet`, further off and a little to the right
+      {
+        depth: 0.4,
+        draw: (_t, span) => {
+          const k = 2.0, base = 700, ccx = 1500, s = 0.5, x0 = ccx - (500 - 120) * k;
+          return (
+            `<path d="M-200 ${base - 6} Q${span * 0.3} ${base - 18} ${span * 0.6} ${base - 6} Q${span * 0.85} ${base + 4} ${span + 200} ${base - 8} V1300 H-200Z" fill="${p.snow}" ${L()}/>` +
+            `<g transform="translate(${ccx} ${base}) scale(${s}) translate(${-ccx} ${-base})">${castleFront(p, x0, k, base)}</g>`
+          );
+        },
+      },
+      // the garden: hedges, rose arches and apple trees
+      {
+        depth: 0.7,
+        draw: () =>
+          hedge(-120, 700, 780, 70) + hedge(980, 1500, 776, 60) + hedge(1780, 2700, 784, 70) +
+          appleTree(330, 790, 1.15) + appleTree(1250, 778, 0.95) + appleTree(2380, 792, 1.2) +
+          roseArch(840, 800, 0.9) + roseArch(1640, 798, 0.9) +
+          (n ? [840, 1640].map((x) => `<circle cx="${x}" cy="640" r="90" fill="${p.window}" opacity="0.12"/>`).join('') : ''),
+      },
+      // the snowy ground and the frozen pond
+      {
+        depth: 1,
+        draw: (t, span) => {
+          let o = hills(p, span, 858, 8, p.snow, 103, 700);
+          // a soft snow bank round the pond, then the ice
+          o += `<ellipse cx="${f(cx)}" cy="${POND.y}" rx="${f(rx + 46)}" ry="${POND.ry + 22}" fill="${p.snowShade}" ${L()}/>`;
+          o += `<ellipse cx="${f(cx)}" cy="${POND.y}" rx="${f(rx)}" ry="${POND.ry}" fill="${G.ice}" ${L()}/>`;
+          o += `<ellipse cx="${f(cx)}" cy="${POND.y + 14}" rx="${f(rx * 0.86)}" ry="${POND.ry * 0.62}" fill="${G.iceDeep}" opacity="0.35"/>`;
+          // light streaks on the ice, and frost flowers etched in it
+          o += `<path d="M${f(cx - rx * 0.7)} ${POND.y - 30} Q${f(cx - rx * 0.3)} ${POND.y - 46} ${f(cx + rx * 0.1)} ${POND.y - 34} M${f(cx + rx * 0.25)} ${POND.y + 30} Q${f(cx + rx * 0.5)} ${POND.y + 20} ${f(cx + rx * 0.75)} ${POND.y + 26}" fill="none" stroke="${G.iceLight}" stroke-width="10" stroke-linecap="round" opacity="0.9"/>`;
+          for (let i = 0; i < 9; i++) {
+            const fx = cx + (i / 8 - 0.5) * rx * 1.5, fy = POND.y + 34 * Math.sin(i * 2.1);
+            const r = 14 + 6 * ((i * 7) % 3);
+            let d = '';
+            for (let a = 0; a < 3; a++) { const an = (a * Math.PI) / 3 + 0.3; d += `M${f(fx - Math.cos(an) * r)} ${f(fy - Math.sin(an) * r * 0.45)} L${f(fx + Math.cos(an) * r)} ${f(fy + Math.sin(an) * r * 0.45)} `; }
+            o += `<path d="${d}" stroke="${G.iceLight}" stroke-width="3" stroke-linecap="round" opacity="0.7"/>`;
+          }
+          if (n) o += `<ellipse cx="${f(cx + rx * 0.45)}" cy="${POND.y - 10}" rx="60" ry="12" fill="#FFF3C8" opacity="0.35"/>`; // the moon on the ice
+          // a garden bench by the pond, with snow on it
+          o += `<g ${L()}><rect x="140" y="880" width="220" height="22" rx="8" fill="${G.bark}"/><rect x="160" y="902" width="14" height="50" fill="${G.bark}"/><rect x="326" y="902" width="14" height="50" fill="${G.bark}"/><rect x="140" y="830" width="220" height="20" rx="8" fill="${G.bark}"/></g>` +
+            `<path d="M146 880 Q250 860 354 880Z" fill="${p.snow}" ${L(2)}/>`;
+          return o + snowfall(t, span, n ? 14 : 24, n ? 0.8 : 0.9);
+        },
+      },
+      { depth: 1.3, front: true, draw: () => mound(p, -60, 1110, 560, 120) + mound(p, 2820, 1110, 560, 110) },
+      frontSnow(p),
+    ],
+  };
+}
+
+// ---------------------------------------------------------------- Stjärntornet (indoors, episode 3)
+// The round room at the top of the star tower, the castle's north-east corner tower (docs/world-design.md §6): star
+// charts on the curved wall, a celestial globe, a bookshelf, a window seat with cushions, the spiral stair coming up
+// through the floor, and the cone roof with a hatch in it. The hatch itself is a prop (`roof-hatch`), so the king can
+// slide it open in a scene; behind it the sky. Through the windows at night: Jupiter (bright, steady) and Saturn.
+export const HATCH = { x0: 964, x1: 1244, top: -40, bottom: 250 };
+function starTower(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const T = {
+    wall: n ? '#5A5E94' : '#E9E1F2', stave: n ? '#4E5286' : '#D6CCE6', wood: n ? '#6E5A70' : '#B08868', woodDark: n ? '#4A3F5E' : '#8A5A3B',
+    rib: n ? '#5A4A62' : '#9C7A5C', roof: n ? '#3F4B78' : '#C9B8DC', floor: n ? '#5E5274' : '#D9B48C', board: n ? '#514666' : '#C49A70',
+    chart: n ? '#B9BFDC' : '#FFF4E0', ink: n ? '#3F4B78' : '#5C6E95', brass: n ? '#C9A35A' : '#F2C14E', globe: n ? '#3F5C99' : '#5C7FC0',
+    cushion: n ? '#9A4A78' : '#D9577A', cushion2: n ? '#3F8C88' : '#3FB0A8',
+  };
+  const wallBot = 830, floorY = 870, W1 = [250, 400], W2 = [1760, 1910], winTop = 300, winBot = 620;
+  const L = (w = 3) => line(p, w);
+  const planets = () =>
+    !n ? '' :
+      // Jupiter high in the hatch, Saturn low in the right-hand window: steady light, no twinkle
+      `<circle cx="1130" cy="80" r="20" fill="#FFF8E1" opacity="0.18"/><circle cx="1130" cy="80" r="9" fill="#FFF8E1"/>` +
+      `<circle cx="1852" cy="420" r="14" fill="#F2D58A" opacity="0.18"/><circle cx="1852" cy="420" r="6" fill="#F2D58A"/>`;
+  // a star chart: parchment with a constellation (stars joined by thin lines); shapes in a 0..1 box
+  const CONSTELLATIONS: Record<string, { pts: [number, number][]; path: number[] }> = {
+    // Karlavagnen (the Plough): the wagon and its shaft
+    karlavagnen: { pts: [[0.08, 0.3], [0.28, 0.22], [0.44, 0.3], [0.58, 0.42], [0.62, 0.72], [0.9, 0.78], [0.92, 0.46]], path: [0, 1, 2, 3, 4, 5, 6, 3] },
+    // Cassiopeia: the W
+    cassiopeja: { pts: [[0.08, 0.3], [0.3, 0.72], [0.5, 0.4], [0.7, 0.75], [0.92, 0.28]], path: [0, 1, 2, 3, 4] },
+    // Orion: shoulders, belt and feet
+    orion: { pts: [[0.25, 0.12], [0.75, 0.18], [0.4, 0.5], [0.5, 0.48], [0.6, 0.46], [0.22, 0.88], [0.8, 0.84]], path: [0, 2, 3, 4, 1, 4, 6, 5, 2] },
+  };
+  const chart = (x: number, y: number, w: number, h: number, which: keyof typeof CONSTELLATIONS) => {
+    const c = CONSTELLATIONS[which];
+    const P = c.pts.map(([u, v]) => [x + 16 + u * (w - 32), y + 16 + v * (h - 32)] as [number, number]);
+    let o = `<g ${L()}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${T.chart}"/></g>`;
+    o += `<path d="M${c.path.map((i) => `${f(P[i][0])} ${f(P[i][1])}`).join(' L')}" fill="none" stroke="${T.ink}" stroke-width="2.5" opacity="0.6"/>`;
+    o += P.map(([a, b], i) => `<circle cx="${f(a)}" cy="${f(b)}" r="${i % 3 === 0 ? 7 : 5}" fill="${T.ink}"/>`).join('');
+    return o;
+  };
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.15,
+    magicLight: n ? 1 : 0.7,
+    layers: [
+      // the sky outside the windows and above the hatch
+      {
+        depth: 0.25,
+        draw: (t, span) =>
+          sky(p, `${id}-sky`, span) + (n ? stars(t, span, 900, 110) + aurora(t, span) : '') + sunOrMoon(p, 360, 380) + clouds(p, span, 7) +
+          (n ? '' : hills(p, span, 600, 20, p.far, 111)),
+      },
+      // the round room: curved wall with staves, windows, star charts, the globe, shelves, the window seat
+      {
+        depth: 1,
+        draw: (_t, span) => {
+          const right = span + 200;
+          const mid = (1920 * 1.15) / 2; // the middle of the stage, under the hatch
+          // the planets sit in this layer, behind the wall, so they stay in the hatch and the window as the camera moves
+          let o = planets();
+          o += `<path fill-rule="evenodd" d="M-200 250 H${right} V${wallBot} H-200Z ${archHole(W1[0], W1[1], winTop, winBot)} ${archHole(W2[0], W2[1], winTop, winBot)}" fill="${T.wall}" ${L()}/>`;
+          // vertical staves that bunch together towards the sides: the wall is round
+          for (let i = -9; i <= 9; i++) {
+            const x = mid + Math.sin((i / 10) * (Math.PI / 2)) * mid * 1.25;
+            if ((x > W1[0] - 10 && x < W1[1] + 10) || (x > W2[0] - 10 && x < W2[1] + 10)) continue;
+            o += `<path d="M${f(x)} 250 V${wallBot - 120}" stroke="${T.stave}" stroke-width="5"/>`;
+          }
+          for (const [a, b] of [W1, W2]) o += windowFrame(p, a, b, winTop, winBot, T.wood);
+          // star charts and a moon map
+          o += chart(520, 330, 220, 160, 'karlavagnen') + chart(1400, 300, 190, 140, 'cassiopeja') + chart(1430, 470, 150, 120, 'orion');
+          o += `<g ${L()}><rect x="790" y="420" width="140" height="140" rx="8" fill="${T.chart}"/><circle cx="860" cy="490" r="48" fill="${n ? '#D9DEF0' : '#FFFFFF'}"/></g>` +
+            `<g fill="${n ? '#B3BFE2' : '#DCEBF7'}" stroke="${T.ink}" stroke-width="2"><circle cx="844" cy="474" r="10"/><circle cx="876" cy="500" r="8"/><circle cx="850" cy="512" r="5"/></g>`;
+          // the bookshelf, left of the stair
+          o += `<g ${L()}><rect x="470" y="560" width="200" height="270" rx="6" fill="${T.wood}"/>` +
+            [610, 690, 770].map((y) => `<rect x="480" y="${y}" width="180" height="10" fill="${T.woodDark}"/>`).join('') +
+            [0, 1, 2, 3, 4, 5].map((k) => `<rect x="${488 + k * 28}" y="${566 + (k % 2) * 6}" width="22" height="${42 - (k % 2) * 6}" rx="3" fill="${['#5C7FC0', '#D9577A', '#F2C14E', '#3FB0A8', '#B9A2D8', '#FFF4E0'][k]}"/>`).join('') +
+            [0, 1, 2, 3].map((k) => `<rect x="${490 + k * 40}" y="${648 + (k % 2) * 4}" width="30" height="${40 - (k % 2) * 4}" rx="3" fill="${['#F2C14E', '#5C7FC0', '#FFF4E0', '#D9577A'][k]}"/>`).join('') + `</g>`;
+          // an oil lamp on top of the bookshelf, glowing warmly
+          o += (n ? `<circle cx="570" cy="520" r="170" fill="${p.window}" opacity="0.16"/><circle cx="570" cy="520" r="70" fill="${p.window}" opacity="0.22"/>` : '') +
+            `<g ${L()}><rect x="550" y="510" width="40" height="50" rx="12" fill="${p.window}"/><path d="M546 510 h48 l-8 -16 h-32Z" fill="${T.woodDark}"/><rect x="544" y="556" width="52" height="8" rx="3" fill="${T.brass}"/></g>`;
+          // the celestial globe on its stand, with a brass ring
+          o += `<g ${L()}><path d="M1290 ${floorY} L1320 ${floorY - 90} L1350 ${floorY}" fill="none" stroke="${T.woodDark}" stroke-width="10"/><path d="M1290 ${floorY} L1320 ${floorY - 90} L1350 ${floorY}" fill="none"/>` +
+            `<circle cx="1320" cy="${floorY - 160}" r="66" fill="${T.globe}"/><ellipse cx="1320" cy="${floorY - 160}" rx="78" ry="22" fill="none" stroke="${T.brass}" stroke-width="8" transform="rotate(-20 1320 ${floorY - 160})"/></g>` +
+            [[-30, -30], [20, -46], [10, 10], [-20, 20], [36, -6]].map(([dx, dy]) => `<circle cx="${1320 + dx}" cy="${floorY - 160 + dy}" r="4" fill="#FFF4E0"/>`).join('');
+          // the window seat under the right-hand window, with cushions (where Anna falls asleep)
+          o += `<g ${L()}><rect x="1680" y="${floorY - 120}" width="320" height="120" rx="10" fill="${T.wood}"/><rect x="1670" y="${floorY - 140}" width="340" height="30" rx="12" fill="${T.cushion}"/>` +
+            `<ellipse cx="1730" cy="${floorY - 162}" rx="50" ry="30" fill="${T.cushion2}"/><ellipse cx="1950" cy="${floorY - 160}" rx="46" ry="28" fill="#F2C14E"/></g>`;
+          // the cone roof from inside: ribs meeting above the hatch; the hatch opening shows the sky
+          o += `<path fill-rule="evenodd" d="M-200 -200 H${right} V250 Q${mid} 200 -200 250Z M${HATCH.x0} ${HATCH.top} H${HATCH.x1} V${HATCH.bottom - 30} H${HATCH.x0}Z" fill="${T.roof}" ${L()}/>`;
+          for (let i = -6; i <= 6; i++) {
+            if (i === 0) continue;
+            // ribs run up to the hatch frame and stop there
+            const xb = mid + i * 230, xt = i < 0 ? HATCH.x0 - 30 + i * 40 : HATCH.x1 + 30 + i * 40;
+            o += `<path d="M${f(xb)} ${f(250 - Math.abs(i) * 4)} L${f(xt)} -200" stroke="${T.rib}" stroke-width="16" stroke-linecap="round"/>`;
+          }
+          // the hatch frame and its runner rails (the hatch slides to the right along them)
+          o += `<g ${L()}><rect x="${HATCH.x0 - 20}" y="${HATCH.top - 10}" width="20" height="${HATCH.bottom - HATCH.top - 20}" fill="${T.woodDark}"/><rect x="${HATCH.x1}" y="${HATCH.top - 10}" width="20" height="${HATCH.bottom - HATCH.top - 20}" fill="${T.woodDark}"/>` +
+            `<rect x="${HATCH.x0 - 20}" y="${HATCH.bottom - 34}" width="${HATCH.x1 - HATCH.x0 + 360}" height="16" rx="6" fill="${T.brass}"/></g>`;
+          // the brass crank on the wall that opens the hatch
+          o += `<g ${L()}><circle cx="880" cy="300" r="26" fill="${T.brass}"/><path d="M880 300 L910 270" stroke="${T.woodDark}" stroke-width="10"/><circle cx="912" cy="268" r="9" fill="${T.woodDark}"/></g>`;
+          o += `<path d="M-200 250 Q${mid} 200 ${right} 250" fill="none" stroke="${T.woodDark}" stroke-width="18"/>`;
+          // wainscot
+          o += `<rect x="-200" y="${wallBot - 110}" width="${right + 200}" height="110" fill="${T.woodDark}" opacity="0.35"/><path d="M-200 ${wallBot - 110} H${right}" stroke="${T.woodDark}" stroke-width="6"/>`;
+          // the floor, a round rug with a star, and the stair opening with its rail
+          o += boardFloor(p, span, wallBot, T.floor, T.board);
+          o += `<ellipse cx="${f(mid + 40)}" cy="960" rx="420" ry="60" fill="${n ? '#3F4B78' : '#5C6E95'}" ${L()}/><ellipse cx="${f(mid + 40)}" cy="960" rx="330" ry="44" fill="none" stroke="#F2C14E" stroke-width="6"/>` +
+            `<path d="M${f(mid + 40)} 930 l10 22 l24 2 l-18 14 l6 22 l-22 -12 l-22 12 l6 -22 l-18 -14 l24 -2Z" fill="#F2C14E" stroke="${p.line}" stroke-width="2"/>`;
+          // the stair opening: the top steps of the spiral stair curving down out of sight
+          o += `<ellipse cx="150" cy="905" rx="170" ry="38" fill="${n ? '#2E2846' : '#6E5A50'}" ${L()}/>` +
+            `<path d="M20 905 Q90 888 170 896 L176 912 Q96 906 28 920Z M60 922 Q130 908 220 918 L222 932 Q140 926 70 938Z" fill="${T.wood}" ${L(2)}/>`;
+          if (n) o += `<ellipse cx="${f(mid)}" cy="${floorY + 40}" rx="260" ry="40" fill="#CFEFFC" opacity="0.08"/>`;
+          return o;
+        },
+      },
+      // in front: the spiral stair's railing coming up through the floor on the left
+      {
+        depth: 1.25,
+        front: true,
+        draw: () =>
+          `<g ${line(p, 3)}>` +
+          [-20, 60, 140, 220, 290].map((x) => `<rect x="${x}" y="${f(880 - 64 * Math.sin(((x + 60) / 360) * Math.PI))}" width="16" height="260" rx="6" fill="${T.wood}"/>`).join('') +
+          `<path d="M-60 900 Q120 812 300 880" fill="none" stroke="${p.line}" stroke-width="26" stroke-linecap="round"/><path d="M-60 900 Q120 812 300 880" fill="none" stroke="${T.woodDark}" stroke-width="20" stroke-linecap="round"/></g>`,
+      },
+    ],
+  };
+}
+
 // ---------------------------------------------------------------- Title
 const title: Background = {
   id: 'title-night',
@@ -739,5 +961,9 @@ export const PLACES: Background[] = [
   kitchen(NIGHT, 'koket-night', 'Köket på kvällen'),
   familyRoom(DAY, 'familjerummet', 'Familjerummet'),
   familyRoom(NIGHT, 'familjerummet-night', 'Familjerummet på kvällen'),
+  castleGarden(DAY, 'slottstradgarden', 'Slottsträdgården'),
+  castleGarden(NIGHT, 'slottstradgarden-night', 'Slottsträdgården på kvällen'),
+  starTower(DAY, 'stjarntornet', 'Stjärntornet'),
+  starTower(NIGHT, 'stjarntornet-night', 'Stjärntornet på kvällen'),
   title,
 ];

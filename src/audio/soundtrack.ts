@@ -13,7 +13,7 @@ import { ambience, makeSfx, type Sfx } from './sfx';
 import { SR, Stereo, reverb } from './synth/core';
 
 const GAIN = { music: 0.42, ambience: 0.2, sfx: 0.55 };
-const CUE_GAIN: Record<Exclude<Cue, 'none'>, number> = { theme: 1.0, morning: 0.85, mystery: 0.95, magic: 0.8, lullaby: 0.7 };
+const CUE_GAIN: Record<Exclude<Cue, 'none'>, number> = { theme: 1.0, morning: 0.85, mystery: 0.95, magic: 0.8, lullaby: 0.7, birthday: 0.42, waltz: 0.6 }; // the two episode 3 cues are denser, so lower
 
 export function buildSoundtrack(tl: Timeline): Stereo {
   const fps = tl.fps;
@@ -81,6 +81,11 @@ export function buildSoundtrack(tl: Timeline): Stereo {
     const dur = T(m.durationInFrames);
     if (m.gait === 'slide') {
       add('swish', m.from, 0.5, m.character, { dur });
+      continue;
+    }
+    if (m.gait === 'skate') {
+      // a long swish of the blades for every push
+      for (let t = 0; t < dur - 0.3; t += 1 / 0.9) add('swish', m.from + Math.round(t * fps), 0.35, m.character, { dur: Math.min(1.1, dur - t) });
       continue;
     }
     const rate = rig.motion.style.stepRate * (m.gait === 'run' ? 1.5 : m.gait === 'tiptoe' ? 0.8 : m.gait === 'gallop' ? 1.4 : 1);

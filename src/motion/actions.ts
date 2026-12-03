@@ -12,6 +12,8 @@ export const ACTIONS = [
   // episode 2: bouncing on a bed, flopping back into it, unwrapping, holding something up, shaking the
   // snow globe, riding a sled, and Olof's head hopping over to someone next to him
   'bounce', 'flopBack', 'unwrap', 'holdUp', 'shakeGlobe', 'sledRide', 'headHop',
+  // episode 3: wobbling for balance on new skates
+  'teeter',
   // magic poses (usually triggered by a magic beat)
   'blow', 'castForward', 'castSpin', 'shapeSnow', 'castWobble', 'castUp',
 ] as const;
@@ -24,6 +26,7 @@ export const ACTION_DURATION: Record<Action, number> = {
   lookAround: 1.8, shiver: 1.2, dance: 2.0, sneeze: 1.4, breathe: 3.0, shakeHead: 0.9, highFive: 1.0,
   munch: 1.4, prance: 1.4, sitDown: 1.6, headOff: 2.4, tailWag: 1.2, crossEyes: 1.8,
   bounce: 1.8, flopBack: 2.0, unwrap: 1.6, holdUp: 1.8, shakeGlobe: 2.4, sledRide: 3.0, headHop: 3.0,
+  teeter: 2.4,
   blow: 1.6, castForward: 2.2, castSpin: 2.0, shapeSnow: 2.0, castWobble: 2.8, castUp: 2.6,
 };
 
@@ -77,6 +80,7 @@ function resolve(rig: CharacterRig, a: Action): Action {
       crossArms: 'nod', dig: 'sniff', highFive: 'nod', fallLaugh: 'sitDown', headOff: 'laugh', dance: 'prance',
       blow: 'nod', castForward: 'nod', castSpin: 'prance', shapeSnow: 'nod', castWobble: 'shakeHead', castUp: 'prance',
       bounce: 'prance', flopBack: 'sitDown', unwrap: 'sniff', holdUp: 'nod', shakeGlobe: 'nod', headHop: 'laugh',
+      teeter: 'shakeHead',
     };
     return map[a] ?? a;
   }
@@ -533,6 +537,23 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
       }
       out.expression = 'skrattar';
       out.mouth = 'a';
+      break;
+    }
+    case 'teeter': {
+      // wobbling on new skates: arms windmill (each its own way), the body rocks side to side, little catches
+      const w = env(0.2);
+      const r1 = Math.sin(TAU * 1.6 * t), r2 = Math.sin(TAU * 1.6 * t + 2.2);
+      out.target = arms(rig, 70 + 40 * r1, 20 + 50 * r2, -70 - 40 * r2, -20 - 50 * r1);
+      out.targetW = w;
+      out.rot = 9 * Math.sin(TAU * 0.9 * t) * w;
+      out.lift = -6 * Math.abs(Math.sin(TAU * 1.8 * t)) * w;
+      const [f1, f2] = rig.motion.feet;
+      out.add = {
+        ...(f1 ? { [f1]: { dx: -10 * Math.max(0, Math.sin(TAU * 0.9 * t)) * w, rot: 12 * Math.sin(TAU * 0.9 * t) * w } } : {}),
+        ...(f2 ? { [f2]: { dx: 10 * Math.max(0, -Math.sin(TAU * 0.9 * t)) * w, rot: 12 * Math.sin(TAU * 0.9 * t) * w } } : {}),
+      };
+      out.expression = 'forvanad';
+      out.mouth = 'o';
       break;
     }
     case 'headHop': {
