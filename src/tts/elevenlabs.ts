@@ -12,6 +12,8 @@ export const MODEL_COST: Record<string, number> = {
   eleven_flash_v2_5: 0.5,
   eleven_multilingual_v2: 1,
   eleven_v3: 1,
+  eleven_v4: 1,
+  eleven_v4_turbo: 0.5,
 };
 
 export function loadEnv(root: string) {
@@ -30,7 +32,7 @@ function apiKey(): string {
 }
 
 /** Models that accept language_code (enforcing the language); the others refuse a request that sends it. */
-const LANGUAGE_CODE_MODELS = new Set(['eleven_turbo_v2_5', 'eleven_flash_v2_5']);
+const LANGUAGE_CODE_MODELS = new Set(['eleven_turbo_v2_5', 'eleven_flash_v2_5', 'eleven_v4', 'eleven_v4_turbo']);
 
 export async function synthesizeWithTimestamps(
   text: string,
