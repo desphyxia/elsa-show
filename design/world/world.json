@@ -1231,8 +1231,12 @@
         240,
         360
       ],
-      "status": "planned",
-      "desc": "The throne room fills the whole east wing: tall windows on both sides, banners, and a long red carpet from the great doors to two thrones carved with snowflakes on a dais at the south end. Kungen and Drottningen listen to the townspeople here; Elsa and Anna sit on the steps."
+      "status": "built",
+      "desc": "The throne room fills the whole east wing: tall windows on both sides, banners, and a long red carpet from the great doors to two thrones carved with snowflakes on a dais at the south end. Kungen and Drottningen listen to the townspeople here; Elsa and Anna sit on the steps.",
+      "bg": [
+        "tronsalen",
+        "tronsalen-night"
+      ]
     },
     {
       "id": "portrattgalleriet",
