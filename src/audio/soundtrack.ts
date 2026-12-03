@@ -45,7 +45,7 @@ export function buildSoundtrack(tl: Timeline): Stereo {
   // ---- music: the script's cues, or one chosen per place
   const segments: { from: number; cue: Cue }[] = tl.music.length
     ? tl.music
-    : tl.scenes.map((s) => ({ from: s.from, cue: (s.background === 'title-night' ? 'theme' : /night/.test(s.background) ? 'lullaby' : 'morning') as Cue }));
+    : tl.scenes.map((s) => ({ from: s.from, cue: (s.background === 'title-night' ? 'theme' : /night/.test(s.background) ? 'lullaby' : /^istornet/.test(s.background) ? 'magic' : 'morning') as Cue }));
   segments.forEach((seg, i) => {
     if (seg.cue === 'none') return;
     const end = segments[i + 1]?.from ?? tl.durationInFrames;

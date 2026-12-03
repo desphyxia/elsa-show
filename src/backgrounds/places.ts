@@ -684,6 +684,119 @@ function familyRoom(p: Pal, id: string, name: string): Background {
   };
 }
 
+// ---------------------------------------------------------------- Istornet (indoors, top of the ice tower)
+// Elsa's magic workshop: a round room of ice at the top of Istornet (docs/world-design.md §6). We see the back of
+// the round wall with three tall ice windows looking out to the mountains, the cone of the roof with its ribs meeting
+// under an icicle chandelier, the spiral ice stair coming up through the floor on the left, little ice sculptures in
+// niches, Elsa's table with her book of snowflakes, and Mamma's window seat on the right.
+function iceTower(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const I = {
+    // lilac-white ice by day, so Elsa's ice-blue dress stands out against it
+    wall: n ? '#5F7FC4' : '#E4E4F8', wallShade: n ? '#4E6AB0' : '#CFD0F0', rib: n ? '#7FA8E0' : '#AEB8EC', frost: '#FFFFFF',
+    floor: n ? '#6F8FCC' : '#EEEEFB', floorShade: n ? '#5C7AB8' : '#D8D9F5', hole: n ? '#2E3A6E' : '#7F8FD0',
+    glow: n ? '#CFEFFC' : '#FFFFFF', cushion: n ? '#9A7FC0' : '#B9A2D8', cushion2: n ? '#9A4A78' : '#FF9FB3',
+  };
+  const wallBot = 820, cx = 1056; // the room's centre (stage width 1.1)
+  const wins = [[420, 560], [986, 1126], [1552, 1692]];
+  const winTop = 280, winBot = 640;
+  const L = (w = 3) => line(p, w);
+  const snowflakeAt = (x: number, y: number, r: number, op = 1) => {
+    let d = '';
+    for (let i = 0; i < 3; i++) { const a = (i * Math.PI) / 3; d += `M${f(x - Math.cos(a) * r)} ${f(y - Math.sin(a) * r)} L${f(x + Math.cos(a) * r)} ${f(y + Math.sin(a) * r)} `; }
+    for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3, bx = x + Math.cos(a) * r * 0.6, by = y + Math.sin(a) * r * 0.6; d += `M${f(bx)} ${f(by)} l${f(Math.cos(a + 0.7) * r * 0.25)} ${f(Math.sin(a + 0.7) * r * 0.25)} M${f(bx)} ${f(by)} l${f(Math.cos(a - 0.7) * r * 0.25)} ${f(Math.sin(a - 0.7) * r * 0.25)} `; }
+    return `<g opacity="${op}"><path d="${d}" stroke="#5FA8D6" stroke-width="${f(r * 0.16)}" stroke-linecap="round"/><path d="${d}" stroke="#FFFFFF" stroke-width="${f(r * 0.07)}" stroke-linecap="round"/></g>`;
+  };
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.1,
+    magicLight: n ? 1 : 0.85,
+    layers: [
+      // out of the windows, high up: the mountains to the north-west
+      {
+        depth: 0.2,
+        draw: (t, span) => {
+          let o = sky(p, `${id}-sky`, span) + (n ? stars(t, span, 600, 70) + aurora(t, span) : '') + sunOrMoon(p, 1640, 380) + clouds(p, span, 5);
+          const base = 580;
+          for (const [x, h, w] of [[200, 230, 420], [520, 300, 480], [880, 250, 440], [1220, 320, 520], [1580, 260, 460], [1940, 300, 500], [2260, 240, 440]] as const)
+            o += `<path d="M${x - w / 2} ${base} L${x} ${base - h} L${x + w / 2} ${base}Z" fill="${p.far}" ${L()}/><path d="M${x - w * 0.14} ${base - h * 0.72} L${x} ${base - h} L${x + w * 0.14} ${base - h * 0.72} Q${x} ${base - h * 0.64} ${x - w * 0.14} ${base - h * 0.72}Z" fill="${p.snow}" ${L(2)}/>`;
+          return o + hills(p, span, base - 10, 14, p.snow, 101) + pineRow(p, span, base + 20, 160, 0.4, 0.6, 102);
+        },
+      },
+      {
+        depth: 0.9,
+        draw: (t, span) => {
+          const right = span + 200;
+          const holes = wins.map(([a, b]) => archHole(a, b, winTop, winBot)).join(' ');
+          // the round wall of ice, a little darker towards the sides
+          let o = `<path fill-rule="evenodd" d="M-200 -200 H${right} V${wallBot} H-200Z ${holes}" fill="${I.wall}" ${L()}/>`;
+          o += `<path fill-rule="evenodd" d="M-200 -200 H260 Q120 400 160 ${wallBot} H-200Z M${right} -200 H${span - 260} Q${span - 120} 400 ${span - 160} ${wallBot} H${right}Z" fill="${I.wallShade}" opacity="0.8"/>`;
+          // ice pillars between the windows, with frost ferns
+          for (const x of [200, 773, 1339, 1905]) {
+            o += `<path d="M${x - 40} ${wallBot} V200 Q${x} 170 ${x + 40} 200 V${wallBot}" fill="${I.wallShade}" ${L()}/>`;
+            o += `<path d="M${x} ${wallBot - 30} V240 M${x} 600 l-22 -26 M${x} 600 l22 -26 M${x} 480 l-22 -26 M${x} 480 l22 -26 M${x} 360 l-22 -26 M${x} 360 l22 -26" stroke="${I.frost}" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85"/>`;
+          }
+          // the windows: clear ice frames and a frost corner on each
+          for (const [a, b] of wins) {
+            o += `<path d="${archHole(a, b, winTop, winBot)}" fill="#CFEFFC" opacity="${n ? 0.15 : 0.3}"/>`;
+            o += `<path d="${archHole(a, b, winTop, winBot)}" fill="none" stroke="${I.rib}" stroke-width="14"/><path d="${archHole(a, b, winTop, winBot)}" fill="none" ${L()}/>`;
+            o += `<path d="M${a + 10} ${winBot - 10} q20 -40 50 -30 M${b - 10} ${winBot - 10} q-20 -40 -50 -30" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9"/>`;
+          }
+          // niches with little ice sculptures: a hare, a tiny castle, a star
+          const niche = (x: number, y: number, art: string) => `<path d="M${x - 60} ${y} V${y - 90} Q${x} ${y - 150} ${x + 60} ${y - 90} V${y}Z" fill="${I.wallShade}" ${L()}/><rect x="${x - 70}" y="${y}" width="140" height="16" rx="6" fill="${I.rib}" ${L()}/>` + art;
+          o += niche(660, 470, `<g ${L(2)}><path d="M630 470 q-4 -30 22 -34 q26 -4 30 22 q2 12 -6 12Z" fill="${I.frost}"/><path d="M650 440 q-6 -36 6 -40 q8 4 2 40 M660 440 q4 -34 16 -36 q6 6 -6 38" fill="${I.frost}"/></g>`);
+          o += niche(1452, 470, `<g ${L(2)}><rect x="1420" y="430" width="64" height="40" fill="${I.frost}"/><path d="M1414 430 l14 -26 l14 26 M1462 430 l14 -26 l14 26" fill="${I.frost}"/><rect x="1446" y="446" width="12" height="24" rx="6" fill="${I.rib}"/></g>`);
+          o += niche(880, 360, snowflakeAt(880, 320, 30));
+          // the cone of the roof: ribs meeting under the icicle chandelier
+          o += `<path d="M-200 -200 H${right} V230 Q${cx} 120 -200 230Z" fill="${I.wallShade}" ${L()}/>`;
+          for (let i = -6; i <= 6; i++) o += `<path d="M${cx} -60 L${cx + i * 260} ${230 - Math.abs(i) * 8}" stroke="${I.rib}" stroke-width="10" stroke-linecap="round"/>`;
+          o += `<path d="M-200 230 Q${cx} 120 ${right} 230" fill="none" stroke="${I.rib}" stroke-width="16"/><path d="M-200 230 Q${cx} 120 ${right} 230" fill="none" ${L()}/>`;
+          // the icicle chandelier, breathing slowly
+          const breathe = 0.5 + 0.15 * Math.sin(t * 0.8);
+          o += `<circle cx="${cx}" cy="150" r="140" fill="${I.glow}" opacity="${f(breathe * (n ? 0.5 : 0.4))}"/>`;
+          o += `<g ${L(2)}><path d="M${cx} -60 V90" stroke="${I.rib}" stroke-width="6"/><ellipse cx="${cx}" cy="100" rx="90" ry="20" fill="${I.rib}"/>` +
+            [-70, -40, -12, 16, 44, 72].map((dx, i) => `<path d="M${cx + dx - 10} 104 L${cx + dx} ${150 + (i % 3) * 22} L${cx + dx + 10} 104Z" fill="${I.frost}"/>`).join('') + `</g>`;
+          // Elsa's table with her book of snowflakes, and a candle of ice-light
+          o += `<g ${L()}><path d="M640 ${wallBot + 30} L670 ${wallBot - 100} H860 L890 ${wallBot + 30}" fill="none" stroke="${I.rib}" stroke-width="16"/><rect x="620" y="${wallBot - 120}" width="290" height="26" rx="10" fill="${I.rib}"/>` +
+            `<path d="M680 ${wallBot - 120} q50 -30 90 0 q40 -30 90 0 v-40 q-50 -26 -90 0 q-40 -26 -90 0Z" fill="#FFFFFF"/>` + `</g>` + snowflakeAt(725, wallBot - 145, 14, 0.9) + snowflakeAt(815, wallBot - 145, 14, 0.9);
+          // Mamma's window seat with cushions and a folded blanket
+          o += `<g ${L()}><rect x="1520" y="${wallBot - 70}" width="300" height="70" rx="16" fill="${I.rib}"/><rect x="1530" y="${wallBot - 104}" width="280" height="40" rx="18" fill="${I.cushion}"/>` +
+            `<ellipse cx="1580" cy="${wallBot - 118}" rx="44" ry="28" fill="${I.cushion2}"/><ellipse cx="1770" cy="${wallBot - 118}" rx="40" ry="26" fill="#FFF4E0"/>` +
+            `<rect x="1640" y="${wallBot - 124}" width="80" height="22" rx="6" fill="#3FB0A8"/></g>`;
+          // a few snowflakes floating slowly in the air
+          for (const [x, y, r, k] of [[380, 420, 22, 0], [1240, 300, 18, 1], [1840, 420, 20, 2], [560, 230, 14, 3]] as const) o += snowflakeAt(x, y + 12 * Math.sin(t * 0.6 + k * 1.7), r, 0.85);
+          return o;
+        },
+      },
+      // the floor: ice with a big snowflake mosaic, and the stair coming up through it on the left
+      {
+        depth: 1,
+        draw: (_t, span) => {
+          let o = `<rect x="-200" y="${wallBot}" width="${span + 400}" height="${1300 - wallBot}" fill="${I.floor}" ${line(p)}/>`;
+          o += `<ellipse cx="${cx}" cy="980" rx="520" ry="90" fill="${I.floorShade}" ${line(p)}/>`;
+          for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; o += `<path d="M${cx} 980 L${f(cx + Math.cos(a) * 480)} ${f(980 + Math.sin(a) * 82)}" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.9"/>`; }
+          o += `<ellipse cx="${cx}" cy="980" rx="90" ry="18" fill="#FFFFFF" opacity="0.8"/>`;
+          // the stair hole and the top steps of the spiral stair of ice
+          o += `<ellipse cx="200" cy="900" rx="210" ry="50" fill="${I.hole}" ${line(p)}/>` +
+            [0, 1, 2, 3].map((i) => `<path d="M${60 + i * 64} ${890 + i * 6} l60 0 l-8 18 l-60 0Z" fill="${I.rib}" ${line(p, 2)}/>`).join('') +
+            `<path d="M10 880 Q200 820 400 880" fill="none" stroke="${I.rib}" stroke-width="10" stroke-linecap="round"/><path d="M10 880 Q200 820 400 880" fill="none" ${line(p, 2)}/>`;
+          if (n) o += `<ellipse cx="${cx}" cy="960" rx="600" ry="90" fill="#CFEFFC" opacity="0.15"/>`;
+          return o;
+        },
+      },
+      // in front: frost crystals growing in the corners
+      {
+        depth: 1.3,
+        front: true,
+        draw: (_t, span) =>
+          [[-20, 1100, 1], [span + 20, 1100, -1]].map(([x, y, sx]) => `<g ${line(p, 3)} transform="translate(${x} ${y}) scale(${sx} 1)"><path d="M0 0 L40 -150 L80 0Z M60 0 L120 -100 L160 0Z M120 0 L190 -200 L230 0Z" fill="${I.rib}"/><path d="M40 -150 L50 -40 M120 -100 L125 -30 M190 -200 L195 -60" stroke="#FFFFFF" stroke-width="5"/></g>`).join(''),
+      },
+    ],
+  };
+}
+
 // ---------------------------------------------------------------- Title
 const title: Background = {
   id: 'title-night',
@@ -718,5 +831,7 @@ export const PLACES: Background[] = [
   kitchen(NIGHT, 'koket-night', 'Köket på kvällen'),
   familyRoom(DAY, 'familjerummet', 'Familjerummet'),
   familyRoom(NIGHT, 'familjerummet-night', 'Familjerummet på kvällen'),
+  iceTower(DAY, 'istornet', 'Istornet'),
+  iceTower(NIGHT, 'istornet-night', 'Istornet på kvällen'),
   title,
 ];
