@@ -145,7 +145,8 @@ export function renderFrame(tl: Timeline, frame: number): string {
     if (!p) return null;
     const rig = CHARACTERS[e.caster];
     const up = SPELL_POSE[e.kind] === 'castUp';
-    const sides: ('l' | 'r')[] = up || SPELL_POSE[e.kind] === 'shapeSnow' ? ['l', 'r'] : [e.dir < 0 ? 'l' : 'r'];
+    const both = up || SPELL_POSE[e.kind] === 'shapeSnow' || SPELL_POSE[e.kind] === 'shakeGlobe';
+    const sides: ('l' | 'r')[] = both ? ['l', 'r'] : [e.dir < 0 ? 'l' : 'r'];
     // castUp: always where the raised hands are, so the flakes in the air don't follow the arms down again
     const pose = up ? { ...(p.pose ?? {}), ...CAST_UP(rig) } : (p.pose ?? {});
     const pts = sides
@@ -174,6 +175,14 @@ export function renderFrame(tl: Timeline, frame: number): string {
       if (!holder) continue;
       const rig = CHARACTERS[st.attach.character];
       M = mul(mul(holder.M, chainMatrix(rig, st.attach.part, holder.pose ?? {})), mul(translate(st.attach.at[0], st.attach.at[1]), mul(rotate(st.attach.rot ?? st.rot), scale(st.scale))));
+    } else if (st.follow) {
+      // riding along with a character on the ground, tilted with the terrain under it
+      const fx = tracks.get(st.follow.character)?.x[frame];
+      if (fx === undefined || Number.isNaN(fx)) continue;
+      const px = fx + st.follow.dx;
+      const k = 1.28 * (H / 1080) * st.scale;
+      const slope = st.follow.tilt ? (Math.atan2((groundAt(bg, px + 0.02) - groundAt(bg, px - 0.02)) * H, 0.04 * W) * 180) / Math.PI : 0;
+      M = mul(translate(px * W, groundAt(bg, px) * H - st.y * H), mul(rotate(st.rot + slope), scale(k)));
     } else {
       const k = 1.28 * (H / 1080) * st.scale;
       M = mul(translate(st.x * W, groundAt(bg, st.x) * H - st.y * H), mul(rotate(st.rot), scale(k)));

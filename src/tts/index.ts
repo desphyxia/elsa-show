@@ -5,18 +5,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseBuffer } from 'music-metadata';
 import { pitchShift } from '../audio/ffmpeg';
-import { medianF0 } from '../audio/pitch';
+import { decodeMono16k, medianF0 } from '../audio/pitch';
 import { synthesizeWithTimestamps } from './elevenlabs';
 import { estimateDuration, fakeTimings, silentWav } from './fake';
-import type { CharTiming, TtsLine, VoiceConfig } from './types';
+import type { CharTiming, LineContext, TtsLine, VoiceConfig } from './types';
 
 export * from './types';
+export * from './context';
 
 const CACHE_VERSION = 1;
 
-export function lineKey(text: string, voice: VoiceConfig, fake: boolean, take = 0): string {
+export function lineKey(text: string, voice: VoiceConfig, fake: boolean, take = 0, context?: LineContext): string {
   const payload = JSON.stringify({
     ...(take ? { take } : {}),
+    // only lines voiced with their neighbours get a different key, so every existing take stays valid
+    ...(context?.previous || context?.next ? { context } : {}),
     v: CACHE_VERSION,
     fake,
     text,
@@ -41,24 +44,24 @@ interface Meta {
 }
 
 /** Characters this line would bill if it is not cached yet (0 when cached or fake). */
-export function pendingChars(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean): number {
+export function pendingChars(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean, context?: LineContext, take = 0): number {
   if (fake) return 0;
   const { post: _post, ...raw } = voice;
-  const key = lineKey(text, raw, fake);
+  const key = lineKey(text, raw, fake, take, context);
   return fs.existsSync(path.join(cacheRoot, 'tts', `${key}.json`)) ? 0 : [...text].length;
 }
 
 /** Characters a batch would bill, counting each uncached raw take once. */
-export function pendingCharsBatch(cacheRoot: string, items: { text: string; voice: VoiceConfig }[], fake: boolean): number {
+export function pendingCharsBatch(cacheRoot: string, items: { text: string; voice: VoiceConfig; context?: LineContext; take?: number }[], fake: boolean): number {
   if (fake) return 0;
   const seen = new Set<string>();
   let n = 0;
-  for (const { text, voice } of items) {
+  for (const { text, voice, context, take } of items) {
     const { post: _post, ...raw } = voice;
-    const key = lineKey(text, raw, fake);
+    const key = lineKey(text, raw, fake, take ?? 0, context);
     if (seen.has(key)) continue;
     seen.add(key);
-    n += pendingChars(cacheRoot, text, voice, fake);
+    n += pendingChars(cacheRoot, text, voice, fake, context, take ?? 0);
   }
   return n;
 }
@@ -72,16 +75,27 @@ export function pace(line: Pick<TtsLine, 'timings'>): number {
 
 /**
  * Longest single letter in a take, in seconds. A known TTS glitch stretches one sound for 1–3 s
- * (normal letters last < 0.25 s). Intentionally long sounds are ignored: runs of the same letter
- * ("Wiii", "Zzz", "Hmm") and the letter right before an ellipsis or a dash.
+ * (normal letters last < 0.25 s). Intentionally long sounds are ignored: runs of three or more of the
+ * same letter ("Wiii", "Zzz"), a doubled letter in a short sound word ("Hmm", "Mm"), and the letter
+ * right before an ellipsis or a dash. A doubled letter in an ordinary word ("till", "alla") is checked.
  */
 export function longestLetter(line: Pick<TtsLine, 'timings'>): number {
   const t = line.timings;
+  const isLetter = (k: number) => /\p{L}/u.test(t[k]?.char ?? '');
+  const same = (k: number, c: string) => t[k]?.char.toLowerCase() === c;
   let worst = 0;
   for (let i = 0; i < t.length; i++) {
     const c = t[i].char.toLowerCase();
     if (!/\p{L}/u.test(c)) continue;
-    const run = t[i - 1]?.char.toLowerCase() === c || t[i + 1]?.char.toLowerCase() === c;
+    let a = i;
+    let b = i;
+    while (same(a - 1, c)) a--;
+    while (same(b + 1, c)) b++;
+    let w0 = i;
+    let w1 = i;
+    while (isLetter(w0 - 1)) w0--;
+    while (isLetter(w1 + 1)) w1++;
+    const run = b - a + 1 >= 3 || (b > a && w1 - w0 + 1 <= 3);
     const beforePause = /[…—-]/.test(t[i + 1]?.char ?? '');
     if (run || beforePause) continue;
     worst = Math.max(worst, t[i].end - t[i].start);
@@ -93,28 +107,102 @@ export function isGlitchy(line: Pick<TtsLine, 'timings'>, _text?: string): boole
   return longestLetter(line) > 0.6;
 }
 
+const LOUD = 0.1; // frame RMS above this is voice, not a pause (speech peaks around 0.3-0.6)
+const MAX_LOUD_PAUSE = 0.5;
+const VOICED = 0.04; // quieter sound that is still a voice (breaths and room tone stay below)
+const MAX_VOICED_IN_PAUSE = 0.5;
+
+/**
+ * Longest stretch of loud sound inside one pause, in seconds. The other known TTS glitch: the aligner
+ * puts a 1-2 s pause after "!" or "," but the audio there is a garbled, stretched sound, not silence.
+ * Pauses right after an intentional run of letters ("Wiii!", "Zzz…") are ignored.
+ */
+export function loudPause(line: Pick<TtsLine, 'timings'>, samples: Float32Array, sr = 16000): number {
+  return pauseSound(line, samples, sr).loud;
+}
+
+/**
+ * What is heard inside the pauses: the longest stretch of loud sound (`loud`) and, per pause, the total
+ * time of any voice at all (`voiced`): extra words mumbled into a pause ("Nej, nej! [nej]") are quieter
+ * and come in short bits, so they show up there.
+ */
+export function pauseSound(line: Pick<TtsLine, 'timings'>, samples: Float32Array, sr = 16000): { loud: number; voiced: number } {
+  const t = line.timings;
+  const isLetter = (c: string) => /\p{L}/u.test(c);
+  const frame = Math.floor(0.05 * sr);
+  let worst = 0;
+  let voicedWorst = 0;
+  for (let i = 0; i < t.length; ) {
+    if (isLetter(t[i].char)) {
+      i++;
+      continue;
+    }
+    let j = i;
+    while (j < t.length && !isLetter(t[j].char)) j++;
+    const prev = t[i - 1]?.char.toLowerCase();
+    const intentional = prev !== undefined && t[i - 2]?.char.toLowerCase() === prev;
+    if (!intentional) {
+      const a = Math.floor(t[i].start * sr);
+      const b = Math.min(samples.length, Math.floor(t[j - 1].end * sr));
+      let run = 0;
+      let voiced = 0;
+      // the first and last 0.1 s of a pause may still hold the end/start of a word
+      const inner0 = a + Math.floor(0.1 * sr);
+      const inner1 = b - Math.floor(0.1 * sr);
+      for (let k = a; k + frame <= b; k += frame) {
+        let e = 0;
+        for (let m = k; m < k + frame; m++) e += samples[m] * samples[m];
+        const rms = Math.sqrt(e / frame);
+        run = rms > LOUD ? run + 0.05 : 0;
+        worst = Math.max(worst, run);
+        if (rms > VOICED && k >= inner0 && k + frame <= inner1) voiced += 0.05;
+      }
+      voicedWorst = Math.max(voicedWorst, voiced);
+    }
+    i = j;
+  }
+  return { loud: worst, voiced: voicedWorst };
+}
+
+/** How odd a real take sounds: 0 is clean; above 1 is a glitch (a stretched letter or a loud pause). */
+export function oddness(cacheRoot: string, line: Pick<TtsLine, 'timings' | 'audio'>): number {
+  const samples = decodeMono16k(path.join(cacheRoot, line.audio));
+  const p = pauseSound(line, samples);
+  return Math.max(longestLetter(line) / 0.6, p.loud / MAX_LOUD_PAUSE, p.voiced / MAX_VOICED_IN_PAUSE);
+}
+
 const MAX_RETAKES = 4;
 
 /**
  * Get a line; post-processing (pitch) is applied to a cached raw take, so variants never re-bill.
  * Glitchy takes are re-recorded with a new seed (up to MAX_RETAKES) and the most normal take is used.
  * Deterministic: later runs pick the same take from the cache without billing.
+ * `take` starts from a chosen take instead of the first (a script's `take`, picked by tools/voice-takes.ts).
  */
-export async function getLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean): Promise<TtsLine & { retakes: number; glitchy: boolean }> {
+export async function getLine(
+  cacheRoot: string,
+  text: string,
+  voice: VoiceConfig,
+  fake: boolean,
+  context?: LineContext,
+  first = 0
+): Promise<TtsLine & { retakes: number; glitchy: boolean }> {
   const { post, ...raw } = voice;
-  let best = await getRawLine(cacheRoot, text, raw, fake, 0);
+  let best = await getRawLine(cacheRoot, text, raw, fake, first, context);
   let charsBilled = best.charsBilled;
   let retakes = 0;
-  if (!fake && isGlitchy(best)) {
-    for (let take = 1; take <= MAX_RETAKES; take++) {
-      const r = await getRawLine(cacheRoot, text, raw, fake, take);
+  let worst = fake ? 0 : oddness(cacheRoot, best);
+  if (worst > 1) {
+    for (let take = first + 1; take <= first + MAX_RETAKES; take++) {
+      const r = await getRawLine(cacheRoot, text, raw, fake, take, context);
       charsBilled += r.charsBilled;
       retakes++;
-      if (longestLetter(r) < longestLetter(best)) best = r;
-      if (!isGlitchy(r)) break;
+      const odd = oddness(cacheRoot, r);
+      if (odd < worst) [best, worst] = [r, odd];
+      if (odd <= 1) break;
     }
   }
-  const out = { ...best, charsBilled, retakes, glitchy: !fake && isGlitchy(best) };
+  const out = { ...best, charsBilled, retakes, glitchy: worst > 1 };
   return applyPost(cacheRoot, out, post, fake);
 }
 
@@ -141,10 +229,10 @@ function applyPost<T extends TtsLine>(cacheRoot: string, base: T, post: VoiceCon
   return { ...base, audio: rel };
 }
 
-async function getRawLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean, take: number): Promise<TtsLine> {
+async function getRawLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean, take: number, context?: LineContext): Promise<TtsLine> {
   const dir = path.join(cacheRoot, 'tts');
   fs.mkdirSync(dir, { recursive: true });
-  const key = lineKey(text, voice, fake, take);
+  const key = lineKey(text, voice, fake, take, context);
   const metaFile = path.join(dir, `${key}.json`);
   if (fs.existsSync(metaFile)) {
     const m = JSON.parse(fs.readFileSync(metaFile, 'utf8')) as Meta;
@@ -160,7 +248,7 @@ async function getRawLine(cacheRoot: string, text: string, voice: VoiceConfig, f
     audioRel = `tts/${key}.wav`;
     fs.writeFileSync(path.join(cacheRoot, audioRel), silentWav(durationSec));
   } else {
-    const r = await synthesizeWithTimestamps(text, voice, take ? 1000 + take : undefined);
+    const r = await synthesizeWithTimestamps(text, voice, take ? 1000 + take : undefined, context);
     audioRel = `tts/${key}.mp3`;
     fs.writeFileSync(path.join(cacheRoot, audioRel), r.audio);
     const mm = await parseBuffer(r.audio, { mimeType: 'audio/mpeg' }, { duration: true });

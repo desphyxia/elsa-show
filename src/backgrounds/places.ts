@@ -18,12 +18,17 @@ const skyLayer = (p: Pal, id: string, sun: [number, number]) => ({
 const frontSnow = (p: Pal) => ({ depth: 1.25, front: true, draw: (t: number, span: number) => snowfall(t, span, p.night ? 6 : 9, 0.85, 1.9, 31) });
 
 // ---------------------------------------------------------------- Snökullen
-function snowyHill(p: Pal, id: string, name: string): Background {
+/** Snökullen's sledding slope (episode 2): a flat top on the left, then the slope down to the right. */
+export const SLED_SLOPE = { top: 0.78, from: 0.45, to: 1.15 };
+const slopeGround = (x: number) => SLED_SLOPE.top + (0.9 - SLED_SLOPE.top) * smooth((x - SLED_SLOPE.from) / (SLED_SLOPE.to - SLED_SLOPE.from));
+
+function snowyHill(p: Pal, id: string, name: string, slope = false): Background {
   return {
     id,
     name,
     ground: 0.9,
-    width: 1.25,
+    ...(slope ? { groundAt: slopeGround } : {}),
+    width: slope ? 1.7 : 1.25,
     magicLight: p.night ? 1 : 0.5,
     layers: [
       skyLayer(p, `${id}-sky`, [1580, 180]),
@@ -36,14 +41,29 @@ function snowyHill(p: Pal, id: string, name: string): Background {
           cottage(p, 1610, 600, 0.9) + pine(p, 1470, 650, 0.75) + pine(p, 1790, 650, 0.95) + pine(p, 1880, 670, 0.7),
       },
       { depth: 0.6, draw: () => pine(p, 250, 700, 1.0) + pine(p, 110, 720, 0.8) + pine(p, 2080, 720, 0.9) + pine(p, 2330, 700, 1.05) },
-      {
-        depth: 1,
-        draw: (t, span) =>
-          `<path d="M-200 760 Q480 680 980 740 Q1460 690 2400 750 Q2700 720 2900 760 V1300 H-200Z" fill="${p.snow}" ${line(p)}/>` +
-          `<path d="M200 860 Q600 830 900 870 M1150 900 Q1450 870 1750 905 M1950 880 Q2150 860 2350 885" fill="none" stroke="${p.snowShade}" stroke-width="8" stroke-linecap="round"/>` +
-          snowfall(t, span, p.night ? 20 : 36, p.night ? 0.8 : 0.9),
-      },
-      { depth: 1.3, front: true, draw: () => mound(p, -60, 1110, 520, 110) + mound(p, 2420, 1110, 460, 95) },
+      slope
+        ? {
+            depth: 1,
+            draw: (t, span) => {
+              const pts: string[] = [];
+              for (let x = -200; x <= span + 200; x += 40) pts.push(`${x} ${f(slopeGround(x / 1920) * 1080)}`);
+              return (
+                `<path d="M${pts.join(' L')} V1300 H-200Z" fill="${p.snow}" ${line(p)}/>` +
+                // a sled track down the slope and a couple of soft snow lines
+                `<path d="M${f(0.55 * 1920)} ${f(slopeGround(0.55) * 1080 + 50)} Q${f(0.9 * 1920)} ${f(slopeGround(0.9) * 1080 + 70)} ${f(1.4 * 1920)} 1040" fill="none" stroke="${p.snowShade}" stroke-width="12" stroke-linecap="round"/>` +
+                `<path d="M150 ${f(SLED_SLOPE.top * 1080 + 140)} Q500 ${f(SLED_SLOPE.top * 1080 + 110)} 800 ${f(SLED_SLOPE.top * 1080 + 150)}" fill="none" stroke="${p.snowShade}" stroke-width="8" stroke-linecap="round"/>` +
+                snowfall(t, span, p.night ? 20 : 36, p.night ? 0.8 : 0.9)
+              );
+            },
+          }
+        : {
+            depth: 1,
+            draw: (t, span) =>
+              `<path d="M-200 760 Q480 680 980 740 Q1460 690 2400 750 Q2700 720 2900 760 V1300 H-200Z" fill="${p.snow}" ${line(p)}/>` +
+              `<path d="M200 860 Q600 830 900 870 M1150 900 Q1450 870 1750 905 M1950 880 Q2150 860 2350 885" fill="none" stroke="${p.snowShade}" stroke-width="8" stroke-linecap="round"/>` +
+              snowfall(t, span, p.night ? 20 : 36, p.night ? 0.8 : 0.9),
+          },
+      { depth: 1.3, front: true, draw: () => mound(p, -60, 1110, 520, 110) + mound(p, slope ? 3300 : 2420, 1110, 460, 95) },
       frontSnow(p),
     ],
   };
@@ -704,6 +724,7 @@ const title: Background = {
 export const PLACES: Background[] = [
   snowyHill(DAY, 'snowy-hill', 'Snökullen'),
   snowyHill(NIGHT, 'snowy-hill-night', 'Snökullen på kvällen'),
+  snowyHill(DAY, 'snowy-hill-slope', 'Snökullen: pulkabacken', true),
   cabinPlace(DAY, 'cabin', 'Kristoffers stuga'),
   cabinPlace(NIGHT, 'cabin-night', 'Kvällsstugan'),
   forest(),

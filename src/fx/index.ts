@@ -3,7 +3,12 @@
 import type { Action } from '../motion';
 import { clamp, easeInOut, lerp } from '../motion/core';
 
-export const SPELLS = ['snowflakes', 'frostWave', 'iceBridge', 'iceSlide', 'snowCreature', 'nightLight', 'frostWriting', 'wobble'] as const;
+export const SPELLS = [
+  'snowflakes', 'frostWave', 'iceBridge', 'iceSlide', 'snowCreature', 'nightLight', 'frostWriting', 'wobble',
+  // episode 2: a frost star breathed onto a window, an ice star for the Christmas tree, a frosty breath (glassgröt),
+  // and the snow that swirls inside a snow globe someone shakes
+  'frostStar', 'iceStar', 'frostBreath', 'globeSnow',
+] as const;
 export type Spell = (typeof SPELLS)[number];
 export type Mood = 'calm' | 'worried';
 
@@ -17,6 +22,10 @@ export const SPELL_DURATION: Record<Spell, number> = {
   nightLight: 2.6,
   frostWriting: 3.6,
   wobble: 3.6,
+  frostStar: 2.6,
+  iceStar: 4.2,
+  frostBreath: 2.2,
+  globeSnow: 4.5,
 };
 
 /** The pose the caster makes for each spell. */
@@ -29,6 +38,10 @@ export const SPELL_POSE: Record<Spell, Action> = {
   nightLight: 'shapeSnow',
   frostWriting: 'castForward',
   wobble: 'castWobble',
+  frostStar: 'blow',
+  iceStar: 'shapeSnow',
+  frostBreath: 'blow',
+  globeSnow: 'shakeGlobe',
 };
 
 /** Structures that stay until the end of the scene. */
@@ -41,6 +54,10 @@ export const PERSISTS: Record<Spell, boolean> = {
   nightLight: true,
   frostWriting: true,
   wobble: true, // the giant snowball stays where it rolled
+  frostStar: true, // the frost star stays on the glass
+  iceStar: true, // the star stays on top of the tree, glowing softly
+  frostBreath: false,
+  globeSnow: false,
 };
 
 export interface FxEvent {

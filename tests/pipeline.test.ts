@@ -122,6 +122,46 @@ test('TTS glitch guard flags one stretched sound but allows intentional long sou
   assert.equal(isGlitchy(wiii), false);
   const ellipsis = take([['I', 0.1], ['n', 0.9], ['…', 0.3]]);
   assert.equal(isGlitchy(ellipsis), false);
+  // a doubled letter in an ordinary word is checked ("till" with a 1 s "l")…
+  const till = take([['t', 0.08], ['i', 0.08], ['l', 1.0], ['l', 0.08]]);
+  assert.equal(isGlitchy(till), true);
+  // …but a short sound word may hold its doubled letter ("Hmm")
+  const hmm = take([['H', 0.1], ['m', 0.8], ['m', 0.8], ['.', 0.1]]);
+  assert.equal(isGlitchy(hmm), false);
+});
+
+test('TTS glitch guard hears a garbled sound inside a pause, but not silence or an intentional "Wiii!"', async () => {
+  const { loudPause } = await import('../src/tts');
+  const sr = 16000;
+  // 'Vakna! Det' with the "!" lasting 1.2 s; the audio inside the pause is either silent or a loud hum
+  const timings = (pause: number) => {
+    let t = 0;
+    return [...'Vakna! Det'].map((c) => ({ char: c, start: t, end: (t += c === '!' ? pause : 0.08) }));
+  };
+  const audio = (loudFrom: number, loudTo: number, len: number) => {
+    const x = new Float32Array(Math.ceil(len * sr));
+    for (let i = 0; i < x.length; i++) {
+      const s = i / sr;
+      const voiced = s < 0.4 || (s >= loudFrom && s < loudTo) || s >= 1.6;
+      x[i] = voiced ? 0.4 * Math.sin((2 * Math.PI * 220 * i) / sr) : 0;
+    }
+    return x;
+  };
+  assert.ok(loudPause({ timings: timings(1.2) }, audio(0, 0, 2)) < 0.1); // a real, silent pause
+  assert.ok(loudPause({ timings: timings(1.2) }, audio(0.4, 1.6, 2)) > 1); // a garbled sound where the pause should be
+  let t = 0;
+  const wiii = [...'Wiiii!'].map((c) => ({ char: c, start: t, end: (t += c === '!' ? 1 : 0.1) }));
+  assert.equal(loudPause({ timings: wiii }, audio(0, 2, 2)), 0); // the long "i" spills into the "!": intentional
+  // quieter extra words mumbled into a pause: short bits, but together over half a second
+  const { pauseSound } = await import('../src/tts');
+  const mumble = new Float32Array(2 * sr);
+  for (let i = 0; i < mumble.length; i++) {
+    const s = i / sr;
+    const voiced = s < 0.4 || (s >= 0.6 && s < 0.9) || (s >= 1.1 && s < 1.4) || s >= 1.6;
+    mumble[i] = voiced ? 0.12 * Math.sin((2 * Math.PI * 220 * i) / sr) * (s < 0.4 || s >= 1.6 ? 3 : 1) : 0;
+  }
+  const p = pauseSound({ timings: timings(1.2) }, mumble);
+  assert.ok(p.loud < 0.5 && p.voiced > 0.5, JSON.stringify(p));
 });
 
 test('moves: duration from distance and speed, positions follow, Sven mirrors when walking right', async () => {
@@ -162,6 +202,22 @@ test('every action renders for every character', async () => {
     const tl = buildTimeline(Script.parse({ title: id, scenes: [{ background: 'snowy-hill', cast: [{ character: id, x: 0.5 }], beats }] }), () => fakeAudio('x'));
     for (const a of tl.actions) assertWellFormed(renderFrame(tl, a.from + Math.floor(a.durationInFrames / 2)), `${id}/${a.action}`);
   }
+});
+
+test('a prop can ride along with a character (a sled under its riders), tilted on a slope', async () => {
+  const { propStateAt } = await import('../src/render/frame');
+  const cast = [{ character: 'kristoffer', x: 0.5 }];
+  const beats = [
+    { type: 'prop', id: 'pulka', prop: 'old-sled', follow: { character: 'kristoffer', dx: -0.2 }, layer: 'front' },
+    { type: 'move', character: 'kristoffer', to: 1.1, gait: 'slide', seconds: 2 },
+  ];
+  const tl = buildTimeline(Script.parse({ title: 'pulka', scenes: [{ background: 'snowy-hill-slope', cast, beats }] }), () => fakeAudio('x'));
+  const st = propStateAt(tl.props[0].events, tl.props[0].events[0].from + 1)!;
+  assert.deepEqual(st.follow, { character: 'kristoffer', dx: -0.2, tilt: true });
+  const end = tl.moves[0].from + tl.moves[0].durationInFrames;
+  const svg = renderFrame(tl, end - 20);
+  assertWellFormed(svg, 'sled on the slope');
+  assert.match(svg, /rotate\(|matrix\(/);
 });
 
 test('mirrorPose swaps sides and flips rotation', async () => {
