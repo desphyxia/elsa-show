@@ -196,37 +196,45 @@
         {
           "character": "sven",
           "x": -0.5,
-          "expression": "glad"
+          "expression": "glad",
+          "depth": 0.15
         },
         {
           "character": "kristoffer",
           "x": -0.38,
-          "expression": "glad"
+          "expression": "glad",
+          "depth": 0.55
         },
         {
           "character": "pappa",
           "x": -0.29,
-          "expression": "glad"
+          "expression": "glad",
+          "depth": 0.8
         },
         {
           "character": "mamma",
           "x": -0.12,
-          "expression": "glad"
+          "expression": "glad",
+          "depth": 0.7
         },
         {
           "character": "elsa",
           "x": 0.5,
-          "expression": "glad"
+          "expression": "glad",
+          "depth": 0.4
         },
         {
           "character": "olof",
           "x": -0.2,
-          "expression": "glad"
+          "expression": "glad",
+          "depth": 0.2
         },
         {
           "character": "anna",
-          "x": 0.83,
-          "expression": "sover"
+          "x": 0.975,
+          "expression": "sover",
+          "depth": 1,
+          "on": "annas-sang"
         }
       ],
       "beats": [
@@ -270,18 +278,10 @@
         {
           "type": "action",
           "character": "anna",
-          "action": "flopBack",
-          "seconds": 28.0,
+          "action": "lieDown",
+          "toward": "left",
+          "seconds": 28.3,
           "wait": false
-        },
-        {
-          "type": "prop",
-          "id": "tacke",
-          "prop": "duvet-anna",
-          "x": 0.84,
-          "height": -0.1,
-          "scale": 1.0,
-          "layer": "front"
         },
         {
           "type": "sfx",
@@ -318,7 +318,8 @@
         {
           "type": "move",
           "character": "elsa",
-          "to": 0.63,
+          "to": 0.62,
+          "depth": 0.45,
           "gait": "tiptoe",
           "seconds": 4.0,
           "wait": false
@@ -326,14 +327,14 @@
         {
           "type": "move",
           "character": "mamma",
-          "to": 0.71,
+          "to": 0.75,
           "seconds": 4.6,
           "wait": false
         },
         {
           "type": "move",
           "character": "olof",
-          "to": 0.55,
+          "to": 0.66,
           "gait": "tiptoe",
           "seconds": 4.4,
           "wait": false
@@ -341,7 +342,7 @@
         {
           "type": "move",
           "character": "pappa",
-          "to": 0.45,
+          "to": 0.5,
           "gait": "tiptoe",
           "seconds": 4.6,
           "wait": false
@@ -349,7 +350,7 @@
         {
           "type": "move",
           "character": "kristoffer",
-          "to": 0.33,
+          "to": 0.39,
           "gait": "tiptoe",
           "seconds": 4.6,
           "wait": false
@@ -357,7 +358,7 @@
         {
           "type": "move",
           "character": "sven",
-          "to": 0.2,
+          "to": 0.28,
           "gait": "tiptoe",
           "seconds": 4.8
         },
@@ -408,22 +409,9 @@
           "expression": "forvanad"
         },
         {
-          "type": "prop",
-          "id": "tacke",
-          "x": 0.97,
-          "height": -0.2,
-          "rot": 40,
-          "tween": 0.5
-        },
-        {
           "type": "action",
           "character": "anna",
           "action": "surprised"
-        },
-        {
-          "type": "prop",
-          "id": "tacke",
-          "hide": true
         },
         {
           "type": "face",
@@ -472,7 +460,16 @@
           "type": "action",
           "character": "pappa",
           "action": "laugh",
-          "seconds": 1.6
+          "seconds": 1.6,
+          "wait": false
+        },
+        {
+          "type": "move",
+          "character": "anna",
+          "to": 0.86,
+          "depth": 0.3,
+          "gait": "hop",
+          "seconds": 1.4
         },
         {
           "type": "move",
@@ -480,7 +477,7 @@
           "to": {
             "character": "anna",
             "side": "left",
-            "gap": 0.06
+            "gap": 0.1
           },
           "seconds": 1.0
         },
@@ -604,7 +601,8 @@
         {
           "type": "move",
           "character": "mamma",
-          "to": 0.5,
+          "to": 0.6,
+          "depth": 0.8,
           "seconds": 1.6,
           "wait": false
         },
@@ -795,7 +793,7 @@
         {
           "type": "move",
           "character": "elsa",
-          "to": 0.5,
+          "to": 0.62,
           "seconds": 1.4,
           "wait": false
         },
@@ -884,6 +882,7 @@
           "type": "move",
           "character": "sven",
           "to": 0.2,
+          "depth": 0.12,
           "gait": "trot",
           "seconds": 2.0,
           "wait": false

@@ -370,21 +370,34 @@ function sistersRoom(p: Pal, id: string, name: string): Background {
   const winTop = 250, winBot = 620, wallBot = 830, floorY = 870;
   const winHole = ([a, b]: number[]) => { const r = (b - a) / 2; return `M${a} ${winBot} V${winTop + r} A${r} ${r} 0 0 1 ${b} ${winTop + r} V${winBot}Z`; };
   const L = (w = 3) => line(p, w);
-  const bed = (x0: number, x1: number, quilt: string, messy: boolean) => {
-    const top = floorY - 180;
+  // the beds stand against the back wall: headboard, mattress and pillow are part of the wall layer;
+  // the quilt and the footboard are furniture in the room (objects), drawn over whoever lies in the bed
+  const bedTop = floorY - 180;
+  const bedBack = (x0: number, x1: number, messy: boolean) => {
+    const top = bedTop;
     let b = `<g ${L()}>`;
     b += `<rect x="${x0}" y="${top - 70}" width="34" height="${floorY - top + 70}" rx="14" fill="${R.wood}"/>`; // headboard
-    b += `<rect x="${x1 - 30}" y="${top - 10}" width="30" height="${floorY - top + 10}" rx="12" fill="${R.wood}"/>`; // footboard
     b += `<rect x="${x0 + 20}" y="${top + 20}" width="${x1 - x0 - 40}" height="44" rx="10" fill="${R.linen}"/>`; // mattress
+    b += `<rect x="${x0 + 26}" y="${top + 58}" width="${x1 - x0 - 50}" height="50" rx="8" fill="${R.wood}"/>`; // side rail
     b += messy
-      ? `<path d="M${x0 + 120} ${top + 12} Q${x0 + 200} ${top - 30} ${x0 + 280} ${top + 6} Q${x1 - 120} ${top - 24} ${x1 - 40} ${top + 18} L${x1 - 26} ${floorY - 50} Q${(x0 + x1) / 2} ${floorY - 30} ${x0 + 150} ${floorY - 46}Z" fill="${quilt}"/>` +
-        `<ellipse cx="${x0 + 96}" cy="${top - 2}" rx="56" ry="24" fill="${R.linen}" transform="rotate(-14 ${x0 + 96} ${top - 2})"/>`
-      : `<path d="M${x0 + 150} ${top + 14} H${x1 - 34} L${x1 - 30} ${floorY - 44} Q${(x0 + x1) / 2 + 60} ${floorY - 34} ${x0 + 150} ${floorY - 44}Z" fill="${quilt}"/>` +
-        `<path d="M${x0 + 150} ${top + 14} H${x1 - 34}" stroke="${R.linen}" stroke-width="12"/>` +
-        `<ellipse cx="${x0 + 92}" cy="${top + 4}" rx="56" ry="22" fill="${R.linen}"/>`;
-    b += `</g>`;
-    return b;
+      ? `<ellipse cx="${x0 + 96}" cy="${top - 2}" rx="56" ry="24" fill="${R.linen}" transform="rotate(-14 ${x0 + 96} ${top - 2})"/>`
+      : `<ellipse cx="${x0 + 92}" cy="${top + 4}" rx="56" ry="22" fill="${R.linen}"/>`;
+    return b + `</g>`;
   };
+  const bedFront = (x0: number, x1: number, quilt: string, messy: boolean) => {
+    const top = bedTop;
+    let b = `<g ${L()}>`;
+    // a big, puffy duvet: room underneath for someone asleep
+    b += messy
+      ? `<path d="M${x0 + 196} ${top + 20} C${x0 + 190} ${top - 70} ${x0 + 260} ${top - 112} ${x0 + 330} ${top - 96} C${x0 + 390} ${top - 118} ${x1 - 150} ${top - 96} ${x1 - 90} ${top - 50} C${x1 - 60} ${top - 30} ${x1 - 40} ${top - 6} ${x1 - 36} ${top + 18} L${x1 - 26} ${floorY - 50} Q${(x0 + x1) / 2} ${floorY - 30} ${x0 + 200} ${floorY - 46} Q${x0 + 180} ${top + 80} ${x0 + 196} ${top + 20}Z" fill="${quilt}"/>` +
+        `<path d="M${x0 + 200} ${floorY - 50} Q${x0 + 182} ${top + 80} ${x0 + 194} ${top + 20} C${x0 + 190} ${top - 60} ${x0 + 240} ${top - 100} ${x0 + 300} ${top - 100}" fill="none" stroke="${R.linen}" stroke-width="8" stroke-linecap="round"/>` +
+        `<path d="M${x0 + 270} ${top - 40} q40 30 90 10 M${x1 - 220} ${top - 50} q30 26 70 6" fill="none" stroke="${R.linen}" stroke-width="5" stroke-linecap="round" opacity="0.6"/>`
+      : `<path d="M${x0 + 150} ${top + 14} H${x1 - 34} L${x1 - 30} ${floorY - 44} Q${(x0 + x1) / 2 + 60} ${floorY - 34} ${x0 + 150} ${floorY - 44}Z" fill="${quilt}"/>` +
+        `<path d="M${x0 + 150} ${top + 14} H${x1 - 34}" stroke="${R.linen}" stroke-width="12"/>`;
+    b += `<rect x="${x1 - 30}" y="${top - 10}" width="30" height="${floorY - top + 10}" rx="12" fill="${R.wood}"/>`; // footboard
+    return b + `</g>`;
+  };
+  const ELSA_BED = [260, 860], ANNA_BED = [1540, 2140];
   const curtains = ([a, b]: number[], col: string, dots: string) => {
     let c = `<g ${L()}>`;
     for (const side of [-1, 1]) {
@@ -400,6 +413,17 @@ function sistersRoom(p: Pal, id: string, name: string): Background {
     ground: 0.9,
     width: 1.3,
     magicLight: n ? 1 : 0.7,
+    // one can walk all the way in to the beds at the back wall
+    floor: { back: floorY / 1080, scale: 0.7, parallax: 0.92 },
+    objects: [
+      { z: 0.97, depth: 0.92, draw: () => bedFront(ELSA_BED[0], ELSA_BED[1], R.elsaQuilt, false) },
+      { z: 0.97, depth: 0.92, draw: () => bedFront(ANNA_BED[0], ANNA_BED[1], R.annaQuilt, true) },
+    ],
+    // in bed: on the mattress (stand, sit or lie down there)
+    surfaces: {
+      'elsas-sang': { x0: ELSA_BED[0] + 40, x1: ELSA_BED[1] - 40, y: bedTop + 22 },
+      'annas-sang': { x0: ANNA_BED[0] + 40, x1: ANNA_BED[1] - 40, y: bedTop + 22 },
+    },
     layers: [
       // outside the windows: the hillside behind the castle
       {
@@ -453,7 +477,7 @@ function sistersRoom(p: Pal, id: string, name: string): Background {
             `<rect x="-200" y="${wallBot - 130}" width="${right + 200}" height="130" fill="${R.wainscot}" ${L()}/>` +
             `<path d="M-200 ${wallBot - 110} H${right}" stroke="${n ? '#4A3F5E' : '#B08868'}" stroke-width="6"/>`;
           // the beds against the wall, and the nightstand with its lamp between them
-          o += bed(260, 860, R.elsaQuilt, false) + bed(1540, 2140, R.annaQuilt, true);
+          o += bedBack(ELSA_BED[0], ELSA_BED[1], false) + bedBack(ANNA_BED[0], ANNA_BED[1], true);
           o += `<g ${L()}><rect x="1110" y="${floorY - 130}" width="150" height="130" rx="10" fill="${R.wood}"/><rect x="1130" y="${floorY - 96}" width="110" height="36" rx="6" fill="${n ? '#5E4F6E' : '#C99A6B'}"/>` +
             `<rect x="1170" y="${floorY - 190}" width="30" height="60" rx="8" fill="${R.lamp}"/><path d="M1150 ${floorY - 190} h70 l-14 -44 h-42Z" fill="${n ? '#F6C945' : '#FFF4E0'}"/></g>` +
             (n ? `<circle cx="1185" cy="${floorY - 210}" r="140" fill="${R.lamp}" opacity="0.22"/><circle cx="1185" cy="${floorY - 210}" r="60" fill="${R.lamp}" opacity="0.3"/>` : '');

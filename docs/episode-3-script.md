@@ -32,7 +32,7 @@
 
 **OLOF:** Jaha! *(ropar)* Vakna, Anna!
 
-*[Födelsedagsmusik] Anna sätter sig upp med ett ryck och sparkar av sig täcket. Håret står åt alla håll.*
+*[Födelsedagsmusik] Anna sätter sig upp i sängen med ett ryck. Håret står åt alla håll.*
 
 **ALLA:** Grattis på födelsedagen, Anna!
 
@@ -40,7 +40,7 @@
 
 **ALLA:** Hurra! Hurra! Hurra!
 
-*Kungen skrattar sitt stora, mullrande skratt.*
+*Kungen skrattar sitt stora, mullrande skratt. Anna hoppar ur sängen och fram till de andra.*
 
 **DROTTNINGEN:** Blås ut ljusen, hjärtat. Och önska dig något tyst.
 
@@ -379,4 +379,5 @@ Avsnittet finns som `scripts/ep03.json` och renderas med `npm run episode -- scr
 | Rekvisita: tårtan, Olofs ask, skridskorna, snölyktorna, planetkikaren och vyerna genom kikaren | `src/props/birthday.ts`, översikt i `design/sheets/props.png` |
 | Pulkan för sju, paketet och pulkåkningen | från avsnitt 2 (`src/props/christmas.ts`, `sledRide`, `follow`) |
 | Rörelser: åka skridskor (`skate`) och vingla (`teeter`); `hold` låter en handling stå kvar till scenens slut (Anna somnar i fönstersätet) | `src/motion/` |
+| Djup: figurer och rekvisita kan stå längre in i rummet (`depth`), sängarna i rummet är möbler med täcke man kan ligga under (`on: "annas-sang"`, `lieDown`) | `src/backgrounds/`, `src/render/frame.ts` |
 | Musik: födelsedagsmusiken (`birthday`) och en skridskovals (`waltz`) | `src/audio/music.ts` |

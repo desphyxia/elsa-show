@@ -12,8 +12,8 @@ export const ACTIONS = [
   // episode 2: bouncing on a bed, flopping back into it, unwrapping, holding something up, shaking the
   // snow globe, riding a sled, and Olof's head hopping over to someone next to him
   'bounce', 'flopBack', 'unwrap', 'holdUp', 'shakeGlobe', 'sledRide', 'headHop',
-  // episode 3: wobbling for balance on new skates
-  'teeter',
+  // episode 3: wobbling for balance on new skates; lying down (asleep in bed)
+  'teeter', 'lieDown',
   // magic poses (usually triggered by a magic beat)
   'blow', 'castForward', 'castSpin', 'shapeSnow', 'castWobble', 'castUp',
 ] as const;
@@ -26,7 +26,7 @@ export const ACTION_DURATION: Record<Action, number> = {
   lookAround: 1.8, shiver: 1.2, dance: 2.0, sneeze: 1.4, breathe: 3.0, shakeHead: 0.9, highFive: 1.0,
   munch: 1.4, prance: 1.4, sitDown: 1.6, headOff: 2.4, tailWag: 1.2, crossEyes: 1.8,
   bounce: 1.8, flopBack: 2.0, unwrap: 1.6, holdUp: 1.8, shakeGlobe: 2.4, sledRide: 3.0, headHop: 3.0,
-  teeter: 2.4,
+  teeter: 2.4, lieDown: 2.0,
   blow: 1.6, castForward: 2.2, castSpin: 2.0, shapeSnow: 2.0, castWobble: 2.8, castUp: 2.6,
 };
 
@@ -80,7 +80,7 @@ function resolve(rig: CharacterRig, a: Action): Action {
       crossArms: 'nod', dig: 'sniff', highFive: 'nod', fallLaugh: 'sitDown', headOff: 'laugh', dance: 'prance',
       blow: 'nod', castForward: 'nod', castSpin: 'prance', shapeSnow: 'nod', castWobble: 'shakeHead', castUp: 'prance',
       bounce: 'prance', flopBack: 'sitDown', unwrap: 'sniff', holdUp: 'nod', shakeGlobe: 'nod', headHop: 'laugh',
-      teeter: 'shakeHead',
+      teeter: 'shakeHead', lieDown: 'sitDown',
     };
     return map[a] ?? a;
   }
@@ -487,6 +487,28 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
       out.targetW = down;
       out.eyes = down > 0.6 ? 'closed' : undefined;
       out.mouth = down > 0.6 ? 'o' : undefined;
+      break;
+    }
+    case 'lieDown': {
+      // lies down on the back, on whatever is underfoot (a bed: `on` it in the script), the head toward
+      // `toward` and the legs the other way. Quickly down, and quickly up again at the end: in a long one
+      // (asleep when the scene opens) that is sitting up with a start. Held, it stays lying.
+      const r1 = Math.min(0.3, 0.5 / dur);
+      const r2 = Math.min(0.25, 0.4 / dur);
+      const down = keyedN(u, [[0, 0], [r1, 1], [1 - r2, 1], [1, 0]]);
+      // expressive characters do everything bigger: lying is lying, so undo that here
+      const e = rig.motion.style.expressiveness || 1;
+      // turn around the hips; the side then rests on what is underfoot
+      const hip = rig.ground - 0.3 * (rig.ground - rig.faceBox[1]);
+      const thick = 0.1 * rig.size[0]; // sinks a little into the mattress
+      out.pivot = [rig.size[0] / 2, hip];
+      out.rot = (dir * 80 * down) / e; // the pillow raises the head a little
+      out.lift = ((rig.ground - hip - thick) * down) / e;
+      // calm breathing
+      out.sy = 1 + (0.012 * Math.sin((TAU * t) / 3.4) * down) / e;
+      out.target = arms(rig, 6, 4, -6, -4);
+      out.targetW = down;
+      out.look = down > 0.5 ? [0, 0] : undefined;
       break;
     }
     case 'unwrap': {

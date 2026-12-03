@@ -425,3 +425,39 @@ test('a sleeping character keeps their eyes shut (no blinking) and does not turn
   for (let f = wake + 30; f < tl.durationInFrames; f++) if (characterFrame(tl, olof, f).state.blink) blinks++;
   assert.ok(blinks > 0);
 });
+
+test('depth: further in is smaller and drawn behind; a bed carries whoever lies in it, under its duvet', async () => {
+  const { motionTracks } = await import('../src/render/motion-cache');
+  const s = Script.parse({
+    title: 'depth',
+    scenes: [
+      {
+        background: 'systrarnas-rum',
+        cast: [
+          { character: 'olof', x: 0.5 },
+          { character: 'elsa', x: 0.55, depth: 0.8 },
+          { character: 'anna', x: 0.975, depth: 1, on: 'annas-sang', expression: 'sover' },
+        ],
+        beats: [
+          { type: 'action', character: 'anna', action: 'lieDown', toward: 'left', hold: true, wait: false },
+          { type: 'move', character: 'olof', to: { character: 'elsa', side: 'left' } },
+          { type: 'pause', seconds: 1 },
+        ],
+      },
+    ],
+  });
+  const tl = buildTimeline(s, () => fakeAudio('x'));
+  const [mv] = tl.moves;
+  assert.equal(mv.z1, 0.8); // walking up to someone goes to their depth
+  const tr = motionTracks(tl);
+  const end = tl.durationInFrames - 1;
+  assert.ok(Math.abs(tr.get('olof')!.z[end] - 0.8) < 1e-3);
+  assert.ok(tr.get('anna')!.yOff[end] < -100); // up on the mattress
+  const svg = renderFrame(tl, end);
+  assertWellFormed(svg, 'depth frame');
+  // Anna (furthest in, cast last) is drawn first, then the duvet over her, then the others
+  const at = (id: string) => svg.indexOf(`id="c${s.scenes[0].cast.findIndex((c) => c.character === id)}-`);
+  assert.ok(at('anna') >= 0 && at('anna') < at('elsa') && at('anna') < at('olof'));
+  // a surface the place does not have is an error
+  assert.throws(() => Script.parse({ ...s, scenes: [{ ...s.scenes[0], cast: [{ character: 'anna', x: 0.5, on: 'soffa' }] }] }));
+});

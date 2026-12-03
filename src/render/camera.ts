@@ -5,7 +5,7 @@
 // Everything eases; there are no cuts inside a scene.
 // The camera never crops the scene much: everyone on stage stays in the picture, and it
 // pushes in at most MAX_ZOOM. Shots on someone just lean the framing toward them.
-import { BACKGROUNDS, groundAt, stageWidth } from '../backgrounds';
+import { BACKGROUNDS, depthAt, groundAt, stageWidth } from '../backgrounds';
 import { CHARACTERS } from '../characters';
 import type { FxEvent } from '../fx';
 import { clamp, easeInOut } from '../motion/core';
@@ -35,11 +35,12 @@ function bodyBox(tl: Timeline, id: string, frame: number) {
   const tr = motionTracks(tl).get(id);
   if (!tr || Number.isNaN(tr.x[frame])) return null;
   const rig = CHARACTERS[id];
-  const s = stageScale(rig, tl);
   const sc = sceneAt(tl, frame);
   const bg = BACKGROUNDS[sc.background];
+  const dz = depthAt(bg, tr.z[frame]);
+  const s = stageScale(rig, tl) * dz.scale;
   const x = tr.x[frame] * tl.width;
-  const feet = bg.ground * tl.height + tr.yOff[frame];
+  const feet = (bg.ground + dz.dy) * tl.height + tr.yOff[frame];
   const [, fy, , fh] = rig.faceBox;
   return {
     x,

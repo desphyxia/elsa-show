@@ -79,8 +79,17 @@ const Move = z.object({
   character: CharacterId,
   /** x position (0 = left edge, 1 = right edge), off-stage, or next to another character. */
   to: MoveTarget,
+  /**
+   * How far into the place: 0 = the front (the ground line), 1 = the back (by the back wall).
+   * Default: where they are now, or the depth of the character they go to.
+   */
+  depth: z.number().min(0).max(1).optional(),
   gait: GaitId.default('walk'),
-  /** Walk/slide on an ice structure made by a magic beat (its `id`): the character follows its surface. */
+  /**
+   * Walk/slide on an ice structure made by a magic beat (its `id`): the character follows its surface.
+   * Or climb onto something in the place that one can stand, sit or lie on (a surface of the background, e.g. a bed).
+   * A move without `on` steps down onto the floor again.
+   */
   on: z.string().optional(),
   /**
    * How to ride along (fun on slides): arms in the air, backwards, or (Sven) on his back with his legs up.
@@ -134,6 +143,8 @@ const PropBeat = z.object({
   prop: oneOf(Object.keys(PROPS), 'rekvisita').optional(),
   /** Stage x, height above the ground (fraction of the stage height), size and tilt. */
   x: z.number().min(-0.5).max(3).optional(),
+  /** How far into the place it stands (0 = front, 1 = back), like a character's depth. */
+  depth: z.number().min(0).max(1).optional(),
   height: z.number().min(-0.2).max(1).optional(),
   scale: z.number().min(0.1).max(5).optional(),
   rot: z.number().optional(),
@@ -170,6 +181,10 @@ export const CastMember = z.object({
   character: CharacterId,
   /** Horizontal position of the character's centre, 0 = left edge, 1 = right edge (outside = off-stage). */
   x: z.number().min(-0.5).max(3),
+  /** How far into the place: 0 = the front (default), 1 = the back (by the back wall). Further in is smaller and higher up. */
+  depth: z.number().min(0).max(1).default(0),
+  /** Starts on something in the place (a surface of the background, e.g. in bed). */
+  on: z.string().optional(),
   expression: ExpressionId.default('neutral'),
   /** Not visible until something makes them appear (e.g. Elsa's snowCreature magic). */
   hidden: z.boolean().default(false),
@@ -185,6 +200,11 @@ export const Scene = z
   })
   .superRefine((s, ctx) => {
     const inScene = new Set(s.cast.map((c) => c.character));
+    const surfaces = Object.keys(BACKGROUNDS[s.background]?.surfaces ?? {});
+    s.cast.forEach((c, i) => {
+      if (c.on && !surfaces.includes(c.on))
+        ctx.addIssue({ code: 'custom', path: ['cast', i, 'on'], message: `Platsen har ingen yta "${c.on}". Finns: ${surfaces.join(', ') || 'inga'}.` });
+    });
     s.beats.forEach((b, i) => {
       if ('character' in b && b.character && b.character !== NARRATOR && !inScene.has(b.character))
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'character'], message: `${b.character} är inte med i scenens cast.` });
@@ -206,8 +226,8 @@ export const Scene = z
           ctx.addIssue({ code: 'custom', path: ['beats', i], message: `${b.spell} behöver "from" och "to".` });
         if (b.spell === 'frostWriting' && !b.text) ctx.addIssue({ code: 'custom', path: ['beats', i, 'text'], message: 'frostWriting behöver "text".' });
       }
-      if (b.type === 'move' && b.on && !s.beats.some((x, j) => j < i && x.type === 'magic' && x.id === b.on))
-        ctx.addIssue({ code: 'custom', path: ['beats', i, 'on'], message: `Ingen tidigare magi med id "${b.on}".` });
+      if (b.type === 'move' && b.on && !surfaces.includes(b.on) && !s.beats.some((x, j) => j < i && x.type === 'magic' && x.id === b.on))
+        ctx.addIssue({ code: 'custom', path: ['beats', i, 'on'], message: `Ingen tidigare magi med id "${b.on}", och platsen har ingen sådan yta (${surfaces.join(', ') || 'inga ytor'}).` });
       if (b.type === 'magic' && b.spell === 'wobble' && b.id && b.to === undefined)
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'to'], message: 'En snöboll som någon ska åka på behöver "to" (dit den rullar).' });
       if (b.type === 'camera') {
