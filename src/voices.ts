@@ -42,9 +42,11 @@ export function voice(
 
 /** The steadier model, chosen after the voice A/B test of episode 2: it sounds clearly more Swedish for most voices. */
 export const STEADY_MODEL = 'eleven_multilingual_v2';
-/** Steadier settings on the multilingual model, each line voiced with its neighbours as context. */
+/** The model the whole cast uses since episode 3, chosen after an A/B test against the models above (tools/model-compare.ts). */
+export const CAST_MODEL = 'eleven_v4';
+/** Steadier settings on the cast model, each line voiced with its neighbours as context. */
 const steady = (name: keyof typeof VOICE_IDS, s: Partial<VoiceSettings> = {}): VoiceConfig => ({
-  ...voice(name, { ...s, stability: s.stability ?? 0.7, similarity_boost: 0.8, style: s.style ?? 0 }, STEADY_MODEL),
+  ...voice(name, { ...s, stability: s.stability ?? 0.7, similarity_boost: 0.8, style: s.style ?? 0 }, CAST_MODEL),
   context: true,
 });
 
@@ -56,9 +58,10 @@ export const CAST_VOICES: Record<string, VoiceConfig> = {
   // No pitch or speed processing: shifting pitch moves the voice's formants and makes each line sound like a
   // different person. Consistency comes from a steadier stability setting instead.
   // episode 2's A/B test: Elsa, Olof, Kristoffer, the king and the queen sound more Swedish and steadier on the
-  // multilingual model, and so does the narrator; Anna stays on the draft model, where she sounded better
+  // multilingual model, and so does the narrator; Anna stayed on the draft model, where she sounded better.
+  // Episode 3: everyone moved to v4 (CAST_MODEL) after an A/B test, Anna too.
   elsa: steady('Jessica'), // natural speed, unprocessed (chosen after trying Lily)
-  anna: voice('Bella', { stability: 0.75 }),
+  anna: voice('Bella', { stability: 0.75 }, CAST_MODEL),
   olof: steady('Charlie', { speed: 1.05 }), // chosen: the slightly faster version
   kristoffer: steady('Chris'),
   mamma: steady('Matilda'), // the queen; chosen after the voice tasting (episode 2)
