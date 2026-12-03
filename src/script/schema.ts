@@ -61,6 +61,11 @@ const Action = z.object({
   seconds: z.number().min(0.3).max(20).optional(),
   /** Wait for the action to finish before the next beat (default true). */
   wait: z.boolean().default(true),
+  /**
+   * Stay in the action's pose until the scene ends (e.g. sitting down to fall asleep at the end of an episode).
+   * The action then doesn't make the scene longer, and `seconds` only sets how quickly it starts.
+   */
+  hold: z.boolean().optional(),
 });
 
 const MoveTarget = z.union([

@@ -95,7 +95,10 @@ export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: num
   }
   for (const a of tl.actions) {
     if (a.character !== rig.id || frame < a.from || frame > a.from + a.durationInFrames) continue;
-    const f = actionFrame(rig, a.action, (frame - a.from) / tl.fps, { dur: a.durationInFrames / tl.fps, dir: a.dir, seed: seed * 17 + a.from });
+    // a held action freezes halfway, in its pose, instead of ending (it lasts until the scene ends)
+    const dur = a.durationInFrames / tl.fps;
+    const at = (frame - a.from) / tl.fps;
+    const f = actionFrame(rig, a.action, a.hold ? Math.min(at, dur / 2) : at, { dur, dir: a.dir, seed: seed * 17 + a.from });
     if (f.sit) body.sit = Math.max(body.sit ?? 0, f.sit);
     base = overridePose(base, f.target, f.targetW);
     // expressive characters do everything a bit bigger

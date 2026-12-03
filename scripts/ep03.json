@@ -3719,8 +3719,8 @@
           "type": "action",
           "character": "anna",
           "action": "sitDown",
-          "seconds": 20,
-          "wait": false
+          "seconds": 2,
+          "hold": true
         },
         {
           "type": "pause",

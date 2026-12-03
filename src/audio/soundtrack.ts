@@ -140,7 +140,8 @@ export function buildSoundtrack(tl: Timeline): Stereo {
         break;
       case 'fallLaugh':
       case 'sitDown':
-        add('pomf', at(0.18), 0.6, id, { size: 1.3 });
+        // the bump comes when the sit lands (quickly, in a long sit)
+        add('pomf', a.from + Math.round(Math.min(0.18 * dur, 0.3) * fps), 0.6, id, { size: 1.3 });
         break;
       case 'dig':
         for (let t = 0.1; t < dur - 0.15; t += 1 / 3) add('scoop', a.from + Math.round(t * fps), 0.4, id);

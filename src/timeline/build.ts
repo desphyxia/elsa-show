@@ -46,7 +46,8 @@ export interface Timeline {
   audio: { src: string; from: number; durationInFrames: number; character: string; text: string; volume?: number }[];
   /** Mouth track and stressed-word accents (frames into the line). */
   speech: { character: string; from: number; mouth: LipShape[]; accents: number[] }[];
-  actions: { character: string; action: Action; from: number; durationInFrames: number; dir: number }[];
+  /** hold: stays in its pose until the scene ends (durationInFrames then reaches the scene's end). */
+  actions: { character: string; action: Action; from: number; durationInFrames: number; dir: number; hold?: boolean }[];
   moves: { character: string; from: number; durationInFrames: number; x0: number; x1: number; gait: Gait; on?: string; pose?: MovePose }[];
   /** Magic effects (Elsa's spells). */
   fx: FxEvent[];
@@ -158,9 +159,9 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
       }
       return best || 1;
     };
-    const addAction = (character: string, action: Action, from: number, toward?: string, seconds?: number) => {
+    const addAction = (character: string, action: Action, from: number, toward?: string, seconds?: number, hold?: boolean) => {
       const d = sec(seconds ?? ACTION_DURATION[action]);
-      tl.actions.push({ character, action, from, durationInFrames: d, dir: dirTo(character, toward) });
+      tl.actions.push({ character, action, from, durationInFrames: d, dir: dirTo(character, toward), ...(hold ? { hold: true } : {}) });
       return d;
     };
     scene.beats.forEach((b, bi) => {
@@ -187,8 +188,8 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
         }
         case 'action': {
           if (b.expression) tl.expressions.push({ character: b.character, from: cursor, expression: b.expression });
-          const d = addAction(b.character, b.action, cursor, b.toward, b.seconds);
-          if (b.wait) cursor += d;
+          const d = addAction(b.character, b.action, cursor, b.toward, b.seconds, b.hold);
+          if (b.wait && !b.hold) cursor += d;
           break;
         }
         case 'move': {
@@ -299,7 +300,7 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
       }
     });
     // let the last action/move finish before the scene ends
-    const ends = [...tl.actions, ...tl.moves, ...sceneFx].filter((a) => a.from >= sceneFrom).map((a) => a.from + a.durationInFrames);
+    const ends = [...tl.actions.filter((a) => !a.hold), ...tl.moves, ...sceneFx].filter((a) => a.from >= sceneFrom).map((a) => a.from + a.durationInFrames);
     cursor = Math.max(cursor, ...ends);
     fxByScene.push(sceneFx);
     for (const [id, e] of propState) tl.props.push({ id, prop: e.prop, scene: si, events: e.events });
@@ -310,6 +311,8 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
   tl.scenes.forEach((s, i) => {
     const next = tl.scenes[i + 1]?.from ?? tl.durationInFrames;
     s.durationInFrames = next - s.from;
+    // held actions last until the scene ends
+    for (const a of tl.actions) if (a.hold && a.from >= s.from && a.from < next) a.durationInFrames = Math.max(1, next - a.from);
     // persistent magic (bridge, slide, night light…) stays until the scene really ends
     for (const f of fxByScene[i] ?? []) f.until = PERSISTS[f.kind] ? s.from + s.durationInFrames - 1 : f.from + f.durationInFrames + sec(2);
   });

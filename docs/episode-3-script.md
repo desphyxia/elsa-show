@@ -378,5 +378,5 @@ Avsnittet finns som `scripts/ep03.json` och renderas med `npm run episode -- scr
 | Miljöer som redan fanns: Elsas och Annas rum (`systrarnas-rum`) och pulkabacken från avsnitt 2 (`snowy-hill-slope`) | `src/backgrounds/places.ts` |
 | Rekvisita: tårtan, Olofs ask, skridskorna, snölyktorna, planetkikaren och vyerna genom kikaren | `src/props/birthday.ts`, översikt i `design/sheets/props.png` |
 | Pulkan för sju, paketet och pulkåkningen | från avsnitt 2 (`src/props/christmas.ts`, `sledRide`, `follow`) |
-| Rörelser: åka skridskor (`skate`) och vingla (`teeter`); `sitDown` kan vara länge (Anna somnar i fönstersätet) | `src/motion/` |
+| Rörelser: åka skridskor (`skate`) och vingla (`teeter`); `hold` låter en handling stå kvar till scenens slut (Anna somnar i fönstersätet) | `src/motion/` |
 | Musik: födelsedagsmusiken (`birthday`) och en skridskovals (`waltz`) | `src/audio/music.ts` |
