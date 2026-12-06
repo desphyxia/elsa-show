@@ -882,6 +882,15 @@ function throneRoom(p: Pal, id: string, name: string): Background {
             [-250, -125, 0, 125, 250].map((dx) => `<path d="M${dais + dx - 40} ${252 - (Math.abs(dx) < 200 ? 50 - Math.abs(dx) * 0.2 : 0)} q40 40 80 0" fill="none" stroke="${T.gold}" stroke-width="6"/>`).join('') +
             `<path d="M${dais - 40} 230 l-8 -54 l26 22 l22 -40 l22 40 l26 -22 l-8 54Z" fill="${T.gold}"/></g>`;
           o += throne(dais - 120, 300) + throne(dais + 120, 280);
+          // the princesses' own smaller chairs: Anna's (her purple, a little crown) beside the king's throne,
+          // Elsa's (ice blue, a snowflake) beside the queen's
+          const smallChair = (x: number, back: string, emblem: string) =>
+            `<g ${L()}><path d="M${x - 40} 770 V600 Q${x} 556 ${x + 40} 600 V770Z" fill="${back}"/>` +
+            `<path d="M${x - 40} 770 V600 Q${x} 556 ${x + 40} 600 V770" fill="none" stroke="${T.gold}" stroke-width="8"/><path d="M${x - 40} 770 V600 Q${x} 556 ${x + 40} 600 V770" fill="none"/>` +
+            emblem + `<rect x="${x - 52}" y="744" width="104" height="30" rx="10" fill="${T.iceLight}"/>` +
+            `<rect x="${x - 46}" y="774" width="14" height="40" fill="${T.goldDark}"/><rect x="${x + 32}" y="774" width="14" height="40" fill="${T.goldDark}"/></g>`;
+          o += smallChair(dais - 270, n ? '#583A78' : '#6B4A8E', `<path d="M${dais - 290} 650 l-3 -26 l12 12 l11 -20 l11 20 l12 -12 l-3 26Z" fill="${T.gold}"/>`);
+          o += smallChair(dais + 270, T.ice, `<path d="M${dais + 270} 612 V676 M${dais + 244} 628 L${dais + 296} 660 M${dais + 244} 660 L${dais + 296} 628" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>`);
           o += `<g ${L()}>` + [0, 1, 2].map((k) => `<rect x="${dais - 380 + k * 24}" y="${760 + k * 28}" width="${760 - k * 48}" height="28" rx="6" fill="${k === 0 ? T.stone : T.stoneShade}"/>`).join('') +
             `<rect x="${dais - 300}" y="760" width="600" height="84" fill="${T.carpet}" opacity="0.9"/></g>`;
           // two chandeliers
