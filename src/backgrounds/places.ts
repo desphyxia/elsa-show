@@ -797,6 +797,124 @@ function iceTower(p: Pal, id: string, name: string): Background {
   };
 }
 
+// ---------------------------------------------------------------- Tronsalen (indoors, the whole east wing)
+// The throne room fills the east wing of the ground floor (docs/world-design.md §6). We face its long east wall:
+// tall windows look out over the town (its roofs and the clock tower). The great doors are at the left (north) end,
+// the carpet runs along the floor to the dais at the right (south) end, where the two thrones stand under a canopy.
+// Wide (1.6 screens), so a scene can walk the whole way from the doors to the thrones.
+function throneRoom(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const T = {
+    wall: n ? '#6A6A9E' : '#F6EEDC', panel: n ? '#5A5A8C' : '#EADCC0', stone: n ? '#9AA1C8' : '#F1EEE6', stoneShade: n ? '#8088B4' : '#DCD6C8',
+    beam: n ? '#4A3F5E' : '#B08868', border: n ? '#7A6A9E' : '#FFF4E0', gold: '#F2C14E', goldDark: n ? '#B8913A' : '#D9A632',
+    carpet: n ? '#9A4A78' : '#D9577A', canopy: n ? '#7A3E68' : '#C24C6E', ice: n ? '#7FB0E6' : '#9BD9F7', iceLight: n ? '#9FC3EE' : '#CFEFFC',
+    floor: n ? '#7A7AA8' : '#EFE7D8', floorLine: n ? '#6A6A96' : '#DCD0BA', door: n ? '#4A3F5E' : '#8A5A3B',
+  };
+  const wallBot = 840, wins = [[430, 600], [950, 1120], [1470, 1640], [1990, 2160]], winTop = 200, winBot = 660;
+  const dais = 2610; // centre of the dais at the south end (fully in view when the camera is at the right end)
+  const L = (w = 3) => line(p, w);
+  const banner = (x: number, y: number, col: string, emblem: 'crown' | 'flake') =>
+    `<g ${L()}><path d="M${x - 50} ${y} H${x + 50} V${y + 240} L${x} ${y + 200} L${x - 50} ${y + 240}Z" fill="${col}"/>` +
+    (emblem === 'crown'
+      ? `<path d="M${x - 28} ${y + 120} l-4 -40 l18 18 l14 -30 l14 30 l18 -18 l-4 40Z" fill="${T.gold}"/>`
+      : `<path d="M${x} ${y + 70} V${y + 150} M${x - 34} ${y + 90} L${x + 34} ${y + 130} M${x - 34} ${y + 130} L${x + 34} ${y + 90}" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>`) +
+    `<path d="M${x - 60} ${y} H${x + 60}" stroke="${T.goldDark}" stroke-width="10" stroke-linecap="round"/></g>`;
+  const chandelier = (t: number, x: number) => {
+    let c = `<path d="M${x} -60 V120" stroke="${T.goldDark}" stroke-width="5"/><g ${L(2)}><ellipse cx="${x}" cy="140" rx="120" ry="22" fill="${T.gold}"/>`;
+    for (const dx of [-100, -50, 0, 50, 100]) c += `<rect x="${x + dx - 7}" y="104" width="14" height="30" rx="4" fill="#FFF4E0"/>`;
+    c += `</g>`;
+    for (const dx of [-100, -50, 0, 50, 100]) c += flame(t, x + dx, 104, 0.22, dx);
+    if (n) c += `<circle cx="${x}" cy="130" r="180" fill="#F6C945" opacity="0.16"/>`;
+    return c;
+  };
+  const throne = (x: number, tall: number) =>
+    `<g ${L()}><path d="M${x - 62} 760 V${760 - tall} Q${x} ${760 - tall - 70} ${x + 62} ${760 - tall} V760Z" fill="${T.ice}"/>` +
+    `<path d="M${x - 62} 760 V${760 - tall} Q${x} ${760 - tall - 70} ${x + 62} ${760 - tall} V760" fill="none" stroke="${T.gold}" stroke-width="12"/>` +
+    `<path d="M${x - 62} 760 V${760 - tall} Q${x} ${760 - tall - 70} ${x + 62} ${760 - tall} V760" fill="none"/>` +
+    `<path d="M${x} ${760 - tall + 20} V${760 - tall + 110} M${x - 40} ${760 - tall + 40} L${x + 40} ${760 - tall + 90} M${x - 40} ${760 - tall + 90} L${x + 40} ${760 - tall + 40}" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>` +
+    `<rect x="${x - 80}" y="740" width="160" height="40" rx="12" fill="${T.carpet}"/><rect x="${x - 86}" y="700" width="26" height="80" rx="10" fill="${T.gold}"/><rect x="${x + 60}" y="700" width="26" height="80" rx="10" fill="${T.gold}"/>` +
+    `<rect x="${x - 70}" y="780" width="20" height="44" fill="${T.goldDark}"/><rect x="${x + 50}" y="780" width="20" height="44" fill="${T.goldDark}"/></g>`;
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.6,
+    magicLight: n ? 1 : 0.6,
+    layers: [
+      // east, out of the windows: the town's roofs and the clock tower on the square
+      {
+        depth: 0.3,
+        draw: (t, span) => {
+          let o = sky(p, `${id}-sky`, span) + (n ? stars(t, span, 520, 70) + aurora(t, span) : '') + sunOrMoon(p, 2100, 300) + clouds(p, span, 7) + hills(p, span, 560, 24, p.far, 111);
+          for (let x = 140, i = 0; x < span; x += 190, i++) o += cottage(p, x, 640 + (i % 3) * 10, 0.55 + (i % 2) * 0.1);
+          const ct = 1500; // the clock tower
+          o += `<g ${L()}><rect x="${ct - 40}" y="380" width="80" height="260" fill="${n ? '#AEB4D6' : '#F1EEE6'}"/><path d="M${ct - 52} 380 L${ct} 290 L${ct + 52} 380Z" fill="${n ? '#4F8C7E' : '#7FBFAE'}"/>` +
+            `<circle cx="${ct}" cy="430" r="26" fill="#FFFFFF"/><path d="M${ct} 430 v-16 M${ct} 430 l12 4" stroke="#2B2D5C" stroke-width="4" stroke-linecap="round"/></g>`;
+          return o;
+        },
+      },
+      {
+        depth: 0.92,
+        draw: (t, span) => {
+          const right = span + 200;
+          const holes = wins.map(([a, b]) => archHole(a, b, winTop, winBot)).join(' ');
+          let o = `<path fill-rule="evenodd" d="M-200 -200 H${right} V${wallBot} H-200Z ${holes}" fill="${T.wall}" ${L()}/>`;
+          // painted border under the ceiling, the ceiling beams, and the panelled lower wall
+          o += `<rect x="-200" y="-200" width="${right + 200}" height="250" fill="${T.beam}" ${L()}/>`;
+          for (let x = -100; x < right; x += 300) o += `<rect x="${x}" y="-200" width="40" height="250" fill="${n ? '#3E3452' : '#9A7558'}"/>`;
+          o += `<rect x="-200" y="50" width="${right + 200}" height="60" fill="${T.border}" ${L()}/>`;
+          for (let x = -160; x < right; x += 80) o += `<g stroke="none"><circle cx="${x}" cy="80" r="11" fill="${['#D9577A', '#F2C14E', '#3FB0A8'][Math.abs(Math.round(x / 80)) % 3]}"/><circle cx="${x}" cy="80" r="4" fill="#FFF4E0"/><ellipse cx="${x + 28}" cy="84" rx="12" ry="5" fill="#78C29A"/></g>`;
+          o += `<rect x="-200" y="${wallBot - 140}" width="${right + 200}" height="140" fill="${T.panel}" ${L()}/>`;
+          for (let x = -160; x < right; x += 200) o += `<rect x="${x}" y="${wallBot - 118}" width="160" height="96" rx="10" fill="none" stroke="${T.beam}" stroke-width="3" opacity="0.5"/>`;
+          for (const [a, b] of wins) o += windowFrame(p, a, b, winTop, winBot, T.goldDark);
+          // columns between the windows, each with a banner
+          [170, 775, 1295, 1815].forEach((x, i) => {
+            o += `<g ${L()}><rect x="${x - 46}" y="110" width="92" height="${wallBot - 110}" fill="${T.stone}"/><rect x="${x + 6}" y="110" width="40" height="${wallBot - 110}" fill="${T.stoneShade}" stroke="none"/>` +
+              `<rect x="${x - 46}" y="110" width="92" height="${wallBot - 110}" fill="none"/><rect x="${x - 60}" y="110" width="120" height="30" rx="8" fill="${T.stone}"/><rect x="${x - 60}" y="${wallBot - 30}" width="120" height="30" rx="8" fill="${T.stone}"/></g>`;
+            if (i > 0) o += banner(x, 200, i % 2 ? T.carpet : T.ice, i % 2 ? 'crown' : 'flake');
+          });
+          // the great doors at the north end
+          o += `<g ${L()}><path d="M-10 ${wallBot} V360 Q-10 240 120 240 Q250 240 250 360 V${wallBot}Z" fill="${T.door}"/><path d="M120 250 V${wallBot}" stroke="${n ? '#3E3238' : '#6B4A33'}" stroke-width="6"/>` +
+            `<path d="M-10 360 Q-10 240 120 240 Q250 240 250 360" fill="none" stroke="${T.gold}" stroke-width="12"/><circle cx="96" cy="560" r="12" fill="${T.gold}"/><circle cx="144" cy="560" r="12" fill="${T.gold}"/></g>`;
+          // the dais at the south end: canopy, two thrones, and steps for the princesses
+          o += `<g ${L()}><path d="M${dais - 340} 760 V260 Q${dais} 110 ${dais + 340} 260 V760Z" fill="${T.canopy}"/>` +
+            `<path d="M${dais - 340} 260 Q${dais} 110 ${dais + 340} 260" fill="none" stroke="${T.gold}" stroke-width="14"/>` +
+            [-250, -125, 0, 125, 250].map((dx) => `<path d="M${dais + dx - 40} ${252 - (Math.abs(dx) < 200 ? 50 - Math.abs(dx) * 0.2 : 0)} q40 40 80 0" fill="none" stroke="${T.gold}" stroke-width="6"/>`).join('') +
+            `<path d="M${dais - 40} 230 l-8 -54 l26 22 l22 -40 l22 40 l26 -22 l-8 54Z" fill="${T.gold}"/></g>`;
+          o += throne(dais - 120, 300) + throne(dais + 120, 280);
+          // the princesses' own smaller chairs: Anna's (her purple, a little crown) beside the king's throne,
+          // Elsa's (ice blue, a snowflake) beside the queen's
+          const smallChair = (x: number, back: string, emblem: string) =>
+            `<g ${L()}><path d="M${x - 40} 770 V600 Q${x} 556 ${x + 40} 600 V770Z" fill="${back}"/>` +
+            `<path d="M${x - 40} 770 V600 Q${x} 556 ${x + 40} 600 V770" fill="none" stroke="${T.gold}" stroke-width="8"/><path d="M${x - 40} 770 V600 Q${x} 556 ${x + 40} 600 V770" fill="none"/>` +
+            emblem + `<rect x="${x - 52}" y="744" width="104" height="30" rx="10" fill="${T.iceLight}"/>` +
+            `<rect x="${x - 46}" y="774" width="14" height="40" fill="${T.goldDark}"/><rect x="${x + 32}" y="774" width="14" height="40" fill="${T.goldDark}"/></g>`;
+          o += smallChair(dais - 270, n ? '#583A78' : '#6B4A8E', `<path d="M${dais - 290} 650 l-3 -26 l12 12 l11 -20 l11 20 l12 -12 l-3 26Z" fill="${T.gold}"/>`);
+          o += smallChair(dais + 270, T.ice, `<path d="M${dais + 270} 612 V676 M${dais + 244} 628 L${dais + 296} 660 M${dais + 244} 660 L${dais + 296} 628" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>`);
+          o += `<g ${L()}>` + [0, 1, 2].map((k) => `<rect x="${dais - 380 + k * 24}" y="${760 + k * 28}" width="${760 - k * 48}" height="28" rx="6" fill="${k === 0 ? T.stone : T.stoneShade}"/>`).join('') +
+            `<rect x="${dais - 300}" y="760" width="600" height="84" fill="${T.carpet}" opacity="0.9"/></g>`;
+          // two chandeliers
+          o += chandelier(t, 1035) + chandelier(t, 1815);
+          return o;
+        },
+      },
+      // the floor: pale stone, and the long carpet from the doors to the dais
+      {
+        depth: 1,
+        draw: (_t, span) => {
+          let o = `<rect x="-200" y="${wallBot}" width="${span + 400}" height="${1300 - wallBot}" fill="${T.floor}" ${line(p)}/>`;
+          for (let y = wallBot + 50; y < 1300; y += 70) o += `<path d="M-200 ${y} H${span + 200}" stroke="${T.floorLine}" stroke-width="4"/>`;
+          for (let x = -200; x < span + 200; x += 180) o += `<path d="M${x} ${wallBot} L${x - 70} 1300" stroke="${T.floorLine}" stroke-width="4"/>`;
+          o += `<path d="M-200 900 H${span - 300} L${span - 200} 1000 H-200Z" fill="${T.carpet}" ${line(p)}/>` +
+            `<path d="M-200 914 H${span - 302} M-200 986 H${span - 214}" stroke="${T.gold}" stroke-width="8"/>`;
+          if (n) o += `<ellipse cx="1035" cy="940" rx="300" ry="60" fill="#F6C945" opacity="0.1"/><ellipse cx="1815" cy="940" rx="300" ry="60" fill="#F6C945" opacity="0.1"/>`;
+          return o;
+        },
+      },
+    ],
+  };
+}
+
 // ---------------------------------------------------------------- Title
 const title: Background = {
   id: 'title-night',
@@ -833,5 +951,7 @@ export const PLACES: Background[] = [
   familyRoom(NIGHT, 'familjerummet-night', 'Familjerummet på kvällen'),
   iceTower(DAY, 'istornet', 'Istornet'),
   iceTower(NIGHT, 'istornet-night', 'Istornet på kvällen'),
+  throneRoom(DAY, 'tronsalen', 'Tronsalen'),
+  throneRoom(NIGHT, 'tronsalen-night', 'Tronsalen på kvällen'),
   title,
 ];
