@@ -810,8 +810,10 @@ function throneRoom(p: Pal, id: string, name: string): Background {
     carpet: n ? '#9A4A78' : '#D9577A', canopy: n ? '#7A3E68' : '#C24C6E', ice: n ? '#7FB0E6' : '#9BD9F7', iceLight: n ? '#9FC3EE' : '#CFEFFC',
     floor: n ? '#7A7AA8' : '#EFE7D8', floorLine: n ? '#6A6A96' : '#DCD0BA', door: n ? '#4A3F5E' : '#8A5A3B',
   };
-  const wallBot = 840, wins = [[430, 600], [950, 1120], [1470, 1640], [1990, 2160]], winTop = 200, winBot = 660;
-  const dais = 2610; // centre of the dais at the south end (fully in view when the camera is at the right end)
+  const wallBot = 840, wins = [[430, 600], [950, 1120], [1470, 1640]], winTop = 200, winBot = 660;
+  // centre of the dais at the south end: far enough from the stage's end that characters fit in front of every chair
+  // (stage x ≈ 1.19 Anna's chair, 1.27 the king's, 1.39 the queen's, 1.47 Elsa's)
+  const dais = 2460;
   const L = (w = 3) => line(p, w);
   const banner = (x: number, y: number, col: string, emblem: 'crown' | 'flake') =>
     `<g ${L()}><path d="M${x - 50} ${y} H${x + 50} V${y + 240} L${x} ${y + 200} L${x - 50} ${y + 240}Z" fill="${col}"/>` +
