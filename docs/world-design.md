@@ -51,6 +51,21 @@ To rename the kingdom, the capital, the castle, the king or the queen, change `n
 7. **Every place has an id.** A place's `id` in `world.json` links to its background id(s) (`bg`) and the episodes that
    used it. A script names the place, and the atlas shows where that is.
 
+8. **A place looks the same wherever it is seen** (a general rule). When a background shows a place that has a scene
+   of its own (the castle on the horizon, Kristoffer's cabin on Snökullen, the clock tower through Tronsalen's
+   windows), it must be recognisably the same place as in its own scene. So each such place has **one drawing
+   function, used at every distance**: never a separate simplified version. The far view may leave out detail, but
+   keeps the shape, colours and signature details. Its layout follows the map, so it may be seen from another side.
+
+   | Place (own scene) | Drawn by | Also seen in |
+   |---|---|---|
+   | Slottet (`slottet`) | `castleFront()`, and `castleFar()` from the north-east, built from the same parts (`roundTower`, `hallBlock`, `gableBlock` in `src/backgrounds/kit.ts`) | Snökullen, Backen, Stortorget, Hamnen |
+   | Istornet (`istornet`) | inside: `iceTower()`; outside: `roundTower(…, ice)`, with the same three tall arched windows round the top room | every view of the castle |
+   | Kristoffers stuga (`cabin`) | `cabin()` | Snökullen |
+   | Stortorget (`stortorget`) | `clockTower()` and `townHouse()` (far away: `townFar()`) | Tronsalen's windows, Snökullen, Backen |
+
+   Add a row whenever a new place shows up in another place's background.
+
 ## 2. The five map levels
 
 | Level | Map | Shows | Opens into |

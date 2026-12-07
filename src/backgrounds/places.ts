@@ -2,7 +2,7 @@
 // the characters' ground (depth 1) and a little foreground framing (in front).
 import type { Background } from './index';
 import {
-  DAY, NIGHT, aurora, bigTrunk, cabin, castleFar, castleFront, clouds, cornerBranch, cottage, f, fence, hills, line, mound, pine, pineRow,
+  DAY, NIGHT, aurora, bigTrunk, cabin, castleFar, castleFront, clouds, cornerBranch, f, fence, hills, line, mound, pine, pineRow,
   rock, sky, smoke, snowfall, stars, sunOrMoon, woodpile, type Pal,
 } from './kit';
 
@@ -40,11 +40,12 @@ function snowyHill(p: Pal, id: string, name: string): Background {
       skyLayer(p, `${id}-sky`, [1580, 180]),
       {
         depth: 0.3,
-        draw: () =>
+        draw: (t) =>
           `<path d="M-200 640 Q300 520 640 600 Q980 500 1300 590 Q1620 520 2400 600 V1300 H-200Z" fill="${p.far}" ${line(p)}/>` +
           // the castle on the horizon to the south-west, above the town (docs/world-design.md §8)
-          castleFar(p, 800, 566, 0.62) + cottage(p, 960, 586, 0.26) + cottage(p, 1030, 580, 0.24) + cottage(p, 1095, 584, 0.25) +
-          cottage(p, 1610, 600, 0.9) + pine(p, 1470, 650, 0.75) + pine(p, 1790, 650, 0.95) + pine(p, 1880, 670, 0.7),
+          castleFar(p, 800, 566, 0.5) + townFar(p, 975, 588, 0.16, 0) + townFar(p, 1025, 584, 0.15, 3) + townFar(p, 1072, 588, 0.16, 1) +
+          // Kristoffer's cabin, drawn as in its own place
+          cabin(p, t, 1610, 600, 0.26) + pine(p, 1470, 650, 0.75) + pine(p, 1790, 650, 0.95) + pine(p, 1880, 670, 0.7),
       },
       { depth: 0.6, draw: () => pine(p, 250, 700, 1.0) + pine(p, 110, 720, 0.8) + pine(p, 2080, 720, 0.9) + pine(p, 2330, 700, 1.05) },
       {
@@ -275,8 +276,8 @@ function hill(): Background {
         draw: (t, span) =>
           hills(p, span, 720, 20, p.far, 51) +
           // the town far below, with the castle on its rise beside it
-          castleFar(p, 1400, 730, 0.56) +
-          cottage(p, 1570, 736, 0.45) + cottage(p, 1650, 740, 0.4) + cottage(p, 1790, 732, 0.5) + smoke(p, t, 1810, 670, 0.5) +
+          castleFar(p, 1400, 730, 0.46) +
+          townFar(p, 1570, 738, 0.24, 0) + townFar(p, 1635, 742, 0.22, 3) + townFar(p, 1700, 738, 0.25, 2) + townFar(p, 1770, 742, 0.23, 4) + townFar(p, 1840, 738, 0.24, 1) + smoke(p, t, 1840, 650, 0.4) +
           pineRow(p, span, 745, 260, 0.35, 0.5, 52, (x) => x > 1230 && x < 1530),
       },
       { depth: 0.6, draw: (_t, span) => pineRow(p, span, 820, 300, 0.9, 1.2, 53, (x) => x < 900 || (x > 1150 && x < 1600)) },
@@ -873,10 +874,9 @@ function throneRoom(p: Pal, id: string, name: string): Background {
         depth: 0.3,
         draw: (t, span) => {
           let o = sky(p, `${id}-sky`, span) + (n ? stars(t, span, 520, 70) + aurora(t, span) : '') + sunOrMoon(p, 2100, 300) + clouds(p, span, 7) + hills(p, span, 560, 24, p.far, 111);
-          for (let x = 140, i = 0; x < span; x += 190, i++) o += cottage(p, x, 640 + (i % 3) * 10, 0.55 + (i % 2) * 0.1);
-          const ct = 1500; // the clock tower
-          o += `<g ${L()}><rect x="${ct - 40}" y="380" width="80" height="260" fill="${n ? '#AEB4D6' : '#F1EEE6'}"/><path d="M${ct - 52} 380 L${ct} 290 L${ct + 52} 380Z" fill="${n ? '#4F8C7E' : '#7FBFAE'}"/>` +
-            `<circle cx="${ct}" cy="430" r="26" fill="#FFFFFF"/><path d="M${ct} 430 v-16 M${ct} 430 l12 4" stroke="#2B2D5C" stroke-width="4" stroke-linecap="round"/></g>`;
+          // the clock tower and the houses of Stortorget, drawn as on the square itself
+          o += clockTower(p, t, 1035, 660, 0.42); // seen through the middle window from the doors' end
+          for (let x = 120, i = 0; x < span; x += 130, i++) if (Math.abs(x - 1035) > 70) o += townFar(p, x, 660 + (i % 3) * 8, 0.36 + (i % 2) * 0.05, i);
           return o;
         },
       },
@@ -963,6 +963,11 @@ function townHouse(p: Pal, x: number, base: number, w: number, h: number, col: s
   s += `<path d="M${f(x - 22)} ${f(base)} V${f(base - 70)} Q${f(x)} ${f(base - 92)} ${f(x + 22)} ${f(base - 70)} V${f(base)}Z" fill="${o.door ?? (p.night ? '#4A3F5E' : '#8A5A3B')}"/>`;
   if (o.sign) s += `<path d="M${f(x + w / 2)} ${f(base - h * 0.4)} h40" stroke="#5A4A52" stroke-width="5"/><g transform="translate(${f(x + w / 2 + 40)} ${f(base - h * 0.4)})">${o.sign}</g>`;
   return s + `</g>`;
+}
+/** The town's houses far away: the same gabled houses as on Stortorget, scaled down (s = 1 is full size). */
+const TOWN_COLS = ['#F2C14E', '#3FB0A8', '#C8453C', '#96D4F4', '#B9A2D8', '#EE9B3A', '#9ED6B6'];
+function townFar(p: Pal, x: number, base: number, s: number, i: number): string {
+  return `<g transform="translate(${f(x)} ${f(base)}) scale(${s}) translate(${f(-x)} ${f(-base)})">${townHouse(p, x, base, 220, 300, TOWN_COLS[i % TOWN_COLS.length])}</g>`;
 }
 /** The clock tower on Stortorget: stone, a clock face, a copper spire with a weather vane. */
 function clockTower(p: Pal, t: number, x: number, base: number, s: number): string {
