@@ -258,7 +258,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < c.length && o + i < n; i++) out[o + i] += c[i] * 0.2;
     }
   }
-  if (place === 'slottet' || place === 'slottet-night') {
+  if (/^(slottet|stortorget|hamnen)/.test(place)) {
     // the town's clock tower chiming far away now and then: the capital's sound (docs/world-design.md §4)
     for (let t = 4; t < seconds; t += 18) {
       [349.23, 440, 523.25].forEach((hz, k) => {
@@ -266,6 +266,19 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
         const o = Math.round((t + k * 0.7) * SR);
         for (let i = 0; i < bell.length && o + i < n; i++) out[o + i] += bell[i] * 0.03;
       });
+    }
+  }
+  if (place.startsWith('hamnen')) {
+    // water lapping at the quay, and a gull now and then
+    const lap = noiseBurst(seed + 7, seconds, (t) => 0.5 + 0.5 * Math.abs(Math.sin(t * 0.9)), (x) => bandpass(x, 500, 0.7));
+    out = mix(out, scale(lap, 0.35));
+    const rnd = noiseGen(seed + 8);
+    for (let t = 3 + Math.abs(rnd()) * 3; t < seconds; t += 7 + Math.abs(rnd()) * 6) {
+      for (let k = 0; k < 2; k++) {
+        const call = partials(1500 + Math.abs(rnd()) * 300, 0.32, [[1, 1, 0.12], [2, 0.4, 0.08]], 0.02, k);
+        const o = Math.round((t + k * 0.38) * SR);
+        for (let i = 0; i < call.length && o + i < n; i++) out[o + i] += call[i] * 0.03 * (1 - i / call.length);
+      }
     }
   }
   if (place.startsWith('istornet')) {

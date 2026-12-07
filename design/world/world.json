@@ -604,10 +604,14 @@
       "kind": "square",
       "x": 545,
       "y": 372,
-      "status": "planned",
+      "status": "built",
       "lx": 34,
       "ly": 42,
-      "desc": "The market square: flower, vegetable and fabric stalls, a fountain that Elsa turns into an ice rink each winter."
+      "desc": "The market square: flower, vegetable and fabric stalls, a fountain that Elsa turns into an ice rink each winter.",
+      "bg": [
+        "stortorget",
+        "stortorget-night"
+      ]
     },
     {
       "id": "klocktornet",
@@ -632,10 +636,14 @@
       "kind": "harbour",
       "x": 585,
       "y": 540,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 40,
-      "desc": "Wooden quays, fishing boats, the tall trading ship, and crates from far-off lands."
+      "desc": "Wooden quays, fishing boats, the tall trading ship, and crates from far-off lands.",
+      "bg": [
+        "hamnen",
+        "hamnen-night"
+      ]
     },
     {
       "id": "fisktorget",
