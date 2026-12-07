@@ -235,15 +235,14 @@
       "status": "built",
       "bg": [
         "snowy-hill",
-        "snowy-hill-night",
-        "snowy-hill-slope"
+        "snowy-hill-night"
       ],
       "episodes": [
         "ep01"
       ],
       "lx": -18,
       "ly": 26,
-      "desc": "The round, open hill below the cabin where the friends meet and play. From the top you can see the castle's ice tower. The castle is on the horizon to the south-west, above the town's roofs."
+      "desc": "The round hill below the cabin where the friends meet and play: a rounded top in the middle, sloping down on both sides, with a big snow-capped stone on top. From the top you can see the castle on the horizon to the south-west, above the town's roofs. (Backen, by contrast, slopes one way down to the town.)"
     },
     {
       "id": "granskogen",
@@ -350,10 +349,14 @@
       "kind": "icelake",
       "x": 600,
       "y": 168,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": -30,
-      "desc": "The high mountain lake where Kristoffer cuts ice. Clear blue ice, the saw's song, and Sven pulling the sledge."
+      "desc": "The high mountain lake where Kristoffer cuts ice. Clear blue ice, the saw's song, and Sven pulling the sledge.",
+      "bg": [
+        "issjon",
+        "issjon-night"
+      ]
     },
     {
       "id": "frusna-forsen",
@@ -607,10 +610,14 @@
       "kind": "square",
       "x": 545,
       "y": 372,
-      "status": "planned",
+      "status": "built",
       "lx": 34,
       "ly": 42,
-      "desc": "The market square: flower, vegetable and fabric stalls, a fountain that Elsa turns into an ice rink each winter."
+      "desc": "The market square: flower, vegetable and fabric stalls, a fountain that Elsa turns into an ice rink each winter.",
+      "bg": [
+        "stortorget",
+        "stortorget-night"
+      ]
     },
     {
       "id": "klocktornet",
@@ -635,10 +642,14 @@
       "kind": "harbour",
       "x": 585,
       "y": 540,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 40,
-      "desc": "Wooden quays, fishing boats, the tall trading ship, and crates from far-off lands."
+      "desc": "Wooden quays, fishing boats, the tall trading ship, and crates from far-off lands.",
+      "bg": [
+        "hamnen",
+        "hamnen-night"
+      ]
     },
     {
       "id": "fisktorget",
@@ -1241,8 +1252,12 @@
         240,
         360
       ],
-      "status": "planned",
-      "desc": "The throne room fills the whole east wing: tall windows on both sides, banners, and a long red carpet from the great doors to two thrones carved with snowflakes on a dais at the south end. Kungen and Drottningen listen to the townspeople here; Elsa and Anna sit on the steps."
+      "status": "built",
+      "desc": "The throne room fills the whole east wing: tall windows on both sides, banners, and a long red carpet from the great doors to two thrones carved with snowflakes on a dais at the south end. Kungen and Drottningen listen to the townspeople here. Beside the thrones stand the princesses' own smaller chairs: Anna's purple one with a little crown by the king's throne, Elsa's ice-blue one with a snowflake by the queen's. They sit on the steps too.",
+      "bg": [
+        "tronsalen",
+        "tronsalen-night"
+      ]
     },
     {
       "id": "portrattgalleriet",
@@ -1653,8 +1668,12 @@
         160,
         58
       ],
-      "status": "planned",
-      "desc": "Elsa's magic workshop: walls of glowing ice, frost patterns and a spiral stair of ice. She practises calm magic here, often with Mamma sitting beside her."
+      "status": "built",
+      "desc": "Elsa's magic workshop: walls of glowing ice, frost patterns and a spiral stair of ice. She practises calm magic here, often with Mamma sitting beside her.",
+      "bg": [
+        "istornet",
+        "istornet-night"
+      ]
     },
     {
       "id": "stjarntornet",

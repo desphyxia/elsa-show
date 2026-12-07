@@ -272,9 +272,18 @@ function roundTower(p: Pal, cx: number, r: number, y0: number, yTop: number, yTi
   o += `<path d="M${f(cx - r)} ${f(yTop)} L${f(cx - r)} ${f(y0)} L${f(cx + r)} ${f(y0)} L${f(cx + r)} ${f(yTop)}Z" fill="${wall}" ${line(p, w)}/>`;
   if (!ice) o += `<rect x="${f(cx + r * 0.2)}" y="${f(yTop)}" width="${f(r * 0.8 - w / 2)}" height="${f(y0 - yTop)}" fill="${c.shade}" stroke="none"/>`;
   else o += `<path d="M${f(cx - r * 0.45)} ${f(y0 - 10)} L${f(cx - r * 0.35)} ${f(yTop + 12)}" stroke="#FFFFFF" stroke-width="${f(r * 0.12)}" stroke-linecap="round"/>`;
-  for (const k of [0.35, 0.68]) {
+  if (ice) {
+    // Elsa's workshop at the top: three tall arched ice windows round the room (as seen inside Istornet), the
+    // side ones narrower because the wall curves away; one small stair window lower down
+    const glass = p.night ? '#E8F6FF' : '#5FA8D6', wy = yTop + (y0 - yTop) * 0.12, wh = (y0 - yTop) * 0.34;
+    for (const [dx, ww] of [[-0.62, 0.16], [0, 0.3], [0.62, 0.16]]) {
+      const x0 = cx + dx * r - ww * r, x1 = cx + dx * r + ww * r, rr = (x1 - x0) / 2;
+      o += `<path d="M${f(x0)} ${f(wy + wh)} V${f(wy + rr)} A${f(rr)} ${f(rr)} 0 0 1 ${f(x1)} ${f(wy + rr)} V${f(wy + wh)}Z" fill="${glass}" ${line(p, w * 0.8)}/>`;
+    }
+    o += `<rect x="${f(cx - r * 0.14)}" y="${f(y0 - (y0 - yTop) * 0.32)}" width="${f(r * 0.28)}" height="${f(r * 0.4)}" rx="${f(r * 0.14)}" fill="${glass}" ${line(p, w * 0.8)}/>`;
+  } else for (const k of [0.35, 0.68]) {
     const wy = y0 - (y0 - yTop) * k;
-    o += `<rect x="${f(cx - r * 0.18)}" y="${f(wy - r * 0.26)}" width="${f(r * 0.36)}" height="${f(r * 0.52)}" rx="${f(r * 0.18)}" fill="${ice ? (p.night ? '#E8F6FF' : '#5FA8D6') : p.window}" ${line(p, w * 0.8)}/>`;
+    o += `<rect x="${f(cx - r * 0.18)}" y="${f(wy - r * 0.26)}" width="${f(r * 0.36)}" height="${f(r * 0.52)}" rx="${f(r * 0.18)}" fill="${p.window}" ${line(p, w * 0.8)}/>`;
   }
   o += `<path d="M${f(cx - r - r * 0.18)} ${f(yTop)} L${f(cx)} ${f(yTip)} L${f(cx + r + r * 0.18)} ${f(yTop)} Q${f(cx)} ${f(yTop + r * 0.25)} ${f(cx - r - r * 0.18)} ${f(yTop)}Z" fill="${roof}" ${line(p, w)}/>`;
   o += `<path d="M${f(cx)} ${f(yTip)} l0 ${f(-r * 0.4)}" ${line(p, w)}/>`;
@@ -324,22 +333,25 @@ function gableBlock(p: Pal, x0: number, x1: number, yBase: number, yEave: number
 }
 
 /**
- * The castle far away on the horizon, seen from the hills north-east of town (Snökullen, Backen):
- * the back of the main hall, the east wing nearest, Stjärntornet on the left and Istornet on the right.
- * (x, y) = the middle of its base; s = 1 is about 360 px wide.
+ * The castle far away, seen from the north-east (from Snökullen, Backen, Stortorget and Hamnen, which all lie east of
+ * it). Built from the same parts as the close view (castleFront) so it is recognisably the same castle: from left to
+ * right, the gable end of the east wing (round window, carved roof-end), the east wing, Stjärntornet at the
+ * north-east corner, the main hall with its centre tower and raspberry flag, and Istornet at the far (north-west)
+ * corner, glowing, with its tall workshop windows. (x, y) = the middle of its base; s = 1 is about 480 px wide.
  */
 export function castleFar(p: Pal, x: number, y: number, s: number): string {
   const c = castlePal(p);
   const w = 3 / s;
   return (
     `<g transform="translate(${f(x)} ${f(y)}) scale(${s})">` +
-    `<path d="M-230 16 Q-200 -14 -150 -10 L170 -10 Q220 -12 236 16Z" fill="${p.rock}" ${line(p, w)}/>` +
-    roundTower(p, 150, 26, -10, -170, -250, true, w) +
-    hallBlock(p, -130, 150, -10, -100, -150, [-60], w) +
-    `<rect x="-14" y="-210" width="28" height="64" fill="${c.stone}" ${line(p, w)}/><path d="M-20 -210 L0 -262 L20 -210Z" fill="${c.roof}" ${line(p, w)}/>` +
-    `<path d="M0 -262 l0 -16" ${line(p, w)}/><path d="M0 -278 l18 7 l-18 7Z" fill="${c.flag}" ${line(p, w * 0.8)}/>` +
-    hallBlock(p, -200, -60, 6, -60, -96, [-30], w) +
-    roundTower(p, -130, 24, -10, -150, -222, false, w) +
+    `<path d="M-300 18 Q-270 -12 -220 -10 L190 -12 Q240 -12 260 18Z" fill="${p.rock}" ${line(p, w)}/>` +
+    roundTower(p, 170, 30, -18, -200, -290, true, w) +
+    hallBlock(p, -60, 170, -14, -124, -176, [-90, -50], w) +
+    `<rect x="${f(40)}" y="-236" width="34" height="76" fill="${c.stone}" ${line(p, w)}/><path d="M33 -236 L57 -296 L81 -236Z" fill="${c.roof}" ${line(p, w)}/>` +
+    `<path d="M57 -296 l0 -18" ${line(p, w)}/><path d="M57 -314 l22 8 l-22 8Z" fill="${c.flag}" ${line(p, w * 0.8)}/>` +
+    hallBlock(p, -230, -60, 2, -96, -140, [-60, -24], w) +
+    gableBlock(p, -296, -206, 8, -96, -176, [-58, -20], w) +
+    roundTower(p, -60, 28, -4, -180, -262, false, w) +
     `</g>`
   );
 }

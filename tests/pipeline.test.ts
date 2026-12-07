@@ -211,7 +211,7 @@ test('a prop can ride along with a character (a sled under its riders), tilted o
     { type: 'prop', id: 'pulka', prop: 'old-sled', follow: { character: 'kristoffer', dx: -0.2 }, layer: 'front' },
     { type: 'move', character: 'kristoffer', to: 1.1, gait: 'slide', seconds: 2 },
   ];
-  const tl = buildTimeline(Script.parse({ title: 'pulka', scenes: [{ background: 'snowy-hill-slope', cast, beats }] }), () => fakeAudio('x'));
+  const tl = buildTimeline(Script.parse({ title: 'pulka', scenes: [{ background: 'backen', cast, beats }] }), () => fakeAudio('x'));
   const st = propStateAt(tl.props[0].events, tl.props[0].events[0].from + 1)!;
   assert.deepEqual(st.follow, { character: 'kristoffer', dx: -0.2, tilt: true });
   const end = tl.moves[0].from + tl.moves[0].durationInFrames;
