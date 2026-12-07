@@ -1159,6 +1159,168 @@ function harbour(p: Pal, id: string, name: string): Background {
   };
 }
 
+// ---------------------------------------------------------------- the mountains: shared pieces
+/** A range of snow-capped peaks along a base line (the same peaks seen through Istornet's windows). */
+function peaks(p: Pal, base: number, list: [number, number, number][]): string {
+  return list.map(([x, h, w]) =>
+    `<path d="M${x - w / 2} ${base} L${x} ${base - h} L${x + w / 2} ${base}Z" fill="${p.far}" ${line(p)}/>` +
+    `<path d="M${f(x - w * 0.14)} ${f(base - h * 0.72)} L${x} ${base - h} L${f(x + w * 0.14)} ${f(base - h * 0.72)} Q${x} ${f(base - h * 0.64)} ${f(x - w * 0.14)} ${f(base - h * 0.72)}Z" fill="${p.snow}" ${line(p, 2)}/>`).join('');
+}
+/** Frusna forsen: the waterfall that freezes into an organ of icicles. Drawn by this one function wherever it shows. */
+function frozenFalls(p: Pal, x: number, base: number, s: number): string {
+  const ice = p.night ? '#9FC3EE' : '#CFEFFC', ice2 = p.night ? '#7FB0E6' : '#9BD9F7';
+  let o = `<g transform="translate(${f(x)} ${f(base)}) scale(${s})" ${line(p, 3 / s)}>`;
+  o += `<path d="M-260 0 L-220 -520 Q-120 -600 0 -590 Q120 -600 220 -520 L260 0Z" fill="${p.rock}"/>`;
+  o += `<path d="M-120 -560 Q0 -590 120 -560 L130 -20 Q0 10 -130 -20Z" fill="${ice}"/>`;
+  for (let i = 0; i < 9; i++) {
+    const cx = -110 + i * 27.5, len = 300 + ((i * 53) % 7) * 34;
+    o += `<path d="M${cx - 11} -560 V${-560 + len} L${cx} ${-560 + len + 40} L${cx + 11} ${-560 + len} V-560Z" fill="${i % 2 ? ice2 : '#FFFFFF'}"/>`;
+  }
+  o += `<path d="M-150 -560 Q0 -610 150 -560" fill="none" stroke="${p.snow}" stroke-width="${f(22)}" stroke-linecap="round"/>`;
+  o += `<ellipse cx="0" cy="-10" rx="190" ry="34" fill="${ice}"/>`;
+  return o + `</g>`;
+}
+
+// ---------------------------------------------------------------- Issjön (Kristoffer's ice lake)
+// The high mountain lake where Kristoffer cuts ice (docs/world-design.md §4): the characters stand on the frozen lake.
+// Cut lines and an open channel with floating blocks behind them, Kristoffer's sledge loaded with ice and a stack of
+// blocks on the left, the mountains all round, and Frusna forsen on its cliff to the right.
+function iceLake(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const iceCol = n ? '#9FB4E6' : '#DDF2FB', iceDeep = n ? '#5A79B8' : '#7FC4E8', block = n ? '#B9D4F4' : '#CFEFFC', block2 = n ? '#8FB0E6' : '#9BD9F7';
+  const iceBlock = (x: number, y: number, w = 90, h = 70) => `<g ${line(p)}><rect x="${x}" y="${y - h}" width="${w}" height="${h}" rx="8" fill="${block}"/><path d="M${x + w * 0.55} ${y - h} v${h} " stroke="#FFFFFF" stroke-width="4" opacity="0.8"/><rect x="${x + w * 0.62}" y="${y - h}" width="${w * 0.38}" height="${h}" rx="6" fill="${block2}" opacity="0.6" stroke="none"/></g>`;
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.4,
+    magicLight: n ? 1 : 0.55,
+    layers: [
+      skyLayer(p, `${id}-sky`, [2200, 160]),
+      { depth: 0.15, draw: () => peaks(p, 640, [[100, 300, 560], [560, 420, 640], [1040, 340, 560], [1500, 460, 700], [1980, 360, 600], [2400, 300, 520]]) },
+      {
+        depth: 0.4,
+        draw: (_t, span) => hills(p, span, 650, 20, p.snow, 141) + pineRow(p, span, 680, 150, 0.45, 0.65, 142, (x) => x > 1700 && x < 2300) + frozenFalls(p, 2000, 700, 0.62),
+      },
+      // the far shore of the lake, the sledge loaded with ice, a stack of blocks
+      {
+        depth: 0.8,
+        draw: (t) => {
+          let o = `<path d="M-200 820 Q400 790 900 810 Q1500 790 2900 815 V860 H-200Z" fill="${p.snow}" ${line(p)}/>`;
+          o += pine(p, 60, 830, 1.0) + pine(p, 210, 840, 0.75);
+          // the sledge
+          o += `<g ${line(p)}><path d="M330 830 H760 Q800 830 800 800" fill="none" stroke="#8A5A3B" stroke-width="12" stroke-linecap="round"/><rect x="350" y="770" width="390" height="40" rx="8" fill="#C4553D"/>` +
+            `<path d="M380 810 v20 M700 810 v20" stroke="#8A5A3B" stroke-width="10"/></g>` + iceBlock(370, 770) + iceBlock(470, 770) + iceBlock(570, 770, 90, 60) + iceBlock(420, 700, 90, 60);
+          o += iceBlock(860, 820) + iceBlock(960, 820) + iceBlock(905, 750, 90, 66);
+          // a lantern on a pole by the sledge (lit in the evening)
+          o += (n ? `<circle cx="300" cy="700" r="70" fill="#F6C945" opacity="0.3"/>` : '') + `<g ${line(p)}><rect x="294" y="710" width="12" height="110" fill="#5A4A52"/><rect x="282" y="676" width="36" height="40" rx="8" fill="#F6C945"/><path d="M278 676 h44 l-8 -14 h-28Z" fill="#5A4A52"/></g>`;
+          return o + smoke(p, t, -1000, 0, 0);
+        },
+      },
+      // the frozen lake: pale ice, scratches from skates and sledges, the cut grid and the open channel
+      {
+        depth: 1,
+        draw: (t, span) => {
+          let o = `<rect x="-200" y="850" width="${span + 400}" height="450" fill="${iceCol}" ${line(p)}/>`;
+          o += `<path d="M-200 856 H${span + 200}" stroke="${p.snow}" stroke-width="14"/>`;
+          o += `<rect x="1300" y="872" width="900" height="44" rx="10" fill="${iceDeep}" ${line(p)}/>`;
+          for (const bx of [1380, 1620, 1900]) o += `<rect x="${bx + 10 * Math.sin(t * 0.5 + bx)}" y="876" width="120" height="30" rx="6" fill="${block}" ${line(p, 2)}/>`;
+          for (let x = 1300; x <= 2200; x += 150) o += `<path d="M${x} 916 V1010" stroke="${iceDeep}" stroke-width="5" opacity="0.7"/>`;
+          o += `<path d="M1300 1010 H2200" stroke="${iceDeep}" stroke-width="5" opacity="0.7"/>`;
+          o += `<path d="M200 1060 q300 -30 600 0 M500 1150 q260 -24 520 0 M1500 1120 q300 -30 600 0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.9"/>`;
+          return o + snowfall(t, span, n ? 16 : 26, 0.85);
+        },
+      },
+      // in front: a snowbank with the big ice saw stuck in it, and the tongs
+      {
+        depth: 1.3,
+        front: true,
+        draw: (_t, span) =>
+          mound(p, -60, 1110, 460, 100) + mound(p, span + 40, 1110, 420, 90) +
+          `<g ${line(p, 4)}><path d="M${span - 160} 1060 L${span - 60} 760 L${span - 30} 770 L${span - 120} 1064Z" fill="#9AA3B8"/>` +
+          Array.from({ length: 9 }, (_, i) => `<path d="M${f(span - 150 + i * 10)} ${f(1040 - i * 30)} l-12 -4" />`).join('') +
+          `<rect x="${span - 74}" y="730" width="60" height="26" rx="8" fill="#8A5A3B"/></g>`,
+      },
+      frontSnow(p),
+    ],
+  };
+}
+
+// ---------------------------------------------------------------- Slottsträdgården (the castle garden)
+// The garden between the courtyard wall and the cliff, south of the castle (docs/world-design.md §6), looking north:
+// the castle behind it is drawn by castleFront(), as in its own place. In the garden: snowy hedges, the frozen pond,
+// apple trees with snow on their branches, rose arches, a bench, lanterns and Elsa's snow sculptures.
+function castleGarden(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const appleTree = (x: number, base: number, s: number) => {
+    const tr = n ? '#7A6A70' : '#8B5E3C';
+    let o = `<g transform="translate(${x} ${base}) scale(${s})" ${line(p, 4 / s)}><path d="M-18 0 Q-10 -120 -14 -200 H14 Q10 -120 18 0Z" fill="${tr}"/>`;
+    for (const [dx, dy, a] of [[-90, -330, -30], [90, -320, 30], [-40, -380, -10], [50, -390, 12], [0, -300, 0]] as const)
+      o += `<path d="M0 -190 Q${dx * 0.5} ${(dy - 190) / 2} ${dx} ${dy}" fill="none" stroke="${tr}" stroke-width="16" stroke-linecap="round"/><path d="M${dx - 30} ${dy + 6} q30 -24 60 0" fill="none" stroke="${p.snow}" stroke-width="14" stroke-linecap="round"/>` + void a;
+    o += [[-60, -300], [70, -280], [20, -350]].map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="10" fill="#C8453C"/>`).join('');
+    return o + `</g>`;
+  };
+  const roseArch = (x: number, base: number) =>
+    `<g ${line(p)}><path d="M${x - 80} ${base} V${base - 200} Q${x} ${base - 300} ${x + 80} ${base - 200} V${base}" fill="none" stroke="#8A5A3B" stroke-width="12"/>` +
+    `<path d="M${x - 92} ${base - 210} Q${x} ${base - 312} ${x + 92} ${base - 210}" fill="none" stroke="${p.snow}" stroke-width="14" stroke-linecap="round"/>` +
+    [[-80, -120], [-76, -200], [-30, -268], [40, -266], [80, -160]].map(([dx, dy]) => `<circle cx="${x + dx}" cy="${base + dy}" r="9" fill="#D9577A"/>`).join('') + `</g>`;
+  const lantern = (x: number) =>
+    (n ? `<circle cx="${x}" cy="${716}" r="76" fill="${p.window}" opacity="0.24"/>` : '') +
+    `<g ${line(p, 3)}><rect x="${x - 5}" y="734" width="10" height="130" fill="#5A4A52"/><rect x="${x - 16}" y="696" width="32" height="40" rx="7" fill="${p.window}"/><path d="M${x - 20} 696 h40 l-8 -14 h-24Z" fill="#5A4A52"/></g>`;
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.35,
+    magicLight: n ? 1 : 0.5,
+    layers: [
+      skyLayer(p, `${id}-sky`, [2200, 150]),
+      { depth: 0.2, draw: (_t, span) => hills(p, span, 470, 26, p.far, 151) + pineRow(p, span, 500, 120, 0.45, 0.7, 152) },
+      // the castle behind the garden, drawn as in its own place (castleFront), further away
+      {
+        depth: 0.35,
+        draw: (_t, span) => {
+          const k = 2.0, base = 760, cx = 1200, s = 0.5, x0 = cx - (500 - 120) * k;
+          return `<path d="M-200 ${base - 4} Q${span * 0.5} ${base - 14} ${span + 200} ${base - 4} V1300 H-200Z" fill="${p.snow}" ${line(p)}/>` +
+            `<g transform="translate(${cx} ${base}) scale(${s}) translate(${-cx} ${-base})">${castleFront(p, x0, k, base)}</g>`;
+        },
+      },
+      // the garden: a low stone wall, apple trees, rose arches, the frozen pond, hedges, bench, lanterns, sculptures
+      {
+        depth: 0.75,
+        draw: (_t, span) => {
+          let o = `<g ${line(p)}><rect x="-200" y="760" width="${span + 400}" height="44" fill="${n ? '#AEB4D6' : '#F1EEE6'}"/></g><path d="M-200 762 H${span + 200}" stroke="${p.snow}" stroke-width="14" stroke-linecap="round"/>`;
+          // apple trees at the sides, one rose arch framing the path to the gate (with a lantern either side)
+          o += appleTree(110, 850, 1.0) + appleTree(2470, 850, 0.95) + appleTree(2700, 840, 0.8);
+          o += roseArch(1280, 860);
+          // the frozen pond with a little stone edge
+          o += `<g ${line(p)}><ellipse cx="860" cy="850" rx="250" ry="42" fill="${n ? '#AEB4D6' : '#F1EEE6'}"/><ellipse cx="860" cy="848" rx="224" ry="32" fill="${n ? '#7F9BD0' : '#CFEFFC'}"/></g>` +
+            `<path d="M720 846 q60 -12 120 0 M900 852 q60 -10 110 0" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>`;
+          // hedges
+          for (const [hx, hw] of [[330, 260], [2240, 280]] as const) o += `<g ${line(p)}><rect x="${hx - hw / 2}" y="790" width="${hw}" height="80" rx="38" fill="${p.pine}"/></g><path d="M${hx - hw / 2 + 12} 798 Q${hx} 776 ${hx + hw / 2 - 12} 798" stroke="${p.snow}" stroke-width="16" stroke-linecap="round" fill="none"/>`;
+          // a bench, and Elsa's snow sculptures: a snow hare and a snow star on pedestals
+          o += `<g ${line(p)}><rect x="1920" y="800" width="160" height="16" rx="6" fill="#8A5A3B"/><rect x="1920" y="770" width="160" height="12" rx="6" fill="#8A5A3B"/><path d="M1932 816 v40 M2068 816 v40" stroke="#5A4A52" stroke-width="10"/></g>` +
+            `<path d="M1926 768 h150" stroke="${p.snow}" stroke-width="10" stroke-linecap="round"/>`;
+          const pedestal = (x: number) => `<rect x="${x - 50}" y="800" width="100" height="70" rx="8" fill="${n ? '#AEB4D6' : '#F1EEE6'}" ${line(p)}/>`;
+          o += pedestal(560) + `<g ${line(p)}><path d="M520 800 q-6 -60 40 -66 q46 -4 50 44 q2 22 -14 22Z" fill="#FFFFFF"/><path d="M552 738 q-10 -70 8 -76 q12 6 2 76 M566 738 q6 -66 26 -70 q8 12 -10 72" fill="#FFFFFF"/><circle cx="586" cy="760" r="4" fill="#2B2D5C"/></g>`;
+          o += pedestal(1720) + `<path d="M1720 700 l18 40 l44 4 l-34 28 l12 42 l-40 -24 l-40 24 l12 -42 l-34 -28 l44 -4Z" fill="#FFFFFF" ${line(p)}/>`;
+          o += lantern(1150) + lantern(1410);
+          return o;
+        },
+      },
+      {
+        depth: 1,
+        draw: (t, span) =>
+          hills(p, span, 880, 10, p.snow, 153, 700) +
+          `<path d="M-200 960 Q600 930 1200 950 Q1900 930 ${span + 200} 960 L${span + 200} 1040 Q1200 1020 -200 1040Z" fill="${p.snowShade}" opacity="0.7"/>` +
+          snowfall(t, span, n ? 18 : 30, 0.85),
+      },
+      { depth: 1.3, front: true, draw: (_t, span) => mound(p, -60, 1110, 460, 100) + mound(p, span + 40, 1110, 460, 100) },
+      frontSnow(p),
+    ],
+  };
+}
+
 // ---------------------------------------------------------------- Title
 const title: Background = {
   id: 'title-night',
@@ -1201,5 +1363,9 @@ export const PLACES: Background[] = [
   mainSquare(NIGHT, 'stortorget-night', 'Stortorget på kvällen'),
   harbour(DAY, 'hamnen', 'Hamnen'),
   harbour(NIGHT, 'hamnen-night', 'Hamnen på kvällen'),
+  iceLake(DAY, 'issjon', 'Issjön'),
+  iceLake(NIGHT, 'issjon-night', 'Issjön på kvällen'),
+  castleGarden(DAY, 'slottstradgarden', 'Slottsträdgården'),
+  castleGarden(NIGHT, 'slottstradgarden-night', 'Slottsträdgården på kvällen'),
   title,
 ];
