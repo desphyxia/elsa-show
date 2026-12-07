@@ -51,6 +51,21 @@ To rename the kingdom, the capital, the castle, the king or the queen, change `n
 7. **Every place has an id.** A place's `id` in `world.json` links to its background id(s) (`bg`) and the episodes that
    used it. A script names the place, and the atlas shows where that is.
 
+8. **A place looks the same wherever it is seen** (a general rule). When a background shows a place that has a scene
+   of its own (the castle on the horizon, Kristoffer's cabin on Snökullen, the clock tower through Tronsalen's
+   windows), it must be recognisably the same place as in its own scene. So each such place has **one drawing
+   function, used at every distance**: never a separate simplified version. The far view may leave out detail, but
+   keeps the shape, colours and signature details. Its layout follows the map, so it may be seen from another side.
+
+   | Place (own scene) | Drawn by | Also seen in |
+   |---|---|---|
+   | Slottet (`slottet`) | `castleFront()`, and `castleFar()` from the north-east, built from the same parts (`roundTower`, `hallBlock`, `gableBlock` in `src/backgrounds/kit.ts`) | Snökullen, Backen, Stortorget, Hamnen |
+   | Istornet (`istornet`) | inside: `iceTower()`; outside: `roundTower(…, ice)`, with the same three tall arched windows round the top room | every view of the castle |
+   | Kristoffers stuga (`cabin`) | `cabin()` | Snökullen |
+   | Stortorget (`stortorget`) | `clockTower()` and `townHouse()` (far away: `townFar()`) | Tronsalen's windows, Snökullen, Backen |
+
+   Add a row whenever a new place shows up in another place's background.
+
 ## 2. The five map levels
 
 | Level | Map | Shows | Opens into |
@@ -235,7 +250,7 @@ The world is built only as episodes need it. Suggested order, by how much it hel
 
 1. ~~**Put the castle on the horizon** of `snowy-hill` and `hill`~~ **Done:** `castleFar()` in `src/backgrounds/kit.ts`.
 2. ~~**The castle from outside**~~ **Done:** `slottet` and `slottet-night`, the castle from the garden in front of the gate, seen from the south as on the level-4 map: both wings end-on, the courtyard wall with the gatehouse, the main hall with its centre tower, Istornet on the left and Stjärntornet on the right (`castleFront()` in `src/backgrounds/kit.ts`). The town's clock tower chimes far away in its place sound. A view of the castle from Stortorget comes with `stortorget` (step 3).
-3. **`stortorget`** (with the ice rink in winter) and **`hamnen`**: the town's two big outdoor stages.
+3. ~~**`stortorget`** and **`hamnen`**~~ **Done.** `stortorget` / `stortorget-night`: from the south side of the square looking north, with the castle up on its rise to the left, the clock tower, the bakery, the toy shop, the sweet shop, the inn, market stalls, string lights, and the fountain frozen into Elsa's ice rink, where the characters stand. `hamnen` / `hamnen-night`: on the quay looking south over the harbour, with the warehouses on the left, the fish market on the right, fishing boats, the tall trading ship, the harbour light on its breakwater, and the castle on its headland to the right. From everywhere in town, as from the hills, the ice tower is on the castle's right. The clock tower chimes in both places' sound; the harbour adds water and gulls.
 4. **Castle interiors** for everyday episodes: ~~`systrarnas-rum`~~ **done** (`systrarnas-rum`, `systrarnas-rum-night`: Elsa's side by the little door to the ice tower, Anna's side with the map and the unmade bed, the lamp between the beds for bedtime scenes), ~~`koket`~~ **done** (the stove with copper pots, the baking table, the kitchen-garden door, the cellar door and the pantry), ~~`familjerummet`~~ **done** (the fire, Pappa's armchair, Mamma's rocking chair, and the bookcase standing slightly open over the secret stair), ~~`istornet`~~ **done** (the round ice room at the top of the tower: ice windows to the mountains, the icicle chandelier, the spiral stair through the floor, Elsa's table with her book of snowflakes and Mamma's window seat; icicles chime softly, and the music is the magic cue by day). ~~`tronsalen`~~ **done** (the whole east wing seen from inside along its east wall: the great doors at the north end, the carpet to the dais at the south end with the two thrones under a canopy and the princesses' smaller chairs either side (Anna's by the king's throne, Elsa's by the queen's), columns with banners, two chandeliers, and windows over the town's roofs and the clock tower; 1.6 screens wide so a scene can walk the whole way). All of them have an evening version (`-night`).
 5. **`issjon`**, Kristoffer's workplace, and **`slottstradgarden`**, which shows the seasons best.
 6. Everything else as stories call for it. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
