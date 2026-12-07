@@ -161,7 +161,20 @@ npm run typecheck
 npm run sheets           # rebuild the rig parts + character sheets (design/sheets/*.png)
 npx tsx tools/preview.ts out/proto.timeline.json 12   # quick frame strip -> out/proto.preview.html
 npx remotion studio src/remotion/index.ts             # interactive preview (Remotion Studio)
+npm run review -- ep03   # review clips for feedback -> out/review/ (see below)
 ```
+
+### Review page
+
+`npm run review -- ep03` cuts the rendered episode into one video per scene and lists every line (a chorus is one
+line) and every stretch without lines, numbered #1, #2… through the episode, with each line's voice on its own.
+`out/review/` is a page (`tools/review/index.html`) published as a claude.ai artifact: per scene the video and,
+under it, the numbered list. Tap a number to play that line in the scene, the speaker icon for the voice alone, the
+line itself to mark it *Bra* or *Åtgärda*, tag what is wrong (Röst, Ljud, Musik, Bild, Rörelse, Timing) and write a
+note; each scene also has a row for the scene as a whole. Feedback is saved in the artifact's database (collection
+`feedback`, doc `<episode>~<item id>`, with the number in `n`), so Claude can read it and mark items as fixed
+(`resolved`, `reply`); *Kopiera feedback* gives the same as plain text. After a new render, run the command again and
+republish `out/review/`.
 
 ## Structure
 

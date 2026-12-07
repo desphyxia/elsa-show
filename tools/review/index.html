@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elsa-showen granskning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for one creator reviewing a children's show, calm and quick
+   IDEA an editor's cue sheet: the scene plays at the top, its lines are listed underneath, numbered
+   PICTURE the scene video itself, sticky while you work through its lines
+   COLOUR snow white ground, the show's navy as the header band, ice blue for "playing now", Anna pink for "fix", spruce green for "good"
+   TYPE Baloo 2 (the show's title lettering) for numbers and headings + Nunito
+   LAYOUT navy band; sticky scene strip; per scene video + compact numbered line list (side by side on wide screens) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1330);--ink:light-dark(#1c1f44,#eef3ff);--soft:light-dark(#5b6190,#a9b2dc);--line:light-dark(#e3e9f4,#262c5c);--card:light-dark(#ffffff,#161b40);--navy:#2B2D5C;--ice:light-dark(#e4f4fd,#1d3a5c);--iceInk:light-dark(#1f5f86,#9fd8f7);--fix:#D9577A;--fixBg:light-dark(#fde8ee,#3a1a2c);--ok:#2E9E6B;--okBg:light-dark(#e3f5ec,#123526)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,select,textarea,input{font:inherit;color:inherit}
+h1,h2{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.top{background:var(--navy);color:#fff;padding:18px max(4vw,16px) 14px}
+.top h1{font-size:clamp(26px,4.2vw,40px)}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.meta{color:#c9d2f5;font-size:14px;margin:2px 0 10px}
+.ep{background:#3a3d78;border:1px solid #6b70b8;border-radius:10px;padding:6px 10px;color:#fff;min-height:40px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#3a3d78;flex:1 1 200px;max-width:480px}
+.bar i{display:block;height:100%}
+.tally{font-size:14px;color:#dfe5ff}
+.tally b{color:#fff}
+.tools{display:flex;gap:8px;margin-top:12px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chip{flex:none;border:1px solid #6b70b8;background:transparent;color:#fff;border-radius:999px;padding:6px 13px;min-height:40px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}
+.goto{flex:none;display:inline-flex;align-items:center;gap:6px;color:#dfe5ff;font-size:15px;margin-inline-start:6px}
+.goto input{width:70px;min-height:40px;border-radius:10px;border:1px solid #6b70b8;background:#3a3d78;color:#fff;padding:6px 9px;font:700 16px Nunito,sans-serif}
+.goto input::placeholder{color:#a9b2dc}
+.copy{flex:none;margin-inline-start:auto;background:#96D4F4;color:var(--navy);border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px;cursor:pointer}
+.save{font-size:13px;color:#c9d2f5;margin-top:6px;min-height:1em}
+.scenes{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(4vw,16px);scrollbar-width:thin}
+.scenes button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 11px;cursor:pointer;min-height:40px;font-size:15px}
+.scenes button b{color:var(--fix);margin-inline-start:6px}
+main{padding:4px max(4vw,16px) 60px;max-width:1500px;margin:0 auto}
+section{scroll-margin-top:58px;margin-top:22px}
+section h2{font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+section h2 small{font:600 14px Nunito,sans-serif;color:var(--soft)}
+section h2 small b{color:var(--fix)}
+.scene{display:grid;gap:12px}
+.player{position:sticky;top:57px;z-index:4;background:var(--bg);padding-bottom:6px}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#cfe3f3;border-radius:12px}
+@media(min-width:900px){
+  .scene{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+  .player{top:70px;padding:0}
+}
+ol.lines{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.li{border-top:1px solid var(--line);box-shadow:inset 4px 0 0 transparent}
+.li:first-child{border-top:0}
+.li.fix{box-shadow:inset 4px 0 0 var(--fix)}
+.li.ok{box-shadow:inset 4px 0 0 var(--ok)}
+.li.now{background:var(--ice)}
+.li.hit{outline:3px solid #96D4F4;outline-offset:-3px}
+.ln{display:flex;align-items:flex-start;gap:4px;padding:4px 6px 4px 8px}
+.num{flex:none;font:800 17px/1 'Baloo 2',Nunito,sans-serif;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:7px 0 4px;width:50px;min-height:34px;margin-top:5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+.num small{font:600 11px Nunito,sans-serif;opacity:.8}
+.li.fix .num{background:var(--fix)}
+.li.ok .num{background:var(--ok)}
+.li.scene-row .num{background:transparent;color:var(--navy);border:2px solid var(--navy);font-size:13px}
+:root .li.scene-row .num{color:light-dark(var(--navy),#dfe5ff);border-color:currentColor}
+.txt{flex:1;text-align:left;background:transparent;border:0;padding:8px 6px;cursor:pointer;font-size:15.5px;line-height:1.4}
+.txt b{font-weight:700}
+.txt .ch{color:var(--soft)}
+.txt.moment{color:var(--soft);font-style:italic}
+.txt .nt{display:block;color:var(--fix);font-size:14px;font-style:normal;margin-top:2px}
+.txt .nt.okn{color:var(--ok)}
+.ic{flex:none;width:40px;height:40px;margin-top:2px;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:var(--soft)}
+.ic[aria-pressed=true]{background:var(--navy);color:#fff}
+.ic.open[aria-expanded=true]{color:var(--ink)}
+.ic.open[aria-expanded=true] svg{transform:rotate(180deg)}
+.ic:disabled{visibility:hidden}
+.panel{padding:2px 12px 12px 62px;display:flex;flex-direction:column;gap:8px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.t{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;min-height:36px;cursor:pointer;font-size:14.5px}
+.t[aria-pressed=true]{background:var(--ice);border-color:transparent;color:var(--iceInk);font-weight:700}
+.t.good[aria-pressed=true]{background:var(--okBg);color:var(--ok)}
+.t.bad[aria-pressed=true]{background:var(--fixBg);color:var(--fix)}
+textarea{width:100%;min-height:44px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px}
+textarea:focus,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #96D4F4;outline-offset:1px}
+.done{background:var(--okBg);color:var(--ok);border-radius:10px;padding:7px 10px;font-size:14.5px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.done button{border:0;background:transparent;color:inherit;text-decoration:underline;cursor:pointer;flex:none;min-height:30px}
+.empty{color:var(--soft);padding:30px 0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:10px;padding:10px 16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}.ic svg{transition:none}}
+@media(max-width:600px){.panel{padding-left:12px}.top{padding-top:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row"><h1 id="title">Granskning</h1><select id="ep" class="ep" aria-label="Avsnitt" hidden></select></div>
+  <p class="meta" id="meta">Laddar…</p>
+  <div class="row">
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <span class="tally" id="tally"></span>
+  </div>
+  <div class="tools" role="group" aria-label="Visa">
+    <button class="chip" data-f="all" aria-pressed="true">Alla</button>
+    <button class="chip" data-f="todo" aria-pressed="false">Ogranskade</button>
+    <button class="chip" data-f="fix" aria-pressed="false">Att åtgärda</button>
+    <button class="chip" data-f="note" aria-pressed="false">Med kommentar</button>
+    <button class="chip" data-f="done" aria-pressed="false">Åtgärdade</button>
+    <label class="goto">Gå till <input id="goto" inputmode="numeric" enterkeyhint="go" placeholder="#12" aria-label="Gå till nummer"></label>
+    <button class="copy" id="copy">Kopiera feedback</button>
+  </div>
+  <div class="save" id="save"></div>
+</header>
+<nav class="scenes" id="scenes" aria-label="Scener"></nav>
+<main id="main"><p class="empty">Laddar…</p></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const TAGS = ['Röst', 'Ljud', 'Musik', 'Bild', 'Rörelse', 'Timing'];
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const SPEAK = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const CHEV = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+let ep = '';
+let data = null;
+let all = []; // the lines and moments, plus one "whole scene" row per scene
+let fb = {}; // item id -> feedback
+let filter = 'all';
+let db = null;
+let unsub = null;
+const open = new Set();
+
+const byId = (id) => all.find((x) => x.id === id);
+const state = (id) => fb[id] ?? {};
+const hasNote = (f) => !!(f.note && f.note.trim());
+const isFix = (f) => !f.resolved && (f.status === 'fix' || (f.tags ?? []).length > 0 || (hasNote(f) && f.status !== 'ok'));
+const reviewed = (f) => !!(f.status || (f.tags ?? []).length || hasNote(f));
+const rel = (it) => clock(it.t0 - data.scenes[it.scene].t0); // time in the scene video
+const label = (it) => (it.kind === 'scene' ? `Scen ${it.scene}` : `#${it.n}`);
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toast.h);
+  toast.h = setTimeout(() => t.classList.remove('on'), 1800);
+}
+
+function tally() {
+  let ok = 0, fix = 0, done = 0, seen = 0;
+  for (const it of all) {
+    const f = state(it.id);
+    if (it.kind !== 'scene' && (reviewed(f) || f.resolved)) seen++;
+    if (f.resolved) done++;
+    else if (isFix(f)) fix++;
+    else if (f.status === 'ok' && it.kind !== 'scene') ok++;
+  }
+  const n = data.items.length;
+  const seg = (v, c) => `<i style="width:${(100 * v) / n}%;background:${c}"></i>`;
+  $('#bar').innerHTML = seg(ok, '#2E9E6B') + seg(done, '#7fd0a8') + seg(fix, '#D9577A');
+  $('#tally').innerHTML = `<b>${seen}</b> av ${n} granskade · <b>${fix}</b> att åtgärda · ${ok} bra${done ? ` · ${done} åtgärdade` : ''}`;
+  $('#scenes').innerHTML = data.scenes.map((s) => {
+    const k = all.filter((it) => it.scene === s.index && isFix(state(it.id))).length;
+    return `<button data-s="${s.index}">${s.index}. ${esc(s.place)}${k ? `<b>${k}</b>` : ''}</button>`;
+  }).join('');
+  for (const s of data.scenes) {
+    const k = all.filter((it) => it.scene === s.index && isFix(state(it.id))).length;
+    const el = document.querySelector(`#s-${s.index} h2 .fixn`);
+    if (el) el.innerHTML = k ? ` · <b>${k} att åtgärda</b>` : '';
+  }
+}
+
+function visible(it) {
+  const f = state(it.id);
+  if (filter === 'todo') return !reviewed(f) && !f.resolved;
+  if (filter === 'fix') return isFix(f);
+  if (filter === 'note') return hasNote(f);
+  if (filter === 'done') return !!f.resolved;
+  return true;
+}
+
+function rowInner(it) {
+  const f = state(it.id);
+  const tags = f.tags ?? [];
+  const isOpen = open.has(it.id);
+  let say;
+  if (it.kind === 'line') say = `<b>${esc(it.speaker)}</b>${it.chorus ? ` <span class="ch">+ ${esc(it.chorus.join(', '))}</span>` : ''}: ${esc(it.text)}`;
+  else if (it.kind === 'scene') say = `<b>Hela scenen</b> <span class="ch">bild, musik, tempo, kamera</span>`;
+  else say = esc(it.text);
+  const peek = !isOpen && (hasNote(f) || tags.length)
+    ? `<span class="nt${f.status === 'ok' && !tags.length ? ' okn' : ''}">${tags.length ? `${esc(tags.join(', '))}${hasNote(f) ? ': ' : ''}` : ''}${esc((f.note ?? '').trim())}</span>`
+    : '';
+  const seekLabel = it.kind === 'scene' ? 'Spela scenen från början' : `Spela ${label(it)} i scenen`;
+  return `<div class="ln">
+      <button class="num" data-seek aria-label="${seekLabel}">${it.kind === 'scene' ? 'Scen' : `#${it.n}`}<small>${rel(it)}</small></button>
+      <button class="txt${it.kind === 'moment' ? ' moment' : ''}" data-open>${say}${peek}</button>
+      <button class="ic" data-voice aria-pressed="false" aria-label="Bara rösten" title="Bara rösten"${it.voice ? '' : ' disabled'}>${SPEAK}</button>
+      <button class="ic open" data-open aria-expanded="${isOpen}" aria-label="Kommentera ${label(it)}">${CHEV}</button>
+    </div>
+    <div class="panel"${isOpen ? '' : ' hidden'}>
+      <div class="acts">
+        <button class="t good" data-st="ok" aria-pressed="${f.status === 'ok'}">Bra</button>
+        <button class="t bad" data-st="fix" aria-pressed="${f.status === 'fix'}">Åtgärda</button>
+        ${TAGS.map((t) => `<button class="t" data-tag="${t}" aria-pressed="${tags.includes(t)}">${t}</button>`).join('')}
+      </div>
+      <textarea data-note rows="2" aria-label="Kommentar till ${label(it)}" placeholder="Vad ska ändras? T.ex. musiken för stark, Olof för snabb">${esc(f.note ?? '')}</textarea>
+      ${f.resolved ? `<div class="done"><span>Åtgärdat${f.reply ? `: ${esc(f.reply)}` : ''}</span><button data-reopen>Inte löst</button></div>` : ''}
+    </div>`;
+}
+const rowClass = (it) => {
+  const f = state(it.id);
+  return `li${it.kind === 'scene' ? ' scene-row' : ''}${f.resolved || (!isFix(f) && f.status === 'ok') ? ' ok' : isFix(f) ? ' fix' : ''}`;
+};
+
+function build() {
+  $('#main').innerHTML = data.scenes.map((s) => {
+    const rows = all.filter((it) => it.scene === s.index);
+    const lines = rows.filter((it) => it.kind === 'line').length;
+    return `<section id="s-${s.index}" data-scene="${s.index}">
+      <h2>${s.index}. ${esc(s.place)} <small>${clock(s.t0)}–${clock(s.t1)} · ${lines} repliker<span class="fixn"></span></small></h2>
+      <div class="scene">
+        <div class="player"><video controls playsinline preload="metadata" poster="${esc(s.poster)}" src="${esc(s.video)}"></video></div>
+        <ol class="lines">${rows.map((it) => `<li class="${rowClass(it)}" id="r-${esc(it.id)}" data-id="${esc(it.id)}">${rowInner(it)}</li>`).join('')}</ol>
+      </div></section>`;
+  }).join('');
+  for (const v of document.querySelectorAll('section video')) v.addEventListener('timeupdate', () => follow(v));
+  applyFilter();
+  tally();
+}
+
+function applyFilter() {
+  let any = false;
+  for (const sec of document.querySelectorAll('main section')) {
+    let shown = 0;
+    for (const li of sec.querySelectorAll('li[data-id]')) {
+      const vis = visible(byId(li.dataset.id)) || open.has(li.dataset.id);
+      li.hidden = !vis;
+      if (vis) shown++;
+    }
+    sec.hidden = filter !== 'all' && !shown;
+    if (!sec.hidden) any = true;
+  }
+  let none = $('#none');
+  if (!any) {
+    if (!none) $('#main').insertAdjacentHTML('beforeend', '<p class="empty" id="none">Inget här just nu.</p>');
+  } else none?.remove();
+}
+
+function refreshRow(id) {
+  const li = document.getElementById(`r-${id}`);
+  const it = byId(id);
+  if (!li || !it) return;
+  const note = li.querySelector('textarea');
+  if (note && document.activeElement === note) { li.className = rowClass(it); tally(); return; }
+  li.className = rowClass(it) + (li.classList.contains('now') ? ' now' : '') + (li.classList.contains('hit') ? ' hit' : '');
+  li.innerHTML = rowInner(it);
+  tally();
+}
+
+// highlight the line that is playing in the scene video
+function follow(v) {
+  const s = data.scenes[+v.closest('section').dataset.scene];
+  const t = s.t0 + v.currentTime;
+  let cur = null;
+  for (const it of all) if (it.scene === s.index && it.kind !== 'scene' && it.t0 <= t && t < it.t1) cur = it;
+  for (const li of v.closest('section').querySelectorAll('li.now')) if (li.dataset.id !== cur?.id) li.classList.remove('now');
+  if (cur) document.getElementById(`r-${cur.id}`)?.classList.add('now');
+}
+
+let voice = null;
+function stopAll(except) {
+  for (const v of document.querySelectorAll('section video')) if (v !== except) v.pause();
+  if (voice && voice !== except) { voice.pause(); document.querySelectorAll('[data-voice][aria-pressed=true]').forEach((x) => x.setAttribute('aria-pressed', 'false')); }
+}
+function seek(it, play) {
+  const s = data.scenes[it.scene];
+  const v = document.querySelector(`#s-${it.scene} video`);
+  if (!v) return;
+  stopAll(v);
+  v.currentTime = Math.max(0, it.t0 - s.t0);
+  if (play) v.play().catch(() => {});
+}
+
+// saving: one write at a time per row, coalesced
+const pending = new Set();
+const busy = new Set();
+async function save(id) {
+  if (!db) {
+    try { localStorage.setItem(`review:${ep}`, JSON.stringify(fb)); } catch {}
+    return;
+  }
+  if (busy.has(id)) { pending.add(id); return; }
+  busy.add(id);
+  $('#save').textContent = 'Sparar…';
+  const it = byId(id);
+  const f = state(id);
+  try {
+    await db.collection('feedback').doc(`${ep}~${id}`).set({
+      episode: ep, item: id, n: it.n ?? 0, scene: it.scene, t0: it.t0, t1: it.t1, kind: it.kind,
+      speaker: it.speaker ?? '', text: it.text, rendered: data.rendered,
+      status: f.status ?? '', tags: f.tags ?? [], note: f.note ?? '',
+      resolved: !!f.resolved, reply: f.reply ?? '', updated: new Date().toLocaleString('sv-SE'),
+    });
+    $('#save').textContent = 'Sparat';
+  } catch {
+    $('#save').textContent = 'Kunde inte spara, försök igen eller använd Kopiera';
+  }
+  busy.delete(id);
+  if (pending.delete(id)) save(id);
+}
+function change(id, patch) {
+  fb[id] = { ...state(id), ...patch };
+  save(id);
+}
+
+function exportText() {
+  const lines = [`Feedback ${data.title} (${ep}), renderad ${new Date(data.rendered).toLocaleString('sv-SE')}`];
+  for (const it of all.slice().sort((a, b) => a.scene - b.scene || (a.kind === 'scene' ? -1 : b.kind === 'scene' ? 1 : a.n - b.n))) {
+    const f = state(it.id);
+    if (!reviewed(f) || f.resolved) continue;
+    const what = it.kind === 'line' ? `${it.speaker}: "${it.text}"` : it.kind === 'scene' ? `hela scenen (${data.scenes[it.scene].place})` : it.text;
+    const st = isFix(f) ? 'ÅTGÄRDA' : 'BRA';
+    lines.push(`${label(it)} (scen ${it.scene}, ${rel(it)}) [${st}${(f.tags ?? []).length ? ` · ${f.tags.join(', ')}` : ''}] ${what}${hasNote(f) ? `\n   → ${f.note.trim()}` : ''}`);
+  }
+  return lines.join('\n');
+}
+
+function toggle(id, force) {
+  const on = force ?? !open.has(id);
+  on ? open.add(id) : open.delete(id);
+  refreshRow(id);
+  if (on) setTimeout(() => document.querySelector(`#r-${id} textarea`)?.focus({ preventScroll: true }), 0);
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const id = b.closest('li[data-id]')?.dataset.id;
+  const it = id && byId(id);
+  if (b.dataset.f) {
+    filter = b.dataset.f;
+    document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    applyFilter();
+  } else if (b.dataset.s !== undefined) {
+    document.getElementById(`s-${b.dataset.s}`)?.scrollIntoView({ behavior: 'smooth' });
+  } else if (b.id === 'copy') {
+    navigator.clipboard.writeText(exportText()).then(() => toast('Feedbacken är kopierad'), () => toast('Kunde inte kopiera'));
+  } else if (!it) {
+    return;
+  } else if (b.hasAttribute('data-seek')) {
+    seek(it, true);
+  } else if (b.hasAttribute('data-open')) {
+    toggle(id);
+  } else if (b.dataset.st) {
+    const f = state(id);
+    change(id, { status: f.status === b.dataset.st ? '' : b.dataset.st, resolved: false });
+    refreshRow(id);
+  } else if (b.dataset.tag) {
+    const tags = new Set(state(id).tags ?? []);
+    tags.has(b.dataset.tag) ? tags.delete(b.dataset.tag) : tags.add(b.dataset.tag);
+    change(id, { tags: [...tags], ...(tags.size ? { status: 'fix' } : {}), resolved: false });
+    refreshRow(id);
+  } else if (b.hasAttribute('data-reopen')) {
+    change(id, { resolved: false, status: 'fix' });
+    refreshRow(id);
+  } else if (b.hasAttribute('data-voice') && it.voice) {
+    if (voice && !voice.paused && voice.dataset.id === id) { voice.pause(); b.setAttribute('aria-pressed', 'false'); return; }
+    stopAll();
+    voice = new Audio(it.voice);
+    voice.dataset.id = id;
+    voice.onended = voice.onpause = () => b.isConnected && b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-pressed', 'true');
+    voice.play().catch(() => b.setAttribute('aria-pressed', 'false'));
+  }
+});
+document.addEventListener('play', (e) => { if (e.target.matches?.('section video')) stopAll(e.target); }, true);
+
+const typing = new Map();
+document.addEventListener('input', (e) => {
+  if (!e.target.matches('textarea[data-note]')) return;
+  const id = e.target.closest('li').dataset.id;
+  fb[id] = { ...state(id), note: e.target.value };
+  clearTimeout(typing.get(id));
+  typing.set(id, setTimeout(() => { typing.delete(id); change(id, { resolved: false }); refreshRow(id); }, 900));
+});
+document.addEventListener('focusout', (e) => {
+  if (!e.target.matches('textarea[data-note]')) return;
+  const id = e.target.closest('li').dataset.id;
+  if (typing.has(id)) { clearTimeout(typing.get(id)); typing.delete(id); change(id, { resolved: false }); }
+  setTimeout(() => refreshRow(id), 0);
+});
+$('#ep').addEventListener('change', (e) => load(e.target.value));
+
+// jump to a number: the box in the header, or #12 in the address
+function jump(n) {
+  const it = all.find((x) => x.n === n);
+  if (!it) { toast(`Det finns inget nummer ${n}`); return; }
+  open.add(it.id);
+  if (!visible(it)) {
+    filter = 'all';
+    document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === 'all')));
+  }
+  applyFilter();
+  refreshRow(it.id);
+  seek(it, false);
+  const li = document.getElementById(`r-${it.id}`);
+  document.querySelectorAll('li.hit').forEach((c) => c.classList.remove('hit'));
+  li.classList.add('hit');
+  li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => li.querySelector('textarea')?.focus({ preventScroll: true }), 450);
+}
+$('#goto').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  const n = parseInt(e.target.value.replace(/\D/g, ''), 10);
+  if (n) jump(n);
+  e.target.value = '';
+  e.target.blur();
+});
+addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n) jump(n); });
+
+function connect() {
+  unsub?.();
+  if (!db) {
+    try { fb = JSON.parse(localStorage.getItem(`review:${ep}`) ?? '{}'); } catch { fb = {}; }
+    $('#save').textContent = 'Sparas bara i den här webbläsaren, använd Kopiera';
+    all.forEach((it) => refreshRow(it.id));
+    applyFilter();
+    return;
+  }
+  const slow = setTimeout(() => { $('#save').textContent = 'Når inte sparad feedback än'; }, 10000);
+  unsub = db.collection('feedback').where('episode', '==', ep).onSnapshot((snap) => {
+    clearTimeout(slow);
+    const next = {};
+    for (const d of snap.docs) { const v = d.data(); if (v?.item) next[v.item] = v; }
+    const changed = Object.keys({ ...fb, ...next }).filter((id) => JSON.stringify(fb[id] ?? {}) !== JSON.stringify(next[id] ?? {}));
+    for (const [id] of typing) if (fb[id]) next[id] = { ...next[id], note: fb[id].note };
+    fb = next;
+    changed.forEach(refreshRow);
+    tally();
+  }, () => { clearTimeout(slow); $('#save').textContent = 'Kunde inte läsa sparad feedback'; });
+}
+
+async function load(name) {
+  ep = name;
+  data = await (await fetch(`${name}/items.json`)).json();
+  data.items.forEach((it, i) => { it.n ??= i + 1; });
+  all = [...data.scenes.map((s) => ({ id: `scene-${s.index}`, kind: 'scene', scene: s.index, t0: s.t0, t1: s.t1, text: `Hela scenen: ${s.place}` })), ...data.items];
+  $('#title').textContent = `Granskning: ${data.title}`;
+  document.title = `Granskning ${data.title}`;
+  $('#meta').textContent = `${name} · renderad ${new Date(data.rendered).toLocaleString('sv-SE', { dateStyle: 'medium', timeStyle: 'short' })} · ${data.scenes.length} scener · ${data.items.length} repliker och stunder · ${clock(data.duration)}`;
+  fb = {};
+  open.clear();
+  build();
+  connect();
+}
+
+(async () => {
+  try {
+    const eps = await (await fetch('episodes.json')).json();
+    const sel = $('#ep');
+    sel.innerHTML = eps.map((e) => `<option value="${esc(e.episode)}">${esc(e.episode)}: ${esc(e.title)}</option>`).join('');
+    sel.hidden = eps.length < 2;
+    sel.value = eps[eps.length - 1].episode;
+    await load(sel.value);
+    const h = parseInt(location.hash.slice(1), 10);
+    if (h) jump(h);
+  } catch {
+    $('#main').innerHTML = '<p class="empty">Klippen kunde inte laddas.</p>';
+  }
+  try {
+    db = window.claude?.use ? await window.claude.use('db') : null;
+  } catch { db = null; }
+  if (data) connect();
+})();
+}
+</script>
+</body>
+</html>
