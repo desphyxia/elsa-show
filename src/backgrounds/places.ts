@@ -18,11 +18,22 @@ const skyLayer = (p: Pal, id: string, sun: [number, number]) => ({
 const frontSnow = (p: Pal) => ({ depth: 1.25, front: true, draw: (t: number, span: number) => snowfall(t, span, p.night ? 6 : 9, 0.85, 1.9, 31) });
 
 // ---------------------------------------------------------------- Snökullen
+/**
+ * Snökullen is a round hill: the characters stand highest on the rounded top in the middle of the stage and lower
+ * towards both sides (unlike Backen, which slopes one way down to the town). Ground height as a fraction of the
+ * screen from the top, at stage x in screen widths. blender/lib/places3d.py mirrors it for the 3D hill.
+ */
+export const SNOWY_HILL_TOP = { x: 0.625, halfWidth: 0.85, height: 0.16 };
+export const snowyHillGround = (x: number) => {
+  const d = Math.abs(x - SNOWY_HILL_TOP.x) / SNOWY_HILL_TOP.halfWidth;
+  return 0.9 - SNOWY_HILL_TOP.height * (d >= 1 ? 0 : 0.5 * (1 + Math.cos(Math.PI * d)));
+};
 function snowyHill(p: Pal, id: string, name: string): Background {
   return {
     id,
     name,
     ground: 0.9,
+    groundAt: snowyHillGround,
     width: 1.25,
     magicLight: p.night ? 1 : 0.5,
     layers: [
@@ -38,10 +49,24 @@ function snowyHill(p: Pal, id: string, name: string): Background {
       { depth: 0.6, draw: () => pine(p, 250, 700, 1.0) + pine(p, 110, 720, 0.8) + pine(p, 2080, 720, 0.9) + pine(p, 2330, 700, 1.05) },
       {
         depth: 1,
-        draw: (t, span) =>
-          `<path d="M-200 760 Q480 680 980 740 Q1460 690 2400 750 Q2700 720 2900 760 V1300 H-200Z" fill="${p.snow}" ${line(p)}/>` +
-          `<path d="M200 860 Q600 830 900 870 M1150 900 Q1450 870 1750 905 M1950 880 Q2150 860 2350 885" fill="none" stroke="${p.snowShade}" stroke-width="8" stroke-linecap="round"/>` +
-          snowfall(t, span, p.night ? 20 : 36, p.night ? 0.8 : 0.9),
+        draw: (t, span) => {
+          // the round top of the hill: its crest a little behind where the characters' feet are
+          const crest = (px: number) => snowyHillGround(px / 1920) * 1080 - 46;
+          const pts: string[] = [];
+          for (let x = -200; x <= span + 200; x += 40) pts.push(`${x} ${f(crest(x))}`);
+          const shade: string[] = [];
+          for (let x = 1100; x <= span + 200; x += 40) shade.push(`${x} ${f(crest(x) + 4)}`);
+          return (
+            `<path d="M${pts.join(' L')} V1300 H-200Z" fill="${p.snow}" ${line(p)}/>` +
+            // the shaded side of the hill, away from the sun
+            `<defs><linearGradient id="${id}-shade" x1="1100" y1="0" x2="1900" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${p.snowShade}" stop-opacity="0"/><stop offset="1" stop-color="${p.snowShade}" stop-opacity="0.55"/></linearGradient></defs>` +
+            `<path d="M${shade.join(' L')} V1300 H1100Z" fill="url(#${id}-shade)"/>` +
+            `<path d="M200 ${f(crest(200) + 120)} Q600 ${f(crest(600) + 90)} 900 ${f(crest(900) + 120)} M1350 ${f(crest(1350) + 110)} Q1650 ${f(crest(1650) + 90)} 1950 ${f(crest(1950) + 120)}" fill="none" stroke="${p.snowShade}" stroke-width="8" stroke-linecap="round"/>` +
+            // the hill's landmark: a big snow-capped stone on the top, and spruces down the sides
+            rock(p, 1960, crest(1960) + 8, 1.3) + pine(p, 150, crest(150) + 30, 0.9) + pine(p, 2300, crest(2300) + 30, 1.0) +
+            snowfall(t, span, p.night ? 20 : 36, p.night ? 0.8 : 0.9)
+          );
+        },
       },
       { depth: 1.3, front: true, draw: () => mound(p, -60, 1110, 520, 110) + mound(p, 2420, 1110, 460, 95) },
       frontSnow(p),

@@ -98,7 +98,7 @@ Magic: `{ "type": "magic", "character": "elsa", "spell": "iceBridge", "id": "bro
 Places, camera and props:
 - **Places** have layers that move with parallax when the camera moves, including foreground details in front of the characters.
 - **Wide places** let the camera pan: `forest` is 1.7 screens wide, and characters' x positions go up to the place's width.
-- **Terrain:** on `hill`, characters stand on the hilltop and follow the slope.
+- **Terrain:** on `hill` (Backen), characters stand on the plateau and follow the slope down to the right; on `snowy-hill` (Snökullen), they stand highest on the round top in the middle and lower towards both sides.
 - **Transitions:** each scene opens with a snowflake transition (`"transition": "snowflake" | "fade" | "cut"`).
 - **Camera:** the camera frames everyone automatically and follows walkers. It never crops the scene much: it pushes in at most 15 % (`MAX_ZOOM` in `src/render/camera.ts`), and everyone on stage stays in the picture. `group`, `medium` and `close` (`{ "type": "camera", "shot": "close", "on": "sven" }`) lean the framing toward that character; `auto` leans toward whoever is talking when not everyone fits; `wide` shows the whole screen width; `follow` tracks a walker.
 - **Props:**
