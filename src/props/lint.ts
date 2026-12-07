@@ -13,6 +13,8 @@ export const PROP_PALETTE = new Set(
     '#A0704A', '#F1E2C4', '#E3CFA6', '#6B4A8E', '#96D4F4', '#8A5A3B', '#FFE5D6',
     // prop wood, bark, cones and greens
     '#C99A6B', '#9C7148', '#B5845A', '#A8774F', '#6E5A50', '#5E9B5A', '#9ED6B6', '#86C7A3',
+    // the night sky in the telescope views (the places' night palette), and lamplit snow
+    '#1E2A5C', '#5C6E95',
   ].map((c) => c.toUpperCase())
 );
 

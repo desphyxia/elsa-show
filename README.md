@@ -53,9 +53,10 @@ To change a line, edit the text in the JSON and run the same command again. You 
   "scenes": [{
     "background": "snowy-hill",
     "cast": [ { "character": "elsa", "x": -0.2, "expression": "glad" },   // x: 0 = left, 1 = right, outside = off-stage
-              { "character": "anna", "x": 0.7 } ],
+              { "character": "anna", "x": 0.7, "depth": 0.5 } ],            // depth: 0 = front (default) … 1 = at the back
     "beats": [
       { "type": "move", "character": "elsa", "to": 0.38 },                                  // walk in
+      { "type": "move", "character": "elsa", "to": 0.45, "depth": 0.8 },                    // further into the place
       { "type": "move", "character": "anna", "to": { "character": "elsa", "side": "right" }, "gait": "run" },
       { "type": "line", "character": "anna", "text": "Elsa. Andas med mig. In…", "action": "holdHand", "toward": "elsa" },
       { "type": "line", "character": "narrator", "text": "Och så andades de." },          // voice-over
@@ -76,13 +77,13 @@ To change a line, edit the text in the JSON and run the same command again. You 
 |---|---|
 | characters | `elsa`, `anna`, `olof`, `kristoffer`, `sven` (Sven doesn't talk), `mamma`, `pappa`; `narrator` for voice-over lines |
 | backgrounds | `snowy-hill` (Snökullen) |
-| gaits (`move`) | `walk`, `run`, `tiptoe`, `hop`, `slide`, `trot`, `gallop`. Each body type does its own version: Olof hops, Sven trots and gallops. |
-| actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` `headOff` `tailWag` `crossEyes` (looking at your own nose). If a character can't do one, they do the closest thing instead. |
+| gaits (`move`) | `walk`, `run`, `tiptoe`, `hop`, `slide`, `trot`, `gallop`, `skate`. Each body type does its own version: Olof hops, Sven trots and gallops, and on skates Olof and Sven just slide. |
+| actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` (with `"hold": true` the character stays seated until the scene ends, e.g. falling asleep at the end of an episode; `hold` works for any action) `headOff` `tailWag` `crossEyes` (looking at your own nose) `bounce` `flopBack` `unwrap` `holdUp` `shakeGlobe` `sledRide` (sit on a sled; give it `seconds` for the whole ride) `headHop` `teeter` (wobbling for balance on new skates) `lieDown` (lies on the back, the head toward `toward`; in a bed: start the character `on` it; a long one ends by sitting up with a start). If a character can't do one, they do the closest thing instead. |
 | expressions | `neutral` `glad` `ledsen` `forvanad` `fundersam` `skrattar` `blyg` `stolt` `somnig` (sleepy, still blinks) `sover` (asleep: eyes shut, no blinking) `frustrerad` |
-| magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble` |
-| places (`background`) | `snowy-hill`, `snowy-hill-night`, `cabin` (Kristoffers stuga), `cabin-night` (Kvällsstugan), `forest` (Granskogen, wide), `stream` (Bäcken), `big-spruce` (Stora granen), `hill` (Backen: hilltop + slope), `slottet` (Slottet, from the garden in front of the gate; wide), `slottet-night` (Slottet på kvällen), `systrarnas-rum` (Elsas och Annas rum; wide, indoors), `systrarnas-rum-night` (the same at bedtime), `koket` / `koket-night` (Köket), `familjerummet` / `familjerummet-night` (Familjerummet, with the fire), `istornet` / `istornet-night` (Istornet, Elsa's ice workshop; the magic cue by day), `tronsalen` / `tronsalen-night` (Tronsalen: 1.6 screens wide, the doors at the left, the thrones at the right), `stortorget` / `stortorget-night` (Stortorget, with the ice rink and the clock tower), `hamnen` / `hamnen-night` (Hamnen, on the quay), `issjon` / `issjon-night` (Issjön, Kristoffer's ice lake; characters stand on the ice), `slottstradgarden` / `slottstradgarden-night` (Slottsträdgården, with the castle behind), `title-night` |
+| magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble` `frostStar` `iceStar` `frostBreath` `globeSnow` |
+| places (`background`) | `snowy-hill`, `snowy-hill-night`, `cabin` (Kristoffers stuga), `cabin-night` (Kvällsstugan), `forest` (Granskogen, wide), `stream` (Bäcken), `big-spruce` (Stora granen), `hill` (Backen: hilltop + slope), `backen` (Backen: the whole long sledging slope, from the top far above the screen down to the flat; 3.6 screens wide), `slottet` (Slottet, from the garden in front of the gate; wide), `slottet-night` (Slottet på kvällen), `systrarnas-rum` (Elsas och Annas rum; wide, indoors), `systrarnas-rum-night` (the same at bedtime), `koket` / `koket-night` (Köket), `familjerummet` / `familjerummet-night` (Familjerummet, with the fire), `istornet` / `istornet-night` (Istornet, Elsa's ice workshop; the magic cue by day), `tronsalen` / `tronsalen-night` (Tronsalen: 1.6 screens wide, the doors at the left, the thrones at the right), `stortorget` / `stortorget-night` (Stortorget, with the ice rink and the clock tower), `hamnen` / `hamnen-night` (Hamnen, on the quay), `issjon` / `issjon-night` (Issjön, Kristoffer's ice lake; characters stand on the ice), `slottstradgarden` / `slottstradgarden-night` (Slottsträdgården, with the castle behind and the frozen pond in front to skate on; wide), `stjarntornet` / `stjarntornet-night` (Stjärntornet, the observatory with the roof hatch; one screen wide so the view through the telescope is centred), `title-night` |
 | camera shots (`camera` beat) | `auto` (frames everyone), `wide`, `group` (+`on: [..]`), `medium`/`close`/`follow` (+`on: "anna"`) |
-| props (`prop` beat) | `carrot`, `christmas-carrot`, `carrot-basket`, `pine-cone`, `mitten`, `hat`, `sled`, `lantern`, `cocoa`, `hare-snowman`, `drake-med-paraply`, plus any you add (see `docs/prop-generator.md`) |
+| props (`prop` beat) | `carrot`, `christmas-carrot`, `carrot-basket`, `pine-cone`, `mitten`, `hat`, `sled`, `lantern`, `cocoa`, `hare-snowman`, `drake-med-paraply`; Christmas props in `src/props/christmas.ts` (sleds, presents, hats, the snow globe…); birthday props in `src/props/birthday.ts` (the cake, skates and skate blades, snow lanterns, the planet telescope and the views through it, Stjärntornet's roof hatch, a blanket, Anna's duvet for lying in bed with `flopBack`); plus any you add (see `docs/prop-generator.md`) |
 | more characters | `snowhare` (made by magic), `harunge1`–`harunge3` (the hare kids) |
 
 Magic: `{ "type": "magic", "character": "elsa", "spell": "iceBridge", "id": "bro", "from": 0.32, "to": 0.78 }`.
@@ -99,17 +100,22 @@ Places, camera and props:
 - **Places** have layers that move with parallax when the camera moves, including foreground details in front of the characters.
 - **Wide places** let the camera pan: `forest` is 1.7 screens wide, and characters' x positions go up to the place's width.
 - **Terrain:** on `hill` (Backen), characters stand on the plateau and follow the slope down to the right; on `snowy-hill` (Snökullen), they stand highest on the round top in the middle and lower towards both sides.
+- **Tall places:** `backen` reaches far above the screen (`top` in a place): the camera rises and sinks so everyone stays in the picture, and `follow` rides down the hill with them. Riders in a sled that follows the slope (`follow` with tilt, everyone in `sledRide`) sit along the tilted sled and tilt with it.
+- **Depth:** characters and props stand at a `depth` from 0 (the front, default) to 1 (the back: by the back wall indoors). Further in is smaller, higher up in the picture and moves with the parallax of the back, and whoever is further in is drawn behind whoever is in front, so a group can stand in rows. Set it in the cast, on a `move` (a move to a character takes their depth), or on a `prop`. Held props follow their holder. Walking straight in or out keeps facing the front (the characters have no back view). Magic stays at the front.
+- **Furniture:** places can have furniture drawn among the characters at its depth, and surfaces to stand, sit or lie on. In `systrarnas-rum` the beds stand at the back wall: `{ "character": "anna", "x": 0.975, "depth": 1, "on": "annas-sang" }` with a held `lieDown` toward `left` is Anna asleep under her duvet; a `move` without `on` takes her out of bed again (`elsas-sang` is Elsa's).
 - **Transitions:** each scene opens with a snowflake transition (`"transition": "snowflake" | "fade" | "cut"`).
-- **Camera:** the camera frames everyone automatically and follows walkers. It never crops the scene much: it pushes in at most 15 % (`MAX_ZOOM` in `src/render/camera.ts`), and everyone on stage stays in the picture. `group`, `medium` and `close` (`{ "type": "camera", "shot": "close", "on": "sven" }`) lean the framing toward that character; `auto` leans toward whoever is talking when not everyone fits; `wide` shows the whole screen width; `follow` tracks a walker.
+- **Camera:** the camera frames everyone automatically and follows walkers. It never crops the scene: it doesn't push in (`MAX_ZOOM` in `src/render/camera.ts` is 1), so on a wide place it pans instead. `group`, `medium` and `close` (`{ "type": "camera", "shot": "close", "on": "sven" }`) lean the framing toward that character; `auto` leans toward whoever is talking when not everyone fits; `wide` shows the whole screen width; `follow` tracks a walker.
 - **Props:**
   - Place one: `{ "type": "prop", "id": "korg", "prop": "carrot-basket", "x": 0.5 }`.
   - Hold one: `{ "type": "prop", "id": "julmorot", "prop": "christmas-carrot", "attach": { "character": "sven", "part": "head", "at": [222, 322] } }`.
+  - Turn a held prop with `attach.rot` (a cake held level, a telescope held out).
+  - Ride along: `follow: { character, dx }` keeps a sled under its riders.
   - Move, drop or hide: use `x`/`height`/`tween`, `drop: true` or `hide: true`.
 - **Example:** `scripts/reels/world-reel.json`. Overview sheets: `design/sheets/places.png` (`npx tsx tools/places-sheet.ts && node tools/render-sheets.cjs places`) and `design/sheets/props.png`.
 - **The world:** every place the show can go (castle, capital, kingdom, neighbour lands) is designed in `docs/world-design.md`, with five map levels drawn from `design/world/world.json` (`node tools/world-maps.cjs --png`; clickable atlas: `design/world/atlas.html`).
 
 Sound, made in code (free; `src/audio`):
-- **Music:** cues are `theme` (the intro jingle), `morning`, `mystery`, `magic` and `lullaby`, all original and in F major. Change music with `{ "type": "music", "cue": "mystery" }`; it plays until the next music beat. Without music beats, a cue is chosen per place.
+- **Music:** cues are `theme` (the intro jingle), `morning`, `mystery`, `magic`, `lullaby`, `birthday` (a festive fanfare) and `waltz` (a skating waltz), all original and in F major. Change music with `{ "type": "music", "cue": "mystery" }`; it plays until the next music beat. Without music beats, a cue is chosen per place.
 - **Effects, automatically:** footsteps for every gait (Sven's hooves jingle his collar bell), sounds for actions (munching, sniffing, landings in the snow, claps), magic (chimes, a glassy clink per bridge block, swishes) and scene transitions.
 - **Place sound:** wind, the trickling stream, birds in the forest, the crackle at the evening cabin.
 - **Extra effects** when the script wants them: `{ "type": "sfx", "sound": "snort", "character": "sven" }`. Available sounds are in `src/audio/sfx-names.ts`.
@@ -117,6 +123,7 @@ Sound, made in code (free; `src/audio`):
 - **Caching:** the soundtrack is cached by the timeline's content. `--no-sound` gives voices only.
 - **The intro:** `npm run episode -- scripts/intro.json`.
 - **Episode 1:** `npm run episode -- scripts/ep01.json` (intro, title card and all 11 scenes of "Var är Olofs morot?", about 6½ minutes).
+- **Episode 3:** `npm run episode -- scripts/ep03.json` ("Grattis, Anna!", about 7 minutes; the script is `docs/episode-3-script.md`).
 
 Move targets:
 - a number (an x position)
@@ -154,7 +161,20 @@ npm run typecheck
 npm run sheets           # rebuild the rig parts + character sheets (design/sheets/*.png)
 npx tsx tools/preview.ts out/proto.timeline.json 12   # quick frame strip -> out/proto.preview.html
 npx remotion studio src/remotion/index.ts             # interactive preview (Remotion Studio)
+npm run review -- ep03   # review clips for feedback -> out/review/ (see below)
 ```
+
+### Review page
+
+`npm run review -- ep03` cuts the rendered episode into one video per scene and lists every line (a chorus is one
+line) and every stretch without lines, numbered #1, #2… through the episode, with each line's voice on its own.
+`out/review/` is a page (`tools/review/index.html`) published as a claude.ai artifact: per scene the video and,
+under it, the numbered list. Tap a number to play that line in the scene, the speaker icon for the voice alone, the
+line itself to mark it *Bra* or *Åtgärda*, tag what is wrong (Röst, Ljud, Musik, Bild, Rörelse, Timing) and write a
+note; each scene also has a row for the scene as a whole. Feedback is saved in the artifact's database (collection
+`feedback`, doc `<episode>~<item id>`, with the number in `n`), so Claude can read it and mark items as fixed
+(`resolved`, `reply`); *Kopiera feedback* gives the same as plain text. After a new render, run the command again and
+republish `out/review/`.
 
 ## Structure
 

@@ -2,7 +2,7 @@
 // The API key is read from the environment (or .env) and never logged.
 import fs from 'node:fs';
 import path from 'node:path';
-import type { CharTiming, VoiceConfig } from './types';
+import type { CharTiming, LineContext, VoiceConfig } from './types';
 
 const API = 'https://api.elevenlabs.io/v1';
 
@@ -12,6 +12,8 @@ export const MODEL_COST: Record<string, number> = {
   eleven_flash_v2_5: 0.5,
   eleven_multilingual_v2: 1,
   eleven_v3: 1,
+  eleven_v4: 1,
+  eleven_v4_turbo: 0.5,
 };
 
 export function loadEnv(root: string) {
@@ -29,17 +31,23 @@ function apiKey(): string {
   return k;
 }
 
+/** Models that accept language_code (enforcing the language); the others refuse a request that sends it. */
+const LANGUAGE_CODE_MODELS = new Set(['eleven_turbo_v2_5', 'eleven_flash_v2_5', 'eleven_v4', 'eleven_v4_turbo']);
+
 export async function synthesizeWithTimestamps(
   text: string,
   voice: VoiceConfig,
-  seed?: number
+  seed?: number,
+  context?: LineContext
 ): Promise<{ audio: Buffer; timings: CharTiming[] }> {
   const body = {
     text,
     model_id: voice.model,
-    language_code: voice.language,
+    ...(LANGUAGE_CODE_MODELS.has(voice.model) ? { language_code: voice.language } : {}),
     voice_settings: voice.settings,
     ...(seed ? { seed } : {}),
+    ...(context?.previous ? { previous_text: context.previous } : {}),
+    ...(context?.next ? { next_text: context.next } : {}),
   };
   let lastErr: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {

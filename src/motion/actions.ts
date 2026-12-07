@@ -3,12 +3,17 @@
 // Sven has his own versions where it matters.
 import { mergePoses } from '../rig/render';
 import type { CharacterRig, Expression, EyeShape, MouthShape } from '../rig/types';
-import { arms, bump, envelope, keyed, keyedN, mirrorPose, scalePose, snowSpray, TAU, type Pose } from './core';
+import { arms, bump, clamp, envelope, keyed, keyedN, mirrorPose, scalePose, snowSpray, TAU, type Pose } from './core';
 
 export const ACTIONS = [
   'wave', 'jump', 'surprised', 'nod', 'point', 'clap', 'hug', 'holdHand', 'laugh', 'fallLaugh',
   'think', 'shrug', 'crossArms', 'dig', 'sniff', 'lookAround', 'shiver', 'dance', 'sneeze', 'breathe',
   'shakeHead', 'highFive', 'munch', 'prance', 'sitDown', 'headOff', 'tailWag', 'crossEyes',
+  // episode 2: bouncing on a bed, flopping back into it, unwrapping, holding something up, shaking the
+  // snow globe, riding a sled, and Olof's head hopping over to someone next to him
+  'bounce', 'flopBack', 'unwrap', 'holdUp', 'shakeGlobe', 'sledRide', 'headHop',
+  // episode 3: wobbling for balance on new skates; lying down (asleep in bed)
+  'teeter', 'lieDown',
   // magic poses (usually triggered by a magic beat)
   'blow', 'castForward', 'castSpin', 'shapeSnow', 'castWobble', 'castUp',
 ] as const;
@@ -20,6 +25,8 @@ export const ACTION_DURATION: Record<Action, number> = {
   laugh: 1.4, fallLaugh: 2.2, think: 1.8, shrug: 1.0, crossArms: 1.8, dig: 1.6, sniff: 1.2,
   lookAround: 1.8, shiver: 1.2, dance: 2.0, sneeze: 1.4, breathe: 3.0, shakeHead: 0.9, highFive: 1.0,
   munch: 1.4, prance: 1.4, sitDown: 1.6, headOff: 2.4, tailWag: 1.2, crossEyes: 1.8,
+  bounce: 1.8, flopBack: 2.0, unwrap: 1.6, holdUp: 1.8, shakeGlobe: 2.4, sledRide: 3.0, headHop: 3.0,
+  teeter: 2.4, lieDown: 2.0,
   blow: 1.6, castForward: 2.2, castSpin: 2.0, shapeSnow: 2.0, castWobble: 2.8, castUp: 2.6,
 };
 
@@ -72,10 +79,12 @@ function resolve(rig: CharacterRig, a: Action): Action {
       wave: 'nod', point: 'nod', clap: 'prance', hug: 'nod', holdHand: 'nod', think: 'sniff', shrug: 'shakeHead',
       crossArms: 'nod', dig: 'sniff', highFive: 'nod', fallLaugh: 'sitDown', headOff: 'laugh', dance: 'prance',
       blow: 'nod', castForward: 'nod', castSpin: 'prance', shapeSnow: 'nod', castWobble: 'shakeHead', castUp: 'prance',
+      bounce: 'prance', flopBack: 'sitDown', unwrap: 'sniff', holdUp: 'nod', shakeGlobe: 'nod', headHop: 'laugh',
+      teeter: 'shakeHead', lieDown: 'sitDown',
     };
     return map[a] ?? a;
   }
-  if (a === 'headOff' && k !== 'snowman') return 'laugh';
+  if ((a === 'headOff' || a === 'headHop') && k !== 'snowman') return 'laugh';
   if (a === 'tailWag') return 'dance';
   if (a === 'prance') return 'jump';
   return a;
@@ -191,8 +200,10 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
     }
     case 'fallLaugh':
     case 'sitDown': {
-      // plop down on the bum (front view: squash down, feet kick up)
-      const down = keyedN(u, [[0, 0], [0.18, 1], [0.82, 1], [1, 0]]);
+      // plop down on the bum (front view: squash down, feet kick up). A long sit (falling asleep in a chair)
+      // keeps the plop quick: at most 0.3 s down and 0.3 s up again.
+      const r = Math.min(0.18, 0.3 / dur);
+      const down = keyedN(u, [[0, 0], [r, 1], [1 - r, 1], [1, 0]]);
       out.sy = 1 - 0.18 * down;
       out.sx = 1 + 0.06 * down;
       const kick = a === 'fallLaugh' ? Math.abs(Math.sin(TAU * 2.5 * t)) : 0.4;
@@ -217,9 +228,9 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
         out.expression = 'skrattar';
         out.mouth = Math.sin(TAU * 5 * t) > 0 ? 'smile' : 'a';
         out.add = mergePoses(out.add, { [head]: { rot: 4 * Math.sin(TAU * 5 * t) * down } });
-      } else {
+      } else if (dur <= 3) {
         out.expression = u < 0.35 ? 'forvanad' : 'glad';
-      }
+      } // a long sit (settling down, falling asleep) keeps the face the script gives
       break;
     }
     case 'think': {
@@ -451,6 +462,133 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
     }
     case 'tailWag': {
       out.add = { tail: { rot: 22 * Math.sin(TAU * 4 * t) * env(0.15) } };
+      break;
+    }
+    case 'bounce': {
+      // three happy hops on the spot (on a bed), arms up
+      const w = env(0.15);
+      out.lift = -46 * Math.abs(Math.sin((TAU * 3 * t) / dur / 2)) * w;
+      if (rig.motion.armsUp) {
+        out.target = rig.poses[rig.motion.armsUp];
+        out.targetW = 0.7 * w;
+      }
+      out.expression = 'skrattar';
+      break;
+    }
+    case 'flopBack': {
+      // falls back onto the pillow as if fainting: sinks down behind the quilt, tips back, arms out, eyes closed.
+      // A long one (asleep in bed when the scene opens, then up with a start) lies down and sits up quickly.
+      const r1 = dur > 4 ? 0.4 / dur : 0.2;
+      const r2 = dur > 4 ? 0.36 / dur : 0.12;
+      const down = keyedN(u, [[0, 0], [r1, 1], [1 - r2, 1], [1, 0]]);
+      out.lift = 130 * down;
+      out.rot = -dir * 9 * down;
+      out.target = arms(rig, 95, 20, -95, -20);
+      out.targetW = down;
+      out.eyes = down > 0.6 ? 'closed' : undefined;
+      out.mouth = down > 0.6 ? 'o' : undefined;
+      break;
+    }
+    case 'lieDown': {
+      // lies down on the back, on whatever is underfoot (a bed: `on` it in the script), the head toward
+      // `toward` and the legs the other way. Quickly down, and quickly up again at the end: in a long one
+      // (asleep when the scene opens) that is sitting up with a start. Held, it stays lying.
+      const r1 = Math.min(0.3, 0.5 / dur);
+      const r2 = Math.min(0.25, 0.4 / dur);
+      const down = keyedN(u, [[0, 0], [r1, 1], [1 - r2, 1], [1, 0]]);
+      // expressive characters do everything bigger: lying is lying, so undo that here
+      const e = rig.motion.style.expressiveness || 1;
+      // turn around the hips; the side then rests on what is underfoot
+      const hip = rig.ground - 0.3 * (rig.ground - rig.faceBox[1]);
+      const thick = 0.1 * rig.size[0]; // sinks a little into the mattress
+      out.pivot = [rig.size[0] / 2, hip];
+      out.rot = (dir * 80 * down) / e; // the pillow raises the head a little
+      out.lift = ((rig.ground - hip - thick) * down) / e;
+      // calm breathing
+      out.sy = 1 + (0.012 * Math.sin((TAU * t) / 3.4) * down) / e;
+      out.target = arms(rig, 6, 4, -6, -4);
+      out.targetW = down;
+      out.look = down > 0.5 ? [0, 0] : undefined;
+      break;
+    }
+    case 'unwrap': {
+      // hands down in front tearing at the paper (left, right, left…), then a little "ta-da"
+      const w = env(0.2);
+      const tear = Math.sin(TAU * 3.2 * t);
+      out.target = keyed(u, [
+        [0, arms(rig, -15 + 18 * tear, -60, 15 + 18 * tear, 60)],
+        [0.72, arms(rig, -15 + 18 * tear, -60, 15 + 18 * tear, 60)],
+        [0.85, arms(rig, 70, 30, -70, -30)],
+      ]);
+      out.targetW = w;
+      out.add = { [head]: { dy: (u < 0.72 ? 5 : 0) * w } };
+      out.look = u < 0.72 ? [0, 1] : undefined;
+      out.expression = u > 0.75 ? 'glad' : undefined;
+      break;
+    }
+    case 'holdUp': {
+      // shows something held in both hands, raised in front of the chest
+      const w = env(0.25);
+      out.target = arms(rig, 28, -112, -28, 112);
+      out.targetW = w;
+      out.add = { [head]: { rot: -3 * w } };
+      out.expression = 'glad';
+      break;
+    }
+    case 'shakeGlobe': {
+      // both hands hold it up and shake it… then hold still and watch the snow fall
+      const w = env(0.2);
+      const sh = u < 0.42 ? Math.sin(TAU * 5 * t) : 0;
+      out.target = arms(rig, 28 + 14 * sh, -112, -28 + 14 * sh, 112);
+      out.targetW = w;
+      out.rot = 2 * sh * w;
+      out.look = u > 0.42 ? [0, -0.4] : undefined;
+      out.expression = u > 0.42 ? 'glad' : undefined;
+      break;
+    }
+    case 'sledRide': {
+      // sitting low on a sled the whole way, arms in the air, bobbing over the snow
+      const down = keyedN(u, [[0, 0], [0.08, 1], [0.94, 1], [1, 0]]);
+      out.sy = 1 - 0.16 * down;
+      out.sx = 1 + 0.05 * down;
+      out.lift = -4 * Math.abs(Math.sin(TAU * 2.2 * t)) * down;
+      out.sit = down;
+      if (sven) {
+        out.sy = 1;
+        out.sx = 1;
+        out.rot = 10 * down;
+        out.pivot = [380, 556];
+      } else if (rig.motion.armsUp) {
+        out.target = rig.poses[rig.motion.armsUp];
+        out.targetW = 0.85 * down;
+      }
+      out.expression = 'skrattar';
+      out.mouth = 'a';
+      break;
+    }
+    case 'teeter': {
+      // wobbling on new skates: arms windmill (each its own way), the body rocks side to side, little catches
+      const w = env(0.2);
+      const r1 = Math.sin(TAU * 1.6 * t), r2 = Math.sin(TAU * 1.6 * t + 2.2);
+      out.target = arms(rig, 70 + 40 * r1, 20 + 50 * r2, -70 - 40 * r2, -20 - 50 * r1);
+      out.targetW = w;
+      out.rot = 9 * Math.sin(TAU * 0.9 * t) * w;
+      out.lift = -6 * Math.abs(Math.sin(TAU * 1.8 * t)) * w;
+      const [f1, f2] = rig.motion.feet;
+      out.add = {
+        ...(f1 ? { [f1]: { dx: -10 * Math.max(0, Math.sin(TAU * 0.9 * t)) * w, rot: 12 * Math.sin(TAU * 0.9 * t) * w } } : {}),
+        ...(f2 ? { [f2]: { dx: 10 * Math.max(0, -Math.sin(TAU * 0.9 * t)) * w, rot: 12 * Math.sin(TAU * 0.9 * t) * w } } : {}),
+      };
+      out.expression = 'forvanad';
+      out.mouth = 'o';
+      break;
+    }
+    case 'headHop': {
+      // Olof's head flies up and over to the side (onto someone's antlers)… stays there… and hops back
+      const hop = keyedN(u, [[0, 0], [0.08, 0], [0.25, 1], [0.82, 1], [0.97, 0], [1, 0]]);
+      const arc = Math.sin(Math.PI * clamp((u - 0.08) / 0.17)) * (u < 0.25 ? 1 : 0) + Math.sin(Math.PI * clamp((u - 0.82) / 0.15)) * (u > 0.82 ? 1 : 0);
+      out.add = { [head]: { dx: dir * 215 * hop, dy: -205 * hop - 90 * arc, rot: dir * 20 * hop } };
+      out.expression = 'skrattar';
       break;
     }
   }

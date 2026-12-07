@@ -234,7 +234,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
     lowpass(x, 500);
   });
   // indoors the wind is only a faint murmur outside the windows
-  const indoors = /^(systrarnas-rum|koket|familjerummet|istornet|tronsalen)/.test(place);
+  const indoors = /^(systrarnas-rum|koket|familjerummet|stjarntornet|istornet|tronsalen)/.test(place);
   let out = scale(wind, place === 'hill' || place.startsWith('issjon') ? 0.9 : indoors ? 0.12 : 0.55);
   if (place === 'stream') {
     // a trickling stream: band-passed noise with gentle random gurgles

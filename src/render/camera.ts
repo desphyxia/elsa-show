@@ -5,7 +5,7 @@
 // Everything eases; there are no cuts inside a scene.
 // The camera never crops the scene much: everyone on stage stays in the picture, and it
 // pushes in at most MAX_ZOOM. Shots on someone just lean the framing toward them.
-import { BACKGROUNDS, groundAt, stageWidth } from '../backgrounds';
+import { BACKGROUNDS, depthAt, groundAt, stageTop, stageWidth } from '../backgrounds';
 import { CHARACTERS } from '../characters';
 import type { FxEvent } from '../fx';
 import { clamp, easeInOut } from '../motion/core';
@@ -35,11 +35,12 @@ function bodyBox(tl: Timeline, id: string, frame: number) {
   const tr = motionTracks(tl).get(id);
   if (!tr || Number.isNaN(tr.x[frame])) return null;
   const rig = CHARACTERS[id];
-  const s = stageScale(rig, tl);
   const sc = sceneAt(tl, frame);
   const bg = BACKGROUNDS[sc.background];
+  const dz = depthAt(bg, tr.z[frame]);
+  const s = stageScale(rig, tl) * dz.scale;
   const x = tr.x[frame] * tl.width;
-  const feet = bg.ground * tl.height + tr.yOff[frame];
+  const feet = (bg.ground + dz.dy) * tl.height + tr.yOff[frame];
   const [, fy, , fh] = rig.faceBox;
   return {
     x,
@@ -99,9 +100,13 @@ function buildTrack(tl: Timeline): Camera[] {
   const kFollow = 1 - Math.exp(-1 / tl.fps / 0.3);
   const margin = 0.06 * W;
   const cyFor = (zoom: number) => tl.height * 0.9 - 0.4 * H / zoom; // keeps the ground line where it is in the frame
+  // tall places (a long hill): the camera also rises and sinks, dy px above the usual height (≤ 0)
+  let dy = 0;
   for (let f = 0; f < tl.durationInFrames; f++) {
     const sc = sceneAt(tl, f);
-    const stageW = stageWidth(BACKGROUNDS[sc.background]) * W;
+    const bg = BACKGROUNDS[sc.background];
+    const stageW = stageWidth(bg) * W;
+    const top = stageTop(bg) * H;
     const shot = shotAt(tl, f);
     const people = onStage(tl, f).filter((p) => !p.leaving || p.b.x > 0);
     // the stretch that has to be in the picture: where everyone is, and where walkers are heading
@@ -124,11 +129,21 @@ function buildTrack(tl: Timeline): Camera[] {
       const z = Math.min(zoom, Math.max(0.55, W / (hi - lo + 2 * ROOM * W)));
       return { zoom: z, cx: (lo + hi) / 2, cy: cyFor(z) };
     };
+    // how high the camera wants to be: the lowest feet on the usual ground line of the picture,
+    // unless that would cut off someone's head higher up
+    const wantDy = (group: typeof people) => {
+      if (!top || !group.length) return 0;
+      const feet = Math.max(...group.map((p) => p.b.feet));
+      const head = Math.min(...group.map((p) => p.b.top));
+      return clamp(Math.min(feet - 0.9 * H, head - 0.05 * H), -top, 0);
+    };
     if (sc.from !== scene || !cur) {
       // a new place starts already framed: everyone in, the stage's edges respected
       scene = sc.from;
       const mid = Number.isFinite(lo) ? (lo + hi) / 2 : W / 2;
+      dy = wantDy(people);
       cur = fit(1, clamp(mid, W / 2, Math.max(W / 2, stageW - W / 2)));
+      cur.cy += dy;
       tgt = cur;
     }
     if (shot.shot === 'follow' && shot.on.length) {
@@ -138,28 +153,46 @@ function buildTrack(tl: Timeline): Camera[] {
         const tr = motionTracks(tl).get(p.id)!;
         const ahead = tr.x[Math.min(tl.durationInFrames - 1, f + Math.round(0.4 * tl.fps))];
         const lead = Number.isNaN(ahead) ? p.b.x : ahead * W + (ahead * W - p.b.x) * 0.6;
-        tgt = { zoom: cur.zoom, cx: lead, cy: cur.cy };
-        cur = { zoom: cur.zoom, cx: cur.cx + (lead - cur.cx) * kFollow, cy: cur.cy };
+        // and up or down the hill with them, looking ahead: down a slope their feet sit a bit higher in the picture
+        // (and whoever rides with them, the lowest one's feet kept in the picture)
+        if (top) {
+          const step = (Number.isNaN(ahead) ? p.b.x / W : ahead) - p.b.x / W;
+          let feet = -Infinity;
+          let head = Infinity;
+          for (const q of people) {
+            if (Math.abs(q.b.x - p.b.x) > 0.45 * W) continue;
+            const qx = q.b.x / W;
+            const d = (groundAt(bg, qx + step) - groundAt(bg, qx)) * H;
+            feet = Math.max(feet, q.b.feet + d);
+            head = Math.min(head, q.b.top + d);
+          }
+          // the lowest feet on the usual ground line if everyone fits, otherwise the group in the middle
+          const want = feet - head < 0.85 * H ? feet - 0.9 * H : (feet + head) / 2 - 0.5 * H;
+          dy += (clamp(want, -top, 0) - dy) * kFollow;
+        }
+        tgt = { zoom: cur.zoom, cx: lead, cy: cyFor(cur.zoom) + dy };
+        cur = { zoom: cur.zoom, cx: cur.cx + (lead - cur.cx) * kFollow, cy: cyFor(cur.zoom) + dy };
         out.push(cur);
         continue;
       }
     }
     // hold: only move if someone would otherwise be (or come) out of the picture; never zoom back in
     tgt = fit(Math.min(cur.zoom, tgt!.zoom), tgt!.cx);
+    dy += (wantDy(people) - dy) * k;
     cur = {
       zoom: Math.exp(lerp(Math.log(cur.zoom), Math.log(tgt.zoom), k)),
       cx: lerp(cur.cx, tgt.cx, k),
-      cy: lerp(cur.cy, tgt.cy, k),
+      cy: cyFor(Math.exp(lerp(Math.log(cur.zoom), Math.log(tgt.zoom), k))) + dy,
     };
     out.push(cur);
   }
   return out;
 }
 
-function clampToStage(c: Camera, W: number, H: number, stageW: number): Camera {
+function clampToStage(c: Camera, W: number, H: number, stageW: number, top = 0): Camera {
   const hw = W / (2 * c.zoom);
   const hh = H / (2 * c.zoom);
-  return { zoom: c.zoom, cx: clamp(c.cx, hw, Math.max(hw, stageW - hw)), cy: clamp(c.cy, hh, H - hh) };
+  return { zoom: c.zoom, cx: clamp(c.cx, hw, Math.max(hw, stageW - hw)), cy: clamp(c.cy, hh - top, H - hh) };
 }
 
 let trackKey = '';
@@ -185,7 +218,9 @@ export function cameraAt(tl: Timeline, _fxList: FxEvent[], frame: number, _groun
   const base = cameraRaw(tl, frame);
   const sc = sceneAt(tl, frame);
   const stageW = stageWidth(BACKGROUNDS[sc.background]) * W;
-  return clampToStage({ zoom: Math.max(1, base.zoom), cx: base.cx, cy: H / 2 }, W, H, stageW);
+  // 2D keeps the ground line where it is, except in tall places, where the camera rises with the hill
+  const dy = base.cy - (H * 0.9 - (0.4 * H) / base.zoom);
+  return clampToStage({ zoom: Math.max(1, base.zoom), cx: base.cx, cy: H / 2 + dy }, W, H, stageW, stageTop(BACKGROUNDS[sc.background]) * H);
 }
 
 export const cameraTransform = (c: Camera, W: number, H: number) =>

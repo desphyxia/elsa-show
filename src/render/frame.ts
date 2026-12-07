@@ -1,6 +1,6 @@
 // Timeline + frame -> full SVG for that frame. Pure and deterministic; used by
 // the Remotion composition and by Node previews/tests.
-import { BACKGROUNDS, groundAt, renderLayers } from '../backgrounds';
+import { BACKGROUNDS, depthAt, groundAt, layerTransform, renderLayers } from '../backgrounds';
 import { PROPS } from '../props';
 import type { PropState } from '../timeline/build';
 import { flake } from '../fx/render';
@@ -14,7 +14,8 @@ import { renderFx } from '../fx/render';
 import { rand } from '../motion/core';
 import { cameraAt, cameraTransform } from './camera';
 import { apply, chainMatrix, handPoint, mul, rotate, scale, svgMatrix, translate, type Mat } from './geom';
-import { bodyAt, bodyTurn, motionTracks, presenceAt, sceneAt, seedFor, stageScale } from './motion-cache';
+import { bodyAt, bodyTurn, motionTracks, presenceAt, propStateAt, sceneAt, seedFor, stageScale } from './motion-cache';
+export { propStateAt };
 
 export { STAGE_SCALE } from './motion-cache';
 const EXPR_BLEND = 4; // frames
@@ -102,7 +103,7 @@ export function characterFrame(tl: Timeline, rig: CharacterRig, frame: number) {
   state.blink = state.eyeShape === undefined && (state.lid ?? 0) < 0.9 && isBlinking(t, seed);
   state.pose = pose;
   state.hidden = hiddenParts(tl, rig.id, frame);
-  return { state, body, mirror, x: tr.x[frame] };
+  return { state, body, mirror, x: tr.x[frame], z: tr.z[frame] };
 }
 
 export function renderFrame(tl: Timeline, frame: number): string {
@@ -111,41 +112,54 @@ export function renderFrame(tl: Timeline, frame: number): string {
   const t = frame / tl.fps;
   const groundY = bg.ground * tl.height;
   const tracks = motionTracks(tl);
-  const placed = new Map<string, { M: Mat; pose: RigState['pose'] }>();
-  const chars = scene.cast
-    .map((c, i) => {
+  const W = tl.width;
+  const H = tl.height;
+  const fxList = tl.fx.filter((e) => e.from >= scene.from && e.from < scene.from + scene.durationInFrames);
+  const cam = cameraAt(tl, fxList, frame, groundY);
+  // things further into the room move with the parallax of the back wall
+  const shift = (z: number) => (cam.cx - W / 2) * (1 - depthAt(bg, z).parallax);
+  // everything in the world is drawn back to front: by depth, then (at the same depth) props behind,
+  // characters in cast order, then props in front and things held
+  const items: { z: number; band: number; order: number; svg: string }[] = [];
+  const placed = new Map<string, { M: Mat; pose: RigState['pose']; z: number }>();
+  scene.cast.forEach((c, i) => {
       const rig = CHARACTERS[c.character];
       const pres = presenceAt(tl, rig.id, frame);
-      if (!pres.visible) return '';
-      const { state, body, mirror, x } = characterFrame(tl, rig, frame);
-      if (Number.isNaN(x)) return '';
-      const s = stageScale(rig, tl);
-      const cx = x * tl.width;
+      if (!pres.visible) return;
+      const { state, body, mirror, x, z } = characterFrame(tl, rig, frame);
+      if (Number.isNaN(x)) return;
+      const dz = depthAt(bg, z);
+      const s = stageScale(rig, tl) * dz.scale;
+      const cx = x * tl.width + shift(z);
+      const groundY = (bg.ground + dz.dy) * H;
       const yOff = tracks.get(rig.id)?.yOff[frame] ?? 0;
       const fx = rig.size[0] / 2;
       const [px, py] = body.pivot ?? [fx, rig.ground];
       // place the frame so the feet sit on the ground (or on the ice); mirror; then lift/rotate/squash around the pivot
       let M = mul(translate(cx - fx * s, groundY + yOff - rig.ground * s + body.lift * s), scale(s));
+      // sitting in a sled on a slope: tilted with it
+      const tilt = tracks.get(rig.id)?.tilt[frame] ?? 0;
+      if (tilt) M = mul(M, rotate(tilt, fx, rig.ground));
       if (mirror) M = mul(M, mul(translate(fx, 0), mul(scale(-1, 1), translate(-fx, 0))));
       const pop = pres.pop;
       M = mul(M, mul(translate(px, py), mul(rotate(body.rot), mul(scale(body.sx * pop, body.sy * pop), translate(-px, -py)))));
-      placed.set(rig.id, { M, pose: state.pose });
+      placed.set(rig.id, { M, pose: state.pose, z });
       const lift = Math.min(0, body.lift);
       const shadowW = rig.size[0] * 0.24 * s * (1 + lift / 300) * pop;
       const shadow = `<ellipse cx="${cx.toFixed(1)}" cy="${(groundY + yOff + 2).toFixed(1)}" rx="${shadowW.toFixed(1)}" ry="${(12 * s * pop).toFixed(1)}" fill="#2B2D5C" opacity="${(0.1 * (1 + lift / 200)).toFixed(3)}"/>`;
       const particles = body.particles.length
         ? `<g fill="#FFFFFF" stroke="#B9D3EA" stroke-width="2">${body.particles.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}"/>`).join('')}</g>`
         : '';
-      return shadow + `<g transform="${svgMatrix(M)}">${renderCharacter(rig, state, `c${i}-`)}${particles}</g>`;
-    })
-    .join('\n');
+      items.push({ z, band: 1, order: i, svg: shadow + `<g transform="${svgMatrix(M)}">${renderCharacter(rig, state, `c${i}-`)}${particles}</g>` });
+    });
   // magic comes out of the caster's hands (both hands for two-handed spells)
   const hand = (e: FxEvent): [number, number] | null => {
     const p = placed.get(e.caster);
     if (!p) return null;
     const rig = CHARACTERS[e.caster];
     const up = SPELL_POSE[e.kind] === 'castUp';
-    const sides: ('l' | 'r')[] = up || SPELL_POSE[e.kind] === 'shapeSnow' ? ['l', 'r'] : [e.dir < 0 ? 'l' : 'r'];
+    const both = up || SPELL_POSE[e.kind] === 'shapeSnow' || SPELL_POSE[e.kind] === 'shakeGlobe';
+    const sides: ('l' | 'r')[] = both ? ['l', 'r'] : [e.dir < 0 ? 'l' : 'r'];
     // castUp: always where the raised hands are, so the flakes in the air don't follow the arms down again
     const pose = up ? { ...(p.pose ?? {}), ...CAST_UP(rig) } : (p.pose ?? {});
     const pts = sides
@@ -155,39 +169,53 @@ export function renderFrame(tl: Timeline, frame: number): string {
     if (!pts.length) return null;
     return [pts.reduce((a, q) => a + q[0], 0) / pts.length, pts.reduce((a, q) => a + q[1], 0) / pts.length];
   };
-  const fxList = tl.fx.filter((e) => e.from >= scene.from && e.from < scene.from + scene.durationInFrames);
-  const W = tl.width;
-  const H = tl.height;
   const magic = renderFx(fxList, frame, { W, H, groundY, fps: tl.fps, hand, light: bg.magicLight ?? 0.7 });
-  const cam = cameraAt(tl, fxList, frame, groundY);
   // props: on the ground (behind or in front of the characters) or held by a body part
-  let propsBack = '';
-  let propsFront = '';
   const sceneIndex = tl.scenes.indexOf(scene);
   for (const pr of tl.props) {
     if (pr.scene !== sceneIndex) continue;
     const st = propStateAt(pr.events, frame);
     if (!st || !st.visible) continue;
     let M: Mat;
+    let z = st.z ?? 0;
     if (st.attach) {
       const holder = placed.get(st.attach.character);
       if (!holder) continue;
       const rig = CHARACTERS[st.attach.character];
+      z = holder.z;
       M = mul(mul(holder.M, chainMatrix(rig, st.attach.part, holder.pose ?? {})), mul(translate(st.attach.at[0], st.attach.at[1]), mul(rotate(st.attach.rot ?? st.rot), scale(st.scale))));
+    } else if (st.follow) {
+      // riding along with a character on the ground, tilted with the terrain under it
+      const tr = tracks.get(st.follow.character);
+      const fx = tr?.flatX[frame];
+      if (fx === undefined || Number.isNaN(fx)) continue;
+      z = tr!.z[frame];
+      const dz = depthAt(bg, z);
+      const px = fx + st.follow.dx;
+      const k = 1.28 * (H / 1080) * st.scale * dz.scale;
+      const slope = st.follow.tilt ? (Math.atan2((groundAt(bg, px + 0.02) - groundAt(bg, px - 0.02)) * H, 0.04 * W) * 180) / Math.PI : 0;
+      M = mul(translate(px * W + shift(z), (groundAt(bg, px) + dz.dy) * H - st.y * H * dz.scale), mul(rotate(st.rot + slope), scale(k)));
     } else {
-      const k = 1.28 * (H / 1080) * st.scale;
-      M = mul(translate(st.x * W, groundAt(bg, st.x) * H - st.y * H), mul(rotate(st.rot), scale(k)));
+      const dz = depthAt(bg, z);
+      const k = 1.28 * (H / 1080) * st.scale * dz.scale;
+      M = mul(translate(st.x * W + shift(z), (groundAt(bg, st.x) + dz.dy) * H - st.y * H * dz.scale), mul(rotate(st.rot), scale(k)));
     }
     const g = `<g transform="${svgMatrix(M)}">${PROPS[pr.prop].svg}</g>`;
-    if (st.attach || st.layer === 'front') propsFront += g;
-    else propsBack += g;
+    items.push({ z, band: st.attach || st.layer === 'front' ? 2 : 0, order: items.length, svg: g });
   }
+  // furniture among the characters (a bed's quilt over whoever lies in it); drawn just after characters at its depth
+  for (const o of bg.objects ?? []) {
+    const tf = `translate(${(cam.cx - W / 2).toFixed(1)} ${(cam.cy - H / 2).toFixed(1)}) ${layerTransform(o.depth, W, H, cam)}`;
+    items.push({ z: o.z, band: 1.5, order: items.length, svg: `<g transform="${tf}">${o.draw(t)}</g>` });
+  }
+  items.sort((a, b) => b.z - a.z || a.band - b.band || a.order - b.order);
+  const worldItems = items.map((it) => it.svg).join('\n');
   const defs =
     `<defs><filter id="fxglow" filterUnits="userSpaceOnUse" x="-400" y="-400" width="${W + 800}" height="${H + 800}">` +
     `<feGaussianBlur in="SourceGraphic" stdDeviation="${(6 * H) / 1080}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` +
     `<filter id="bokeh" filterUnits="userSpaceOnUse" x="-400" y="-400" width="${W + 800}" height="${H + 800}"><feGaussianBlur stdDeviation="${(9 * H) / 1080}"/></filter></defs>`;
   const world =
-    `<g transform="${cameraTransform(cam, W, H)}">${magic.back}${propsBack}${chars}${propsFront}${magic.cover}` +
+    `<g transform="${cameraTransform(cam, W, H)}">${magic.back}${worldItems}${magic.cover}` +
     (magic.front ? `<g filter="url(#fxglow)">${magic.front}</g>` : '') +
     `${magic.light}</g>`;
   return (
@@ -227,18 +255,6 @@ function screenOverlay(glow: ReturnType<typeof renderFx>['glow'], cam: ReturnTyp
     out += `<g filter="url(#bokeh)" opacity="${(0.28 * m).toFixed(3)}">${bokeh}</g>`;
   }
   return out;
-}
-
-/** A prop's state at a frame, gliding between states when the script asks for a tween. */
-export function propStateAt(events: PropState[], frame: number): PropState | null {
-  let i = -1;
-  for (let k = 0; k < events.length; k++) if (events[k].from <= frame) i = k;
-  if (i < 0) return null;
-  const cur = events[i];
-  const prev = events[i - 1];
-  if (!prev || !cur.tween || frame >= cur.from + cur.tween || cur.attach || prev.attach) return cur;
-  const u = easeInOut((frame - cur.from) / cur.tween);
-  return { ...cur, x: lerp(prev.x, cur.x, u), y: lerp(prev.y, cur.y, u), scale: lerp(prev.scale, cur.scale, u), rot: lerp(prev.rot, cur.rot, u) };
 }
 
 /**

@@ -14,6 +14,8 @@ const carrot = (len = 64, w = 15): string =>
   `<path d="M${len * 0.3} ${-w / 3} l2 ${w / 2.2} M${len * 0.55} ${-w / 4} l2 ${w / 3}" stroke="#D86E22" stroke-width="3" fill="none"/>` +
   `<path d="M0 0 Q-16 -18 -24 -10 M0 0 Q-20 -2 -26 8 M0 0 Q-12 12 -20 20" stroke="#5E9B5A" stroke-width="7" fill="none"/></g>`;
 
+import { BIRTHDAY_PROPS } from './birthday';
+import { CHRISTMAS_PROPS } from './christmas';
 import { GENERATED_PROPS } from './generated';
 
 const BUILTIN: Record<string, Prop> = {
@@ -76,4 +78,4 @@ const BUILTIN: Record<string, Prop> = {
   },
 };
 
-export const PROPS: Record<string, Prop> = { ...BUILTIN, ...GENERATED_PROPS };
+export const PROPS: Record<string, Prop> = { ...BUILTIN, ...CHRISTMAS_PROPS, ...BIRTHDAY_PROPS, ...GENERATED_PROPS };

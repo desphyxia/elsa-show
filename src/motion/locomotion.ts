@@ -1,20 +1,21 @@
-// Gaits: walking, running, tiptoeing, hopping, sliding (and trot/gallop for Sven).
+// Gaits: walking, running, tiptoeing, hopping, sliding, skating (and trot/gallop for Sven).
 import type { CharacterRig } from '../rig/types';
 import { mergePoses as mergeAdd } from '../rig/render';
 import { arms, envelope, snowSpray, TAU, type Pose } from './core';
 
-export const GAITS = ['walk', 'run', 'tiptoe', 'hop', 'slide', 'trot', 'gallop'] as const;
+export const GAITS = ['walk', 'run', 'tiptoe', 'hop', 'slide', 'trot', 'gallop', 'skate'] as const;
 export type Gait = (typeof GAITS)[number];
 
 /** Base speed in stage widths per second (times the character's style.speed). */
-const SPEED: Record<Gait, number> = { walk: 0.2, run: 0.42, tiptoe: 0.1, hop: 0.22, slide: 0.45, trot: 0.28, gallop: 0.5 };
+const SPEED: Record<Gait, number> = { walk: 0.2, run: 0.42, tiptoe: 0.1, hop: 0.22, slide: 0.45, trot: 0.28, gallop: 0.5, skate: 0.3 };
 
 /** Each body type has its own way of doing a gait. */
 export function resolveGait(rig: CharacterRig, gait: Gait): Gait {
   const k = rig.motion.kind;
-  if (k === 'critter') return gait === 'slide' ? 'slide' : 'hop';
-  if (k === 'reindeer') return gait === 'run' || gait === 'gallop' ? 'gallop' : gait === 'slide' ? 'slide' : 'trot';
-  if (k === 'snowman') return gait === 'slide' ? 'slide' : gait === 'tiptoe' ? 'tiptoe' : 'hop';
+  // only people skate stride by stride; a snowman, a reindeer or a hare on the ice just slides
+  if (k === 'critter') return gait === 'slide' || gait === 'skate' ? 'slide' : 'hop';
+  if (k === 'reindeer') return gait === 'run' || gait === 'gallop' ? 'gallop' : gait === 'slide' || gait === 'skate' ? 'slide' : 'trot';
+  if (k === 'snowman') return gait === 'slide' || gait === 'skate' ? 'slide' : gait === 'tiptoe' ? 'tiptoe' : 'hop';
   return gait === 'trot' ? 'walk' : gait === 'gallop' ? 'run' : gait;
 }
 
@@ -88,6 +89,22 @@ export function gaitFrame(rig: CharacterRig, gait: Gait, t: number, dur: number,
       out.targetW = w;
       out.rot = -dir * 5 + 1.5 * Math.sin(TAU * 0.8 * t);
       out.particles = snowSpray(seed, t, [rig.size[0] / 2 - dir * 40, rig.ground - 10], 120, 24, 0.5);
+      break;
+    }
+    case 'skate': {
+      // skating: long gliding strides, each foot pushing out sideways in turn; the body leans into the stride
+      // and sways gently from side to side, arms a little out for balance. No bounce: it glides.
+      const g = Math.sin(Math.PI * t * 0.9); // one push per half cycle, slower than walking
+      out.add = {
+        ...(f1 ? { [f1]: { dx: -14 * Math.max(0, g), dy: -8 * Math.max(0, g), rot: -dir * 14 * Math.max(0, g) } } : {}),
+        ...(f2 ? { [f2]: { dx: 14 * Math.max(0, -g), dy: -8 * Math.max(0, -g), rot: -dir * 14 * Math.max(0, -g) } } : {}),
+        'arm-l-upper': { rot: 10 * g },
+        'arm-r-upper': { rot: 10 * g },
+      };
+      out.target = arms(rig, 55, 25, -55, -25);
+      out.targetW = w * 0.8;
+      out.rot = dir * 5 + 4 * g;
+      out.lift = -2 * Math.abs(g);
       break;
     }
     case 'trot':

@@ -1,16 +1,17 @@
 // Per-timeline precomputation of everything that depends on history:
 // positions along moves, smoothed turning, facing, and follow-through springs.
 // Computed once per timeline (Remotion renders frames out of order).
-import { BACKGROUNDS, groundAt } from '../backgrounds';
+import { BACKGROUNDS, depthAt, groundAt } from '../backgrounds';
 import { CHARACTERS } from '../characters';
 import { DRIFT_SINK, surfaceY, wobbleBall } from '../fx';
+import { easeInOut, lerp } from '../motion/core';
 import {
   accel, actionFrame, arms, gaitFrame, idleLayer, overridePose, scalePose, springTrack, stance, talkGesture,
   type ActionFrame, type Pose,
 } from '../motion';
 import { mergePoses } from '../rig/render';
 import type { CharacterRig } from '../rig/types';
-import type { Timeline } from '../timeline/build';
+import { DEPTH_DISTANCE, type PropState, type Timeline } from '../timeline/build';
 
 /** Stage scale: character frame units -> 1080p pixels (times the rig's sceneScale). */
 export const STAGE_SCALE = 1.6;
@@ -60,6 +61,8 @@ export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: num
   for (const m of tl.moves) {
     if (m.character !== rig.id || frame < m.from || frame > m.from + m.durationInFrames) continue;
     const dir = Math.sign(m.x1 - m.x0) || 1;
+    // walking straight in or out of the room: the body stays facing the front
+    const sideways = !intoRoom(m);
     const g = gaitFrame(rig, m.gait, (frame - m.from) / tl.fps, m.durationInFrames / tl.fps, dir, seed * 31 + m.from);
     base = overridePose(base, g.target, g.targetW);
     add = mergePoses(add, g.add);
@@ -68,7 +71,7 @@ export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: num
     body.sx *= g.sx;
     body.sy *= g.sy;
     body.particles.push(...g.particles);
-    body.moveDir = m.pose === 'backwards' ? -dir : dir;
+    body.moveDir = !sideways ? 0 : m.pose === 'backwards' ? -dir : dir;
     if (m.pose) {
       // riding styles, eased in and out over the first/last 0.35 s of the move
       const tm = (frame - m.from) / tl.fps;
@@ -95,7 +98,10 @@ export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: num
   }
   for (const a of tl.actions) {
     if (a.character !== rig.id || frame < a.from || frame > a.from + a.durationInFrames) continue;
-    const f = actionFrame(rig, a.action, (frame - a.from) / tl.fps, { dur: a.durationInFrames / tl.fps, dir: a.dir, seed: seed * 17 + a.from });
+    // a held action freezes halfway, in its pose, instead of ending (it lasts until the scene ends)
+    const dur = a.durationInFrames / tl.fps;
+    const at = (frame - a.from) / tl.fps;
+    const f = actionFrame(rig, a.action, a.hold ? Math.min(at, dur / 2) : at, { dur, dir: a.dir, seed: seed * 17 + a.from });
     if (f.sit) body.sit = Math.max(body.sit ?? 0, f.sit);
     base = overridePose(base, f.target, f.targetW);
     // expressive characters do everything a bit bigger
@@ -118,14 +124,23 @@ export function bodyAt(tl: Timeline, rig: CharacterRig, seed: number, frame: num
   return body;
 }
 
+/** A move that mostly goes into (or out of) the room rather than sideways. */
+export const intoRoom = (m: Timeline['moves'][number]) => Math.abs(m.x1 - m.x0) < 0.6 * Math.abs((m.z1 ?? 0) - (m.z0 ?? 0)) * DEPTH_DISTANCE;
+
 export interface Track {
   /** Stage x (0..1) per frame; NaN when not in the scene. */
   x: Float32Array;
+  /** Depth per frame (0 = front, 1 = back). */
+  z: Float32Array;
   turn: Float32Array;
   /** Facing for mirroring (−1/0/+1). */
   heading: Int8Array;
   /** Vertical offset (stage px, negative = up) when standing on an ice structure. */
   yOff: Float32Array;
+  /** Tilt in degrees (sitting in a sled on a slope). */
+  tilt: Float32Array;
+  /** x before riders are seated along a tilted sled (what a sled that follows this character goes by). */
+  flatX: Float32Array;
   springs: { part: string; rot: Float32Array }[];
 }
 
@@ -136,6 +151,7 @@ function buildTracks(tl: Timeline): Map<string, Track> {
   // 1) positions and facing
   for (const id of ids) {
     const x = new Float32Array(N).fill(NaN);
+    const z = new Float32Array(N);
     const heading = new Int8Array(N);
     const moves = tl.moves.filter((m) => m.character === id);
     const faces = tl.faces.filter((f) => f.character === id);
@@ -145,6 +161,7 @@ function buildTracks(tl: Timeline): Map<string, Track> {
       const c = sc.cast.find((k) => k.character === id);
       if (!c) continue;
       let pos = c.x;
+      let depth = c.depth ?? 0;
       let head = 0;
       let lastEvent = -1;
       for (const m of moves) {
@@ -153,7 +170,8 @@ function buildTracks(tl: Timeline): Map<string, Track> {
         // mostly constant speed, with soft starts and stops
         const p = 0.7 * u + 0.3 * (u - Math.sin(2 * Math.PI * u) / (2 * Math.PI));
         pos = m.x0 + (m.x1 - m.x0) * p;
-        const dir = Math.sign(m.x1 - m.x0) * (m.pose === 'backwards' ? -1 : 1);
+        depth = (m.z0 ?? 0) + ((m.z1 ?? 0) - (m.z0 ?? 0)) * p;
+        const dir = intoRoom(m) ? 0 : Math.sign(m.x1 - m.x0) * (m.pose === 'backwards' ? -1 : 1);
         if (u < 1) head = dir;
         else if (rig.motion.mirrorWhenFacingRight) head = dir; // Sven keeps facing the way he went
         else head = 0;
@@ -165,6 +183,7 @@ function buildTracks(tl: Timeline): Map<string, Track> {
         if (!moving) head = fc.dir;
       }
       x[f] = pos;
+      z[f] = depth;
       heading[f] = head;
     }
     // follow the terrain (hills) — and Elsa's ice when walking/sliding on it, or her giant
@@ -183,28 +202,34 @@ function buildTracks(tl: Timeline): Map<string, Track> {
       const bg = BACKGROUNDS[sc.background];
       const baseY = bg.ground * tl.height;
       let target = (groundAt(bg, x[f]) - bg.ground) * tl.height;
-      let onSurface = false;
-      let on: string | undefined;
+      let on: string | undefined = sc.cast.find((k) => k.character === id)?.on;
       for (const m of moves) if (m.from >= sc.from && m.from <= f) on = m.on;
       const fx = on ? tl.fx.find((e) => e.id === on && e.from >= sc.from && e.from <= f) : undefined;
-      if (fx?.kind === 'wobble') {
+      const surface = on && !fx ? bg.surfaces?.[on] : undefined;
+      let ice = false;
+      if (surface) {
+        // up on the bed (or bench…): eased both ways, a little hop up or down
+        const px = x[f] * 1920;
+        if (px >= surface.x0 && px <= surface.x1) target = (surface.y / 1080 - bg.ground - depthAt(bg, z[f]).dy) * tl.height;
+      } else if (fx?.kind === 'wobble') {
         const b = wobbleBall(fx, (f - fx.from) / tl.fps, fx.durationInFrames / tl.fps, tl.width, tl.height, baseY);
         x[f] = b.x / tl.width;
         target = b.y - b.R - baseY + DRIFT_SINK * (tl.height / 1080) * b.drift;
-        onSurface = true;
+        ice = true;
       } else if (fx) {
         const sy = surfaceY(fx, x[f] * tl.width, tl.width, tl.height, baseY);
         if (sy !== null) {
           target = sy - baseY;
-          onSurface = true;
+          ice = true;
         }
       }
-      y = onSurface || lastScene !== sc.from ? target : y + (target - y) * ease;
+      y = ice || lastScene !== sc.from ? target : y + (target - y) * ease;
       yOff[f] = y;
       lastScene = sc.from;
     }
-    tracks.set(id, { x, turn: new Float32Array(N), heading, yOff, springs: [] });
+    tracks.set(id, { x, z, turn: new Float32Array(N), heading, yOff, tilt: new Float32Array(N), flatX: x.slice(), springs: [] });
   }
+  sledRiders(tl, tracks);
   // 2) smoothed turning: walking direction > explicit facing > toward whoever speaks
   for (const [id, tr] of tracks) {
     const k = 1 - Math.exp(-1 / tl.fps / 0.12);
@@ -280,4 +305,55 @@ export function bodyTurn(track: number, ov: Body['overrides']): number {
   if (ov.face === undefined) return track;
   const w = ov.faceW ?? 1;
   return track + (ov.face - track) * w;
+}
+
+/** A prop's state at a frame, gliding between states when the script asks for a tween. */
+export function propStateAt(events: PropState[], frame: number): PropState | null {
+  let i = -1;
+  for (let k = 0; k < events.length; k++) if (events[k].from <= frame) i = k;
+  if (i < 0) return null;
+  const cur = events[i];
+  const prev = events[i - 1];
+  if (!prev || !cur.tween || frame >= cur.from + cur.tween || cur.attach || prev.attach) return cur;
+  const u = easeInOut((frame - cur.from) / cur.tween);
+  return { ...cur, x: lerp(prev.x, cur.x, u), z: lerp(prev.z ?? 0, cur.z ?? 0, u), y: lerp(prev.y, cur.y, u), scale: lerp(prev.scale, cur.scale, u), rot: lerp(prev.rot, cur.rot, u) };
+}
+
+
+/**
+ * Riders sitting in a sled that follows the slope (a prop with `follow` + tilt): a rigid sled on a slope is
+ * shorter across the picture than on the flat, and its back end is higher up. Each rider keeps their place in
+ * the sled (their offset from its middle on the flat) and sits along its tilted line, tilted with it.
+ */
+function sledRiders(tl: Timeline, tracks: Map<string, Track>) {
+  const W = tl.width;
+  const H = tl.height;
+  tl.props.forEach((pr) => {
+    const sc = tl.scenes[pr.scene];
+    if (!sc || !pr.events.some((e) => e.follow?.tilt)) return;
+    const bg = BACKGROUNDS[sc.background];
+    if (!bg.groundAt) return;
+    const riding = tl.actions.filter((a) => a.action === 'sledRide' && a.from >= sc.from && a.from < sc.from + sc.durationInFrames);
+    for (let f = sc.from; f < sc.from + sc.durationInFrames && f < tl.durationInFrames; f++) {
+      const st = propStateAt(pr.events, f);
+      if (!st?.visible || !st.follow?.tilt) continue;
+      const lead = tracks.get(st.follow.character);
+      if (!lead || Number.isNaN(lead.flatX[f])) continue;
+      const px = lead.flatX[f] + st.follow.dx;
+      const a = Math.atan2((groundAt(bg, px + 0.02) - groundAt(bg, px - 0.02)) * H, 0.04 * W);
+      if (Math.abs(a) < 1e-4) continue;
+      const Xc = px * W;
+      const Yc = groundAt(bg, px) * H;
+      for (const r of riding) {
+        if (f < r.from || f > r.from + r.durationInFrames) continue;
+        const tr = tracks.get(r.character);
+        if (!tr || Number.isNaN(tr.x[f])) continue;
+        const D = (tr.x[f] - px) * W;
+        if (Math.abs(D) > 0.5 * W) continue;
+        tr.x[f] = (Xc + D * Math.cos(a)) / W;
+        tr.yOff[f] = Yc + D * Math.sin(a) - bg.ground * H;
+        tr.tilt[f] = (a * 180) / Math.PI;
+      }
+    }
+  });
 }

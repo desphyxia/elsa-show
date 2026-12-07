@@ -64,6 +64,7 @@ for (let f = from; f <= to; f += step) {
     chars[rig.id] = {
       x: Math.round(tr.x[f] * tl.width * 10) / 10, // stage px
       y: r2(tr.yOff[f]), // px, negative = up (hills, bridges, slides)
+      ...(tr.z[f] ? { z: r2(tr.z[f]) } : {}), // depth into the place, 0 = front … 1 = back
       turn: r2(bodyTurn(tr.turn[f], ov)),
       mirror: mirror ? 1 : 0,
       pop: r2(pres.pop),

@@ -87,7 +87,7 @@ type Draw = (fx: FxEvent, t: number, dur: number, env: FxEnv) => { back: string;
 /** How strongly the magic fills the scene: rises as the spell starts, holds, fades after. */
 export function intensity(fx: FxEvent, t: number, dur: number): number {
   if (t < 0) return 0;
-  const k = fx.kind === 'snowflakes' ? 0.6 : fx.kind === 'frostWriting' ? 0.7 : 1;
+  const k = { snowflakes: 0.6, frostWriting: 0.7, frostStar: 0.5, frostBreath: 0.5, globeSnow: 0.25 }[fx.kind as string] ?? 1;
   return k * clamp(Math.min(t / 0.5, (dur * 0.9 + 0.8 - t) / 1.2));
 }
 
@@ -116,7 +116,12 @@ function target(fx: FxEvent, t: number, dur: number, env: FxEnv): [number, numbe
       return [fx.x1 * W, env.groundY - 70 * k];
     case 'nightLight':
     case 'frostWriting':
+    case 'frostStar':
+    case 'iceStar':
+    case 'frostBreath':
       return [fx.x1 * W, fx.y * env.H];
+    case 'globeSnow':
+      return globeCentre(fx, env);
     case 'frostWave':
       return [fx.cx * W, env.groundY];
     default:
@@ -644,4 +649,124 @@ const wobble: Draw = (fx, t, dur, env) => {
   return { back, front, cover };
 };
 
-const DRAW: Record<FxEvent['kind'], Draw> = { snowflakes, frostWave, iceBridge, iceSlide, snowCreature, nightLight, frostWriting, wobble };
+/** A frost star breathed onto a window: six frosty arms with side branches grow out from the middle, and stay. */
+const frostStar: Draw = (fx, t, dur, env) => {
+  const k = env.H / 1080;
+  const P: [number, number] = [fx.x1 * env.W, fx.y * env.H];
+  const g = easeInOut(clamp((t - dur * 0.25) / (dur * 0.6)));
+  const R = 54 * k * g;
+  let front = '';
+  if (g > 0) {
+    let d = '';
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3 - Math.PI / 2;
+      const ex = P[0] + Math.cos(a) * R;
+      const ey = P[1] + Math.sin(a) * R;
+      d += `M${n(P[0])} ${n(P[1])}L${n(ex)} ${n(ey)}`;
+      for (const f of [0.45, 0.72]) {
+        const bx = P[0] + Math.cos(a) * R * f;
+        const by = P[1] + Math.sin(a) * R * f;
+        for (const sd of [-1, 1]) d += `M${n(bx)} ${n(by)}L${n(bx + Math.cos(a + sd * 0.75) * R * 0.28)} ${n(by + Math.sin(a + sd * 0.75) * R * 0.28)}`;
+      }
+    }
+    front +=
+      `<circle cx="${n(P[0])}" cy="${n(P[1])}" r="${n(R * 1.25)}" fill="${ICE}" opacity="${(0.35 * g).toFixed(2)}"/>` +
+      `<path d="${d}" fill="none" stroke="${ICE_DEEP}" stroke-width="${n(7 * k)}" stroke-linecap="round" opacity="${(0.8 * g).toFixed(2)}"/>` +
+      `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${n(3.5 * k)}" stroke-linecap="round"/>`;
+    for (let j = 0; j < 5; j++) {
+      const th = (j / 5) * Math.PI * 2 + t * 0.4;
+      front += sparkle(P[0] + R * 1.1 * Math.cos(th), P[1] + R * 1.1 * Math.sin(th), 6 * k, 0.5 + 0.3 * Math.sin(t * 1.3 + j), sparkleColor(j));
+    }
+  }
+  if (t < dur * 0.8) front += stream(fx, t, env.hand(fx), P, env, clamp((dur * 0.8 - t) / 0.4), 7);
+  return { back: '', front };
+};
+
+/** A five-pointed ice star with a navy outline and a white glint. */
+function iceStarShape(x: number, y: number, r: number, rot: number, glow: number): string {
+  if (r < 0.5) return '';
+  let d = '';
+  for (let i = 0; i < 10; i++) {
+    const a = (i * Math.PI) / 5 - Math.PI / 2;
+    const rr = i % 2 ? r * 0.48 : r;
+    d += `${i ? 'L' : 'M'}${n(Math.cos(a) * rr)} ${n(Math.sin(a) * rr)}`;
+  }
+  return (
+    `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(rot)})">` +
+    (glow > 0 ? `<circle r="${n(r * 2.1)}" fill="${ICE}" opacity="${(0.4 * glow).toFixed(2)}"/>` : '') +
+    `<path d="${d}Z" fill="${ICE}" stroke="${NAVY}" stroke-width="${n(Math.max(2, r * 0.09))}" stroke-linejoin="round"/>` +
+    `<path d="${d}Z" fill="#FFFFFF" transform="scale(0.55)" opacity="0.75"/>` +
+    `<path d="M${n(-r * 0.25)} ${n(-r * 0.55)} L${n(-r * 0.05)} ${n(-r * 0.2)}" stroke="#FFFFFF" stroke-width="${n(r * 0.08)}" stroke-linecap="round"/>` +
+    `</g>`
+  );
+}
+
+/** Elsa shapes an ice star between her hands; it floats up to (x1, y) (the tree top) and stays, glowing softly. */
+const iceStar: Draw = (fx, t, dur, env) => {
+  const k = env.H / 1080;
+  const P: [number, number] = [fx.x1 * env.W, fx.y * env.H];
+  const h = env.hand(fx) ?? origin(fx, env);
+  const form = easeOutBack(clamp((t - dur * 0.12) / (dur * 0.3)));
+  const fly = easeInOut(clamp((t - dur * 0.45) / (dur * 0.4)));
+  // once it has risen it stays at the top, even after Elsa's hands have moved on
+  const x = fly >= 1 ? P[0] : lerp(h[0], P[0], fly);
+  const y = fly >= 1 ? P[1] : lerp(h[1] - 30 * k, P[1], fly) - Math.sin(Math.PI * fly) * 60 * k;
+  const r = (30 + 22 * fly) * k * form;
+  const settled = clamp((t - dur * 0.85) / 0.6);
+  const breathe = 1 + 0.04 * Math.sin((2 * Math.PI * t) / 3);
+  let front = iceStarShape(x, y, r * (settled > 0 ? breathe : 1), 8 * Math.sin(t * 0.7) * (1 - settled), 0.4 + 0.6 * settled);
+  const trail = fly > 0 && fly < 1 ? 1 : 0;
+  for (let j = 0; j < 10 * trail; j++) {
+    const b = clamp(fly - j * 0.03);
+    front += sparkle(lerp(h[0], P[0], b) + (rand(fx.from, j) - 0.5) * 30 * k, lerp(h[1], P[1], b) - Math.sin(Math.PI * b) * 60 * k, (5 + 5 * rand(fx.from + 1, j)) * k, 0.9 - j * 0.07, sparkleColor(j));
+  }
+  for (let j = 0; j < 6 * settled; j++) {
+    const th = (j / 6) * Math.PI * 2 + t * 0.5;
+    front += sparkle(P[0] + r * 1.6 * Math.cos(th), P[1] + r * 1.6 * Math.sin(th), 6 * k, 0.55 + 0.25 * Math.sin(t * 1.4 + j), sparkleColor(j));
+  }
+  return { back: '', front };
+};
+
+/** A frosty breath: a little stream of flakes and sparkles to (x1, y), ending in a puff of frost there. */
+const frostBreath: Draw = (fx, t, dur, env) => {
+  const k = env.H / 1080;
+  const P: [number, number] = [fx.x1 * env.W, fx.y * env.H];
+  let front = '';
+  if (t < dur * 0.7) front += stream(fx, t, env.hand(fx), P, env, clamp((dur * 0.7 - t) / 0.3), 9);
+  const b = (t - dur * 0.45) / (dur * 0.55);
+  if (b > 0 && b < 1) {
+    for (let i = 0; i < 14; i++) {
+      const th = (i / 14) * Math.PI * 2;
+      const R = 70 * k * easeOut(b);
+      front += i % 2 ? sparkle(P[0] + R * Math.cos(th), P[1] + R * 0.6 * Math.sin(th), (9 - 4 * b) * k, 1 - b, sparkleColor(i)) : flake(P[0] + R * Math.cos(th), P[1] + R * 0.6 * Math.sin(th), (10 - 4 * b) * k, th * 60, 1 - b);
+    }
+  }
+  return { back: '', front };
+};
+
+/** The centre of a snow globe held in both hands (the globe prop sits on the hands, its glass ~70 units up). */
+function globeCentre(fx: FxEvent, env: FxEnv): [number, number] {
+  const k = env.H / 1080;
+  const h = env.hand(fx) ?? origin(fx, env);
+  return [h[0], h[1] - 98 * k];
+}
+
+/** Snow swirling inside a snow globe after it is shaken, then settling slowly (clipped to the glass). */
+const globeSnow: Draw = (fx, t, dur, env) => {
+  const k = env.H / 1080;
+  const [cx, cy] = globeCentre(fx, env);
+  const R = 66 * k;
+  const id = `gs${fx.from}`;
+  const settle = clamp((t - dur * 0.35) / (dur * 0.65));
+  let flakes = '';
+  for (let i = 0; i < 26; i++) {
+    const th = rand(fx.from, i) * Math.PI * 2 + t * (2.4 - 2 * settle) * (i % 2 ? 1 : -1);
+    const rr = R * 0.8 * Math.sqrt(rand(fx.from + 1, i));
+    const fall = settle * (R * 0.75 - rr * Math.sin(th));
+    flakes += `<circle cx="${n(cx + rr * Math.cos(th))}" cy="${n(cy + rr * Math.sin(th) + fall)}" r="${n((2.5 + 2 * rand(fx.from + 2, i)) * k)}" fill="#FFFFFF" stroke="${ICE_DEEP}" stroke-width="${n(0.8 * k)}"/>`;
+  }
+  const o = clamp(t / 0.3) * (1 - clamp((t - dur - 1) / 1));
+  return { back: '', front: `<defs><clipPath id="${id}"><circle cx="${n(cx)}" cy="${n(cy)}" r="${n(R)}"/></clipPath></defs><g clip-path="url(#${id})" opacity="${o.toFixed(2)}">${flakes}</g>` };
+};
+
+const DRAW: Record<FxEvent['kind'], Draw> = { snowflakes, frostWave, iceBridge, iceSlide, snowCreature, nightLight, frostWriting, wobble, frostStar, iceStar, frostBreath, globeSnow };

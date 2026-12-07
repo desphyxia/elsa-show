@@ -40,20 +40,33 @@ export function voice(
   return { voiceId: VOICE_IDS[name], name, model, language: LANG, settings: { ...BASE, ...settings }, ...(post ? { post } : {}) };
 }
 
-/** Kristoffer doing his silly "Sven voice": same voice, livelier delivery (chosen: "livlig"). */
-export const SVEN_VOICE = voice('Chris', { stability: 0.3, style: 0.5, speed: 1.05 }); // chosen: the slightly faster version
+/** The steadier model, chosen after the voice A/B test of episode 2: it sounds clearly more Swedish for most voices. */
+export const STEADY_MODEL = 'eleven_multilingual_v2';
+/** The model the whole cast uses since episode 3, chosen after an A/B test against the models above (tools/model-compare.ts). */
+export const CAST_MODEL = 'eleven_v4';
+/** Steadier settings on the cast model, each line voiced with its neighbours as context. */
+const steady = (name: keyof typeof VOICE_IDS, s: Partial<VoiceSettings> = {}): VoiceConfig => ({
+  ...voice(name, { ...s, stability: s.stability ?? 0.7, similarity_boost: 0.8, style: s.style ?? 0 }, CAST_MODEL),
+  context: true,
+});
+
+/** Kristoffer doing his silly "Sven voice": same voice, livelier delivery (chosen: "livlig"; steadier model since episode 2). */
+export const SVEN_VOICE = steady('Chris', { stability: 0.55, style: 0.3, speed: 1.05 });
 
 /** The cast (chosen after the voice tasting). */
 export const CAST_VOICES: Record<string, VoiceConfig> = {
   // No pitch or speed processing: shifting pitch moves the voice's formants and makes each line sound like a
   // different person. Consistency comes from a steadier stability setting instead.
-  elsa: voice('Jessica'), // natural speed, unprocessed (chosen after trying Lily)
-  anna: voice('Bella', { stability: 0.75 }),
-  olof: voice('Charlie', { speed: 1.05 }), // chosen: the slightly faster version
-  kristoffer: voice('Chris'),
-  mamma: voice('Matilda'), // provisional until the voice tasting (npm run voices -- mamma)
-  pappa: voice('George'), // chosen
-  narrator: voice('Will'),
+  // episode 2's A/B test: Elsa, Olof, Kristoffer, the king and the queen sound more Swedish and steadier on the
+  // multilingual model, and so does the narrator; Anna stayed on the draft model, where she sounded better.
+  // Episode 3: everyone moved to v4 (CAST_MODEL) after an A/B test, Anna too.
+  elsa: steady('Jessica'), // natural speed, unprocessed (chosen after trying Lily)
+  anna: voice('Bella', { stability: 0.75 }, CAST_MODEL),
+  olof: steady('Charlie', { speed: 1.05 }), // chosen: the slightly faster version
+  kristoffer: steady('Chris'),
+  mamma: steady('Matilda'), // the queen; chosen after the voice tasting (episode 2)
+  pappa: steady('George'), // the king; chosen
+  narrator: steady('Will'), // moved to the steadier model too, after listening (episode 2)
 };
 
 export type Candidate = keyof typeof VOICE_IDS | { label: string; v: VoiceConfig };
@@ -65,7 +78,7 @@ export const VOICE_CANDIDATES: Record<string, { line: string; voices: Candidate[
   olof: { line: 'Hej hej! Jag är Olof, och jag älskar varma kramar!', voices: ['Charlie'] },
   kristoffer: { line: 'Jaha. Det där isblocket bär sig inte själv, Sven.', voices: ['Chris'] },
   mamma: { line: 'Godnatt, mina älsklingar. Sov gott, så ses vi i morgon.', voices: ['Matilda', 'Alice', 'Sarah', 'Laura', 'Lily'] },
-  pappa: { line: 'Ho ho! Vem vill ha snöbollskrig med kungen?', voices: ['George'] },
+  pappa: { line: 'Ho ho! Vem vill ha snöbollskrig med kungen?', voices: ['George', 'Daniel', 'Bill', 'Brian'] },
   narrator: {
     line: 'Det här är Olof. Olof är en snögubbe. Och Olof sover fortfarande.',
     // round 1: George, Brian, Bill, Daniel; round 2: the rest

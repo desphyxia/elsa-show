@@ -122,6 +122,46 @@ test('TTS glitch guard flags one stretched sound but allows intentional long sou
   assert.equal(isGlitchy(wiii), false);
   const ellipsis = take([['I', 0.1], ['n', 0.9], ['…', 0.3]]);
   assert.equal(isGlitchy(ellipsis), false);
+  // a doubled letter in an ordinary word is checked ("till" with a 1 s "l")…
+  const till = take([['t', 0.08], ['i', 0.08], ['l', 1.0], ['l', 0.08]]);
+  assert.equal(isGlitchy(till), true);
+  // …but a short sound word may hold its doubled letter ("Hmm")
+  const hmm = take([['H', 0.1], ['m', 0.8], ['m', 0.8], ['.', 0.1]]);
+  assert.equal(isGlitchy(hmm), false);
+});
+
+test('TTS glitch guard hears a garbled sound inside a pause, but not silence or an intentional "Wiii!"', async () => {
+  const { loudPause } = await import('../src/tts');
+  const sr = 16000;
+  // 'Vakna! Det' with the "!" lasting 1.2 s; the audio inside the pause is either silent or a loud hum
+  const timings = (pause: number) => {
+    let t = 0;
+    return [...'Vakna! Det'].map((c) => ({ char: c, start: t, end: (t += c === '!' ? pause : 0.08) }));
+  };
+  const audio = (loudFrom: number, loudTo: number, len: number) => {
+    const x = new Float32Array(Math.ceil(len * sr));
+    for (let i = 0; i < x.length; i++) {
+      const s = i / sr;
+      const voiced = s < 0.4 || (s >= loudFrom && s < loudTo) || s >= 1.6;
+      x[i] = voiced ? 0.4 * Math.sin((2 * Math.PI * 220 * i) / sr) : 0;
+    }
+    return x;
+  };
+  assert.ok(loudPause({ timings: timings(1.2) }, audio(0, 0, 2)) < 0.1); // a real, silent pause
+  assert.ok(loudPause({ timings: timings(1.2) }, audio(0.4, 1.6, 2)) > 1); // a garbled sound where the pause should be
+  let t = 0;
+  const wiii = [...'Wiiii!'].map((c) => ({ char: c, start: t, end: (t += c === '!' ? 1 : 0.1) }));
+  assert.equal(loudPause({ timings: wiii }, audio(0, 2, 2)), 0); // the long "i" spills into the "!": intentional
+  // quieter extra words mumbled into a pause: short bits, but together over half a second
+  const { pauseSound } = await import('../src/tts');
+  const mumble = new Float32Array(2 * sr);
+  for (let i = 0; i < mumble.length; i++) {
+    const s = i / sr;
+    const voiced = s < 0.4 || (s >= 0.6 && s < 0.9) || (s >= 1.1 && s < 1.4) || s >= 1.6;
+    mumble[i] = voiced ? 0.12 * Math.sin((2 * Math.PI * 220 * i) / sr) * (s < 0.4 || s >= 1.6 ? 3 : 1) : 0;
+  }
+  const p = pauseSound({ timings: timings(1.2) }, mumble);
+  assert.ok(p.loud < 0.5 && p.voiced > 0.5, JSON.stringify(p));
 });
 
 test('moves: duration from distance and speed, positions follow, Sven mirrors when walking right', async () => {
@@ -162,6 +202,22 @@ test('every action renders for every character', async () => {
     const tl = buildTimeline(Script.parse({ title: id, scenes: [{ background: 'snowy-hill', cast: [{ character: id, x: 0.5 }], beats }] }), () => fakeAudio('x'));
     for (const a of tl.actions) assertWellFormed(renderFrame(tl, a.from + Math.floor(a.durationInFrames / 2)), `${id}/${a.action}`);
   }
+});
+
+test('a prop can ride along with a character (a sled under its riders), tilted on a slope', async () => {
+  const { propStateAt } = await import('../src/render/frame');
+  const cast = [{ character: 'kristoffer', x: 0.5 }];
+  const beats = [
+    { type: 'prop', id: 'pulka', prop: 'old-sled', follow: { character: 'kristoffer', dx: -0.2 }, layer: 'front' },
+    { type: 'move', character: 'kristoffer', to: 1.1, gait: 'slide', seconds: 2 },
+  ];
+  const tl = buildTimeline(Script.parse({ title: 'pulka', scenes: [{ background: 'backen', cast, beats }] }), () => fakeAudio('x'));
+  const st = propStateAt(tl.props[0].events, tl.props[0].events[0].from + 1)!;
+  assert.deepEqual(st.follow, { character: 'kristoffer', dx: -0.2, tilt: true });
+  const end = tl.moves[0].from + tl.moves[0].durationInFrames;
+  const svg = renderFrame(tl, end - 20);
+  assertWellFormed(svg, 'sled on the slope');
+  assert.match(svg, /rotate\(|matrix\(/);
 });
 
 test('mirrorPose swaps sides and flips rotation', async () => {
@@ -368,4 +424,74 @@ test('a sleeping character keeps their eyes shut (no blinking) and does not turn
   let blinks = 0;
   for (let f = wake + 30; f < tl.durationInFrames; f++) if (characterFrame(tl, olof, f).state.blink) blinks++;
   assert.ok(blinks > 0);
+});
+
+test('depth: further in is smaller and drawn behind; a bed carries whoever lies in it, under its duvet', async () => {
+  const { motionTracks } = await import('../src/render/motion-cache');
+  const s = Script.parse({
+    title: 'depth',
+    scenes: [
+      {
+        background: 'systrarnas-rum',
+        cast: [
+          { character: 'olof', x: 0.5 },
+          { character: 'elsa', x: 0.55, depth: 0.8 },
+          { character: 'anna', x: 0.975, depth: 1, on: 'annas-sang', expression: 'sover' },
+        ],
+        beats: [
+          { type: 'action', character: 'anna', action: 'lieDown', toward: 'left', hold: true, wait: false },
+          { type: 'move', character: 'olof', to: { character: 'elsa', side: 'left' } },
+          { type: 'pause', seconds: 1 },
+        ],
+      },
+    ],
+  });
+  const tl = buildTimeline(s, () => fakeAudio('x'));
+  const [mv] = tl.moves;
+  assert.equal(mv.z1, 0.8); // walking up to someone goes to their depth
+  const tr = motionTracks(tl);
+  const end = tl.durationInFrames - 1;
+  assert.ok(Math.abs(tr.get('olof')!.z[end] - 0.8) < 1e-3);
+  assert.ok(tr.get('anna')!.yOff[end] < -100); // up on the mattress
+  const svg = renderFrame(tl, end);
+  assertWellFormed(svg, 'depth frame');
+  // Anna (furthest in, cast last) is drawn first, then the duvet over her, then the others
+  const at = (id: string) => svg.indexOf(`id="c${s.scenes[0].cast.findIndex((c) => c.character === id)}-`);
+  assert.ok(at('anna') >= 0 && at('anna') < at('elsa') && at('anna') < at('olof'));
+  // a surface the place does not have is an error
+  assert.throws(() => Script.parse({ ...s, scenes: [{ ...s.scenes[0], cast: [{ character: 'anna', x: 0.5, on: 'soffa' }] }] }));
+});
+
+test('a tall place: the camera rises to the top of Backen and rides down with the sled, riders tilted in it', async () => {
+  const { motionTracks } = await import('../src/render/motion-cache');
+  const { cameraAt } = await import('../src/render/camera');
+  const riders = ['anna', 'elsa'] as const;
+  const s = Script.parse({
+    title: 'backen',
+    scenes: [
+      {
+        background: 'backen',
+        cast: [{ character: 'anna', x: 0.5 }, { character: 'elsa', x: 0.43 }],
+        beats: [
+          { type: 'prop', id: 'pulka', prop: 'new-sled', x: 0.34, layer: 'front' },
+          { type: 'prop', id: 'pulka', follow: { character: 'anna', dx: -0.16 }, layer: 'front' },
+          ...riders.map((c) => ({ type: 'action' as const, character: c, action: 'sledRide' as const, seconds: 12, wait: false })),
+          { type: 'pause', seconds: 1 },
+          { type: 'camera', shot: 'follow', on: 'anna' },
+          ...riders.map((c) => ({ type: 'move' as const, character: c, to: (c === 'anna' ? 0.5 : 0.43) + 2.3, gait: 'slide' as const, seconds: 5, wait: false })),
+          { type: 'pause', seconds: 6 },
+        ],
+      },
+    ],
+  });
+  const tl = buildTimeline(s, () => fakeAudio('x'));
+  const atTop = cameraAt(tl, [], 10, 0);
+  const atBottom = cameraAt(tl, [], tl.durationInFrames - 1, 0);
+  assert.ok(atTop.cy < -300, `camera up at the top (cy ${atTop.cy})`);
+  assert.ok(Math.abs(atBottom.cy - 540) < 30, `camera down at the bottom (cy ${atBottom.cy})`);
+  const mid = tl.moves[0].from + Math.round(tl.moves[0].durationInFrames / 2);
+  const tr = motionTracks(tl);
+  assert.ok(tr.get('elsa')!.tilt[mid] > 10 && tr.get('anna')!.tilt[mid] > 10); // tilted down the slope
+  assert.equal(tr.get('elsa')!.tilt[10], 0); // flat on the top
+  assertWellFormed(renderFrame(tl, mid), 'backen ride');
 });

@@ -21,6 +21,8 @@ const SPEAKERS: Record<string, string[]> = {
   ANNA: ['anna'],
   OLOF: ['olof'],
   KRISTOFFER: ['kristoffer'],
+  KUNGEN: ['pappa'], // the girls say "kungen"; the rig id is pappa
+  DROTTNINGEN: ['mamma'],
   ALLA: ['elsa', 'anna', 'olof', 'kristoffer'],
 };
 

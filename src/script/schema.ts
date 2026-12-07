@@ -44,6 +44,8 @@ const Line = z.object({
   expression: ExpressionId.optional(),
   action: ActionId.optional(),
   toward: Toward.optional(),
+  /** Which recorded take to use (0 = the first). Set when the best of several takes was picked (tools/voice-takes.ts). */
+  take: z.number().int().min(0).max(30).optional(),
   /** Silence after the line, seconds (default: settings.gapAfterLine). */
   pauseAfter: z.number().min(0).max(5).optional(),
 });
@@ -55,10 +57,15 @@ const Action = z.object({
   expression: ExpressionId.optional(),
   /** Who/where the gesture is aimed at (point, hug, holdHand, highFive…). Default: the nearest character. */
   toward: Toward.optional(),
-  /** Override the action's length (e.g. hold a thinking pose). */
-  seconds: z.number().min(0.3).max(10).optional(),
+  /** Override the action's length (e.g. hold a thinking pose, or stay seated on a sled for a whole ride). */
+  seconds: z.number().min(0.3).max(60).optional(),
   /** Wait for the action to finish before the next beat (default true). */
   wait: z.boolean().default(true),
+  /**
+   * Stay in the action's pose until the scene ends (e.g. sitting down to fall asleep at the end of an episode).
+   * The action then doesn't make the scene longer, and `seconds` only sets how quickly it starts.
+   */
+  hold: z.boolean().optional(),
 });
 
 const MoveTarget = z.union([
@@ -72,8 +79,17 @@ const Move = z.object({
   character: CharacterId,
   /** x position (0 = left edge, 1 = right edge), off-stage, or next to another character. */
   to: MoveTarget,
+  /**
+   * How far into the place: 0 = the front (the ground line), 1 = the back (by the back wall).
+   * Default: where they are now, or the depth of the character they go to.
+   */
+  depth: z.number().min(0).max(1).optional(),
   gait: GaitId.default('walk'),
-  /** Walk/slide on an ice structure made by a magic beat (its `id`): the character follows its surface. */
+  /**
+   * Walk/slide on an ice structure made by a magic beat (its `id`): the character follows its surface.
+   * Or climb onto something in the place that one can stand, sit or lie on (a surface of the background, e.g. a bed).
+   * A move without `on` steps down onto the floor again.
+   */
   on: z.string().optional(),
   /**
    * How to ride along (fun on slides): arms in the air, backwards, or (Sven) on his back with his legs up.
@@ -127,6 +143,8 @@ const PropBeat = z.object({
   prop: oneOf(Object.keys(PROPS), 'rekvisita').optional(),
   /** Stage x, height above the ground (fraction of the stage height), size and tilt. */
   x: z.number().min(-0.5).max(3).optional(),
+  /** How far into the place it stands (0 = front, 1 = back), like a character's depth. */
+  depth: z.number().min(0).max(1).optional(),
   height: z.number().min(-0.2).max(1).optional(),
   scale: z.number().min(0.1).max(5).optional(),
   rot: z.number().optional(),
@@ -134,6 +152,8 @@ const PropBeat = z.object({
   layer: z.enum(['back', 'front']).optional(),
   /** Hold it in/at a body part, e.g. { character: "sven", part: "head", at: [214, 318] } (frame units). */
   attach: z.object({ character: CharacterId, part: z.string(), at: z.tuple([z.number(), z.number()]), rot: z.number().optional() }).optional(),
+  /** Ride along on the ground with a character, e.g. a sled under its riders: x = their x + dx; tilts with a slope (default). */
+  follow: z.object({ character: CharacterId, dx: z.number().min(-1).max(1).optional(), tilt: z.boolean().optional() }).optional(),
   /** Let go: the prop drops to the ground where it is. */
   drop: z.boolean().optional(),
   hide: z.boolean().optional(),
@@ -161,6 +181,10 @@ export const CastMember = z.object({
   character: CharacterId,
   /** Horizontal position of the character's centre, 0 = left edge, 1 = right edge (outside = off-stage). */
   x: z.number().min(-0.5).max(3),
+  /** How far into the place: 0 = the front (default), 1 = the back (by the back wall). Further in is smaller and higher up. */
+  depth: z.number().min(0).max(1).default(0),
+  /** Starts on something in the place (a surface of the background, e.g. in bed). */
+  on: z.string().optional(),
   expression: ExpressionId.default('neutral'),
   /** Not visible until something makes them appear (e.g. Elsa's snowCreature magic). */
   hidden: z.boolean().default(false),
@@ -176,6 +200,11 @@ export const Scene = z
   })
   .superRefine((s, ctx) => {
     const inScene = new Set(s.cast.map((c) => c.character));
+    const surfaces = Object.keys(BACKGROUNDS[s.background]?.surfaces ?? {});
+    s.cast.forEach((c, i) => {
+      if (c.on && !surfaces.includes(c.on))
+        ctx.addIssue({ code: 'custom', path: ['cast', i, 'on'], message: `Platsen har ingen yta "${c.on}". Finns: ${surfaces.join(', ') || 'inga'}.` });
+    });
     s.beats.forEach((b, i) => {
       if ('character' in b && b.character && b.character !== NARRATOR && !inScene.has(b.character))
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'character'], message: `${b.character} är inte med i scenens cast.` });
@@ -197,8 +226,8 @@ export const Scene = z
           ctx.addIssue({ code: 'custom', path: ['beats', i], message: `${b.spell} behöver "from" och "to".` });
         if (b.spell === 'frostWriting' && !b.text) ctx.addIssue({ code: 'custom', path: ['beats', i, 'text'], message: 'frostWriting behöver "text".' });
       }
-      if (b.type === 'move' && b.on && !s.beats.some((x, j) => j < i && x.type === 'magic' && x.id === b.on))
-        ctx.addIssue({ code: 'custom', path: ['beats', i, 'on'], message: `Ingen tidigare magi med id "${b.on}".` });
+      if (b.type === 'move' && b.on && !surfaces.includes(b.on) && !s.beats.some((x, j) => j < i && x.type === 'magic' && x.id === b.on))
+        ctx.addIssue({ code: 'custom', path: ['beats', i, 'on'], message: `Ingen tidigare magi med id "${b.on}", och platsen har ingen sådan yta (${surfaces.join(', ') || 'inga ytor'}).` });
       if (b.type === 'magic' && b.spell === 'wobble' && b.id && b.to === undefined)
         ctx.addIssue({ code: 'custom', path: ['beats', i, 'to'], message: 'En snöboll som någon ska åka på behöver "to" (dit den rullar).' });
       if (b.type === 'camera') {

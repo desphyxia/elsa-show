@@ -29,7 +29,8 @@ export interface Timeline {
     from: number;
     durationInFrames: number;
     background: string;
-    cast: { character: string; x: number }[];
+    /** depth: 0 = front … 1 = back; on: starts on a surface of the place (a bed). */
+    cast: { character: string; x: number; depth?: number; on?: string }[];
     /** How this scene begins. */
     transition: 'snowflake' | 'fade' | 'cut';
   }[];
@@ -46,8 +47,10 @@ export interface Timeline {
   audio: { src: string; from: number; durationInFrames: number; character: string; text: string; volume?: number }[];
   /** Mouth track and stressed-word accents (frames into the line). */
   speech: { character: string; from: number; mouth: LipShape[]; accents: number[] }[];
-  actions: { character: string; action: Action; from: number; durationInFrames: number; dir: number }[];
-  moves: { character: string; from: number; durationInFrames: number; x0: number; x1: number; gait: Gait; on?: string; pose?: MovePose }[];
+  /** hold: stays in its pose until the scene ends (durationInFrames then reaches the scene's end). */
+  actions: { character: string; action: Action; from: number; durationInFrames: number; dir: number; hold?: boolean }[];
+  /** z0/z1: depth from/to (0 = front, 1 = back; missing = 0). */
+  moves: { character: string; from: number; durationInFrames: number; x0: number; x1: number; z0?: number; z1?: number; gait: Gait; on?: string; pose?: MovePose }[];
   /** Magic effects (Elsa's spells). */
   fx: FxEvent[];
   /** Characters appearing (hidden cast members brought to life). */
@@ -63,6 +66,8 @@ export type MovePose = 'armsUp' | 'backwards' | 'onBack';
 export interface PropState {
   from: number;
   x: number;
+  /** Depth (0 = front, 1 = back). */
+  z?: number;
   /** Height above the ground (fraction of stage height). */
   y: number;
   scale: number;
@@ -70,11 +75,15 @@ export interface PropState {
   layer: 'back' | 'front';
   visible: boolean;
   attach?: { character: string; part: string; at: [number, number]; rot?: number };
+  /** Ride along on the ground with a character (a sled under its riders): x = their x + dx, tilted with the slope. */
+  follow?: { character: string; dx: number; tilt: boolean };
   /** Frames to glide from the previous state. */
   tween: number;
 }
 
 export const OFF_LEFT = -0.25;
+/** Walking from the front to the back of a place is about as far as this much of the screen width. */
+export const DEPTH_DISTANCE = 0.4;
 /** Off-stage right depends on how wide the place is. */
 export const offRight = (width: number) => width + 0.25;
 
@@ -133,6 +142,7 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
     const sceneFrom = si === 0 ? 0 : cursor;
     // where everyone stands (updated by moves, used to aim gestures and resolve "next to")
     const pos = new Map(scene.cast.map((c) => [c.character, c.x]));
+    const depth = new Map(scene.cast.map((c) => [c.character, c.depth ?? 0]));
     for (const c of scene.cast) tl.expressions.push({ character: c.character, from: sceneFrom, expression: c.expression });
     for (const c of scene.cast) tl.presence.push({ character: c.character, from: sceneFrom, visible: !c.hidden, style: 'cut' });
     const sceneFx: FxEvent[] = [];
@@ -156,9 +166,9 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
       }
       return best || 1;
     };
-    const addAction = (character: string, action: Action, from: number, toward?: string, seconds?: number) => {
+    const addAction = (character: string, action: Action, from: number, toward?: string, seconds?: number, hold?: boolean) => {
       const d = sec(seconds ?? ACTION_DURATION[action]);
-      tl.actions.push({ character, action, from, durationInFrames: d, dir: dirTo(character, toward) });
+      tl.actions.push({ character, action, from, durationInFrames: d, dir: dirTo(character, toward), ...(hold ? { hold: true } : {}) });
       return d;
     };
     scene.beats.forEach((b, bi) => {
@@ -185,8 +195,8 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
         }
         case 'action': {
           if (b.expression) tl.expressions.push({ character: b.character, from: cursor, expression: b.expression });
-          const d = addAction(b.character, b.action, cursor, b.toward, b.seconds);
-          if (b.wait) cursor += d;
+          const d = addAction(b.character, b.action, cursor, b.toward, b.seconds, b.hold);
+          if (b.wait && !b.hold) cursor += d;
           break;
         }
         case 'move': {
@@ -201,10 +211,17 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
             const side = b.to.side === 'left' ? -1 : b.to.side === 'right' ? 1 : Math.sign(x0 - ox) || -1;
             x1 = ox + side * (b.to.gap ?? defaultGap(b.character, b.to.character, width, height));
           }
+          const z0 = depth.get(b.character) ?? 0;
+          const z1 = b.depth ?? (typeof b.to === 'object' ? (depth.get(b.to.character) ?? z0) : z0);
           const gait = resolveGait(rig, b.gait);
-          const d = b.seconds !== undefined ? sec(b.seconds) : Math.max(sec(0.5), sec(Math.abs(x1 - x0) / gaitSpeed(rig, gait, b.gait)));
-          tl.moves.push({ character: b.character, from: cursor, durationInFrames: d, x0, x1, gait, on: b.on, ...(b.pose ? { pose: b.pose } : {}) });
+          const dist = Math.hypot(x1 - x0, (z1 - z0) * DEPTH_DISTANCE);
+          const d = b.seconds !== undefined ? sec(b.seconds) : Math.max(sec(0.5), sec(dist / gaitSpeed(rig, gait, b.gait)));
+          tl.moves.push({
+            character: b.character, from: cursor, durationInFrames: d, x0, x1, gait, on: b.on,
+            ...(z0 || z1 ? { z0, z1 } : {}), ...(b.pose ? { pose: b.pose } : {}),
+          });
           pos.set(b.character, x1);
+          depth.set(b.character, z1);
           if (b.wait) cursor += d;
           break;
         }
@@ -239,16 +256,22 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
             tween: sec(b.tween ?? 0),
             visible: !b.hide,
             ...(b.x !== undefined ? { x: b.x } : {}),
+            ...(b.depth !== undefined ? { z: b.depth } : {}),
             ...(b.height !== undefined ? { y: b.height } : {}),
             ...(b.scale !== undefined ? { scale: b.scale } : {}),
             ...(b.rot !== undefined ? { rot: b.rot } : {}),
             ...(b.layer ? { layer: b.layer } : {}),
           };
+          if (b.follow) {
+            next.follow = { character: b.follow.character, dx: b.follow.dx ?? 0, tilt: b.follow.tilt ?? true };
+            next.attach = undefined;
+          } else if (b.x !== undefined || b.attach || b.drop) next.follow = undefined;
           if (b.attach) next.attach = { ...b.attach, at: [b.attach.at[0], b.attach.at[1]] };
           // given a place on the ground: it is put down there (no longer held)
           else if (!b.drop && (b.x !== undefined || b.height !== undefined)) next.attach = undefined;
           if (b.drop && base.attach) {
             next.x = pos.get(base.attach.character) ?? next.x;
+            next.z = depth.get(base.attach.character) ?? next.z;
             next.y = 0;
             next.rot = 0;
             next.attach = undefined;
@@ -280,7 +303,7 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
             text: b.text,
             creature: b.creature,
           };
-          if (b.spell === 'nightLight' || b.spell === 'frostWriting') fx.x1 = target;
+          if (['nightLight', 'frostWriting', 'frostStar', 'iceStar', 'frostBreath'].includes(b.spell)) fx.x1 = target;
           sceneFx.push(fx);
           tl.fx.push(fx);
           // the caster's pose, timed to the spell
@@ -293,17 +316,19 @@ export function buildTimeline(script: Script, audioFor: (scene: number, beat: nu
       }
     });
     // let the last action/move finish before the scene ends
-    const ends = [...tl.actions, ...tl.moves, ...sceneFx].filter((a) => a.from >= sceneFrom).map((a) => a.from + a.durationInFrames);
+    const ends = [...tl.actions.filter((a) => !a.hold), ...tl.moves, ...sceneFx].filter((a) => a.from >= sceneFrom).map((a) => a.from + a.durationInFrames);
     cursor = Math.max(cursor, ...ends);
     fxByScene.push(sceneFx);
     for (const [id, e] of propState) tl.props.push({ id, prop: e.prop, scene: si, events: e.events });
-    tl.scenes.push({ from: sceneFrom, durationInFrames: 0, background: scene.background, cast: scene.cast.map((c) => ({ character: c.character, x: c.x })), transition: scene.transition });
+    tl.scenes.push({ from: sceneFrom, durationInFrames: 0, background: scene.background, cast: scene.cast.map((c) => ({ character: c.character, x: c.x, ...(c.depth ? { depth: c.depth } : {}), ...(c.on ? { on: c.on } : {}) })), transition: scene.transition });
   });
   tl.durationInFrames = cursor + sec(tail);
   tl.expressions.sort((a, b) => a.from - b.from);
   tl.scenes.forEach((s, i) => {
     const next = tl.scenes[i + 1]?.from ?? tl.durationInFrames;
     s.durationInFrames = next - s.from;
+    // held actions last until the scene ends
+    for (const a of tl.actions) if (a.hold && a.from >= s.from && a.from < next) a.durationInFrames = Math.max(1, next - a.from);
     // persistent magic (bridge, slide, night light…) stays until the scene really ends
     for (const f of fxByScene[i] ?? []) f.until = PERSISTS[f.kind] ? s.from + s.durationInFrames - 1 : f.from + f.durationInFrames + sec(2);
   });
