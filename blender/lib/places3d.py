@@ -420,8 +420,19 @@ def _lights(k, pal):
 
 # ---------------------------------------------------------------------------------------------- places
 
+def snowy_hill_dome(x):
+    """Snökullen's round top along the walking line, as in 2D (snowyHillGround in src/backgrounds/places.ts)."""
+    d = abs(stage_frac(x) - 0.625) / 0.85
+    g = 0.9 - 0.16 * (0 if d >= 1 else 0.5 * (1 + math.cos(math.pi * d)))  # 2D ground height, fraction from the top
+    return (0.9 - g) * 1080 * MPX
+
+
 def _snowy_hill(k, pal):
-    h = snowy_hill_height
+    def h(x, y):
+        # the round hill where the characters stand, blending into the rolling land further back
+        back = smooth((y - 3.0) / 8.0)
+        return snowy_hill_height(x, y) + snowy_hill_dome(x) * (1 - back)
+
     place = Place('snowy-hill', h, pal)
     sfx = '.n' if pal['night'] else ''
     terrain(k, h, -30, 30, -6, 45, 150, 130, k.mat('ground' + sfx, pal['snow'], 'ground'))
