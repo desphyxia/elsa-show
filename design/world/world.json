@@ -347,10 +347,14 @@
       "kind": "icelake",
       "x": 600,
       "y": 168,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": -30,
-      "desc": "The high mountain lake where Kristoffer cuts ice. Clear blue ice, the saw's song, and Sven pulling the sledge."
+      "desc": "The high mountain lake where Kristoffer cuts ice. Clear blue ice, the saw's song, and Sven pulling the sledge.",
+      "bg": [
+        "issjon",
+        "issjon-night"
+      ]
     },
     {
       "id": "frusna-forsen",
@@ -918,10 +922,14 @@
       "kind": "garden",
       "x": 440,
       "y": 556,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 40,
-      "desc": "Hedges, a pond, apple trees and rose arches. The season shows most here: blossom, roses, apples, snow sculptures."
+      "desc": "Hedges, a pond, apple trees and rose arches. The season shows most here: blossom, roses, apples, snow sculptures.",
+      "bg": [
+        "slottstradgarden",
+        "slottstradgarden-night"
+      ]
     },
     {
       "id": "kokstradgarden",
