@@ -516,10 +516,14 @@
       "kind": "farm",
       "x": 585,
       "y": 520,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "A red farm with cows, hens, a goat and a huge hay barn. Sven has friends here."
+      "desc": "A red farm with cows, hens, a goat and a huge hay barn. Sven has friends here.",
+      "bg": [
+        "storgarden",
+        "storgarden-night"
+      ]
     },
     {
       "id": "vaderkvarnen",
@@ -605,10 +609,14 @@
       "kind": "street",
       "x": 400,
       "y": 290,
-      "status": "planned",
+      "status": "built",
       "lx": -14,
       "ly": -52,
-      "desc": "The winding cobbled street with steps and little bridges from the square up to the castle gate."
+      "desc": "The winding cobbled street with steps and little bridges from the square up to the castle gate.",
+      "bg": [
+        "slottsbacken",
+        "slottsbacken-night"
+      ]
     },
     {
       "id": "stortorget",
@@ -697,10 +705,14 @@
       "kind": "inn",
       "x": 630,
       "y": 424,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "The warm inn by the harbour with a hanging sign, a fireplace and cinnamon buns."
+      "desc": "The warm inn by the harbour with a hanging sign, a fireplace and cinnamon buns.",
+      "bg": [
+        "vardshuset",
+        "vardshuset-night"
+      ]
     },
     {
       "id": "fyren",
@@ -995,10 +1007,14 @@
       "kind": "sledhill",
       "x": 890,
       "y": 96,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 50,
-      "desc": "The castle's own steep little slope on the hillside behind the castle, straight out from the boot room's back door. Elsa tops it up with fresh snow."
+      "desc": "The castle's own steep little slope on the hillside behind the castle, straight out from the boot room's back door. Elsa tops it up with fresh snow.",
+      "bg": [
+        "kalkbacken",
+        "kalkbacken-night"
+      ]
     },
     {
       "id": "utsikten",
@@ -1418,8 +1434,12 @@
         100,
         180
       ],
-      "status": "planned",
-      "desc": "The playroom: a wooden castle, a rocking horse and a dolls' house, right next to the craft room."
+      "status": "built",
+      "desc": "The playroom: a wooden castle, a rocking horse and a dolls' house, right next to the craft room.",
+      "bg": [
+        "lekrummet",
+        "lekrummet-night"
+      ]
     },
     {
       "id": "systrarnas-rum",
