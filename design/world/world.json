@@ -739,10 +739,14 @@
       "kind": "church",
       "x": 500,
       "y": 168,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 34,
-      "desc": "The dark wooden church with stacked roofs and carved roof ends. Christmas lights and Lucia are held here."
+      "desc": "The dark wooden church with stacked roofs and carved roof ends. Christmas lights and Lucia are held here.",
+      "bg": [
+        "stavkyrkan",
+        "stavkyrkan-night"
+      ]
     },
     {
       "id": "skolan",
@@ -768,10 +772,14 @@
       "color": "#F2C14E",
       "x": 470,
       "y": 330,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": -24,
-      "desc": "Smells of cardamom from dawn. Lussekatter in December, semlor in February."
+      "desc": "Smells of cardamom from dawn. Lussekatter in December, semlor in February.",
+      "bg": [
+        "bageriet",
+        "bageriet-night"
+      ]
     },
     {
       "id": "leksaksboden",
@@ -970,10 +978,14 @@
       "kind": "stables",
       "x": 880,
       "y": 430,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 50,
-      "desc": "Horses, the royal sleigh, and a stall with Sven's name on it for overnight visits. Right by the road in from the gate."
+      "desc": "Horses, the royal sleigh, and a stall with Sven's name on it for overnight visits. Right by the road in from the gate.",
+      "bg": [
+        "stallet",
+        "stallet-night"
+      ]
     },
     {
       "id": "kalkbacken",
@@ -1304,8 +1316,12 @@
         280,
         100
       ],
-      "status": "planned",
-      "desc": "Big doors from the courtyard, a stone floor and the grand staircase. Double doors lead west into Stora salen and east into Tronsalen."
+      "status": "built",
+      "desc": "Big doors from the courtyard, a stone floor and the grand staircase. Double doors lead west into Stora salen and east into Tronsalen.",
+      "bg": [
+        "entrehallen",
+        "entrehallen-night"
+      ]
     },
     {
       "id": "koket",
@@ -1470,8 +1486,12 @@
         180,
         100
       ],
-      "status": "planned",
-      "desc": "Shelves to the ceiling, a rolling ladder and a window-seat reading nook. The princesses have their lessons here. A door leads to Stjärntornet's stair."
+      "status": "built",
+      "desc": "Shelves to the ceiling, a rolling ladder and a window-seat reading nook. The princesses have their lessons here. A door leads to Stjärntornet's stair.",
+      "bg": [
+        "biblioteket",
+        "biblioteket-night"
+      ]
     },
     {
       "id": "langa-korridoren",
