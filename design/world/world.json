@@ -390,10 +390,14 @@
       "kind": "aurora",
       "x": 812,
       "y": 92,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 34,
-      "desc": "The highest fell. On clear winter nights the northern lights are closest here; a sleepover trip."
+      "desc": "The highest fell. On clear winter nights the northern lights are closest here; a sleepover trip.",
+      "bg": [
+        "norrskensfjallet",
+        "norrskensfjallet-night"
+      ]
     },
     {
       "id": "fjallpasset",
@@ -404,10 +408,14 @@
       "kind": "pass",
       "x": 935,
       "y": 205,
-      "status": "planned",
+      "status": "built",
       "lx": -6,
       "ly": 30,
-      "desc": "The only road east over the mountains, to Trädlandet. A stone hut with a bell for travellers in snowstorms."
+      "desc": "The only road east over the mountains, to Trädlandet. A stone hut with a bell for travellers in snowstorms.",
+      "bg": [
+        "fjallpasset",
+        "fjallpasset-night"
+      ]
     },
     {
       "id": "storsjon",
@@ -418,10 +426,14 @@
       "kind": "lake",
       "x": 775,
       "y": 392,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 8,
-      "desc": "A wide lake that freezes thick enough for skating races and ice fishing; in summer, rowing boats and swimming."
+      "desc": "A wide lake that freezes thick enough for skating races and ice fishing; in summer, rowing boats and swimming.",
+      "bg": [
+        "storsjon",
+        "storsjon-night"
+      ]
     },
     {
       "id": "urskogen",
@@ -432,10 +444,14 @@
       "kind": "oldforest",
       "x": 885,
       "y": 318,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 34,
-      "desc": "Old, mossy, deep and quiet. Wonder, not fear: glowing moss, giant stones, and maybe tomtar."
+      "desc": "Old, mossy, deep and quiet. Wonder, not fear: glowing moss, giant stones, and maybe tomtar.",
+      "bg": [
+        "urskogen",
+        "urskogen-night"
+      ]
     },
     {
       "id": "fiskelaget",
@@ -446,10 +462,14 @@
       "kind": "fishvillage",
       "x": 262,
       "y": 300,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "Red boathouses on stilts, nets drying and smoked fish. The fishers know every skerry."
+      "desc": "Red boathouses on stilts, nets drying and smoked fish. The fishers know every skerry.",
+      "bg": [
+        "fiskelaget",
+        "fiskelaget-night"
+      ]
     },
     {
       "id": "fyrudden",
@@ -460,10 +480,14 @@
       "kind": "lighthouse",
       "x": 212,
       "y": 372,
-      "status": "planned",
+      "status": "built",
       "lx": -62,
       "ly": 40,
-      "desc": "The striped lighthouse at the mouth of the fjord. Its keeper tells stories of sea creatures, all friendly."
+      "desc": "The striped lighthouse at the mouth of the fjord. Its keeper tells stories of sea creatures, all friendly.",
+      "bg": [
+        "fyrudden",
+        "fyrudden-night"
+      ]
     },
     {
       "id": "salskaren",
@@ -474,10 +498,14 @@
       "kind": "seals",
       "x": 92,
       "y": 330,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 26,
-      "desc": "Smooth rocks where seals sun themselves and bark at passing boats."
+      "desc": "Smooth rocks where seals sun themselves and bark at passing boats.",
+      "bg": [
+        "salskaren",
+        "salskaren-night"
+      ]
     },
     {
       "id": "havsgrottan",
@@ -488,10 +516,14 @@
       "kind": "cave",
       "x": 150,
       "y": 540,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 28,
-      "desc": "A cave you can row into at low tide; the walls sparkle and echo. In winter, Elsa's frost makes it a glittering hall."
+      "desc": "A cave you can row into at low tide; the walls sparkle and echo. In winter, Elsa's frost makes it a glittering hall.",
+      "bg": [
+        "havsgrottan",
+        "havsgrottan-night"
+      ]
     },
     {
       "id": "sandviken",
@@ -502,10 +534,14 @@
       "kind": "beach",
       "x": 262,
       "y": 640,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 28,
-      "desc": "The kingdom's only sand beach: summer swims, sandcastles, and Olof bravely dipping one toe."
+      "desc": "The kingdom's only sand beach: summer swims, sandcastles, and Olof bravely dipping one toe.",
+      "bg": [
+        "sandviken",
+        "sandviken-night"
+      ]
     },
     {
       "id": "storgarden",
@@ -534,10 +570,14 @@
       "kind": "windmill",
       "x": 690,
       "y": 575,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "The old windmill on the ridge that grinds the kingdom's flour. Its sails are a landmark from far away."
+      "desc": "The old windmill on the ridge that grinds the kingdom's flour. Its sails are a landmark from far away.",
+      "bg": [
+        "vaderkvarnen",
+        "vaderkvarnen-night"
+      ]
     },
     {
       "id": "faboden",
@@ -548,10 +588,14 @@
       "kind": "pasture",
       "x": 850,
       "y": 500,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "Little grey huts on the hillside where the cows go in summer. Herding calls echo across the valley."
+      "desc": "Little grey huts on the hillside where the cows go in summer. Herding calls echo across the valley.",
+      "bg": [
+        "faboden",
+        "faboden-night"
+      ]
     },
     {
       "id": "alvby",
@@ -562,10 +606,14 @@
       "kind": "village",
       "x": 420,
       "y": 572,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "A small village by the river with a ferry, a general store and a village hall for dances."
+      "desc": "A small village by the river with a ferry, a general store and a village hall for dances.",
+      "bg": [
+        "alvby",
+        "alvby-night"
+      ]
     },
     {
       "id": "midsommarangen",
@@ -576,10 +624,14 @@
       "kind": "maypole",
       "x": 545,
       "y": 628,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "The big meadow where the whole kingdom dances round the maypole at midsummer, and flies kites in autumn."
+      "desc": "The big meadow where the whole kingdom dances round the maypole at midsummer, and flies kites in autumn.",
+      "bg": [
+        "midsommarangen",
+        "midsommarangen-night"
+      ]
     },
     {
       "id": "slottet",

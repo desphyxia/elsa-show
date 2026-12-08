@@ -46,7 +46,7 @@ function riverView(p: Pal, t: number, span: number): string {
   for (let x = -100, i = 0; x < span + 100; x += 200, i++) o += townFar(p, x, 560 + (i % 2) * 10, 0.42, i + 1);
   return o + `<rect x="-200" y="590" width="${span + 400}" height="80" fill="${p.night ? '#7F9BD0' : '#CFEFFC'}" ${line(p)}/><rect x="-200" y="670" width="${span + 400}" height="400" fill="${p.snow}" ${line(p)}/>` + snowfall(t, span, 14, 0.8);
 }
-const birch = (p: Pal, x: number, base: number, s: number) =>
+export const birch = (p: Pal, x: number, base: number, s: number) =>
   `<g transform="translate(${x} ${base}) scale(${s})" ${line(p, 3 / s)}><path d="M-16 0 L-10 -520 H10 L16 0Z" fill="#FFFFFF"/>` +
   [[-14, -80], [4, -170], [-10, -260], [6, -350], [-8, -440]].map(([dx, dy]) => `<path d="M${dx} ${dy} h12" stroke="#3E3A48" stroke-width="6" stroke-linecap="round"/>`).join('') +
   `<path d="M0 -300 q-80 -60 -140 -180 M0 -380 q70 -50 130 -170 M0 -460 q-40 -60 -40 -120 M2 -200 q90 -30 140 -110" fill="none" stroke="#5A4A52" stroke-width="5" stroke-linecap="round"/>` +
