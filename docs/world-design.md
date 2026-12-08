@@ -71,6 +71,11 @@ To rename the kingdom, the capital or the castle, change `names` in `world.json`
    | Stavkyrkan (`stavkyrkan`) | `staveChurch()` | (to come: Stortorget's skyline and the hills) |
    | Stortorget (`stortorget`), from the bakery | the yellow bakery's raspberry awning and bun sign; the square with the rink and fountain, `townHouse()` | Bageriet, through its shop window |
    | Slottet and the clock tower, from the north-east of town | `castleFar()` and `clockTower()` | Stavkyrkan (the castle on its rock to the right, the clock tower to the left) |
+   | Slottet, from below on Slottsbacken | `castleFront()`, with the gatehouse at the top of the zigzags | Slottsbacken |
+   | Slottet, from the hillside behind it | `castleFar()` (from the north-east, as from the hills) | Kälkbacken, at the foot of the slope |
+   | Hamnen (`hamnen`) | `tradingShip()` and `harbourLight()` | Värdshuset's windows (and the ship model on its mantel) |
+   | Väderkvarnen (`vaderkvarnen`, not built yet) | `windmill()` | Storgården, on the ridge to the south-east |
+   | Slottet, as a toy | `castleFront()` in small | Lekrummet (the wooden model of the castle) |
 
    Add a row whenever a new place shows up in another place's background.
 
@@ -262,6 +267,11 @@ consistent with the map. The castle is on the horizon of Snökullen and Backen (
 | Stallet (`stallet`) | east, along the stalls | the courtyard's snow through the barn doors and the end window |
 | Bageriet (`bageriet`) | south, out of its shop window | **Stortorget** (built): the square with the frozen fountain rink, the houses on its far side and the string lights |
 | Stavkyrkan (`stavkyrkan`) | south, from its hill | the fjord, the town's roofs with **the clock tower** (built) on the left, and **the castle** (built) on its rock to the right |
+| Slottsbacken (`slottsbacken`) | north-west, up the hill | **the castle** (built) at the top, from below as from the garden, with the street zigzagging up to the gatehouse, and the town's houses either side |
+| Kälkbacken (`kalkbacken`) | south-west, down the slope | **the castle** (built) at the foot of the slope from the north-east, the town's roofs to its left, the fjord beyond |
+| Värdshuset (`vardshuset`) | south, out of its windows | **Hamnen** (built): the trading ship and the harbour light on the water |
+| Storgården (`storgarden`) | south-east | the fields of Bygden and **Väderkvarnen** on its ridge |
+| Lekrummet (`lekrummet`) | west, out of its windows | the snowy land west of the castle rise, as from Stora salen |
 
 ## 9. Building it: the order
 
@@ -303,7 +313,18 @@ The world is built only as episodes need it. Suggested order, by how much it hel
    raspberry awning, looking out on the square and Elsa's rink. `stavkyrkan`: the stave church on its hill
    north-east of the square, with its gallery, steep carved gables, the tower with a gold star, the separate bell
    tower, and a lantern path; its bell rings now and then.
-8. Everything else as stories call for it. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
+8. ~~**`slottsbacken`**, **`kalkbacken`**, **`vardshuset`**, **`storgarden`** and **`lekrummet`**~~ **Done**, each
+   with an evening version (`-night`). `slottsbacken`: a cobbled landing halfway up the street, with stone walls,
+   steps, street lamps, old houses on the slope, a little bridge on the zigzags and the castle at the top.
+   `kalkbacken`: the top of the castle's sledging slope with the family's sledges on a rack, a sign and two torches,
+   the tracks running down to the castle. `vardshuset`: the inn by the harbour, with barrels behind the bar, a jar of
+   cinnamon buns, the stone fireplace with a pot over the fire, lanterns, the long table (`INN_TABLE`, z 0.4) and
+   the harbour through its windows. `storgarden`: the red farm in winter: the big hay barn, the farmhouse, cows at
+   the barn door, hens by the hen house, the goat on the woodpile, a sledge with milk churns, and the windmill far
+   off (a cowbell and clucking hens in its sound). `lekrummet`: the playroom with the rocking horse, the dolls'
+   house, the toy box, teddies and dolls on a shelf, building blocks on the rag rug, the door to Pysselrummet, and a
+   wooden model of the castle.
+9. Everything else as stories call for it. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
 
 Background ids should match place ids (`stortorget`, not `square`), so a script can name a place on the map.
 The existing six keep their ids; `world.json` maps them.

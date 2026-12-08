@@ -234,7 +234,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
     lowpass(x, 500);
   });
   // indoors the wind is only a faint murmur outside the windows
-  const indoors = /^(systrarnas-rum|koket|familjerummet|stjarntornet|istornet|tronsalen|stora-salen|matsalen|entrehallen|biblioteket|stallet|bageriet)/.test(place);
+  const indoors = /^(systrarnas-rum|koket|familjerummet|stjarntornet|istornet|tronsalen|stora-salen|matsalen|entrehallen|biblioteket|stallet|bageriet|vardshuset|lekrummet)/.test(place);
   let out = scale(wind, place === 'hill' || place.startsWith('issjon') || place.startsWith('frusna-forsen') ? 0.9 : indoors ? 0.12 : 0.55);
   if (place === 'stream') {
     // a trickling stream: band-passed noise with gentle random gurgles
@@ -248,7 +248,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < drop.length && o + i < n; i++) out[o + i] += drop[i] * 0.06;
     }
   }
-  if (place === 'cabin-night' || /^(familjerummet|koket|stora-salen|matsalen|bageriet)/.test(place)) {
+  if (place === 'cabin-night' || /^(familjerummet|koket|stora-salen|matsalen|bageriet|vardshuset)/.test(place)) {
     // a warm crackle from the fire inside
     const rnd = noiseGen(seed + 3);
     for (let k = 0; k < seconds * 5; k++) {
@@ -258,7 +258,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < c.length && o + i < n; i++) out[o + i] += c[i] * 0.2;
     }
   }
-  if (/^(slottet|borggarden|stortorget|hamnen|bageriet|stavkyrkan)/.test(place)) {
+  if (/^(slottet|borggarden|stortorget|hamnen|bageriet|stavkyrkan|slottsbacken|vardshuset)/.test(place)) {
     // the town's clock tower chiming far away now and then: the capital's sound (docs/world-design.md §4)
     for (let t = 4; t < seconds; t += 18) {
       [349.23, 440, 523.25].forEach((hz, k) => {
@@ -298,6 +298,24 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
         const bell = partials(196, 3.2, [[1, 1, 1.6], [2.0, 0.5, 0.9], [2.76, 0.3, 0.5], [5.4, 0.1, 0.2]], 0.004, k);
         const o = Math.round((t + k * 2.2) * SR);
         for (let i = 0; i < bell.length && o + i < n; i++) out[o + i] += bell[i] * 0.045;
+      }
+    }
+  }
+  if (place.startsWith('storgarden')) {
+    // the farm: a cowbell clonking now and then, and the hens clucking
+    const rnd = noiseGen(seed + 11);
+    for (let t = 2 + Math.abs(rnd()) * 2; t < seconds; t += 5 + Math.abs(rnd()) * 5) {
+      for (let k = 0; k < 2; k++) {
+        const bell = partials(620 + Math.abs(rnd()) * 40, 0.5, [[1, 1, 0.3], [2.4, 0.5, 0.15], [3.9, 0.25, 0.08]], 0.002, k);
+        const o = Math.round((t + k * 0.32) * SR);
+        for (let i = 0; i < bell.length && o + i < n; i++) out[o + i] += bell[i] * 0.03;
+      }
+    }
+    for (let t = 1 + Math.abs(rnd()) * 3; t < seconds; t += 4 + Math.abs(rnd()) * 4) {
+      for (let k = 0; k < 3; k++) {
+        const cluck = noiseBurst(seed + Math.round(t * 10) + k, 0.07, (tt) => adEnv(tt, 0.005, 0.04), (x) => bandpass(x, 900, 1.2));
+        const o = Math.round((t + k * 0.16) * SR);
+        for (let i = 0; i < cluck.length && o + i < n; i++) out[o + i] += cluck[i] * 0.3;
       }
     }
   }
