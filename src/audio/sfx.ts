@@ -234,8 +234,8 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
     lowpass(x, 500);
   });
   // indoors the wind is only a faint murmur outside the windows
-  const indoors = /^(systrarnas-rum|koket|familjerummet|stjarntornet|istornet|tronsalen)/.test(place);
-  let out = scale(wind, place === 'hill' || place.startsWith('issjon') ? 0.9 : indoors ? 0.12 : 0.55);
+  const indoors = /^(systrarnas-rum|koket|familjerummet|stjarntornet|istornet|tronsalen|stora-salen|matsalen)/.test(place);
+  let out = scale(wind, place === 'hill' || place.startsWith('issjon') || place.startsWith('frusna-forsen') ? 0.9 : indoors ? 0.12 : 0.55);
   if (place === 'stream') {
     // a trickling stream: band-passed noise with gentle random gurgles
     const water = noiseBurst(seed + 1, seconds, (t) => 0.6 + 0.4 * Math.abs(Math.sin(t * 3.1) * Math.sin(t * 1.7)), (x) => bandpass(x, 1100, 0.6));
@@ -248,7 +248,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < drop.length && o + i < n; i++) out[o + i] += drop[i] * 0.06;
     }
   }
-  if (place === 'cabin-night' || place.startsWith('familjerummet') || place.startsWith('koket')) {
+  if (place === 'cabin-night' || /^(familjerummet|koket|stora-salen|matsalen)/.test(place)) {
     // a warm crackle from the fire inside
     const rnd = noiseGen(seed + 3);
     for (let k = 0; k < seconds * 5; k++) {
@@ -258,7 +258,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < c.length && o + i < n; i++) out[o + i] += c[i] * 0.2;
     }
   }
-  if (/^(slottet|stortorget|hamnen)/.test(place)) {
+  if (/^(slottet|borggarden|stortorget|hamnen)/.test(place)) {
     // the town's clock tower chiming far away now and then: the capital's sound (docs/world-design.md §4)
     for (let t = 4; t < seconds; t += 18) {
       [349.23, 440, 523.25].forEach((hz, k) => {
@@ -281,8 +281,8 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       }
     }
   }
-  if (place.startsWith('istornet')) {
-    // icicles chiming softly now and then, high and glassy
+  if (place.startsWith('istornet') || place.startsWith('frusna-forsen')) {
+    // icicles chiming softly now and then, high and glassy (at the falls: the organ of icicles)
     const rnd = noiseGen(seed + 6);
     for (let t = 1.5; t < seconds; t += 4 + Math.abs(rnd()) * 5) {
       const hz = [1396.9, 1760, 2093][Math.floor(Math.abs(rnd()) * 3) % 3];
@@ -300,7 +300,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < creak.length && o + i < n; i++) out[o + i] += creak[i] * 0.05;
     }
   }
-  if (place === 'forest' || place === 'big-spruce' || place === 'slottstradgarden') {
+  if (place === 'forest' || place === 'big-spruce' || place.startsWith('harangen') || place === 'slottstradgarden') {
     // a small winter bird now and then: "tsi-tsi"
     const rnd = noiseGen(seed + 4);
     for (let t = 2 + Math.abs(rnd()) * 3; t < seconds; t += 5 + Math.abs(rnd()) * 6) {

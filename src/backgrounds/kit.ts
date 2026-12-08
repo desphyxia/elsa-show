@@ -252,7 +252,7 @@ export function bigTrunk(p: Pal, x: number, w: number): string {
 // ---------------------------------------------------------------- The castle (docs/world-design.md §6)
 // The same castle as on every map: a main hall with a centre tower, two wings around a courtyard that opens to
 // the south, Istornet (ice) at the north-west corner and Stjärntornet (slate) at the north-east corner.
-const castlePal = (p: Pal) => ({
+export const castlePal = (p: Pal) => ({
   stone: p.night ? '#AEB4D6' : '#F1EEE6',
   shade: p.night ? '#9AA1C8' : '#DCD6C8',
   roof: p.night ? '#4E5B8C' : '#7183AA',
@@ -264,7 +264,7 @@ const castlePal = (p: Pal) => ({
 });
 
 /** A round tower: wall from y0 (base) up to yTop, cone roof up to yTip. Ice towers glow softly. */
-function roundTower(p: Pal, cx: number, r: number, y0: number, yTop: number, yTip: number, ice: boolean, w = 3): string {
+export function roundTower(p: Pal, cx: number, r: number, y0: number, yTop: number, yTip: number, ice: boolean, w = 3): string {
   const c = castlePal(p);
   const wall = ice ? c.ice : c.stone, roof = ice ? c.iceRoof : c.roof;
   let o = '';
@@ -297,7 +297,7 @@ function roundTower(p: Pal, cx: number, r: number, y0: number, yTop: number, yTi
 }
 
 /** A wall block with a slate roof seen from the long side, a dark-wood band and rows of warm windows. */
-function hallBlock(p: Pal, x0: number, x1: number, yBase: number, yEave: number, yRidge: number, rows: number[], w = 3): string {
+export function hallBlock(p: Pal, x0: number, x1: number, yBase: number, yEave: number, yRidge: number, rows: number[], w = 3): string {
   const c = castlePal(p);
   let o = `<rect x="${f(x0)}" y="${f(yEave)}" width="${f(x1 - x0)}" height="${f(yBase - yEave)}" fill="${c.stone}" ${line(p, w)}/>`;
   o += `<path d="M${f(x0)} ${f(yEave + 10)} H${f(x1)}" stroke="${c.band}" stroke-width="${f(w * 2)}"/>`;
@@ -312,7 +312,7 @@ function hallBlock(p: Pal, x0: number, x1: number, yBase: number, yEave: number,
 }
 
 /** A wing seen end-on: a gable facing the viewer. */
-function gableBlock(p: Pal, x0: number, x1: number, yBase: number, yEave: number, yRidge: number, rows: number[], w = 3): string {
+export function gableBlock(p: Pal, x0: number, x1: number, yBase: number, yEave: number, yRidge: number, rows: number[], w = 3): string {
   const c = castlePal(p);
   const cx = (x0 + x1) / 2;
   let o = `<rect x="${f(x0)}" y="${f(yEave)}" width="${f(x1 - x0)}" height="${f(yBase - yEave)}" fill="${c.stone}" ${line(p, w)}/>`;
