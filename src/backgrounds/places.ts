@@ -7,16 +7,16 @@ import {
   rock, sky, smoke, snowfall, stars, sunOrMoon, woodpile, type Pal,
 } from './kit';
 
-const smooth = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+export const smooth = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
 /** Sky layer shared by most places. */
-const skyLayer = (p: Pal, id: string, sun: [number, number]) => ({
+export const skyLayer = (p: Pal, id: string, sun: [number, number]) => ({
   depth: 0.02,
   draw: (t: number, span: number) => sky(p, id, span) + (p.night ? stars(t, span, 560) + aurora(t, span) : '') + sunOrMoon(p, sun[0], sun[1]) + clouds(p, span, 3),
 });
 
 /** Front snowfall (bigger, fewer flakes in front of the characters). */
-const frontSnow = (p: Pal) => ({ depth: 1.25, front: true, draw: (t: number, span: number) => snowfall(t, span, p.night ? 6 : 9, 0.85, 1.9, 31) });
+export const frontSnow = (p: Pal) => ({ depth: 1.25, front: true, draw: (t: number, span: number) => snowfall(t, span, p.night ? 6 : 9, 0.85, 1.9, 31) });
 
 // ---------------------------------------------------------------- Snökullen
 /**
@@ -220,7 +220,7 @@ function stream(): Background {
 
 // ---------------------------------------------------------------- Stora granen
 /** Stora granen, the oldest and biggest spruce: drawn by this one function wherever it shows (Stora granen, Harängen). (x, base) = the foot of the trunk. */
-function bigSpruceTree(p: Pal, x: number, base: number, s = 1): string {
+export function bigSpruceTree(p: Pal, x: number, base: number, s = 1): string {
   let tiers = '';
   for (let i = 0; i < 6; i++) {
     const w = 520 - i * 70;
@@ -598,19 +598,19 @@ function sistersRoom(p: Pal, id: string, name: string): Background {
 }
 
 // ---------------------------------------------------------------- shared bits for rooms
-const archHole = (a: number, b: number, top: number, bot: number) => { const r = (b - a) / 2; return `M${a} ${bot} V${top + r} A${r} ${r} 0 0 1 ${b} ${top + r} V${bot}Z`; };
-function windowFrame(p: Pal, a: number, b: number, top: number, bot: number, wood: string): string {
+export const archHole = (a: number, b: number, top: number, bot: number) => { const r = (b - a) / 2; return `M${a} ${bot} V${top + r} A${r} ${r} 0 0 1 ${b} ${top + r} V${bot}Z`; };
+export function windowFrame(p: Pal, a: number, b: number, top: number, bot: number, wood: string): string {
   const r = (b - a) / 2;
   return `<path d="${archHole(a, b, top, bot)} M${(a + b) / 2} ${top} V${bot} M${a} ${top + r + (bot - top - r) * 0.45} H${b}" fill="none" stroke="${wood}" stroke-width="12" stroke-linejoin="round"/><path d="${archHole(a, b, top, bot)}" fill="none" ${line(p)}/>` +
     `<rect x="${a - 24}" y="${bot}" width="${b - a + 48}" height="18" rx="6" fill="${wood}" ${line(p)}/>`;
 }
-function boardFloor(p: Pal, span: number, top: number, fill: string, board: string): string {
+export function boardFloor(p: Pal, span: number, top: number, fill: string, board: string): string {
   let o = `<rect x="-200" y="${top}" width="${span + 400}" height="${1300 - top}" fill="${fill}" ${line(p)}/>`;
   for (let y = top + 34; y < 1300; y += 40 + (y - top) * 0.12) o += `<path d="M-200 ${f(y)} H${span + 200}" stroke="${board}" stroke-width="4"/>`;
   return o;
 }
 /** A slowly swaying flame (no flicker): style guide §12. */
-function flame(t: number, x: number, y: number, s: number, seed: number): string {
+export function flame(t: number, x: number, y: number, s: number, seed: number): string {
   const sw = 6 * Math.sin(t * 1.3 + seed) * s, h = (70 + 8 * Math.sin(t * 0.9 + seed * 2)) * s;
   return `<path d="M${f(x - 26 * s)} ${f(y)} Q${f(x - 30 * s)} ${f(y - h * 0.5)} ${f(x + sw)} ${f(y - h)} Q${f(x + 30 * s)} ${f(y - h * 0.5)} ${f(x + 26 * s)} ${f(y)}Z" fill="#F6C945" stroke="#EE9B3A" stroke-width="${f(4 * s)}" stroke-linejoin="round"/>` +
     `<path d="M${f(x - 12 * s)} ${f(y)} Q${f(x - 12 * s)} ${f(y - h * 0.3)} ${f(x + sw * 0.6)} ${f(y - h * 0.55)} Q${f(x + 12 * s)} ${f(y - h * 0.3)} ${f(x + 12 * s)} ${f(y)}Z" fill="#FFF4E0" stroke="none"/>`;
@@ -1070,7 +1070,7 @@ function throneRoom(p: Pal, id: string, name: string): Background {
 
 // ---------------------------------------------------------------- the town: shared pieces
 /** A tall Nordic wooden town house, gable to the street: coloured boards, white trim, two rows of windows. */
-function townHouse(p: Pal, x: number, base: number, w: number, h: number, col: string, o: { roof?: string; door?: string; sign?: string; signCol?: string; awning?: string } = {}): string {
+export function townHouse(p: Pal, x: number, base: number, w: number, h: number, col: string, o: { roof?: string; door?: string; sign?: string; signCol?: string; awning?: string } = {}): string {
   const L = line(p);
   const roof = o.roof ?? (p.night ? '#4E5B8C' : '#6E5A70');
   let s = `<g ${L}><rect x="${f(x - w / 2)}" y="${f(base - h)}" width="${f(w)}" height="${f(h)}" fill="${col}"/>`;
@@ -1091,12 +1091,12 @@ function townHouse(p: Pal, x: number, base: number, w: number, h: number, col: s
   return s + `</g>`;
 }
 /** The town's houses far away: the same gabled houses as on Stortorget, scaled down (s = 1 is full size). */
-const TOWN_COLS = ['#F2C14E', '#3FB0A8', '#C8453C', '#96D4F4', '#B9A2D8', '#EE9B3A', '#9ED6B6'];
-function townFar(p: Pal, x: number, base: number, s: number, i: number): string {
+export const TOWN_COLS = ['#F2C14E', '#3FB0A8', '#C8453C', '#96D4F4', '#B9A2D8', '#EE9B3A', '#9ED6B6'];
+export function townFar(p: Pal, x: number, base: number, s: number, i: number): string {
   return `<g transform="translate(${f(x)} ${f(base)}) scale(${s}) translate(${f(-x)} ${f(-base)})">${townHouse(p, x, base, 220, 300, TOWN_COLS[i % TOWN_COLS.length])}</g>`;
 }
 /** The clock tower on Stortorget: stone, a clock face, a copper spire with a weather vane. */
-function clockTower(p: Pal, t: number, x: number, base: number, s: number): string {
+export function clockTower(p: Pal, t: number, x: number, base: number, s: number): string {
   const stone = p.night ? '#AEB4D6' : '#F1EEE6', shade = p.night ? '#9AA1C8' : '#DCD6C8', copper = p.night ? '#4F8C7E' : '#7FBFAE';
   const L = line(p, 3 / s);
   const hand = (t * 0.02) % (2 * Math.PI);
@@ -1109,7 +1109,7 @@ function clockTower(p: Pal, t: number, x: number, base: number, s: number): stri
     [-44, 0, 44].map((dx) => `<rect x="${dx - 12}" y="-400" width="24" height="44" rx="12" fill="${p.window}"/>`).join('') +
     `<path d="M-30 0 V-110 Q0 -140 30 -110 V0Z" fill="${p.night ? '#4A3F5E' : '#8A5A3B'}"/></g>`;
 }
-const gull = (x: number, y: number, s: number) => `<path d="M${f(x - 26 * s)} ${f(y)} q${f(13 * s)} ${f(-14 * s)} ${f(26 * s)} 0 q${f(13 * s)} ${f(-14 * s)} ${f(26 * s)} 0" fill="none" stroke="#5A5E8C" stroke-width="${f(4 * s)}" stroke-linecap="round"/>`;
+export const gull = (x: number, y: number, s: number) => `<path d="M${f(x - 26 * s)} ${f(y)} q${f(13 * s)} ${f(-14 * s)} ${f(26 * s)} 0 q${f(13 * s)} ${f(-14 * s)} ${f(26 * s)} 0" fill="none" stroke="#5A5E8C" stroke-width="${f(4 * s)}" stroke-linecap="round"/>`;
 
 // ---------------------------------------------------------------- Stortorget (the main square)
 // From the south side of the square looking north (docs/world-design.md §5): the castle up on its rise to the west
@@ -1190,13 +1190,13 @@ function mainSquare(p: Pal, id: string, name: string): Background {
 }
 
 /** The harbour light on its breakwater: white with red bands and a yellow lamp. (x, base) = its foot. */
-function harbourLight(p: Pal, x: number, base: number, s: number): string {
+export function harbourLight(p: Pal, x: number, base: number, s: number): string {
   return (p.night ? softGlow(x, base - 188 * s, 110 * s, '#F6C945', 0.6) : '') +
     `<g transform="translate(${f(x)} ${f(base)}) scale(${s}) translate(-690 -640)" ${line(p, 3 / s)}><path d="M640 640 L660 470 L720 470 L740 640Z" fill="#FFFFFF"/><path d="M646 590 L734 590 L728 548 L652 548Z M656 512 L724 512 L721 488 L659 488Z" fill="#C8453C" stroke="none"/><path d="M640 640 L660 470 L720 470 L740 640Z" fill="none"/>` +
     `<rect x="664" y="432" width="52" height="40" rx="6" fill="#F6C945"/><path d="M656 432 L690 398 L724 432Z" fill="#C8453C"/></g>`;
 }
 /** The tall trading ship with its two masts and the raspberry pennant. (sx, sy) = the middle of its waterline. */
-function tradingShip(p: Pal, sx0: number, sy0: number, s: number): string {
+export function tradingShip(p: Pal, sx0: number, sy0: number, s: number): string {
   const sx = 1120, sy = 720;
   return `<g transform="translate(${f(sx0)} ${f(sy0)}) scale(${s}) translate(${-sx} ${-sy})">` +
     `<g ${line(p, 3 / s)}><path d="M${sx - 300} ${sy - 60} H${sx + 320} Q${sx + 280} ${sy + 30} ${sx + 200} ${sy + 40} H${sx - 220} Q${sx - 290} ${sy + 20} ${sx - 300} ${sy - 60}Z" fill="#8A5A3B"/>` +
@@ -1296,13 +1296,13 @@ function harbour(p: Pal, id: string, name: string): Background {
 
 // ---------------------------------------------------------------- the mountains: shared pieces
 /** A range of snow-capped peaks along a base line (the same peaks seen through Istornet's windows). */
-function peaks(p: Pal, base: number, list: [number, number, number][]): string {
+export function peaks(p: Pal, base: number, list: [number, number, number][]): string {
   return list.map(([x, h, w]) =>
     `<path d="M${x - w / 2} ${base} L${x} ${base - h} L${x + w / 2} ${base}Z" fill="${p.far}" ${line(p)}/>` +
     `<path d="M${f(x - w * 0.14)} ${f(base - h * 0.72)} L${x} ${base - h} L${f(x + w * 0.14)} ${f(base - h * 0.72)} Q${x} ${f(base - h * 0.64)} ${f(x - w * 0.14)} ${f(base - h * 0.72)}Z" fill="${p.snow}" ${line(p, 2)}/>`).join('');
 }
 /** Frusna forsen: the waterfall that freezes into an organ of icicles. Drawn by this one function wherever it shows. */
-function frozenFalls(p: Pal, x: number, base: number, s: number): string {
+export function frozenFalls(p: Pal, x: number, base: number, s: number): string {
   const ice = p.night ? '#9FC3EE' : '#CFEFFC', ice2 = p.night ? '#7FB0E6' : '#9BD9F7';
   let o = `<g transform="translate(${f(x)} ${f(base)}) scale(${s})" ${line(p, 3 / s)}>`;
   o += `<path d="M-260 0 L-220 -520 Q-120 -600 0 -590 Q120 -600 220 -520 L260 0Z" fill="${p.rock}"/>`;
@@ -1891,7 +1891,7 @@ function diningRoom(p: Pal, id: string, name: string): Background {
  * The royal sleigh: raspberry body, gold scrolls, curled gold runners, a fur rug on the seat. Drawn by this one
  * function wherever it shows (Borggården, Stallet). (x, y) = the middle of its runners on the ground; facing right.
  */
-function royalSleigh(p: Pal, x: number, y: number, s: number, snow: boolean): string {
+export function royalSleigh(p: Pal, x: number, y: number, s: number, snow: boolean): string {
   const n = p.night;
   return (
     `<g transform="translate(${f(x)} ${f(y)}) scale(${s})" ${line(p, 3 / s)}>` +
@@ -2626,7 +2626,7 @@ function bakery(p: Pal, id: string, name: string): Background {
 // town (castleFar()). The church itself is drawn by staveChurch(), with its stacked roofs, curled roof ends, the
 // covered gallery round its foot and a separate bell tower; lanterns along the path are lit in the evening.
 /** The stave church: drawn by this one function wherever it shows. (x, base) = the middle of its foot. */
-function staveChurch(p: Pal, t: number, x: number, base: number, s: number): string {
+export function staveChurch(p: Pal, t: number, x: number, base: number, s: number): string {
   const n = p.night;
   const wood = n ? '#4A3A48' : '#6B4A33', woodLight = n ? '#5E4A58' : '#8A5A3B', roof = n ? '#3E3238' : '#4E3524', gold = '#F2C14E';
   const w = 3 / s;
@@ -2970,7 +2970,7 @@ function inn(p: Pal, id: string, name: string): Background {
 // door, hens by their little house, a goat on the woodpile, a sledge with milk churns, and far off on the ridge
 // Väderkvarnen, the windmill (drawn by windmill(), which every view of it will use).
 /** Väderkvarnen: the old post mill on the ridge, red-brown with white sails. (x, base) = its foot. */
-function windmill(p: Pal, t: number, x: number, base: number, s: number, turning = true): string {
+export function windmill(p: Pal, t: number, x: number, base: number, s: number, turning = true): string {
   const n = p.night, body = n ? '#7A4A48' : '#B8574A', roof = n ? '#4E3A44' : '#6B4A33', sail = n ? '#C9CDE6' : '#FFF9EF';
   const a = turning ? t * 0.25 : 0.4;
   const hub = [0, -330];

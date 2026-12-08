@@ -1282,8 +1282,12 @@
         200,
         100
       ],
-      "status": "planned",
-      "desc": "Pappa's study in the north-east corner: maps of the kingdom, a big globe and a desk with a quill. The girls are allowed to spin the globe."
+      "status": "built",
+      "desc": "Pappa's study in the north-east corner: maps of the kingdom, a big globe and a desk with a quill. The girls are allowed to spin the globe.",
+      "bg": [
+        "arbetsrummet",
+        "arbetsrummet-night"
+      ]
     },
     {
       "id": "tronsalen",
@@ -1316,9 +1320,13 @@
         760,
         40
       ],
-      "status": "planned",
+      "status": "built",
       "corridor": true,
-      "desc": "The long corridor through the main hall, lined with portraits of kings and queens from long ago, several in very silly hats. Anna gives them all nicknames."
+      "desc": "The long corridor through the main hall, lined with portraits of kings and queens from long ago, several in very silly hats. Anna gives them all nicknames.",
+      "bg": [
+        "portrattgalleriet",
+        "portrattgalleriet-night"
+      ]
     },
     {
       "id": "entrehallen",
@@ -1370,8 +1378,12 @@
         110,
         100
       ],
-      "status": "planned",
-      "desc": "Where everyone stamps off the snow: rows of boots, mittens drying, Olof's scarf on its own hook. Its back door opens onto the hillside behind the castle."
+      "status": "built",
+      "desc": "Where everyone stamps off the snow: rows of boots, mittens drying, Olof's scarf on its own hook. Its back door opens onto the hillside behind the castle.",
+      "bg": [
+        "kapprummet",
+        "kapprummet-night"
+      ]
     },
     {
       "id": "skafferiet",
@@ -1385,8 +1397,12 @@
         90,
         100
       ],
-      "status": "planned",
-      "desc": "Shelves of bread, cheese and buns, right next to the kitchen."
+      "status": "built",
+      "desc": "Shelves of bread, cheese and buns, right next to the kitchen.",
+      "bg": [
+        "skafferiet",
+        "skafferiet-night"
+      ]
     },
     {
       "id": "matsalen",
@@ -1705,8 +1721,12 @@
           360
         ]
       ],
-      "status": "planned",
-      "desc": "The attic runs under every roof of the castle: dusty trunks, old toys, a rocking horse and round windows. Treasure hunts start here."
+      "status": "built",
+      "desc": "The attic runs under every roof of the castle: dusty trunks, old toys, a rocking horse and round windows. Treasure hunts start here.",
+      "bg": [
+        "vinden",
+        "vinden-night"
+      ]
     },
     {
       "id": "hemliga-trappan",
@@ -1720,9 +1740,13 @@
         60,
         60
       ],
-      "status": "planned",
+      "status": "built",
       "secret": true,
-      "desc": "A narrow stair inside the walls from the attic down to the family room, behind a bookcase."
+      "desc": "A narrow stair inside the walls from the attic down to the family room, behind a bookcase.",
+      "bg": [
+        "hemliga-trappan",
+        "hemliga-trappan-night"
+      ]
     },
     {
       "id": "istornet",
