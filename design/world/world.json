@@ -737,10 +737,14 @@
       "kind": "jetty",
       "x": 165,
       "y": 430,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 26,
-      "desc": "The royal jetty at the foot of the cliff, with the castle's own little boat."
+      "desc": "The royal jetty at the foot of the cliff, with the castle's own little boat.",
+      "bg": [
+        "slottsbryggan",
+        "slottsbryggan-night"
+      ]
     },
     {
       "id": "stavkyrkan",
@@ -901,10 +905,14 @@
       "kind": "icetower",
       "x": 300,
       "y": 190,
-      "status": "planned",
+      "status": "built",
       "lx": 64,
       "ly": 60,
-      "desc": "The tower Elsa grew from ice. It glows softly at night and is the castle's signature, visible from all over the kingdom's heart."
+      "desc": "The tower Elsa grew from ice. It glows softly at night and is the castle's signature, visible from all over the kingdom's heart.",
+      "bg": [
+        "istornet-ext",
+        "istornet-ext-night"
+      ]
     },
     {
       "id": "stjarntornet-ext",
@@ -914,10 +922,14 @@
       "kind": "tower",
       "x": 756,
       "y": 190,
-      "status": "planned",
+      "status": "built",
       "lx": 92,
       "ly": 60,
-      "desc": "The slim, tallest tower, with the observatory at the top, for stars, planets and northern lights."
+      "desc": "The slim, tallest tower, with the observatory at the top, for stars, planets and northern lights.",
+      "bg": [
+        "stjarntornet-ext",
+        "stjarntornet-ext-night"
+      ]
     },
     {
       "id": "borggarden",
@@ -944,10 +956,14 @@
       "kind": "gate",
       "x": 590,
       "y": 500,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 42,
-      "desc": "The arched gatehouse in the courtyard wall, where Slottsbacken arrives from town. The friendly guards have their little room inside it and wave everyone in."
+      "desc": "The arched gatehouse in the courtyard wall, where Slottsbacken arrives from town. The friendly guards have their little room inside it and wave everyone in.",
+      "bg": [
+        "porten",
+        "porten-night"
+      ]
     },
     {
       "id": "slottstradgarden",
@@ -977,10 +993,14 @@
       "kind": "vegpatch",
       "x": 246,
       "y": 272,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 44,
-      "desc": "Carrots (guarded from Sven), herbs and berry bushes, right outside the kitchen in the north-west corner."
+      "desc": "Carrots (guarded from Sven), herbs and berry bushes, right outside the kitchen in the north-west corner.",
+      "bg": [
+        "kokstradgarden",
+        "kokstradgarden-night"
+      ]
     },
     {
       "id": "stallet",
@@ -1024,10 +1044,14 @@
       "kind": "lookout",
       "x": 690,
       "y": 622,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "A terrace on the cliff edge with a view over the roofs, the harbour and the fjord."
+      "desc": "A terrace on the cliff edge with a view over the roofs, the harbour and the fjord.",
+      "bg": [
+        "utsikten",
+        "utsikten-night"
+      ]
     },
     {
       "id": "klipptrappan",
@@ -1037,10 +1061,14 @@
       "kind": "stairs",
       "x": 296,
       "y": 618,
-      "status": "planned",
+      "status": "built",
       "lx": -100,
       "ly": 4,
-      "desc": "Zigzag stairs cut into the rock, down to the castle jetty."
+      "desc": "Zigzag stairs cut into the rock, down to the castle jetty.",
+      "bg": [
+        "klipptrappan",
+        "klipptrappan-night"
+      ]
     },
     {
       "id": "slottsbryggan-c",
@@ -1050,10 +1078,14 @@
       "kind": "jetty",
       "x": 96,
       "y": 668,
-      "status": "planned",
+      "status": "built",
       "lx": 104,
       "ly": 0,
-      "desc": "The jetty and boathouse at the foot of the cliff."
+      "desc": "The jetty and boathouse at the foot of the cliff.",
+      "bg": [
+        "slottsbryggan",
+        "slottsbryggan-night"
+      ]
     },
     {
       "id": "gamla-forradet",
