@@ -1067,8 +1067,12 @@
         100,
         200
       ],
-      "status": "planned",
-      "desc": "Old sledges, costumes and boxes nobody has opened for years. Behind the crates is the door to the secret passage."
+      "status": "built",
+      "desc": "Old sledges, costumes and boxes nobody has opened for years. Behind the crates is the door to the secret passage.",
+      "bg": [
+        "gamla-forradet",
+        "gamla-forradet-night"
+      ]
     },
     {
       "id": "matkallaren",
@@ -1082,8 +1086,12 @@
         180,
         100
       ],
-      "status": "planned",
-      "desc": "Shelves of jam, cheeses and barrels of apples. The carrot sacks are here."
+      "status": "built",
+      "desc": "Shelves of jam, cheeses and barrels of apples. The carrot sacks are here.",
+      "bg": [
+        "matkallaren",
+        "matkallaren-night"
+      ]
     },
     {
       "id": "vedboden",
@@ -1097,8 +1105,12 @@
         290,
         100
       ],
-      "status": "planned",
-      "desc": "Firewood stacked to the ceiling for all the castle's fireplaces. It smells of resin."
+      "status": "built",
+      "desc": "Firewood stacked to the ceiling for all the castle's fireplaces. It smells of resin.",
+      "bg": [
+        "vedboden",
+        "vedboden-night"
+      ]
     },
     {
       "id": "kallargangen",
@@ -1112,9 +1124,13 @@
         760,
         40
       ],
-      "status": "planned",
+      "status": "built",
       "corridor": true,
-      "desc": "The long, cool passage under the main hall, lit by lanterns. Every cellar room opens onto it."
+      "desc": "The long, cool passage under the main hall, lit by lanterns. Every cellar room opens onto it.",
+      "bg": [
+        "kallargangen",
+        "kallargangen-night"
+      ]
     },
     {
       "id": "saftkallaren",
@@ -1128,8 +1144,12 @@
         280,
         100
       ],
-      "status": "planned",
-      "desc": "Rows of bottles of elderflower and lingonberry juice, and jars of jam. A short passage leads to the well chamber."
+      "status": "built",
+      "desc": "Rows of bottles of elderflower and lingonberry juice, and jars of jam. A short passage leads to the well chamber.",
+      "bg": [
+        "saftkallaren",
+        "saftkallaren-night"
+      ]
     },
     {
       "id": "iskallaren",
@@ -1143,8 +1163,12 @@
         290,
         100
       ],
-      "status": "planned",
-      "desc": "Right under the kitchen: where Kristoffer delivers ice blocks. Cold all year, so it is Olof's cool summer bedroom. The cellar stair comes down here."
+      "status": "built",
+      "desc": "Right under the kitchen: where Kristoffer delivers ice blocks. Cold all year, so it is Olof's cool summer bedroom. The cellar stair comes down here.",
+      "bg": [
+        "iskallaren",
+        "iskallaren-night"
+      ]
     },
     {
       "id": "potatiskallaren",
@@ -1158,8 +1182,12 @@
         100,
         160
       ],
-      "status": "planned",
-      "desc": "Sacks of potatoes, carrots and turnips in sand. Sven knows exactly where the carrots are."
+      "status": "built",
+      "desc": "Sacks of potatoes, carrots and turnips in sand. Sven knows exactly where the carrots are.",
+      "bg": [
+        "potatiskallaren",
+        "potatiskallaren-night"
+      ]
     },
     {
       "id": "julforradet",
@@ -1173,8 +1201,12 @@
         100,
         180
       ],
-      "status": "planned",
-      "desc": "Boxes of Christmas decorations, straw goats and the big star. Opening it every December is a family tradition."
+      "status": "built",
+      "desc": "Boxes of Christmas decorations, straw goats and the big star. Opening it every December is a family tradition.",
+      "bg": [
+        "julforradet",
+        "julforradet-night"
+      ]
     },
     {
       "id": "sommarforradet",
@@ -1188,8 +1220,12 @@
         100,
         360
       ],
-      "status": "planned",
-      "desc": "Everything for summer, waiting for it: rowing oars, parasols, kites and Olof's sunhat."
+      "status": "built",
+      "desc": "Everything for summer, waiting for it: rowing oars, parasols, kites and Olof's sunhat.",
+      "bg": [
+        "sommarforradet",
+        "sommarforradet-night"
+      ]
     },
     {
       "id": "skidforradet",
@@ -1203,8 +1239,12 @@
         100,
         360
       ],
-      "status": "planned",
-      "desc": "Skis, sledges, skates and kick-sledges for the whole family, and a wax bench."
+      "status": "built",
+      "desc": "Skis, sledges, skates and kick-sledges for the whole family, and a wax bench.",
+      "bg": [
+        "skidforradet",
+        "skidforradet-night"
+      ]
     },
     {
       "id": "brunnskammaren",
@@ -1217,8 +1257,12 @@
         530,
         40
       ],
-      "status": "planned",
-      "desc": "The round stone chamber at the bottom of the courtyard well, reached by a short passage from the juice cellar. Shout up the shaft and the whole courtyard hears an echo."
+      "status": "built",
+      "desc": "The round stone chamber at the bottom of the courtyard well, reached by a short passage from the juice cellar. Shout up the shaft and the whole courtyard hears an echo.",
+      "bg": [
+        "brunnskammaren",
+        "brunnskammaren-night"
+      ]
     },
     {
       "id": "hemliga-gangen",
@@ -1232,9 +1276,13 @@
         56,
         30
       ],
-      "status": "planned",
+      "status": "built",
       "secret": true,
-      "desc": "A lantern-lit tunnel from behind the crates in the old store, out through the rock and down to the jetty. Anna found it; it's the sisters' secret."
+      "desc": "A lantern-lit tunnel from behind the crates in the old store, out through the rock and down to the jetty. Anna found it; it's the sisters' secret.",
+      "bg": [
+        "hemliga-gangen",
+        "hemliga-gangen-night"
+      ]
     },
     {
       "id": "verkstaden",
@@ -1248,8 +1296,12 @@
         100,
         180
       ],
-      "status": "planned",
-      "desc": "Tools, a workbench and sledges being mended. Kristoffer fixes things here."
+      "status": "built",
+      "desc": "Tools, a workbench and sledges being mended. Kristoffer fixes things here.",
+      "bg": [
+        "verkstaden",
+        "verkstaden-night"
+      ]
     },
     {
       "id": "stora-salen",

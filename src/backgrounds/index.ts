@@ -3,6 +3,7 @@
 // Layers draw in a 1920×1080 design space; wide places extend to the right.
 import { PLACES } from './places';
 import { CASTLE_ROOMS } from './places-castle';
+import { CELLAR } from './places-cellar';
 
 export interface Layer {
   /** 0 = infinitely far (doesn't move), 1 = the characters' plane, >1 = in front of the characters. */
@@ -84,7 +85,7 @@ export interface CameraView {
   cy: number;
 }
 
-export const BACKGROUNDS: Record<string, Background> = Object.fromEntries([...PLACES, ...CASTLE_ROOMS].map((p) => [p.id, p]));
+export const BACKGROUNDS: Record<string, Background> = Object.fromEntries([...PLACES, ...CASTLE_ROOMS, ...CELLAR].map((p) => [p.id, p]));
 
 export const stageWidth = (bg: Background) => bg.width ?? 1;
 export const stageTop = (bg: Background) => bg.top ?? 0;
