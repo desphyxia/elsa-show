@@ -1,6 +1,7 @@
 // The places of Elsas Vinterland. Every place: sky (far, still), far land, middle,
 // the characters' ground (depth 1) and a little foreground framing (in front).
 import type { Background } from './index';
+import { BASE, adventStar, candlestick, christmasTable, christmasTree, moraClock, plateShelf, presents, strawGoat } from './christmas';
 import {
   DAY, NIGHT, aurora, bigTrunk, cabin, castleFar, castleFront, clouds, cornerBranch, f, fence, hills, line, mound, pine, pineRow,
   rock, sky, smoke, snowfall, stars, sunOrMoon, woodpile, type Pal,
@@ -711,8 +712,18 @@ function kitchen(p: Pal, id: string, name: string): Background {
 // The family's sitting room in the west wing of the upper floor, facing the west wall: the windows look out over
 // the slope and the fjord. The fireplace in the middle, Pappa's armchair and Mamma's rocking chair either side,
 // and the bookcase that hides the secret stair (it stands slightly open).
-function familyRoom(p: Pal, id: string, name: string): Background {
+/**
+ * Christmas in the family room (episode 2): `tree` decorates the room (the tree where Pappa's armchair stands, at
+ * stage x 0.33, presents under it, the advent star in the left window, a candlestick in the right one, a garland on
+ * the mantel, the straw goat by the fire, the plate shelf and the mora clock further along the wall); `table` adds
+ * the long Christmas table in front of the family. Christmas Eve: dark outside, the room warm and lit. The room is
+ * then 1.6 screens wide, so the whole family fits at the table.
+ */
+type FamilyXmas = 'tree' | 'table';
+function familyRoom(p: Pal, id: string, name: string, xmas?: FamilyXmas): Background {
   const n = p.night;
+  const out = xmas ? NIGHT : p; // the view out of the windows
+  const xc = BASE; // the Christmas pieces' palette (christmas.ts)
   const F = {
     wall: n ? '#6A5A8E' : '#F3D9C4', panel: n ? '#5A4A70' : '#E2BFA6', border: n ? '#7A6A9E' : '#FFF4E0',
     beam: n ? '#4A3F5E' : '#B08868', wood: n ? '#6E5A70' : '#B08868', woodDark: n ? '#4A3F5E' : '#8A5A3B',
@@ -725,17 +736,17 @@ function familyRoom(p: Pal, id: string, name: string): Background {
     id,
     name,
     ground: 0.9,
-    width: 1.3,
-    magicLight: n ? 1 : 0.7,
+    width: xmas ? 1.6 : 1.3,
+    magicLight: n || xmas ? 1 : 0.7,
     layers: [
       // west, out of the windows: the slope down to the fjord and the far shore
       {
         depth: 0.3,
         draw: (t, span) =>
-          sky(p, `${id}-sky`, span) + (n ? stars(t, span, 520, 60) + aurora(t, span) : '') + sunOrMoon(p, 1840, 330) +
-          hills(p, span, 520, 20, p.far, 91) +
-          `<rect x="-200" y="540" width="${span + 400}" height="60" fill="${p.water[0]}" ${line(p)}/><path d="M-200 562 H${span + 200}" stroke="${p.water[1]}" stroke-width="6" stroke-dasharray="40 60"/>` +
-          hills(p, span, 600, 16, p.snow, 92) + pineRow(p, span, 640, 260, 0.5, 0.7, 93),
+          sky(out, `${id}-sky`, span) + (out.night ? stars(t, span, 520, 60) + aurora(t, span) : '') + sunOrMoon(out, 1840, 330) +
+          hills(out, span, 520, 20, out.far, 91) +
+          `<rect x="-200" y="540" width="${span + 400}" height="60" fill="${out.water[0]}" ${line(out)}/><path d="M-200 562 H${span + 200}" stroke="${out.water[1]}" stroke-width="6" stroke-dasharray="40 60"/>` +
+          hills(out, span, 600, 16, out.snow, 92) + pineRow(out, span, 640, 260, 0.5, 0.7, 93),
       },
       {
         depth: 0.92,
@@ -766,8 +777,8 @@ function familyRoom(p: Pal, id: string, name: string): Background {
             [[1130, 8, '#5A3A2A'], [1180, 6, '#A9552F'], [1222, -2, '#F8F0DC'], [1260, -2, '#D2703F']].map(([x, dy, col]) => `<circle cx="${x}" cy="${wallBot - 520 - (dy as number)}" r="${(dy as number) > 0 ? 22 : 17}" fill="${col}"/><path d="M${(x as number) - 22} ${wallBot - 436} Q${x} ${wallBot - 500} ${(x as number) + 22} ${wallBot - 436}Z" fill="${['#3F5C99', '#4F6FB0', '#96D4F4', '#6B4A8E'][[1130, 1180, 1222, 1260].indexOf(x as number)]}"/>`).join('') +
             `<path d="M1112 ${wallBot - 560} l10 -16 l10 10 l10 -16 l10 16 l10 -10 l10 16Z" fill="#F2C14E"/>` +
             [1010, 1370].map((x) => `<rect x="${x - 8}" y="${wallBot - 420}" width="16" height="60" rx="4" fill="#FFF4E0"/>` + flame(0, x, wallBot - 420, 0.25, x)).join('') + `</g>`;
-          // Pappa's armchair (left) and Mamma's rocking chair with the knitting basket (right)
-          o += `<g ${L()}><path d="M690 ${floorY - 20} V${floorY - 260} Q690 ${floorY - 320} 760 ${floorY - 320} H880 Q950 ${floorY - 320} 950 ${floorY - 260} V${floorY - 20}Z" fill="${F.chairPappa}"/>` +
+          // Pappa's armchair (left; moved aside for the tree at Christmas) and Mamma's rocking chair with the knitting basket (right)
+          if (!xmas) o += `<g ${L()}><path d="M690 ${floorY - 20} V${floorY - 260} Q690 ${floorY - 320} 760 ${floorY - 320} H880 Q950 ${floorY - 320} 950 ${floorY - 260} V${floorY - 20}Z" fill="${F.chairPappa}"/>` +
             `<rect x="660" y="${floorY - 170}" width="60" height="150" rx="24" fill="${F.chairPappa}"/><rect x="920" y="${floorY - 170}" width="60" height="150" rx="24" fill="${F.chairPappa}"/>` +
             `<rect x="720" y="${floorY - 150}" width="200" height="60" rx="18" fill="${F.cushion}"/><rect x="700" y="${floorY - 24}" width="16" height="24" fill="${F.woodDark}"/><rect x="924" y="${floorY - 24}" width="16" height="24" fill="${F.woodDark}"/></g>`;
           o += `<g ${L()}><path d="M1480 ${floorY - 180} V${floorY - 380} Q1480 ${floorY - 420} 1520 ${floorY - 420} H1600 Q1640 ${floorY - 420} 1640 ${floorY - 380} V${floorY - 180}" fill="${F.wood}"/>` +
@@ -781,10 +792,18 @@ function familyRoom(p: Pal, id: string, name: string): Background {
             [380, 500, 620, 740].map((y) => `<path d="M2136 ${y} H2364" stroke="${F.woodDark}" stroke-width="8" transform="rotate(-1.2 2120 ${floorY})"/>`).join('') +
             [330, 450, 570, 690].map((y, r) => Array.from({ length: 8 }, (_, i) => `<rect x="${2142 + i * 27}" y="${y + (i % 3) * 4}" width="22" height="${46 - (i % 3) * 4}" rx="3" fill="${['#D9577A', '#3FB0A8', '#F2C14E', '#5FA8D6', '#EE9B3A', '#B9A2D8'][(i + r) % 6]}" transform="rotate(-1.2 2120 ${floorY})"/>`).join('')).join('') +
             `<rect x="2290" y="450" width="22" height="46" rx="3" fill="#C8453C" transform="rotate(-14 2290 496)"/></g>`;
-          // ceiling beam and a lamp hanging from it
-          o += `<rect x="-200" y="-200" width="${right + 200}" height="260" fill="${F.beam}" ${L()}/>` +
+          // Christmas on the walls: the advent star in the left window, a candlestick in the right one, a garland on
+          // the mantel, the plate shelf and the mora clock further along the wall
+          if (xmas) {
+            o += adventStar(xc, (W1[0] + W1[1]) / 2, 400) + candlestick(xc, (W2[0] + W2[1]) / 2, winBot + 22);
+            o += `<path d="M970 ${wallBot - 360} Q1080 ${wallBot - 320} 1190 ${wallBot - 350} Q1300 ${wallBot - 320} 1410 ${wallBot - 360}" fill="none" stroke="#64A883" stroke-width="18" stroke-linecap="round"/>` +
+              [1030, 1110, 1190, 1270, 1350].map((x, i) => `<circle cx="${x}" cy="${wallBot - 338 + (i % 2) * 8}" r="8" fill="#C8453C" ${L(2)}/>`).join('');
+            o += plateShelf(xc, 2560, 330) + moraClock(xc, t, 2860);
+          }
+          // ceiling beam and a lamp hanging from it (at Christmas the candles light the room instead)
+          o += `<rect x="-200" y="-200" width="${right + 200}" height="260" fill="${F.beam}" ${L()}/>` + (xmas ? '' :
             `<path d="M560 60 V170" stroke="${F.woodDark}" stroke-width="4"/><path d="M510 220 Q560 160 610 220Z" fill="${n ? '#F6C945' : '#FFF4E0'}" ${L()}/>` +
-            (n ? `<circle cx="560" cy="230" r="140" fill="#F6C945" opacity="0.18"/>` : '');
+            (n ? `<circle cx="560" cy="230" r="140" fill="#F6C945" opacity="0.18"/>` : ''));
           return o;
         },
       },
@@ -794,13 +813,17 @@ function familyRoom(p: Pal, id: string, name: string): Background {
           boardFloor(p, span, wallBot, F.floor, F.board) +
           `<rect x="760" y="930" width="880" height="110" rx="20" fill="${n ? '#7A6A9E' : '#FFF4E0'}" ${line(p)}/>` +
           ['#D9577A', '#F2C14E', '#3FB0A8', '#5FA8D6'].map((c, i) => `<path d="M790 ${952 + i * 22} H1610" stroke="${c}" stroke-width="10" opacity="${n ? 0.6 : 0.9}"/>`).join('') +
-          (n ? `<ellipse cx="1190" cy="960" rx="520" ry="80" fill="#F6C945" opacity="0.12"/>` : ''),
+          (n ? `<ellipse cx="1190" cy="960" rx="520" ry="80" fill="#F6C945" opacity="0.12"/>` : '') +
+          // the Christmas tree with its presents, and the straw goat by the fire
+          (xmas ? strawGoat(xc, 1450, 990) + christmasTree(xc, 0.33 * 1920, 990, 150) + presents(xc, 0.33 * 1920, 990) : ''),
       },
+      // the long Christmas table in front of the family; the episode's dishes stand on it at TABLE_TOP
+      ...(xmas === 'table' ? [{ depth: 1, front: true, draw: (t: number) => christmasTable(xc, t, 180, 1.6 * 1920 - 120) }] : []),
       // in front: the corner of the low table with the board game and two cups of cocoa
       {
         depth: 1.3,
         front: true,
-        draw: () =>
+        draw: () => xmas ? '' :
           `<g ${line(p, 4)}><rect x="-120" y="990" width="420" height="40" rx="12" fill="${F.wood}"/><rect x="-80" y="1030" width="30" height="120" fill="${F.woodDark}"/><rect x="250" y="1030" width="30" height="120" fill="${F.woodDark}"/>` +
           `<rect x="-40" y="960" width="160" height="34" rx="6" fill="#FFF4E0"/>` + [0, 1, 2, 3].map((i) => `<rect x="${-30 + i * 36}" y="${966}" width="18" height="18" fill="${['#D9577A', '#3FB0A8', '#F2C14E', '#5FA8D6'][i]}" stroke="none"/>`).join('') +
           `<rect x="170" y="940" width="46" height="50" rx="10" fill="#D9577A"/><path d="M216 950 q20 0 20 16 q0 16 -20 16" fill="none"/><rect x="236" y="944" width="40" height="46" rx="10" fill="#5FA8D6"/></g>`,
@@ -1600,6 +1623,8 @@ export const PLACES: Background[] = [
   kitchen(NIGHT, 'koket-night', 'Köket på kvällen'),
   familyRoom(DAY, 'familjerummet', 'Familjerummet'),
   familyRoom(NIGHT, 'familjerummet-night', 'Familjerummet på kvällen'),
+  familyRoom(DAY, 'familjerummet-jul', 'Familjerummet på julafton', 'tree'),
+  familyRoom(DAY, 'familjerummet-julbord', 'Familjerummet: julbordet', 'table'),
   iceTower(DAY, 'istornet', 'Istornet'),
   iceTower(NIGHT, 'istornet-night', 'Istornet på kvällen'),
   throneRoom(DAY, 'tronsalen', 'Tronsalen'),

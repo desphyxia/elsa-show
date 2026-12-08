@@ -12,8 +12,8 @@ The characters are rigged SVG puppets controlled by a JSON script. That gives th
 | **Olof** | the snowman: happy, wonders about everything, longs for summer |
 | **Kristoffer** | the ice harvester: practical, dry humour, warm-hearted |
 | **Sven** | the reindeer: loyal and a bit greedy; he doesn't talk but makes faces |
-| **Mamma** | the queen: kind, gentle and patient, especially with Elsa |
-| **Pappa** | the king: responsible and protective, with a big surprising laugh |
+| **Drottningen** (Hiduna, id `mamma`) | the queen: kind, gentle and patient, especially with Elsa |
+| **Kungen** (Agnarr, id `pappa`) | the king: responsible and protective, with a big surprising laugh. The girls say "kungen" and "drottningen" to their parents. |
 
 ## From idea to MP4
 
@@ -80,7 +80,7 @@ To change a line, edit the text in the JSON and run the same command again. You 
 | gaits (`move`) | `walk`, `run`, `tiptoe`, `hop`, `slide`, `trot`, `gallop`, `skate`. Each body type does its own version: Olof hops, Sven trots and gallops, and on skates Olof and Sven just slide. |
 | actions | `wave` `jump` `surprised` `nod` `point` `clap` `hug` `holdHand` `laugh` `fallLaugh` `think` `shrug` `crossArms` `dig` `sniff` `lookAround` `shiver` `dance` `sneeze` `breathe` `shakeHead` `highFive` `munch` `prance` `sitDown` (with `"hold": true` the character stays seated until the scene ends, e.g. falling asleep at the end of an episode; `hold` works for any action) `headOff` `tailWag` `crossEyes` (looking at your own nose) `bounce` `flopBack` `unwrap` `holdUp` `shakeGlobe` `sledRide` (sit on a sled; give it `seconds` for the whole ride) `headHop` `teeter` (wobbling for balance on new skates) `lieDown` (lies on the back, the head toward `toward`; in a bed: start the character `on` it; a long one ends by sitting up with a start). If a character can't do one, they do the closest thing instead. |
 | expressions | `neutral` `glad` `ledsen` `forvanad` `fundersam` `skrattar` `blyg` `stolt` `somnig` (sleepy, still blinks) `sover` (asleep: eyes shut, no blinking) `frustrerad` |
-| magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble` `frostStar` `iceStar` `frostBreath` `globeSnow` |
+| magic (`magic` beat) | `snowflakes` `frostWave` `iceBridge` `iceSlide` `snowCreature` `nightLight` `frostWriting` `wobble`, and from episode 2 `frostStar` (a frost star breathed onto a window at `at`/`height`; stays), `iceStar` (shaped in her hands, floats up to `at`/`height` and stays glowing), `frostBreath` (frosty breath onto something, e.g. warm porridge) and `globeSnow` (snow swirling in the snow globe the caster holds) |
 | places (`background`) | `snowy-hill`, `snowy-hill-night`, `cabin` (Kristoffers stuga), `cabin-night` (Kvällsstugan), `forest` (Granskogen, wide), `stream` (Bäcken), `big-spruce` (Stora granen), `hill` (Backen: hilltop + slope), `backen` (Backen: the whole long sledging slope, from the top far above the screen down to the flat; 3.6 screens wide), `slottet` (Slottet, from the garden in front of the gate; wide), `slottet-night` (Slottet på kvällen), `systrarnas-rum` (Elsas och Annas rum; wide, indoors), `systrarnas-rum-night` (the same at bedtime), `koket` / `koket-night` (Köket), `familjerummet` / `familjerummet-night` (Familjerummet, with the fire), `istornet` / `istornet-night` (Istornet, Elsa's ice workshop; the magic cue by day), `tronsalen` / `tronsalen-night` (Tronsalen: 1.6 screens wide, the doors at the left, the thrones at the right), `stortorget` / `stortorget-night` (Stortorget, with the ice rink and the clock tower), `hamnen` / `hamnen-night` (Hamnen, on the quay), `issjon` / `issjon-night` (Issjön, Kristoffer's ice lake; characters stand on the ice), `slottstradgarden` / `slottstradgarden-night` (Slottsträdgården, with the castle behind and the frozen pond in front to skate on; wide), `stjarntornet` / `stjarntornet-night` (Stjärntornet, the observatory with the roof hatch; one screen wide so the view through the telescope is centred), `title-night` |
 | camera shots (`camera` beat) | `auto` (frames everyone), `wide`, `group` (+`on: [..]`), `medium`/`close`/`follow` (+`on: "anna"`) |
 | props (`prop` beat) | `carrot`, `christmas-carrot`, `carrot-basket`, `pine-cone`, `mitten`, `hat`, `sled`, `lantern`, `cocoa`, `hare-snowman`, `drake-med-paraply`; Christmas props in `src/props/christmas.ts` (sleds, presents, hats, the snow globe…); birthday props in `src/props/birthday.ts` (the cake, skates and skate blades, snow lanterns, the planet telescope and the views through it, Stjärntornet's roof hatch, a blanket, Anna's duvet for lying in bed with `flopBack`); plus any you add (see `docs/prop-generator.md`) |
@@ -109,8 +109,9 @@ Places, camera and props:
   - Place one: `{ "type": "prop", "id": "korg", "prop": "carrot-basket", "x": 0.5 }`.
   - Hold one: `{ "type": "prop", "id": "julmorot", "prop": "christmas-carrot", "attach": { "character": "sven", "part": "head", "at": [222, 322] } }`.
   - Turn a held prop with `attach.rot` (a cake held level, a telescope held out).
-  - Ride along: `follow: { character, dx }` keeps a sled under its riders.
+  - Ride along: `{ "type": "prop", "id": "pulka", "follow": { "character": "kristoffer", "dx": -0.23 }, "layer": "front" }` keeps a sled under its riders, on the ground and tilted with the slope.
   - Move, drop or hide: use `x`/`height`/`tween`, `drop: true` or `hide: true`.
+- **Furniture among the characters:** a place can have furniture in depth (`furniture` in `src/backgrounds/index.ts`), such as the beds' quilts in Elsas och Annas rum, drawn over whoever lies in the bed, and surfaces to stand, sit or lie on (`on: "elsas-sang"`, `on: "annas-sang"`). The Christmas table in `familjerummet-julbord` is drawn in front of the family, so they read as sitting at it; its top is at `height: 0.2037`.
 - **Example:** `scripts/reels/world-reel.json`. Overview sheets: `design/sheets/places.png` (`npx tsx tools/places-sheet.ts && node tools/render-sheets.cjs places`) and `design/sheets/props.png`.
 - **The world:** every place the show can go (castle, capital, kingdom, neighbour lands) is designed in `docs/world-design.md`, with five map levels drawn from `design/world/world.json` (`node tools/world-maps.cjs --png`; clickable atlas: `design/world/atlas.html`).
 
@@ -123,6 +124,7 @@ Sound, made in code (free; `src/audio`):
 - **Caching:** the soundtrack is cached by the timeline's content. `--no-sound` gives voices only.
 - **The intro:** `npm run episode -- scripts/intro.json`.
 - **Episode 1:** `npm run episode -- scripts/ep01.json` (intro, title card and all 11 scenes of "Var är Olofs morot?", about 6½ minutes).
+- **Episode 2:** `npm run episode -- scripts/ep02.json` ("Äntligen julafton!", about 5 minutes; screenplay in `docs/episode-2-script.md`).
 - **Episode 3:** `npm run episode -- scripts/ep03.json` ("Grattis, Anna!", about 7 minutes; the script is `docs/episode-3-script.md`).
 
 Move targets:
@@ -149,7 +151,7 @@ Lines are capped at 90 characters and 15 words. For calmer moments (godnatt), ra
 
 ## Voices
 
-There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Anna = Bella (stability 0.75), Olof = Charlie, Kristoffer = Chris, narrator = Will. Pappa = George. Mamma = Matilda for now, until her voice tasting (`npm run voices -- mamma`). No audio processing; Olof and the Sven voice are 5% faster, everyone else at natural speed.
+There is one fixed voice per character, set in `src/voices.ts`: Elsa = Jessica, Anna = Bella (stability 0.75), Olof = Charlie, Kristoffer = Chris, narrator = Will, the king (`pappa`) = George, the queen (`mamma`) = Matilda. Since episode 2, Elsa, Olof, Kristoffer (and his Sven voice), the king and the queen use `eleven_multilingual_v2` with steadier settings, and each of their lines is voiced with the lines before and after it in the scene as context (`src/tts/context.ts`): they sounded clearly more Swedish that way (`docs/audio/ep02/rösttest-ab.html`). Anna and the narrator stay on `eleven_turbo_v2_5`. That model costs 1 credit per character instead of 0.5. No audio processing; Olof and the Sven voice are 5% faster, everyone else at natural speed. To check how Swedish and how steady the voices sound, run `tools/voice-manifest.ts` and `tools/voice-check.py` (see their headers).
 `npm run voices -- anna` generates short test lines for that character's candidates and writes `out/voices/index.html`.
 
 ## Other commands

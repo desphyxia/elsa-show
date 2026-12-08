@@ -1,7 +1,7 @@
 # The show's world
 
-Status: **design v1.1**, from the world questionnaire (2026-11-26); Elsa became a princess living with her parents (2026-11-27).
-The names of the kingdom, the capital, the castle, the king and the queen are **working names** until the family chooses them (see [Open questions](#11-open-questions)).
+Status: **design v1.1**, from the world questionnaire (2026-11-26); Elsa became a princess living with her parents (2026-11-27); the parents were named (2026-11-27).
+The king is **Agnarr** and the queen is **Hiduna**. The names of the kingdom, the capital and the castle are **working names** until the family chooses them (see [Open questions](#11-open-questions)).
 
 The world is designed in full outline now and built place by place, as episodes need it. Every place has a fixed spot on
 the map, a fixed look and a fixed set of neighbours. Viewers can then recognise it between episodes and work out where
@@ -15,7 +15,7 @@ they are.
 | `design/world/atlas.html` | the clickable atlas: every map, every place's card (generated) |
 | this document | the rules and the reasons behind them |
 
-To rename the kingdom, the capital, the castle, the king or the queen, change `names` in `world.json` and run the map tool. Every map and the atlas update.
+To rename the kingdom, the capital or the castle, change `names` in `world.json` and run the map tool. Every map and the atlas update.
 
 ## Decisions (questionnaire)
 
@@ -155,11 +155,12 @@ Kristoffer sleeps in the guest room on stormy nights, Sven has a stall in the st
 
 ### The royal family
 
-The girls call their parents **Mamma** and **Pappa**. Everyone else says Kungen and Drottningen (working names). Like
+The king is **Agnarr** and the queen is **Hiduna**. Everyone, the girls included, says **kungen** and **drottningen** to them, never Mamma and Pappa.
+The narrator says "kung Agnarr" and "drottning Hiduna" when introducing them. Like
 the rest of the cast, they are our own designs in the show's style: chibi proportions, soft round shapes, the navy
 outline and the palette in the style guide.
 
-| | Kungen (Pappa) | Drottningen (Mamma) |
+| | Kungen (Agnarr) | Drottningen (Hiduna) |
 |---|---|---|
 | Personality | Responsible, protective and a little serious, a loving father who cares deeply about his daughters. Underneath: a big, surprising laugh, and he can't say no to a snowball fight. | Kind, gentle, patient and understanding, especially with Elsa. Brave and thoughtful, with a warm, nurturing way that makes her daughters feel loved and safe. |
 | Look (chosen: option B) | The tallest in the cast (a little taller than Kristoffer), dark-brown hair and a full, fluffy beard. A deep-blue winter coat with a big cream fur collar and fur hem, and a gold crown with three gems. | Long, loose reddish-brown hair (Anna's colour comes from her) and blue eyes. A deep-blue dress with a white embroidered yoke and a pale-blue sash, and a small gold tiara. |
@@ -253,7 +254,7 @@ The world is built only as episodes need it. Suggested order, by how much it hel
 1. ~~**Put the castle on the horizon** of `snowy-hill` and `hill`~~ **Done:** `castleFar()` in `src/backgrounds/kit.ts`.
 2. ~~**The castle from outside**~~ **Done:** `slottet` and `slottet-night`, the castle from the garden in front of the gate, seen from the south as on the level-4 map: both wings end-on, the courtyard wall with the gatehouse, the main hall with its centre tower, Istornet on the left and Stjärntornet on the right (`castleFront()` in `src/backgrounds/kit.ts`). The town's clock tower chimes far away in its place sound. A view of the castle from Stortorget comes with `stortorget` (step 3).
 3. ~~**`stortorget`** and **`hamnen`**~~ **Done.** `stortorget` / `stortorget-night`: from the south side of the square looking north, with the castle up on its rise to the left, the clock tower, the bakery, the toy shop, the sweet shop, the inn, market stalls, string lights, and the fountain frozen into Elsa's ice rink, where the characters stand. `hamnen` / `hamnen-night`: on the quay looking south over the harbour, with the warehouses on the left, the fish market on the right, fishing boats, the tall trading ship, the harbour light on its breakwater, and the castle on its headland to the right. From everywhere in town, as from the hills, the ice tower is on the castle's right. The clock tower chimes in both places' sound; the harbour adds water and gulls.
-4. **Castle interiors** for everyday episodes: ~~`systrarnas-rum`~~ **done** (`systrarnas-rum`, `systrarnas-rum-night`: Elsa's side by the little door to the ice tower, Anna's side with the map and the unmade bed, the lamp between the beds for bedtime scenes), ~~`koket`~~ **done** (the stove with copper pots, the baking table, the kitchen-garden door, the cellar door and the pantry), ~~`familjerummet`~~ **done** (the fire, Pappa's armchair, Mamma's rocking chair, and the bookcase standing slightly open over the secret stair), ~~`istornet`~~ **done** (the round ice room at the top of the tower: ice windows to the mountains, the icicle chandelier, the spiral stair through the floor, Elsa's table with her book of snowflakes and Mamma's window seat; icicles chime softly, and the music is the magic cue by day). ~~`tronsalen`~~ **done** (the whole east wing seen from inside along its east wall: the great doors at the north end, the carpet to the dais at the south end with the two thrones under a canopy and the princesses' smaller chairs either side (Anna's by the king's throne, Elsa's by the queen's), columns with banners, two chandeliers, and windows over the town's roofs and the clock tower; 1.6 screens wide so a scene can walk the whole way). All of them have an evening version (`-night`).
+4. **Castle interiors** for everyday episodes: ~~`systrarnas-rum`~~ **done** (`systrarnas-rum`, `systrarnas-rum-night`: Elsa's side by the little door to the ice tower, Anna's side with the map and the unmade bed, the lamp between the beds for bedtime scenes), ~~`koket`~~ **done** (the stove with copper pots, the baking table, the kitchen-garden door, the cellar door and the pantry), ~~`familjerummet`~~ **done** (the fire, Pappa's armchair, Mamma's rocking chair, and the bookcase standing slightly open over the secret stair); for Christmas (episode 2) there are `familjerummet-jul` (the same room after dark on Christmas Eve, with the tree, presents, the Advent star and candlesticks in the windows, the garlanded mantel, the plate shelf, the straw goat and the Mora clock) and `familjerummet-julbord` (the same, with the long Christmas table laid in front), ~~`istornet`~~ **done** (the round ice room at the top of the tower: ice windows to the mountains, the icicle chandelier, the spiral stair through the floor, Elsa's table with her book of snowflakes and Mamma's window seat; icicles chime softly, and the music is the magic cue by day). ~~`tronsalen`~~ **done** (the whole east wing seen from inside along its east wall: the great doors at the north end, the carpet to the dais at the south end with the two thrones under a canopy and the princesses' smaller chairs either side (Anna's by the king's throne, Elsa's by the queen's), columns with banners, two chandeliers, and windows over the town's roofs and the clock tower; 1.6 screens wide so a scene can walk the whole way). All of them have an evening version (`-night`).
 5. ~~**`issjon`** and **`slottstradgarden`**~~ **Done.** `issjon` / `issjon-night`: the frozen mountain lake where the characters stand on the ice, with cut lines, an open channel with floating blocks, Kristoffer's sledge loaded with ice, a stack of blocks, a lantern, the mountains all round and Frusna forsen on its cliff (the ice creaks now and then). `slottstradgarden` / `slottstradgarden-night`: the garden south of the castle looking north, with the castle behind it, one rose arch and two lanterns framing the path to the gate, hedges, snowy apple trees, a bench and Elsa's snow sculptures (a hare and a star), and in front the frozen pond, on the characters' ground: in winter it is a skating rink (episode 3), and a snow cover on it is a prop (`pond-snow`) that Elsa's magic can sweep away. The garden is drawn in winter; it is the first place to get the other seasons when seasons come to the code. ~~**`stjarntornet`**~~ is also **done** (`stjarntornet`, `stjarntornet-night`: star charts, a moon map, a celestial globe, the window seat, the crank and the hatch in the roof).
 6. Everything else as stories call for it. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
 
@@ -279,8 +280,8 @@ combination and the details here are our own, as the style guide requires. Keep 
 
 | Question | Suggestion |
 |---|---|
-| The names of the kingdom, the capital, the castle, the king and the queen | The family decides; change them in `world.json`. Working names: Riket, Hamnstaden, Slottet, Kungen, Drottningen. Ideas for the parents: kung Henrik och drottning Linnea, kung Gustav och drottning Sigrid, kung Erik och drottning Astrid. |
-| Mamma and Pappa in 3D and their voices | The 2D rigs are done (design round: `design/drafts/parents/`, option B for both). Still to do: their 3D versions, and a voice tasting for Mamma (provisional: Matilda). Pappa's voice is George. |
+| The names of the kingdom, the capital and the castle | The family decides; change them in `world.json`. Working names: Riket, Hamnstaden, Slottet. (The parents are named: kung Agnarr and drottning Hiduna.) |
+| The king and the queen in 3D | The 2D rigs are done (design round: `design/drafts/parents/`, option B for both), with the ids `pappa` and `mamma`. Still to do: their 3D versions. Voices (chosen): the king George, the queen Matilda. |
 | Recurring townspeople (baker, lighthouse keeper, castle cook…) | Add 2–3 as non-speaking background characters first; give voices later if episodes need them. |
 | Magical beings beyond Elsa's snow creatures | Tomtar at Storgården; something shy and glowing in Urskogen. Decide per episode. |
 | How Olof survives summer | Iskällaren at night plus Elsa's morning frost coat (section 7). |
