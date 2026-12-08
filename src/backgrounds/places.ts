@@ -1878,6 +1878,24 @@ function diningRoom(p: Pal, id: string, name: string): Background {
   };
 }
 
+/**
+ * The royal sleigh: raspberry body, gold scrolls, curled gold runners, a fur rug on the seat. Drawn by this one
+ * function wherever it shows (Borggården, Stallet). (x, y) = the middle of its runners on the ground; facing right.
+ */
+function royalSleigh(p: Pal, x: number, y: number, s: number, snow: boolean): string {
+  const n = p.night;
+  return (
+    `<g transform="translate(${f(x)} ${f(y)}) scale(${s})" ${line(p, 3 / s)}>` +
+    `<path d="M-200 0 H170 Q240 0 240 -60 Q240 -90 210 -90" fill="none" stroke="#B8913A" stroke-width="10" stroke-linecap="round"/>` +
+    `<path d="M-150 0 v-40 M120 0 v-40" stroke="#B8913A" stroke-width="10"/>` +
+    `<path d="M-190 -40 H150 Q210 -50 200 -140 Q190 -190 150 -170 Q150 -110 90 -110 H-60 V-200 Q-110 -250 -190 -210Z" fill="#D9577A"/>` +
+    `<path d="M-170 -70 q30 -30 60 0 q30 30 60 0 M20 -70 q30 -30 60 0 q30 30 60 0" fill="none" stroke="#F2C14E" stroke-width="7" stroke-linecap="round"/>` +
+    `<path d="M-60 -110 Q20 -140 90 -112" fill="${n ? '#B9BFDC' : '#FFF4E0'}"/>` +
+    (snow ? `<path d="M-190 -210 Q-110 -250 -60 -200" fill="none" stroke="${p.snow}" stroke-width="10" stroke-linecap="round"/>` : '') +
+    `</g>`
+  );
+}
+
 // ---------------------------------------------------------------- Borggården (the castle courtyard)
 // The cobbled courtyard inside the gate (docs/world-design.md §6), looking north: the middle block straight ahead
 // with Entréhallen's big doors, Balsalen's windows and the balcony over the courtyard (where it is in `slottet`), the
@@ -1998,13 +2016,7 @@ function courtyard(p: Pal, id: string, name: string): Background {
             `<path d="M${wx - 96} ${wy - 250} H${wx + 120} l14 30" fill="none" stroke="#5A4A52" stroke-width="8"/><path d="M${wx} ${wy - 250} V${wy - 190}" stroke="#5A4A52" stroke-width="3"/>` +
             `<path d="M${wx - 20} ${wy - 190} h40 l-6 40 h-28Z" fill="#8A5A3B"/>` +
             `<path d="M${wx - 110} ${wy - 112} Q${wx} ${wy - 150} ${wx + 110} ${wy - 112}" fill="none" stroke="${p.snow}" stroke-width="12" stroke-linecap="round"/></g>`;
-          // the royal sleigh: raspberry body, gold scrolls, curled runners, a fur rug on the seat
-          const sx = 1300, sy = 905;
-          o += `<g ${line(p)}><path d="M${sx - 200} ${sy} H${sx + 170} Q${sx + 240} ${sy} ${sx + 240} ${sy - 60} Q${sx + 240} ${sy - 90} ${sx + 210} ${sy - 90}" fill="none" stroke="#B8913A" stroke-width="10" stroke-linecap="round"/>` +
-            `<path d="M${sx - 150} ${sy} v-40 M${sx + 120} ${sy} v-40" stroke="#B8913A" stroke-width="10"/>` +
-            `<path d="M${sx - 190} ${sy - 40} H${sx + 150} Q${sx + 210} ${sy - 50} ${sx + 200} ${sy - 140} Q${sx + 190} ${sy - 190} ${sx + 150} ${sy - 170} Q${sx + 150} ${sy - 110} ${sx + 90} ${sy - 110} H${sx - 60} V${sy - 200} Q${sx - 110} ${sy - 250} ${sx - 190} ${sy - 210}Z" fill="#D9577A"/>` +
-            `<path d="M${sx - 170} ${sy - 70} q30 -30 60 0 q30 30 60 0 M${sx + 20} ${sy - 70} q30 -30 60 0 q30 30 60 0" fill="none" stroke="#F2C14E" stroke-width="7" stroke-linecap="round"/>` +
-            `<path d="M${sx - 60} ${sy - 110} Q${sx + 20} ${sy - 140} ${sx + 90} ${sy - 112}" fill="${n ? '#B9BFDC' : '#FFF4E0'}"/><path d="M${sx - 190} ${sy - 210} Q${sx - 110} ${sy - 250} ${sx - 60} ${sy - 200}" fill="none" stroke="${p.snow}" stroke-width="10" stroke-linecap="round"/></g>`;
+          o += royalSleigh(p, 1300, 905, 1, true);
           return o;
         },
       },
@@ -2159,6 +2171,538 @@ function frozenFallsPlace(p: Pal, id: string, name: string): Background {
   };
 }
 
+// ---------------------------------------------------------------- Entréhallen (the entrance hall)
+// The hall inside the big doors from the courtyard (docs/world-design.md §6), looking north, in perspective as
+// Borggården is: the grand staircase straight ahead up to the gallery of Trapphallen, the double doors west into
+// Stora salen on the left wall and east into Tronsalen on the right wall (gold arches and studs, as the great doors
+// in both halls), a stone floor of light and dark tiles, banners, and the big chandelier.
+function entranceHall(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const E = {
+    wall: n ? '#6A6A9E' : '#F6EEDC', side: n ? '#5E5E92' : '#EADFC8', panel: n ? '#5A5A8C' : '#D8C7A6', beam: n ? '#4A3F5E' : '#9A7558',
+    tileA: n ? '#9AA1C8' : '#F1EEE6', tileB: n ? '#6E76A8' : '#9AA8C8', stair: n ? '#AEB4D6' : '#E9E1D2', stairShade: n ? '#8C94C0' : '#D3C8B4',
+    carpet: n ? '#9A4A78' : '#D9577A', door: n ? '#4A3F5E' : '#8A5A3B', gold: '#F2C14E', goldDark: n ? '#B8913A' : '#D9A632',
+    ice: n ? '#7FB0E6' : '#96D4F4', rail: n ? '#4A3F5E' : '#8A5A3B',
+  };
+  const VX = 960, VY = 600;
+  const P = (r: number, x: number, y: number) => `${f(VX + r * (x - VX))} ${f(VY + r * (y - VY))}`;
+  const BW = { x0: 420, x1: 1500, floor: 780, ceil: 130 }; // the back wall at r = 1
+  const R = 3.2; // the nearest depth drawn (off the screen)
+  const L = (w = 3) => line(p, w);
+  // a double door on a side wall, between depths r0 and r1, with an arched top
+  const sideDoor = (xw: number, r0: number, r1: number) => {
+    const top = 420, spring = 500, rm = (r0 + r1) / 2;
+    const d = `M${P(r0, xw, BW.floor)} L${P(r0, xw, spring)} Q${P(r0, xw, top - 10)} ${P(rm, xw, top - 30)} Q${P(r1, xw, top - 10)} ${P(r1, xw, spring)} L${P(r1, xw, BW.floor)}Z`;
+    let o = `<path d="${d}" fill="${E.door}" ${L()}/>`;
+    o += `<path d="M${P(r0, xw, spring)} Q${P(r0, xw, top - 10)} ${P(rm, xw, top - 30)} Q${P(r1, xw, top - 10)} ${P(r1, xw, spring)}" fill="none" stroke="${E.gold}" stroke-width="${f(10 * rm)}"/>`;
+    o += `<path d="M${P(rm, xw, top - 24)} L${P(rm, xw, BW.floor)}" stroke="${n ? '#2E2638' : '#5A3A28'}" stroke-width="${f(5 * rm)}"/>`;
+    for (const u of [0.18, 0.36, 0.64, 0.82]) for (const y of [560, 660, 740]) { const r = r0 + (r1 - r0) * u; const [x, yy] = P(r, xw, y).split(' ').map(Number); o += `<circle cx="${x}" cy="${yy}" r="${f(5 * r)}" fill="${E.gold}"/>`; }
+    return o;
+  };
+  const banner = (x: number, y: number, col: string, emblem: string) =>
+    `<g ${L()}><path d="M${x - 46} ${y} H${x + 46} V${y + 220} L${x} ${y + 184} L${x - 46} ${y + 220}Z" fill="${col}"/><path d="M${x - 56} ${y} H${x + 56}" stroke="${E.goldDark}" stroke-width="10" stroke-linecap="round"/></g>` + emblem;
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1,
+    magicLight: n ? 1 : 0.6,
+    layers: [
+      {
+        depth: 0.6,
+        draw: (t) => {
+          let o = '';
+          // the back wall (north), above and behind the staircase
+          o += `<rect x="${BW.x0}" y="${BW.ceil}" width="${BW.x1 - BW.x0}" height="${BW.floor - BW.ceil}" fill="${E.wall}" ${L()}/>`;
+          // the gallery of Trapphallen across the back wall, with its arched window to the long corridor
+          o += `<path d="M820 430 V250 Q960 150 1100 250 V430Z" fill="${n ? '#3E4478' : '#E2D6BC'}" ${L()}/><path d="M960 172 V430" stroke="${E.rail}" stroke-width="6"/>`;
+          o += banner(600, 190, E.carpet, `<path d="M576 290 l-3 -30 l14 14 l13 -24 l13 24 l14 -14 l-3 30Z" fill="${E.gold}" ${L(2)}/>`) +
+            banner(1320, 190, E.ice, `<path d="M1320 250 V320 M1290 268 L1350 302 M1290 302 L1350 268" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>`);
+          o += `<rect x="${BW.x0}" y="430" width="${BW.x1 - BW.x0}" height="22" fill="${E.rail}" ${L()}/>`;
+          for (let x = BW.x0 + 20; x < BW.x1; x += 34) o += `<rect x="${x}" y="452" width="12" height="60" rx="5" fill="${E.rail}" ${L(1.5)}/>`;
+          o += `<rect x="${BW.x0}" y="510" width="${BW.x1 - BW.x0}" height="14" fill="${E.rail}" ${L()}/>`;
+          // under the gallery, the lower back wall with panels
+          o += `<rect x="${BW.x0}" y="524" width="${BW.x1 - BW.x0}" height="${BW.floor - 524}" fill="${E.panel}" ${L()}/>`;
+          // the grand staircase: wide at the bottom, up to the gallery, with a raspberry runner and banisters
+          const steps = 9;
+          for (let k = 0; k < steps; k++) {
+            const u0 = k / steps, u1 = (k + 1) / steps;
+            const y0 = BW.floor - u0 * (BW.floor - 512), y1 = BW.floor - u1 * (BW.floor - 512);
+            const hw0 = 330 - u0 * 120, hw1 = 330 - u1 * 120;
+            o += `<path d="M${f(960 - hw0)} ${f(y0)} L${f(960 - hw1)} ${f(y1)} L${f(960 + hw1)} ${f(y1)} L${f(960 + hw0)} ${f(y0)}Z" fill="${k % 2 ? E.stair : E.stairShade}" ${L(2)}/>`;
+          }
+          o += `<path d="M900 ${BW.floor} L920 512 H1000 L1020 ${BW.floor}Z" fill="${E.carpet}" ${L(2)}/><path d="M906 ${BW.floor} L924 512 M1014 ${BW.floor} L996 512" stroke="${E.gold}" stroke-width="4"/>`;
+          for (const side of [-1, 1]) {
+            const xb = 960 + side * 340, xt = 960 + side * 214;
+            o += `<path d="M${xb} ${BW.floor - 90} L${xt} 452" stroke="${E.rail}" stroke-width="14" stroke-linecap="round"/>`;
+            for (let k = 1; k < 8; k++) { const u = k / 8, x = xb + (xt - xb) * u, y = BW.floor - 90 + (452 - BW.floor + 90) * u; o += `<path d="M${f(x)} ${f(y)} V${f(y + 80 - u * 20)}" stroke="${E.rail}" stroke-width="6"/>`; }
+            o += `<g ${L()}><rect x="${xb - 22}" y="${BW.floor - 120}" width="44" height="120" rx="6" fill="${E.rail}"/><circle cx="${xb}" cy="${BW.floor - 132}" r="20" fill="${E.gold}"/></g>`;
+          }
+          // the side walls, in perspective
+          for (const side of [-1, 1] as const) {
+            const xw = side < 0 ? BW.x0 : BW.x1;
+            o += `<path d="M${P(1, xw, BW.ceil)} L${P(R, xw, BW.ceil)} L${P(R, xw, BW.floor)} L${P(1, xw, BW.floor)}Z" fill="${E.side}" ${L()}/>`;
+            o += `<path d="M${P(1, xw, 640)} L${P(R, xw, 640)}" stroke="${E.panel}" stroke-width="10"/>`;
+            o += `<path d="M${P(1, xw, 640)} L${P(R, xw, 640)} L${P(R, xw, BW.floor)} L${P(1, xw, BW.floor)}Z" fill="${E.panel}" opacity="0.7"/>`;
+            o += sideDoor(xw, 1.3, 1.75);
+            // a tall window high on each side wall, nearer
+            o += `<path d="M${P(2.05, xw, 260)} L${P(2.35, xw, 260)} L${P(2.35, xw, 520)} L${P(2.05, xw, 520)}Z" fill="${n ? '#2E3A6E' : '#CFEBFA'}" ${L()}/>`;
+          }
+          // the ceiling, with beams running towards the back
+          o += `<path d="M${P(1, BW.x0, BW.ceil)} L${P(1, BW.x1, BW.ceil)} L${P(R, BW.x1, BW.ceil)} L${P(R, BW.x0, BW.ceil)}Z" fill="${E.beam}" ${L()}/>`;
+          for (let x = BW.x0 + 135; x < BW.x1; x += 270) o += `<path d="M${P(1, x, BW.ceil)} L${P(R, x, BW.ceil)}" stroke="${n ? '#3E3452' : '#7E5C42'}" stroke-width="16"/>`;
+          // the floor: light and dark stone tiles in perspective
+          const rs = [1, 1.12, 1.26, 1.43, 1.64, 1.9, 2.24, 2.7, R];
+          const xs = Array.from({ length: 9 }, (_, i) => BW.x0 + (i * (BW.x1 - BW.x0)) / 8);
+          for (let a = 0; a < rs.length - 1; a++) for (let b = 0; b < xs.length - 1; b++) {
+            o += `<path d="M${P(rs[a], xs[b], BW.floor)} L${P(rs[a], xs[b + 1], BW.floor)} L${P(rs[a + 1], xs[b + 1], BW.floor)} L${P(rs[a + 1], xs[b], BW.floor)}Z" fill="${(a + b) % 2 ? E.tileB : E.tileA}"/>`;
+          }
+          o += `<path d="M${P(1, BW.x0, BW.floor)} L${P(1, BW.x1, BW.floor)}" ${L()}/>`;
+          // the chandelier, hanging in the middle of the hall
+          o += `<path d="M960 -40 V170" stroke="${E.goldDark}" stroke-width="5"/><g ${L(2)}><ellipse cx="960" cy="200" rx="150" ry="24" fill="${E.gold}"/><ellipse cx="960" cy="236" rx="90" ry="16" fill="${E.goldDark}"/>`;
+          const cs = [-120, -60, 0, 60, 120];
+          for (const dx of cs) o += `<rect x="${960 + dx - 7}" y="160" width="14" height="34" rx="4" fill="#FFF4E0"/>`;
+          o += `</g>`;
+          for (const dx of cs) o += flame(t, 960 + dx, 160, 0.22, dx);
+          if (n) o += softGlow(960, 200, 360, '#F6C945', 0.35);
+          return o;
+        },
+      },
+      // a rug inside the doors, where the characters stand
+      { depth: 1, draw: () => `<path d="M560 940 H1360 L1440 1060 H480Z" fill="${E.carpet}" opacity="0.9" ${line(p)}/><path d="M590 960 H1330 L1396 1044 H524Z" fill="none" stroke="${E.gold}" stroke-width="6"/>` },
+    ],
+  };
+}
+
+// ---------------------------------------------------------------- Biblioteket (the library)
+// The library at the east end of the upper floor (docs/world-design.md §6), facing its north wall: shelves to the
+// ceiling with the rolling ladder, a window seat with cushions in the left window, the kingdom's map, the big globe,
+// and on the right the little door with a star to Stjärntornet's stair. The princesses have their lessons at the
+// table, which is furniture among the characters (LESSON_TABLE, z 0.4): characters further in sit at it.
+export const LESSON_TABLE = { x0: 820, x1: 1500, top: 800, z: 0.4 };
+function library(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const B = {
+    wall: n ? '#5E5A8E' : '#E8E0F0', wood: n ? '#6E5A70' : '#A8744E', woodDark: n ? '#4A3F5E' : '#7A5236', beam: n ? '#4A3F5E' : '#9A7558',
+    floor: n ? '#5E5274' : '#C99A6B', board: n ? '#514666' : '#B8875C', rug: n ? '#3E4A86' : '#2E4A9A', cushion: n ? '#9A4A78' : '#D9577A',
+    globe: n ? '#3F5C99' : '#5C7FC0', land: n ? '#5E9A7E' : '#9ED6B6', brass: n ? '#C9A35A' : '#F2C14E', paper: n ? '#B9BFDC' : '#FFF4E0',
+  };
+  const books = ['#D9577A', '#3FB0A8', '#F2C14E', '#5FA8D6', '#B9A2D8', '#EE9B3A', '#78C29A', '#C8453C'];
+  const wallBot = 840, floorY = 870, W1 = [300, 520], winTop = 230, winBot = 620;
+  const T = LESSON_TABLE;
+  const L = (w = 3) => line(p, w);
+  // a bookcase to the ceiling: shelves full of books of every colour (seeded, so it never changes)
+  const shelves = (x0: number, x1: number) => {
+    let o = `<g ${L()}><rect x="${x0}" y="110" width="${x1 - x0}" height="${floorY - 110}" fill="${B.woodDark}"/>`;
+    for (let y = 230; y < floorY; y += 120) {
+      let x = x0 + 14, k = Math.round(x0 / 7);
+      while (x < x1 - 30) {
+        const kk = Math.abs(k), w = 18 + ((kk * 7) % 4) * 6, h = 70 + ((kk * 13) % 5) * 8, lean = kk % 11 === 5;
+        if (x + w > x1 - 14) break;
+        o += `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" rx="3" fill="${books[(((k * 5) % books.length) + books.length) % books.length]}" ${lean ? `transform="rotate(8 ${x} ${y})"` : ''} stroke-width="2"/>`;
+        x += w + 3 + (lean ? 10 : 0); k++;
+      }
+      o += `<rect x="${x0}" y="${y}" width="${x1 - x0}" height="16" fill="${B.wood}"/>`;
+    }
+    o += `<rect x="${x0}" y="110" width="${x1 - x0}" height="${floorY - 110}" fill="none"/><rect x="${x0 - 10}" y="100" width="${x1 - x0 + 20}" height="24" rx="4" fill="${B.wood}"/></g>`;
+    return o;
+  };
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.3,
+    magicLight: n ? 1 : 0.65,
+    floor: { back: floorY / 1080, scale: 0.7, parallax: 0.92 },
+    objects: [
+      {
+        z: T.z,
+        depth: 1 + (0.92 - 1) * T.z,
+        draw: (t: number) => {
+          const legY = 972 + (floorY - 972) * T.z;
+          let o = `<g ${L()}><rect x="${T.x0 + 20}" y="${T.top + 20}" width="24" height="${f(legY - T.top - 20)}" fill="${B.woodDark}"/><rect x="${T.x1 - 44}" y="${T.top + 20}" width="24" height="${f(legY - T.top - 20)}" fill="${B.woodDark}"/>` +
+            `<rect x="${T.x0}" y="${T.top}" width="${T.x1 - T.x0}" height="30" rx="8" fill="${B.wood}"/><path d="M${T.x0 + 10} ${T.top + 22} H${T.x1 - 10}" stroke="${B.woodDark}" stroke-width="4"/></g>`;
+          // lessons: an open atlas, a slate with sums, an inkwell and a quill, a pile of books, a candle
+          o += `<g ${L(2)}><path d="M900 ${T.top} L920 ${T.top - 30} H1040 L1060 ${T.top}Z" fill="${B.paper}"/><path d="M980 ${T.top - 30} V${T.top}" stroke="${B.woodDark}" stroke-width="2"/>` +
+            `<path d="M940 ${T.top - 20} q20 -8 30 0 M1000 ${T.top - 18} q16 -10 34 -2" fill="none" stroke="#5FA8D6" stroke-width="4"/>` +
+            `<rect x="1120" y="${T.top - 14}" width="110" height="14" rx="3" fill="#4A4A5A"/><rect x="1260" y="${T.top - 30}" width="30" height="30" rx="8" fill="#2E3A5E"/>` +
+            `<path d="M1280 ${T.top - 28} q30 -50 60 -76 q-10 40 -54 78Z" fill="#FFFFFF"/>` +
+            `<rect x="1360" y="${T.top - 22}" width="100" height="22" rx="4" fill="#D9577A"/><rect x="1366" y="${T.top - 42}" width="88" height="20" rx="4" fill="#3FB0A8"/>` +
+            `<rect x="1394" y="${T.top - 54}" width="30" height="12" rx="4" fill="${B.brass}"/></g>`;
+          if (n) o += `<rect x="1402" y="${T.top - 100}" width="14" height="46" rx="3" fill="#FFF4E0" ${L(2)}/>` + flame(t, 1409, T.top - 100, 0.22, 9) + softGlow(1409, T.top - 110, 200, '#F6C945', 0.4);
+          return o;
+        },
+      },
+    ],
+    layers: [
+      // north, out of the window: the hillside behind the castle
+      {
+        depth: 0.3,
+        draw: (t, span) => sky(p, `${id}-sky`, span) + (n ? stars(t, span, 520, 60) + aurora(t, span) : '') + sunOrMoon(p, 440, 330) + hills(p, span, 560, 30, p.snow, 201) + pineRow(p, span, 590, 140, 0.55, 0.8, 202),
+      },
+      {
+        depth: 0.92,
+        draw: (t, span) => {
+          const right = span + 200;
+          let o = `<path fill-rule="evenodd" d="M-200 -200 H${right} V${wallBot} H-200Z ${archHole(W1[0], W1[1], winTop, winBot)}" fill="${B.wall}" ${L()}/>`;
+          o += `<rect x="-200" y="-200" width="${right + 200}" height="300" fill="${B.beam}" ${L()}/>`;
+          o += windowFrame(p, W1[0], W1[1], winTop, winBot, B.wood);
+          // the window seat: a deep sill with cushions, between two bookcases
+          o += shelves(-60, 220) + shelves(600, 1180) + shelves(1640, 2060);
+          o += `<g ${L()}><rect x="220" y="${winBot}" width="380" height="${floorY - winBot}" fill="${B.wood}"/><rect x="210" y="${winBot - 10}" width="400" height="34" rx="8" fill="${B.woodDark}"/>` +
+            `<rect x="230" y="${winBot - 64}" width="120" height="60" rx="26" fill="${B.cushion}"/><rect x="470" y="${winBot - 60}" width="110" height="56" rx="24" fill="#F2C14E"/><rect x="340" y="${winBot - 46}" width="140" height="40" rx="18" fill="#96D4F4"/>` +
+            `<rect x="250" ${''}y="${winBot + 60}" width="150" height="160" rx="10" fill="none" stroke="${B.woodDark}" stroke-width="4"/><rect x="420" y="${winBot + 60}" width="150" height="160" rx="10" fill="none" stroke="${B.woodDark}" stroke-width="4"/></g>`;
+          // the rolling ladder on its rail along the big bookcase
+          o += `<path d="M590 150 H1190" stroke="${B.brass}" stroke-width="8" stroke-linecap="round"/>` +
+            `<g ${L()}><path d="M940 150 L880 ${floorY} M1020 150 L960 ${floorY}" stroke="${B.wood}" stroke-width="14" stroke-linecap="round"/></g>` +
+            Array.from({ length: 9 }, (_, k) => { const u = (k + 1) / 10, y = 150 + u * (floorY - 150); return `<path d="M${f(940 - 60 * u)} ${f(y)} H${f(1020 - 60 * u)}" stroke="${B.woodDark}" stroke-width="8"/>`; }).join('') +
+            `<circle cx="880" cy="${floorY - 6}" r="10" fill="${B.brass}" ${L(2)}/><circle cx="960" cy="${floorY - 6}" r="10" fill="${B.brass}" ${L(2)}/>`;
+          // the kingdom's map (the king's), over a low cupboard
+          o += `<g ${L()}><rect x="1220" y="250" width="380" height="270" rx="8" fill="${B.wood}"/><rect x="1238" y="268" width="344" height="234" rx="4" fill="${n ? '#8C97C8' : '#A9DCF2'}"/>` +
+            `<path d="M1300 290 Q1420 276 1560 292 L1570 480 L1270 480 Q1300 430 1268 380 Q1300 330 1300 290Z" fill="${n ? '#B9BFDC' : '#FCFEFF'}"/>` +
+            `<path d="M1320 340 l22 -30 l22 30 M1380 330 l20 -28 l20 28 M1450 344 l20 -28 l20 28" fill="${n ? '#9AA1C8' : '#D9DBF0'}"/>` +
+            `<path d="M1400 470 l10 -26 l10 26 M1396 452 h28" fill="#D9577A" stroke-width="2"/><path d="M1300 420 q60 20 110 -10 q50 -24 110 6" fill="none" stroke="#5FA8D6" stroke-width="6"/>` +
+            `<rect x="1230" y="640" width="360" height="${floorY - 640}" rx="8" fill="${B.wood}"/><path d="M1410 650 V${floorY - 10}" stroke="${B.woodDark}" stroke-width="4"/></g>`;
+          // the big globe on its stand
+          o += `<g ${L()}><path d="M1470 ${floorY} l30 -60 h60 l30 60Z" fill="${B.woodDark}"/><rect x="1522" y="700" width="16" height="110" fill="${B.woodDark}"/>` +
+            `<circle cx="1530" cy="660" r="96" fill="${B.globe}"/><path d="M1470 610 q30 -20 50 10 q20 30 -10 50 q-30 10 -40 -20Z M1560 640 q30 -10 40 20 q0 30 -30 40 q-20 -20 -10 -60Z" fill="${B.land}" stroke-width="2"/>` +
+            `<path d="M1434 660 A96 96 0 0 0 1626 660" fill="none" stroke="${B.brass}" stroke-width="10"/><path d="M1530 560 A100 100 0 0 1 1630 660" fill="none" stroke="${B.brass}" stroke-width="8"/></g>`;
+          // the little door to Stjärntornet's stair, with a star
+          o += `<g ${L()}><path d="M2120 ${wallBot} V560 Q2120 470 2200 470 Q2280 470 2280 560 V${wallBot}Z" fill="${n ? '#3F4B78' : '#5C6E95'}"/>` +
+            `<path d="M2200 520 l12 26 l28 4 l-20 20 l5 28 l-25 -13 l-25 13 l5 -28 l-20 -20 l28 -4Z" fill="${B.brass}" stroke-width="2"/><circle cx="2256" cy="680" r="10" fill="${B.brass}"/></g>`;
+          // a reading lamp by the window seat, lit in the evening
+          o += `<g ${L(2)}><path d="M640 ${winBot - 10} v-70" stroke="${B.brass}" stroke-width="6"/><path d="M610 ${winBot - 80} h60 l-12 -40 h-36Z" fill="${n ? '#F6C945' : '#FFF4E0'}"/></g>` + (n ? softGlow(640, winBot - 90, 200, '#F6C945', 0.5) : '');
+          // the two small chairs for the princesses' lessons, behind the table
+          for (const [x, col] of [[1000, n ? '#7FB0E6' : '#96D4F4'], [1320, n ? '#583A78' : '#6B4A8E']] as [number, string][])
+            o += `<g ${L()}><rect x="${x - 44}" y="580" width="88" height="${floorY - 150 - 580}" rx="22" fill="${col}"/><rect x="${x - 56}" y="${floorY - 160}" width="112" height="24" rx="8" fill="${B.wood}"/>` +
+              `<rect x="${x - 50}" y="${floorY - 136}" width="12" height="136" fill="${B.woodDark}"/><rect x="${x + 38}" y="${floorY - 136}" width="12" height="136" fill="${B.woodDark}"/></g>`;
+          return o;
+        },
+      },
+      {
+        depth: 1,
+        draw: (_t, span) => {
+          let o = `<rect x="-200" y="${wallBot}" width="${span + 400}" height="${1300 - wallBot}" fill="${B.floor}" ${line(p)}/>`;
+          for (let y = wallBot + 34; y < 1300; y += 40 + (y - wallBot) * 0.12) o += `<path d="M-200 ${f(y)} H${span + 200}" stroke="${B.board}" stroke-width="4"/>`;
+          o += `<ellipse cx="1160" cy="985" rx="620" ry="76" fill="${B.rug}" ${line(p)}/><ellipse cx="1160" cy="985" rx="560" ry="62" fill="none" stroke="#F2C14E" stroke-width="6"/>` +
+            [-400, -200, 0, 200, 400].map((dx) => `<circle cx="${1160 + dx}" cy="985" r="12" fill="#F2C14E"/>`).join('');
+          return o;
+        },
+      },
+      // in front: a stack of books on the floor
+      { depth: 1.3, front: true, draw: (_t, span) => `<g ${line(p, 4)}><rect x="${span - 380}" y="1030" width="200" height="40" rx="6" fill="#5FA8D6"/><rect x="${span - 366}" y="990" width="180" height="40" rx="6" fill="#F2C14E"/><rect x="${span - 390}" y="950" width="190" height="40" rx="6" fill="#D9577A"/></g>` },
+    ],
+  };
+}
+
+// ---------------------------------------------------------------- Stallet (the stables)
+// The castle's stables by the road in from the gate (docs/world-design.md §6), inside, facing the stalls: the big barn
+// doors on the left, open a crack to the snow, two horses looking over their half doors, and Sven's own stall with a
+// carrot on the door; the hay loft above, harness with sleigh bells on the wall, lanterns, and the royal sleigh in its
+// bay on the right, drawn by royalSleigh() as in Borggården.
+function stables(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const S = {
+    plank: n ? '#6E5A70' : '#C99A6B', plankLine: n ? '#5A4A60' : '#B08868', beam: n ? '#4A3F5E' : '#8A5A3B', dark: n ? '#3E3452' : '#6B4A33',
+    hay: n ? '#B8A066' : '#F2D27A', hayShade: n ? '#9A8450' : '#E0B44A', floor: n ? '#5E5274' : '#B89A74', straw: n ? '#A8925E' : '#E8C977',
+    stallDoor: n ? '#5A4A60' : '#A8744E', white: n ? '#C9CDE6' : '#FFFFFF', brown: n ? '#7A5A4A' : '#A8714A', mane: n ? '#3E3238' : '#5A3A28',
+  };
+  const wallBot = 860, floorY = 880;
+  const L = (w = 3) => line(p, w);
+  const horse = (x: number, body: string, mane: string, blaze: boolean) =>
+    `<g ${L()}><path d="M${x - 40} 600 Q${x - 60} 520 ${x - 10} 470 L${x + 50} 450 Q${x + 90} 450 ${x + 100} 500 L${x + 110} 560 Q${x + 112} 590 ${x + 84} 594 Q${x + 50} 596 ${x + 40} 560 L${x + 26} 600Z" fill="${body}"/>` +
+    `<path d="M${x - 14} 470 l-6 -36 l22 26 M${x + 14} 458 l4 -34 l14 28" fill="${body}"/>` +
+    `<path d="M${x - 40} 600 Q${x - 54} 520 ${x - 14} 476 Q${x - 30} 530 ${x - 20} 600Z" fill="${mane}"/>` +
+    (blaze ? `<path d="M${x + 56} 470 Q${x + 80} 520 ${x + 92} 580 Q${x + 76} 584 ${x + 70} 560 Q${x + 60} 520 ${x + 56} 470Z" fill="#FFFFFF" stroke="none"/>` : '') +
+    `<circle cx="${x + 40}" cy="500" r="7" fill="#3A3440" stroke="none"/><circle cx="${x + 42}" cy="497" r="2.5" fill="#FFFFFF" stroke="none"/><circle cx="${x + 98}" cy="574" r="4" fill="#3A3440" stroke="none"/></g>`;
+  const stall = (x: number, w: number) =>
+    `<g ${L()}><rect x="${x}" y="420" width="${w}" height="${floorY - 420}" fill="${S.dark}"/><rect x="${x - 14}" y="400" width="${w + 28}" height="26" fill="${S.beam}"/>` +
+    `<rect x="${x - 14}" y="400" width="24" height="${floorY - 400}" fill="${S.beam}"/><rect x="${x + w - 10}" y="400" width="24" height="${floorY - 400}" fill="${S.beam}"/></g>`;
+  const halfDoor = (x: number, w: number) =>
+    `<g ${L()}><rect x="${x}" y="600" width="${w}" height="${floorY - 600}" fill="${S.stallDoor}"/><path d="M${x} 600 L${x + w} ${floorY} M${x + w} 600 L${x} ${floorY}" stroke="${S.beam}" stroke-width="10"/>` +
+    `<rect x="${x - 6}" y="594" width="${w + 12}" height="18" rx="4" fill="${S.beam}"/></g>`;
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.6,
+    magicLight: n ? 1 : 0.6,
+    layers: [
+      // outside the doors: snow and the courtyard wall
+      { depth: 0.4, draw: (t, span) => sky(p, `${id}-sky`, span) + (n ? stars(t, span, 600, 30) : '') + hills(p, span, 640, 10, p.snow, 211) },
+      {
+        depth: 0.92,
+        draw: (t, span) => {
+          const right = span + 200;
+          // plank walls with the big doors cut out
+          let o = `<path fill-rule="evenodd" d="M-200 -200 H${right} V${wallBot} H-200Z M120 ${wallBot} V300 H420 V${wallBot}Z" fill="${S.plank}" ${L()}/>`;
+          for (let x = -180; x < right; x += 60) if (x < 110 || x > 430) o += `<path d="M${x} 110 V${wallBot}" stroke="${S.plankLine}" stroke-width="3"/>`;
+          // the barn doors: one open a crack (light falls in), one shut, with the cross brace
+          o += `<g ${L()}><rect x="270" y="300" width="160" height="${wallBot - 300}" fill="${S.stallDoor}"/><path d="M270 300 L430 ${wallBot} M430 300 L270 ${wallBot}" stroke="${S.beam}" stroke-width="12"/>` +
+            `<rect x="40" y="300" width="110" height="${wallBot - 300}" fill="${S.stallDoor}" transform="skewY(-6) translate(0 10)"/><rect x="100" y="280" width="340" height="24" fill="${S.beam}"/></g>`;
+          // rafters and the hay loft above the stalls
+          o += `<rect x="-200" y="-200" width="${right + 200}" height="310" fill="${S.beam}" ${L()}/>`;
+          for (let x = -100; x < right; x += 340) o += `<path d="M${x} 110 L${x + 120} -20" stroke="${S.dark}" stroke-width="18"/>`;
+          o += `<rect x="560" y="300" width="${right - 560}" height="40" fill="${S.beam}" ${L()}/>` +
+            `<path d="M580 300 Q640 250 700 300 Q760 240 840 300 Q920 230 1000 300 Q1100 250 1180 300 Q1300 240 1400 300 Q1500 250 1600 300 Q1700 240 1820 300 Q1900 250 2000 300 Q2100 230 2200 300 Q2300 250 ${right} 300Z" fill="${S.hay}" ${L()}/>` +
+            [760, 1430, 2210].map((x) => `<path d="M${x} 340 q-4 16 4 26 M${x + 16} 340 q4 14 -2 22" fill="none" stroke="${S.hayShade}" stroke-width="5" stroke-linecap="round"/>`).join('');
+          // three stalls: two horses, and Sven's with a carrot on the door
+          o += stall(600, 300) + stall(960, 300) + stall(1320, 320);
+          o += horse(700, S.white, n ? '#9AA1C8' : '#D9DBF0', false) + horse(1060, S.brown, S.mane, true);
+          o += halfDoor(600, 300) + halfDoor(960, 300) + halfDoor(1320, 320);
+          o += `<g ${L()}><rect x="1420" y="470" width="120" height="80" rx="12" fill="${S.white}"/><path d="M1446 520 l60 -16 l-50 30Z" fill="#EE9B3A"/><path d="M1506 504 l14 -12 M1506 504 l18 0" stroke="#78C29A" stroke-width="5" stroke-linecap="round"/></g>`;
+          // harness with sleigh bells on wall pegs, and a lantern
+          o += `<g ${L()}><rect x="1720" y="420" width="16" height="16" rx="4" fill="${S.dark}"/><path d="M1728 436 Q1700 560 1780 640 Q1860 560 1832 436" fill="none" stroke="#C8453C" stroke-width="16"/><rect x="1824" y="420" width="16" height="16" rx="4" fill="${S.dark}"/></g>` +
+            [0.15, 0.35, 0.55, 0.75].map((u) => { const a = Math.PI * u; return `<circle cx="${f(1780 - 52 * Math.cos(a))}" cy="${f(436 + 190 * Math.sin(a) - 4)}" r="12" fill="#F2C14E" ${L(2)}/>`; }).join('');
+          for (const x of [500, 1950]) o += (n ? softGlow(x, 470, 200, '#F6C945', 0.5) : '') + `<g ${L(2)}><path d="M${x} 400 v28" stroke="${S.dark}" stroke-width="4"/><rect x="${x - 18}" y="428" width="36" height="46" rx="8" fill="#F6C945"/><path d="M${x - 22} 428 h44 l-8 -14 h-28Z" fill="${S.dark}"/></g>`;
+          // the royal sleigh in its bay
+          o += royalSleigh(p, 2260, wallBot - 2, 0.95, false);
+          o += `<g ${L()}><rect x="2560" y="360" width="200" height="220" rx="10" fill="${n ? '#2E3A6E' : '#CFEBFA'}"/><path d="M2560 520 Q2660 490 2760 520 V580 H2560Z" fill="${p.snow}"/>` +
+            `<path d="M2660 360 V580 M2560 470 H2760" stroke="${S.beam}" stroke-width="10"/><rect x="2560" y="360" width="200" height="220" rx="10" fill="none" stroke="${S.beam}" stroke-width="12"/></g>` +
+            `<g ${L()}><path d="M2500 ${wallBot} L2470 420" stroke="${S.dark}" stroke-width="10" stroke-linecap="round"/><path d="M2456 430 l-4 -60 M2470 424 l0 -62 M2484 418 l4 -60" stroke="#9AA3B8" stroke-width="6" stroke-linecap="round"/></g>`;
+          o += `<g ${L()}><rect x="2000" y="480" width="16" height="16" rx="4" fill="${S.dark}"/><path d="M2008 496 v60" stroke="#8A5A3B" stroke-width="6"/><path d="M1990 556 h36 l-4 30 h-28Z" fill="#9AA3B8"/></g>`;
+          return o;
+        },
+      },
+      // the floor: straw over the boards
+      {
+        depth: 1,
+        draw: (_t, span) => {
+          let o = `<rect x="-200" y="${wallBot}" width="${span + 400}" height="${1300 - wallBot}" fill="${S.floor}" ${line(p)}/>`;
+          for (let i = 0; i < 60; i++) { const x = ((i * 397) % (span + 200)) - 100, y = 900 + ((i * 131) % 360); o += `<path d="M${x} ${y} l${18 + (i % 4) * 6} ${(i % 3) - 1 * 4}" stroke="${S.straw}" stroke-width="4" stroke-linecap="round"/>`; }
+          o += `<path d="M180 ${wallBot} L60 1300 H520 L430 ${wallBot}Z" fill="${n ? '#CFEFFC' : '#FFFFFF'}" opacity="${n ? 0.06 : 0.25}"/>`;
+          return o;
+        },
+      },
+      // in front: a hay bale, the water trough and a bucket of carrots
+      {
+        depth: 1.3,
+        front: true,
+        draw: (_t, span) =>
+          `<g ${line(p, 4)}><rect x="-60" y="990" width="320" height="150" rx="16" fill="${S.hay}"/><path d="M-60 1040 H260 M-60 1090 H260" stroke="${S.hayShade}" stroke-width="8"/>` +
+          `<rect x="${span - 360}" y="1010" width="200" height="130" rx="14" fill="#9AA3B8"/>` +
+          [0, 1, 2].map((k) => `<path d="M${span - 330 + k * 50} 1010 l20 -70 l20 70Z" fill="#EE9B3A"/><path d="M${span - 310 + k * 50} 940 l-10 -20 M${span - 310 + k * 50} 940 l10 -22" stroke="#78C29A" stroke-width="6" stroke-linecap="round"/>`).join('') + `</g>`,
+      },
+    ],
+  };
+}
+
+// ---------------------------------------------------------------- Bageriet (the bakery on Stortorget)
+// Inside the yellow bakery on the north side of Stortorget, under the bun sign (docs/world-design.md §5). Seen facing
+// the back wall: the brick oven on the left, shelves of loaves, cinnamon buns and lussekatter behind the counter, and
+// on the right the shop window with the raspberry awning outside and the square beyond: the frozen fountain and the
+// string lights, as in `stortorget`. The counter is furniture among the characters (COUNTER, z 0.35): whoever is
+// further in stands behind it, like the baker.
+export const COUNTER = { x0: 700, x1: 1640, top: 800, z: 0.35 };
+function bakery(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const K = {
+    wall: n ? '#7A6A8E' : '#FCEBC6', tile: n ? '#B9BFDC' : '#FFFFFF', tileBlue: n ? '#5C7FC0' : '#5FA8D6', beam: n ? '#4A3F5E' : '#9A7558',
+    brick: n ? '#8A5A5E' : '#C8704F', brickLine: n ? '#6E4448' : '#A85A3E', wood: n ? '#6E5A70' : '#B08868', woodDark: n ? '#4A3F5E' : '#8A5A3B',
+    floor: n ? '#6A5876' : '#E8B48F', tileLine: n ? '#5A4A66' : '#D09A78', bun: '#E0A93A', bunDark: '#B07A2E', saffron: '#F2B630', counter: n ? '#3E6A7A' : '#3F8F9A',
+  };
+  const wallBot = 840, floorY = 870, WIN = [1820, 2300], winTop = 220, winBot = 700;
+  const C = COUNTER;
+  const L = (w = 3) => line(p, w);
+  const bun = (x: number, y: number, s = 1) => `<g ${L(2)}><ellipse cx="${x}" cy="${y}" rx="${f(26 * s)}" ry="${f(16 * s)}" fill="${K.bun}"/><path d="M${f(x - 14 * s)} ${f(y - 2 * s)} q${f(14 * s)} ${f(-12 * s)} ${f(28 * s)} 0" fill="none" stroke="${K.bunDark}" stroke-width="3"/><circle cx="${f(x - 6 * s)}" cy="${f(y - 8 * s)}" r="2" fill="#FFFFFF" stroke="none"/><circle cx="${f(x + 8 * s)}" cy="${f(y - 6 * s)}" r="2" fill="#FFFFFF" stroke="none"/></g>`;
+  // a lussekatt: the S-shaped saffron bun with a raisin in each curl
+  const lussekatt = (x: number, y: number, s = 1) => `<path d="M${f(x - 24 * s)} ${f(y - 10 * s)} q${f(-14 * s)} ${f(14 * s)} ${f(4 * s)} ${f(18 * s)} Q${x} ${f(y + 6 * s)} ${x} ${y} Q${x} ${f(y - 6 * s)} ${f(x + 20 * s)} ${f(y - 8 * s)} q${f(18 * s)} ${f(4 * s)} ${f(4 * s)} ${f(18 * s)}" fill="none" stroke="${K.saffron}" stroke-width="${f(12 * s)}" stroke-linecap="round"/><circle cx="${f(x - 22 * s)}" cy="${f(y)}" r="${f(4 * s)}" fill="#5A3A4A"/><circle cx="${f(x + 22 * s)}" cy="${f(y)}" r="${f(4 * s)}" fill="#5A3A4A"/>`;
+  const loaf = (x: number, y: number) => `<g ${L(2)}><path d="M${x - 40} ${y} Q${x - 40} ${y - 44} ${x} ${y - 46} Q${x + 40} ${y - 44} ${x + 40} ${y}Z" fill="#C98A4A"/><path d="M${x - 20} ${y - 34} l10 14 M${x} ${y - 38} l10 14 M${x + 20} ${y - 34} l8 12" stroke="#A86A34" stroke-width="3"/></g>`;
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.3,
+    magicLight: n ? 1 : 0.65,
+    floor: { back: floorY / 1080, scale: 0.7, parallax: 0.92 },
+    objects: [
+      {
+        z: C.z,
+        depth: 1 + (0.92 - 1) * C.z,
+        draw: () => {
+          const legY = 972 + (floorY - 972) * C.z;
+          let o = `<g ${L()}><rect x="${C.x0}" y="${C.top}" width="${C.x1 - C.x0}" height="${f(legY - C.top)}" fill="${K.counter}"/>` +
+            `<rect x="${C.x0 - 16}" y="${C.top - 16}" width="${C.x1 - C.x0 + 32}" height="24" rx="6" fill="${K.wood}"/></g>`;
+          // painted flowers on the counter's front
+          for (let x = C.x0 + 120; x < C.x1 - 60; x += 240) o += `<g stroke="none"><circle cx="${x}" cy="${C.top + 60}" r="13" fill="#D9577A"/>${[0, 1, 2, 3, 4].map((k) => `<circle cx="${f(x + 24 * Math.cos(k * 1.256))}" cy="${f(C.top + 60 + 24 * Math.sin(k * 1.256))}" r="9" fill="${k % 2 ? '#F2C14E' : '#FFF4E0'}"/>`).join('')}<path d="M${x} ${C.top + 90} V${C.top + 120}" stroke="#78C29A" stroke-width="5"/></g>`;
+          // on the counter: a glass dome over a cake, a tray of lussekatter, the scale, the shop bell
+          o += `<g ${L(2)}><rect x="760" y="${C.top - 26}" width="130" height="10" rx="4" fill="${K.tile}"/><path d="M780 ${C.top - 26} Q780 ${C.top - 120} 825 ${C.top - 124} Q870 ${C.top - 120} 870 ${C.top - 26}" fill="#E8F6FF" opacity="0.7"/>` +
+            `<rect x="790" y="${C.top - 70}" width="70" height="44" rx="8" fill="#F4A6B8"/><circle cx="825" cy="${C.top - 76}" r="8" fill="#D9453C"/></g>`;
+          o += `<g ${L(2)}><rect x="980" y="${C.top - 20}" width="300" height="14" rx="5" fill="#9AA3B8"/></g>` + [1020, 1090, 1160, 1230].map((x) => lussekatt(x, C.top - 34, 0.95)).join('');
+          o += `<g ${L(2)}><rect x="1370" y="${C.top - 30}" width="90" height="16" rx="4" fill="${K.woodDark}"/><path d="M1415 ${C.top - 30} V${C.top - 80}" stroke="#B8913A" stroke-width="6"/><path d="M1380 ${C.top - 80} H1450" stroke="#B8913A" stroke-width="5"/>` +
+            `<path d="M1370 ${C.top - 80} q14 22 28 0Z M1432 ${C.top - 80} q14 22 28 0Z" fill="#E0B44A"/>` +
+            `<path d="M1530 ${C.top - 16} q0 -40 26 -40 q26 0 26 40Z" fill="#E0B44A"/><circle cx="1556" cy="${C.top - 62}" r="6" fill="#B8913A"/></g>`;
+          return o;
+        },
+      },
+    ],
+    layers: [
+      // out of the shop window: Stortorget, with the frozen fountain and the string lights
+      {
+        depth: 0.5,
+        draw: (t, span) => {
+          let o = sky(p, `${id}-sky`, span) + (n ? stars(t, span, 400, 40) : '');
+          o += `<rect x="-200" y="560" width="${span + 400}" height="700" fill="${n ? '#9AA1C8' : '#E8E2D4'}"/>`;
+          for (let y = 580; y < 900; y += 40) for (let x = -200 + ((y / 40) % 2) * 36; x < span + 200; x += 72) o += `<rect x="${x}" y="${y}" width="62" height="30" rx="11" fill="${n ? '#8C94C0' : '#DCD4C2'}" stroke="none"/>`;
+          o += `<g transform="translate(1800 540) scale(0.6) translate(-1800 -540)">` + townHouse(p, 1560, 540, 200, 280, '#D9577A') + townHouse(p, 1800, 540, 220, 320, '#9ED6B6') + townHouse(p, 2040, 540, 200, 290, '#F2C14E') + `</g>`;
+          // the rink and the frozen fountain, as on the square
+          o += `<ellipse cx="1810" cy="690" rx="300" ry="60" fill="${n ? '#7F9BD0' : '#CFEFFC'}" ${line(p)}/><ellipse cx="1810" cy="690" rx="300" ry="60" fill="none" stroke="${p.snow}" stroke-width="12"/>` +
+            `<g ${line(p)}><ellipse cx="1810" cy="650" rx="60" ry="14" fill="${n ? '#AEB4D6' : '#F1EEE6'}"/><rect x="1799" y="586" width="22" height="64" fill="${n ? '#AEB4D6' : '#F1EEE6'}"/>` +
+            `<path d="M1810 586 q-36 -6 -48 36 M1810 586 q36 -6 48 36 M1810 586 v-36" fill="none" stroke="${n ? '#9FC3EE' : '#9BD9F7'}" stroke-width="10" stroke-linecap="round"/></g>`;
+          o += `<path d="M1500 300 Q1800 390 2100 300" fill="none" stroke="#5A4A52" stroke-width="3"/>`;
+          for (let k = 0; k < 8; k++) { const u = k / 7, x = 1500 + u * 600, y = 300 + 68 * Math.sin(u * Math.PI); o += (n ? softGlow(x, y + 12, 26, '#F6C945', 0.6) : '') + `<circle cx="${f(x)}" cy="${f(y + 12)}" r="9" fill="${['#F6C945', '#D9577A', '#3FB0A8'][k % 3]}" ${line(p, 2)}/>`; }
+          return o + snowfall(t, span, 14, 0.8);
+        },
+      },
+      {
+        depth: 0.92,
+        draw: (t, span) => {
+          const right = span + 200;
+          let o = `<path fill-rule="evenodd" d="M-200 -200 H${right} V${wallBot} H-200Z M${WIN[0]} ${winBot} V${winTop} H${WIN[1]} V${winBot}Z" fill="${K.wall}" ${L()}/>`;
+          o += `<rect x="-200" y="-200" width="${right + 200}" height="300" fill="${K.beam}" ${L()}/>`;
+          for (let x = -180; x < right; x += 44) if (x < WIN[0] - 44 || x > WIN[1]) o += `<rect x="${x}" y="${wallBot - 120}" width="40" height="40" rx="4" fill="${K.tile}" ${L(2)}/><circle cx="${x + 20}" cy="${wallBot - 100}" r="8" fill="none" stroke="${K.tileBlue}" stroke-width="4"/>`;
+          // the shop window: small panes, the raspberry awning outside at the top, the bun sign hanging outside
+          o += `<path d="M${WIN[0] - 20} ${winTop - 40} H${WIN[1] + 20} L${WIN[1]} ${winTop + 40} H${WIN[0]}Z" fill="#D9577A" ${L()}/>` +
+            Array.from({ length: 6 }, (_, k) => `<path d="M${WIN[0] + 20 + k * 80} ${winTop - 40} l-6 80" stroke="#FFFFFF" stroke-width="22" stroke-opacity="0.8"/>`).join('');
+          o += `<g transform="translate(${WIN[0] + 380} ${winTop + 120})"><path d="M0 -70 V-34" stroke="#5A4A52" stroke-width="4"/><rect x="-36" y="-30" width="72" height="56" rx="10" fill="#F2C14E" ${L(2)}/><circle cx="-10" cy="-2" r="12" fill="#E0A93A" ${L(2)}/><circle cx="12" cy="-2" r="12" fill="#E0A93A" ${L(2)}/></g>`;
+          for (const x of [WIN[0], (WIN[0] + WIN[1]) / 2, WIN[1]]) o += `<path d="M${x} ${winTop} V${winBot}" stroke="${K.wood}" stroke-width="14"/>`;
+          for (const y of [winTop + 160, winTop + 320]) o += `<path d="M${WIN[0]} ${y} H${WIN[1]}" stroke="${K.wood}" stroke-width="10"/>`;
+          o += `<rect x="${WIN[0]}" y="${winTop}" width="${WIN[1] - WIN[0]}" height="${winBot - winTop}" fill="none" ${L()}/><rect x="${WIN[0] - 20}" y="${winBot}" width="${WIN[1] - WIN[0] + 40}" height="30" rx="6" fill="${K.wood}" ${L()}/>`;
+          // a straw heart and a basket of lussekatter in the window
+          o += `<path d="M2060 ${winTop + 230} c-30 -40 -80 -10 -40 30 l40 40 l40 -40 c40 -40 -10 -70 -40 -30Z" fill="none" stroke="#E0B44A" stroke-width="8"/>` +
+            `<g ${L(2)}><path d="M1880 ${winBot} q70 40 140 0Z" fill="#C99A6B"/></g>` + lussekatt(1925, winBot - 14, 0.8) + lussekatt(1975, winBot - 18, 0.8);
+          // the brick oven on the left with the fire in its mouth, the peel leaning beside it
+          o += `<g ${L()}><path d="M20 ${floorY} V360 Q20 230 260 220 Q500 230 500 360 V${floorY}Z" fill="${K.brick}"/>` +
+            `<path d="M150 640 V540 Q150 460 260 460 Q370 460 370 540 V640Z" fill="${n ? '#2A2030' : '#4A3030'}"/><rect x="120" y="640" width="280" height="30" rx="6" fill="${K.brickLine}"/></g>`;
+          for (let y = 280; y < floorY - 20; y += 44) for (let x = 40 + ((y / 44) % 2) * 30; x < 480; x += 80) if (!(x > 120 && x < 380 && y > 440 && y < 680)) o += `<rect x="${x}" y="${y}" width="66" height="30" rx="5" fill="none" stroke="${K.brickLine}" stroke-width="3"/>`;
+          o += flame(t, 220, 636, 1, 1) + flame(t, 270, 636, 1.2, 2) + flame(t, 310, 636, 0.8, 3) + softGlow(260, 600, 220, '#F6C945', n ? 0.5 : 0.25);
+          o += `<g ${L()}><path d="M540 260 L600 ${floorY - 40}" stroke="${K.wood}" stroke-width="14" stroke-linecap="round"/><ellipse cx="608" cy="${floorY - 60}" rx="44" ry="60" fill="${K.wood}" transform="rotate(-8 608 ${floorY - 60})"/></g>`;
+          // shelves behind the counter: loaves, cinnamon buns and lussekatter in baskets
+          o += `<g ${L()}><rect x="740" y="180" width="880" height="${floorY - 180}" fill="${K.woodDark}"/></g>`;
+          for (const y of [340, 500, 660]) o += `<rect x="730" y="${y}" width="900" height="18" fill="${K.wood}" ${L()}/>`;
+          o += [820, 920, 1020, 1120].map((x) => loaf(x, 340)).join('') + [1250, 1330, 1410, 1490, 1570].map((x) => bun(x, 326)).join('');
+          o += [800, 880, 960, 1040].map((x) => bun(x, 486)).join('') + `<g ${L(2)}><path d="M1130 500 q120 -10 240 0 l-20 -60 h-200Z" fill="#C99A6B"/></g>` + [1190, 1250, 1310].map((x) => lussekatt(x, 456, 0.9)).join('') + [1450, 1530].map((x) => loaf(x, 500)).join('');
+          o += `<g ${L(2)}>` + [800, 900, 1000, 1100].map((x, i) => `<rect x="${x - 34}" y="600" width="68" height="60" rx="10" fill="${['#FFF4E0', '#96D4F4', '#F4A6B8', '#FFF4E0'][i]}"/>`).join('') + `</g>` + [1250, 1340, 1430, 1520].map((x) => bun(x, 646, 0.9)).join('');
+          // a garland of dried flowers over the shelves, and the bun-tin sign on the wall
+          o += `<path d="M740 170 Q1180 240 1620 170" fill="none" stroke="#78C29A" stroke-width="8"/>` + [880, 1040, 1180, 1320, 1480].map((x, i) => `<circle cx="${x}" cy="${170 + 50 * Math.sin(((x - 740) / 880) * Math.PI) * 0.9}" r="11" fill="${['#D9577A', '#F2C14E', '#FFF4E0'][i % 3]}" ${L(2)}/>`).join('');
+          if (n) o += softGlow(1180, 300, 520, '#F6C945', 0.25);
+          return o;
+        },
+      },
+      {
+        depth: 1,
+        draw: (_t, span) => {
+          let o = `<rect x="-200" y="${wallBot}" width="${span + 400}" height="${1300 - wallBot}" fill="${K.floor}" ${line(p)}/>`;
+          for (let y = wallBot + 40; y < 1300; y += 60) o += `<path d="M-200 ${y} H${span + 200}" stroke="${K.tileLine}" stroke-width="4"/>`;
+          for (let x = -200; x < span + 200; x += 120) o += `<path d="M${x} ${wallBot} L${x - 60} 1300" stroke="${K.tileLine}" stroke-width="4"/>`;
+          return o;
+        },
+      },
+      // in front: flour sacks
+      {
+        depth: 1.3,
+        front: true,
+        draw: () =>
+          `<g ${line(p, 4)}><path d="M-60 1130 Q-70 990 0 970 Q60 950 110 975 Q170 990 160 1130Z" fill="${n ? '#B9BFDC' : '#FFF9EF'}"/><path d="M0 975 q30 -30 60 0" fill="none"/>` +
+          `<path d="M140 1130 Q130 1020 190 1004 Q250 990 290 1010 Q340 1030 330 1130Z" fill="${n ? '#AEB4D6' : '#F4ECDC'}"/><path d="M40 1060 h60 M200 1070 h70" stroke="#5FA8D6" stroke-width="6"/></g>`,
+      },
+    ],
+  };
+}
+
+// ---------------------------------------------------------------- Stavkyrkan (the stave church)
+// The dark wooden church on the hill north of the town (docs/world-design.md §5), where the Christmas lights and
+// Lucia are held, seen from the hillside behind it looking south: the town's roofs and the clock tower below on the
+// left, the fjord beyond, and the castle on its rise on the right, seen from the north-east as from everywhere in
+// town (castleFar()). The church itself is drawn by staveChurch(), with its stacked roofs, curled roof ends, the
+// covered gallery round its foot and a separate bell tower; lanterns along the path are lit in the evening.
+/** The stave church: drawn by this one function wherever it shows. (x, base) = the middle of its foot. */
+function staveChurch(p: Pal, t: number, x: number, base: number, s: number): string {
+  const n = p.night;
+  const wood = n ? '#4A3A48' : '#6B4A33', woodLight = n ? '#5E4A58' : '#8A5A3B', roof = n ? '#3E3238' : '#4E3524', gold = '#F2C14E';
+  const w = 3 / s;
+  const tier = (hw: number, y0: number, y1: number, curls: boolean) => {
+    let o = `<path d="M${-hw - 40} ${y0} L${-hw * 0.35} ${y1} H${hw * 0.35} L${hw + 40} ${y0} Q0 ${y0 + 16} ${-hw - 40} ${y0}Z" fill="${roof}" ${line(p, w)}/>`;
+    for (let k = 1; k < 4; k++) { const y = y0 + (y1 - y0) * (k / 4); o += `<path d="M${f(-hw - 40 + (hw * 0.65 + 40) * (k / 4))} ${f(y)} Q0 ${f(y + 10)} ${f(hw + 40 - (hw * 0.65 + 40) * (k / 4))} ${f(y)}" fill="none" stroke="${woodLight}" stroke-width="3"/>`; }
+    o += `<path d="M${-hw - 40} ${y0 - 4} Q0 ${y0 + 12} ${hw + 40} ${y0 - 4}" fill="none" stroke="${p.snow}" stroke-width="10" stroke-linecap="round"/>`;
+    if (curls) for (const sd of [-1, 1]) o += `<path d="M${sd * (hw * 0.35)} ${y1} q${sd * 10} -30 ${sd * 30} -30 q${sd * 16} 0 ${sd * 12} 14 q${sd * -4} 10 ${sd * -14} 4" fill="none" stroke="${roof}" stroke-width="8" stroke-linecap="round"/>`;
+    return o;
+  };
+  let o = `<g transform="translate(${f(x)} ${f(base)}) scale(${s})">`;
+  // the covered gallery round the foot, with little arches
+  o += `<rect x="-300" y="-130" width="600" height="130" fill="${wood}" ${line(p, w)}/>`;
+  for (let k = 0; k < 8; k++) o += `<path d="M${-270 + k * 72} 0 V-70 Q${-240 + k * 72} -100 ${-210 + k * 72} -70 V0" fill="${n ? '#2A2030' : '#3E2A22'}" ${line(p, w * 0.7)}/>`;
+  o += tier(260, -130, -200, false);
+  o += '<!--TOWER-->';
+  // the nave walls, with staves and small round windows
+  o += `<rect x="-190" y="-330" width="380" height="140" fill="${wood}" ${line(p, w)}/>`;
+  for (let k = -170; k < 190; k += 34) o += `<path d="M${k} -330 V-190" stroke="${woodLight}" stroke-width="4"/>`;
+  for (const wx of [-110, 0, 110]) o += `<circle cx="${wx}" cy="-262" r="20" fill="${p.window}" ${line(p, w * 0.8)}/>`;
+  // the nave's steep roof, gable towards us, with carved curls crossing at the top
+  o += `<path d="M-236 -326 L0 -600 L236 -326 Q0 -310 -236 -326Z" fill="${roof}" ${line(p, w)}/>`;
+  for (let k = 1; k < 5; k++) { const u = k / 5, y = -326 - u * 274, hw = 236 * (1 - u); o += `<path d="M${f(-hw)} ${f(y)} Q0 ${f(y + 10)} ${f(hw)} ${f(y)}" fill="none" stroke="${woodLight}" stroke-width="3"/>`; }
+  o += `<path d="M-236 -330 L0 -604 L236 -330" fill="none" stroke="${p.snow}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>`;
+  o += `<path d="M0 -600 l-40 -50 q-16 -24 6 -30 q20 -2 14 18 M0 -600 l40 -50 q16 -24 -6 -30 q-20 -2 -14 18" fill="none" stroke="${roof}" stroke-width="9" stroke-linecap="round"/>`;
+  o += `<circle cx="0" cy="-430" r="30" fill="${p.window}" ${line(p, w * 0.8)}/><path d="M0 -460 V-400 M-30 -430 H30" stroke="${woodLight}" stroke-width="5"/>`;
+  // the little tower on the ridge, behind the gable: two small roofs, then the spire with a gold star for Christmas
+  const tower = `<rect x="-60" y="-640" width="120" height="120" fill="${wood}" ${line(p, w)}/>` + tier(70, -640, -680, false) +
+    `<rect x="-36" y="-720" width="72" height="44" fill="${wood}" ${line(p, w)}/><circle cx="0" cy="-698" r="12" fill="${p.window}" ${line(p, w * 0.6)}/>` +
+    `<path d="M-56 -720 L0 -900 L56 -720 Q0 -708 -56 -720Z" fill="${roof}" ${line(p, w)}/><path d="M-40 -760 Q0 -752 40 -760" stroke="${p.snow}" stroke-width="8" fill="none"/>` +
+    `<path d="M0 -900 V-930" stroke="${gold}" stroke-width="6"/><path d="M0 -976 l10 20 l22 3 l-16 15 l4 22 l-20 -11 l-20 11 l4 -22 l-16 -15 l22 -3Z" fill="${gold}" ${line(p, w * 0.8)}/>`;
+  o = o.replace('<!--TOWER-->', tower);
+  // the carved door under the gallery, and a string of Christmas lights along the gallery roof
+  o += `<path d="M-40 0 V-90 Q0 -130 40 -90 V0Z" fill="${n ? '#5A3A28' : '#8A5A3B'}" ${line(p, w)}/><path d="M-40 -90 Q0 -130 40 -90" fill="none" stroke="${gold}" stroke-width="5"/>`;
+  for (let k = 0; k <= 14; k++) { const u = k / 14, lx = -290 + u * 580, ly = -126 + 18 * Math.sin(u * Math.PI * 4); o += (n ? `<circle cx="${f(lx)}" cy="${f(ly + 8)}" r="16" fill="#F6C945" opacity="${(0.3 + 0.2 * Math.sin(t * 2 + k)).toFixed(2)}"/>` : '') + `<circle cx="${f(lx)}" cy="${f(ly + 8)}" r="7" fill="${['#F6C945', '#D9577A', '#FFFFFF'][k % 3]}" ${line(p, w * 0.6)}/>`; }
+  return o + `</g>`;
+}
+function staveChurchPlace(p: Pal, id: string, name: string): Background {
+  const n = p.night;
+  const lantern = (t: number, x: number, y: number) =>
+    (n ? softGlow(x, y - 70, 110, '#F6C945', 0.6) : '') +
+    `<g ${line(p, 2.5)}><rect x="${x - 5}" y="${y - 60}" width="10" height="60" fill="#5A4A52"/><rect x="${x - 18}" y="${y - 100}" width="36" height="42" rx="7" fill="${n ? '#F6C945' : '#FFF4E0'}"/><path d="M${x - 22} ${y - 100} h44 l-8 -14 h-28Z" fill="#5A4A52"/></g>` +
+    (n ? flame(t, x, y - 64, 0.25, x) : '');
+  return {
+    id,
+    name,
+    ground: 0.9,
+    width: 1.3,
+    magicLight: n ? 1 : 0.55,
+    layers: [
+      skyLayer(p, `${id}-sky`, [380, 160]),
+      // south, below the hill: the fjord, the town's roofs and the clock tower, and the castle on its rise (right)
+      {
+        depth: 0.2,
+        draw: (t, span) => {
+          let o = `<rect x="-200" y="560" width="${span + 400}" height="200" fill="${p.water[1]}" ${line(p)}/>` + hills(p, span, 530, 18, p.far, 221);
+          for (let x = 60, i = 0; x < 1500; x += 80, i++) if (Math.abs(x - 330) > 50) o += townFar(p, x, 700 + (i % 3) * 8, 0.24 + (i % 2) * 0.03, i);
+          o += clockTower(p, t, 330, 706, 0.3); // the clock tower is south-east of the church: on the left, looking south
+          o += `<path d="M1500 700 Q1640 560 1840 540 Q2040 540 2200 640 Q2260 690 2300 700Z" fill="${p.rock}" ${line(p)}/>` + castleFar(p, 1870, 560, 0.62);
+          return o;
+        },
+      },
+      // the hilltop: snow, birches, the fence round the churchyard, the bell tower
+      {
+        depth: 0.55,
+        draw: (t, span) =>
+          hills(p, span, 760, 14, p.snow, 222, 900) + fence(p, 120, 640, 800) + fence(p, 1440, 2200, 800) +
+          // the separate bell tower: a little wooden tower with a pointed roof and the bell
+          `<g ${line(p)}><path d="M1520 800 L1540 560 H1640 L1660 800Z" fill="${n ? '#4A3A48' : '#6B4A33'}"/><rect x="1550" y="560" width="80" height="80" fill="${n ? '#2A2030' : '#3E2A22'}"/>` +
+          `<path d="M1570 600 q20 -30 40 0 v20 h-40Z" fill="#F2C14E"/><path d="M1520 562 L1590 440 L1660 562Z" fill="${n ? '#3E3238' : '#4E3524'}"/><path d="M1530 556 Q1590 540 1650 556" stroke="${p.snow}" stroke-width="10" fill="none"/></g>`,
+      },
+      { depth: 0.65, draw: (t) => staveChurch(p, t, 900, 830, 0.82) },
+      // the path up to the door, lined with lanterns, where the characters stand
+      {
+        depth: 1,
+        draw: (t, span) =>
+          hills(p, span, 880, 8, p.snow, 223, 800) + `<path d="M860 880 Q840 960 760 1300 H1240 Q1000 960 960 880Z" fill="${p.snowShade}" opacity="0.7"/>` +
+          lantern(t, 560, 990) + lantern(t, 1340, 990) + lantern(t, 300, 1040) + lantern(t, 1640, 1040) + snowfall(t, span, n ? 16 : 26, 0.85),
+      },
+      { depth: 1.3, front: true, draw: (_t, span) => mound(p, -60, 1110, 520, 110) + mound(p, span + 40, 1110, 500, 100) + cornerBranch(p, span + 20, -1) },
+      frontSnow(p),
+    ],
+  };
+}
+
 // ---------------------------------------------------------------- Title
 const title: Background = {
   id: 'title-night',
@@ -2220,5 +2764,15 @@ export const PLACES: Background[] = [
   hareMeadow(NIGHT, 'harangen-night', 'Harängen på kvällen'),
   frozenFallsPlace(DAY, 'frusna-forsen', 'Frusna forsen'),
   frozenFallsPlace(NIGHT, 'frusna-forsen-night', 'Frusna forsen på kvällen'),
+  entranceHall(DAY, 'entrehallen', 'Entréhallen'),
+  entranceHall(NIGHT, 'entrehallen-night', 'Entréhallen på kvällen'),
+  library(DAY, 'biblioteket', 'Biblioteket'),
+  library(NIGHT, 'biblioteket-night', 'Biblioteket på kvällen'),
+  stables(DAY, 'stallet', 'Stallet'),
+  stables(NIGHT, 'stallet-night', 'Stallet på kvällen'),
+  bakery(DAY, 'bageriet', 'Bageriet'),
+  bakery(NIGHT, 'bageriet-night', 'Bageriet på kvällen'),
+  staveChurchPlace(DAY, 'stavkyrkan', 'Stavkyrkan'),
+  staveChurchPlace(NIGHT, 'stavkyrkan-night', 'Stavkyrkan på kvällen'),
   title,
 ];

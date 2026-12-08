@@ -67,6 +67,10 @@ To rename the kingdom, the capital or the castle, change `names` in `world.json`
    | Frusna forsen (`frusna-forsen`) | `frozenFalls()` | Issjön, Bäcken (far off, on the mountain) |
    | Stora granen (`big-spruce`) | `bigSpruceTree()` | Harängen, at the meadow's far edge |
    | Slottet (`slottet`), from inside the courtyard | `roundTower()` and `hallBlock()` (kit.ts): the middle block with the balcony east of the doors, the centre tower with its flag, Istornet left and Stjärntornet right | Borggården |
+   | The royal sleigh (Borggården) | `royalSleigh()` | Stallet, parked at the far end in winter |
+   | Stavkyrkan (`stavkyrkan`) | `staveChurch()` | (to come: Stortorget's skyline and the hills) |
+   | Stortorget (`stortorget`), from the bakery | the yellow bakery's raspberry awning and bun sign; the square with the rink and fountain, `townHouse()` | Bageriet, through its shop window |
+   | Slottet and the clock tower, from the north-east of town | `castleFar()` and `clockTower()` | Stavkyrkan (the castle on its rock to the right, the clock tower to the left) |
 
    Add a row whenever a new place shows up in another place's background.
 
@@ -253,6 +257,11 @@ consistent with the map. The castle is on the horizon of Snökullen and Backen (
 | Borggården (`borggarden`) | north, from just inside the gate | the middle block, the main hall's roof and centre tower, the wings on either side, **Istornet** (left) and **Stjärntornet** (right) over the roofs, and the wooded hillside behind the castle |
 | Stora salen (`stora-salen`) | west, out of its windows | the snowy land west of the castle rise |
 | Matsalen (`matsalen`) | north, out of its windows | the hillside behind the castle, as from Köket and Elsas och Annas rum |
+| Entréhallen (`entrehallen`) | north, in from the courtyard doors | an inside room: the grand stair up to the gallery, Stora salen's door on the left and Tronsalen's on the right |
+| Biblioteket (`biblioteket`) | north, out of its window seat | the snowy hillside behind the castle |
+| Stallet (`stallet`) | east, along the stalls | the courtyard's snow through the barn doors and the end window |
+| Bageriet (`bageriet`) | south, out of its shop window | **Stortorget** (built): the square with the frozen fountain rink, the houses on its far side and the string lights |
+| Stavkyrkan (`stavkyrkan`) | south, from its hill | the fjord, the town's roofs with **the clock tower** (built) on the left, and **the castle** (built) on its rock to the right |
 
 ## 9. Building it: the order
 
@@ -281,7 +290,20 @@ The world is built only as episodes need it. Suggested order, by how much it hel
    middle, which one can stand on (`on: "stubben"`). `frusna-forsen`: the falls close up in their cliff, icicles on
    the ledges, frozen spray at the foot, and the frozen river in front where the characters stand; the ice glows at
    night and the icicles chime. Bäcken now shows the falls far off on its mountain.
-7. Everything else as stories call for it. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
+7. ~~**`entrehallen`**, **`biblioteket`**, **`stallet`**, **`bageriet`** and **`stavkyrkan`**~~ **Done**, each with an
+   evening version (`-night`). `entrehallen`: the castle's entrance hall in perspective from the courtyard doors:
+   the grand stair with its raspberry runner up to the gallery, the two banners (the crown and Elsa's snowflake),
+   the gold chandelier, a chequered floor, and the doors to Stora salen (left) and Tronsalen (right). `biblioteket`:
+   bookcases to the ceiling with a rolling ladder, the window seat, the kingdom map, the big globe, the star door
+   up to Stjärntornet, and the lesson table (`LESSON_TABLE`, z 0.4) with the princesses' own chairs, an atlas, a
+   slate and a quill. `stallet`: the castle stable with the white and the brown horse, Sven's own stall with a
+   carrot sign, the red harness with bells, lanterns, the hay loft, and the royal sleigh parked at the far end
+   (the horses snort softly). `bageriet`: inside Stortorget's yellow bakery: the brick oven with its fire, shelves
+   of loaves, buns and lussekatter, the counter (`COUNTER`, z 0.35) to stand behind, and the shop window with the
+   raspberry awning, looking out on the square and Elsa's rink. `stavkyrkan`: the stave church on its hill
+   north-east of the square, with its gallery, steep carved gables, the tower with a gold star, the separate bell
+   tower, and a lantern path; its bell rings now and then.
+8. Everything else as stories call for it. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
 
 Background ids should match place ids (`stortorget`, not `square`), so a script can name a place on the map.
 The existing six keep their ids; `world.json` maps them.

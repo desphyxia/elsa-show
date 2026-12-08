@@ -234,7 +234,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
     lowpass(x, 500);
   });
   // indoors the wind is only a faint murmur outside the windows
-  const indoors = /^(systrarnas-rum|koket|familjerummet|stjarntornet|istornet|tronsalen|stora-salen|matsalen)/.test(place);
+  const indoors = /^(systrarnas-rum|koket|familjerummet|stjarntornet|istornet|tronsalen|stora-salen|matsalen|entrehallen|biblioteket|stallet|bageriet)/.test(place);
   let out = scale(wind, place === 'hill' || place.startsWith('issjon') || place.startsWith('frusna-forsen') ? 0.9 : indoors ? 0.12 : 0.55);
   if (place === 'stream') {
     // a trickling stream: band-passed noise with gentle random gurgles
@@ -248,7 +248,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < drop.length && o + i < n; i++) out[o + i] += drop[i] * 0.06;
     }
   }
-  if (place === 'cabin-night' || /^(familjerummet|koket|stora-salen|matsalen)/.test(place)) {
+  if (place === 'cabin-night' || /^(familjerummet|koket|stora-salen|matsalen|bageriet)/.test(place)) {
     // a warm crackle from the fire inside
     const rnd = noiseGen(seed + 3);
     for (let k = 0; k < seconds * 5; k++) {
@@ -258,7 +258,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < c.length && o + i < n; i++) out[o + i] += c[i] * 0.2;
     }
   }
-  if (/^(slottet|borggarden|stortorget|hamnen)/.test(place)) {
+  if (/^(slottet|borggarden|stortorget|hamnen|bageriet|stavkyrkan)/.test(place)) {
     // the town's clock tower chiming far away now and then: the capital's sound (docs/world-design.md §4)
     for (let t = 4; t < seconds; t += 18) {
       [349.23, 440, 523.25].forEach((hz, k) => {
@@ -289,6 +289,28 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       const ding = partials(hz, 1.6, [[1, 1, 0.6], [2.76, 0.3, 0.25]], 0.002, Math.round(t));
       const o = Math.round(t * SR);
       for (let i = 0; i < ding.length && o + i < n; i++) out[o + i] += ding[i] * 0.025;
+    }
+  }
+  if (place.startsWith('stavkyrkan')) {
+    // the church's own bell in the bell tower beside it: one deep, slow stroke now and then
+    for (let t = 9; t < seconds; t += 24) {
+      for (let k = 0; k < 3; k++) {
+        const bell = partials(196, 3.2, [[1, 1, 1.6], [2.0, 0.5, 0.9], [2.76, 0.3, 0.5], [5.4, 0.1, 0.2]], 0.004, k);
+        const o = Math.round((t + k * 2.2) * SR);
+        for (let i = 0; i < bell.length && o + i < n; i++) out[o + i] += bell[i] * 0.045;
+      }
+    }
+  }
+  if (place.startsWith('stallet')) {
+    // a horse snorting softly in its stall now and then
+    const rnd = noiseGen(seed + 10);
+    for (let t = 3 + Math.abs(rnd()) * 3; t < seconds; t += 8 + Math.abs(rnd()) * 7) {
+      const snort = noiseBurst(seed + Math.round(t), 0.5, (tt) => adEnv(tt, 0.02, 0.35), (x) => {
+        lowpass(x, 700);
+        lowpass(x, 700);
+      });
+      const o = Math.round(t * SR);
+      for (let i = 0; i < snort.length && o + i < n; i++) out[o + i] += snort[i] * 0.25;
     }
   }
   if (place.startsWith('issjon')) {
