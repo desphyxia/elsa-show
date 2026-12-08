@@ -4,9 +4,9 @@
     "kingdom": "Riket",
     "capital": "Hamnstaden",
     "castle": "Slottet",
-    "king": "Kungen",
-    "queen": "Drottningen",
-    "note": "Placeholders. The family names the kingdom, capital, castle, king and queen later; change them here and run `node tools/world-maps.cjs` to redraw every map. In the show the girls call their parents Mamma and Pappa."
+    "king": "Kung Agnarr",
+    "queen": "Drottning Hiduna",
+    "note": "The king (Agnarr) and the queen (Hiduna) are named by the family. The kingdom, capital and castle are placeholders until the family names them; change them here and run `node tools/world-maps.cjs` to redraw every map. In the show the girls call their parents kungen and drottningen, never Mamma and Pappa."
   },
   "regions": [
     {
@@ -280,6 +280,7 @@
       ],
       "episodes": [
         "ep01",
+        "ep02",
         "ep03"
       ],
       "lx": -54,
@@ -1403,6 +1404,7 @@
         "systrarnas-rum-night"
       ],
       "episodes": [
+        "ep02",
         "ep03"
       ]
     },
@@ -1410,7 +1412,7 @@
       "id": "foraldrarnas-rum",
       "level": "floor-over",
       "floor": "over",
-      "name": "Mamma och pappas rum",
+      "name": "Kungens och drottningens rum",
       "en": "The parents' room",
       "rect": [
         360,
@@ -1528,7 +1530,12 @@
       "desc": "The family's own cosy sitting room: fireplace, rag rugs, board games and cocoa. Pappa reads aloud in the evenings; Mamma sings. Hemliga trappan comes out behind the bookcase.",
       "bg": [
         "familjerummet",
-        "familjerummet-night"
+        "familjerummet-night",
+        "familjerummet-jul",
+        "familjerummet-julbord"
+      ],
+      "episodes": [
+        "ep02"
       ]
     },
     {
