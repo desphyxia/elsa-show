@@ -645,10 +645,14 @@
       "kind": "clocktower",
       "x": 600,
       "y": 300,
-      "status": "planned",
+      "status": "built",
       "lx": -70,
       "ly": -30,
-      "desc": "The tall clock tower on the square. Its chime marks the hours, and its face can be seen from the harbour."
+      "desc": "The tall clock tower on the square. Its chime marks the hours, and its face can be seen from the harbour.",
+      "bg": [
+        "klocktornet",
+        "klocktornet-night"
+      ]
     },
     {
       "id": "hamnen",
@@ -677,10 +681,14 @@
       "kind": "stall",
       "x": 440,
       "y": 468,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "The noisy morning fish market on the quay. Gulls wait for their chance."
+      "desc": "The noisy morning fish market on the quay. Gulls wait for their chance.",
+      "bg": [
+        "fisktorget",
+        "fisktorget-night"
+      ]
     },
     {
       "id": "packhusen",
@@ -691,10 +699,14 @@
       "kind": "warehouse",
       "x": 700,
       "y": 468,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "Tall gabled warehouses with hoists. Great for hide and seek between crates."
+      "desc": "Tall gabled warehouses with hoists. Great for hide and seek between crates.",
+      "bg": [
+        "packhusen",
+        "packhusen-night"
+      ]
     },
     {
       "id": "vardshuset",
@@ -723,10 +735,14 @@
       "kind": "lighthouse",
       "x": 330,
       "y": 625,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 28,
-      "desc": "A little lighthouse on the breakwater at the harbour mouth."
+      "desc": "A little lighthouse on the breakwater at the harbour mouth.",
+      "bg": [
+        "fyren",
+        "fyren-night"
+      ]
     },
     {
       "id": "slottsbryggan",
@@ -773,10 +789,14 @@
       "kind": "school",
       "x": 640,
       "y": 200,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "A yellow wooden schoolhouse with a bell and a sledging hill in the yard."
+      "desc": "A yellow wooden schoolhouse with a bell and a sledging hill in the yard.",
+      "bg": [
+        "skolan",
+        "skolan-night"
+      ]
     },
     {
       "id": "bageriet",
@@ -807,10 +827,14 @@
       "color": "#3FB0A8",
       "x": 430,
       "y": 402,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 28,
-      "desc": "Carved wooden horses, spinning tops and a window full of music boxes."
+      "desc": "Carved wooden horses, spinning tops and a window full of music boxes.",
+      "bg": [
+        "leksaksboden",
+        "leksaksboden-night"
+      ]
     },
     {
       "id": "godisbutiken",
@@ -822,10 +846,14 @@
       "color": "#D9577A",
       "x": 600,
       "y": 365,
-      "status": "planned",
+      "status": "built",
       "lx": 40,
       "ly": 4,
-      "desc": "Jars of polkagrisar and liquorice. Olof is very interested in the carrot-shaped sweets."
+      "desc": "Jars of polkagrisar and liquorice. Olof is very interested in the carrot-shaped sweets.",
+      "bg": [
+        "godisbutiken",
+        "godisbutiken-night"
+      ]
     },
     {
       "id": "kvarnen",
@@ -836,10 +864,14 @@
       "kind": "watermill",
       "x": 850,
       "y": 130,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "The water mill on Kvarnån. Its wheel stops when the river freezes, and starts again on the first day of spring."
+      "desc": "The water mill on Kvarnån. Its wheel stops when the river freezes, and starts again on the first day of spring.",
+      "bg": [
+        "kvarnen",
+        "kvarnen-night"
+      ]
     },
     {
       "id": "smedjan",
@@ -850,10 +882,14 @@
       "kind": "smithy",
       "x": 730,
       "y": 290,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "The smith makes skate blades, sledge runners and Kristoffer's ice tongs. Warm sparks, safe distance."
+      "desc": "The smith makes skate blades, sledge runners and Kristoffer's ice tongs. Warm sparks, safe distance.",
+      "bg": [
+        "smedjan",
+        "smedjan-night"
+      ]
     },
     {
       "id": "parken",
@@ -864,10 +900,14 @@
       "kind": "park",
       "x": 890,
       "y": 330,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 32,
-      "desc": "A park by the river with a pond, big birches and a bandstand."
+      "desc": "A park by the river with a pond, big birches and a bandstand.",
+      "bg": [
+        "parken",
+        "parken-night"
+      ]
     },
     {
       "id": "batvarvet",
@@ -878,10 +918,14 @@
       "kind": "boatyard",
       "x": 860,
       "y": 520,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 32,
-      "desc": "Boats on the slipway, the smell of tar. The boatbuilder can fix anything that floats."
+      "desc": "Boats on the slipway, the smell of tar. The boatbuilder can fix anything that floats.",
+      "bg": [
+        "batvarvet",
+        "batvarvet-night"
+      ]
     },
     {
       "id": "huvudbyggnaden",

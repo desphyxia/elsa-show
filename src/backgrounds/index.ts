@@ -5,6 +5,7 @@ import { PLACES } from './places';
 import { CASTLE_ROOMS } from './places-castle';
 import { CELLAR } from './places-cellar';
 import { GROUNDS } from './places-grounds';
+import { TOWN } from './places-town';
 
 export interface Layer {
   /** 0 = infinitely far (doesn't move), 1 = the characters' plane, >1 = in front of the characters. */
@@ -86,7 +87,7 @@ export interface CameraView {
   cy: number;
 }
 
-export const BACKGROUNDS: Record<string, Background> = Object.fromEntries([...PLACES, ...CASTLE_ROOMS, ...CELLAR, ...GROUNDS].map((p) => [p.id, p]));
+export const BACKGROUNDS: Record<string, Background> = Object.fromEntries([...PLACES, ...CASTLE_ROOMS, ...CELLAR, ...GROUNDS, ...TOWN].map((p) => [p.id, p]));
 
 export const stageWidth = (bg: Background) => bg.width ?? 1;
 export const stageTop = (bg: Background) => bg.top ?? 0;
