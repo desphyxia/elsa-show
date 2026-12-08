@@ -64,7 +64,9 @@ To rename the kingdom, the capital or the castle, change `names` in `world.json`
    | Kristoffers stuga (`cabin`) | `cabin()` | Snökullen |
    | Stortorget (`stortorget`) | `clockTower()` and `townHouse()` (far away: `townFar()`) | Tronsalen's windows, Snökullen, Backen |
    | Slottet (`slottet`), from the south | `castleFront()`, further away | Slottsträdgården |
-   | Frusna forsen (no scene yet) | `frozenFalls()`: its scene must use it too | Issjön |
+   | Frusna forsen (`frusna-forsen`) | `frozenFalls()` | Issjön, Bäcken (far off, on the mountain) |
+   | Stora granen (`big-spruce`) | `bigSpruceTree()` | Harängen, at the meadow's far edge |
+   | Slottet (`slottet`), from inside the courtyard | `roundTower()` and `hallBlock()` (kit.ts): the middle block with the balcony east of the doors, the centre tower with its flag, Istornet left and Stjärntornet right | Borggården |
 
    Add a row whenever a new place shows up in another place's background.
 
@@ -243,9 +245,14 @@ consistent with the map. The castle is on the horizon of Snökullen and Backen (
 | Snökullen (`snowy-hill`) | south-west | **the castle** (built): seen from the north-east, so Stjärntornet is on the left and Istornet on the right, with the town's roofs beside it |
 | Kristoffers stuga (`cabin`) | north | the mountains, with Issjön's ridge behind the cabin |
 | Granskogen (`forest`) | east | only forest; light through the trunks; the big spruce's tip far right |
-| Bäcken (`stream`) | north-east | forest and, on clear days, Frusna forsen as a white streak on the mountain |
+| Bäcken (`stream`) | north-east | forest and, on clear days, **Frusna forsen** (built) as a little white organ of ice on the mountain |
 | Stora granen (`big-spruce`) | north | Harängen opening on the right; the mountains far off |
 | Backen (`hill`, and the whole slope `backen`) | south-west | the town below and **the castle** (built) across the bay, the same way round as from Snökullen |
+| Harängen (`harangen`) | north-west, back towards the spruce | **Stora granen** (built) at the meadow's far edge on the left, the forest, and the mountains |
+| Frusna forsen (`frusna-forsen`) | north, up at the cliff | the falls in their cliff, with the high fells either side |
+| Borggården (`borggarden`) | north, from just inside the gate | the middle block, the main hall's roof and centre tower, the wings on either side, **Istornet** (left) and **Stjärntornet** (right) over the roofs, and the wooded hillside behind the castle |
+| Stora salen (`stora-salen`) | west, out of its windows | the snowy land west of the castle rise |
+| Matsalen (`matsalen`) | north, out of its windows | the hillside behind the castle, as from Köket and Elsas och Annas rum |
 
 ## 9. Building it: the order
 
@@ -256,7 +263,25 @@ The world is built only as episodes need it. Suggested order, by how much it hel
 3. ~~**`stortorget`** and **`hamnen`**~~ **Done.** `stortorget` / `stortorget-night`: from the south side of the square looking north, with the castle up on its rise to the left, the clock tower, the bakery, the toy shop, the sweet shop, the inn, market stalls, string lights, and the fountain frozen into Elsa's ice rink, where the characters stand. `hamnen` / `hamnen-night`: on the quay looking south over the harbour, with the warehouses on the left, the fish market on the right, fishing boats, the tall trading ship, the harbour light on its breakwater, and the castle on its headland to the right. From everywhere in town, as from the hills, the ice tower is on the castle's right. The clock tower chimes in both places' sound; the harbour adds water and gulls.
 4. **Castle interiors** for everyday episodes: ~~`systrarnas-rum`~~ **done** (`systrarnas-rum`, `systrarnas-rum-night`: Elsa's side by the little door to the ice tower, Anna's side with the map and the unmade bed, the lamp between the beds for bedtime scenes), ~~`koket`~~ **done** (the stove with copper pots, the baking table, the kitchen-garden door, the cellar door and the pantry), ~~`familjerummet`~~ **done** (the fire, Pappa's armchair, Mamma's rocking chair, and the bookcase standing slightly open over the secret stair); for Christmas (episode 2) there are `familjerummet-jul` (the same room after dark on Christmas Eve, with the tree, presents, the Advent star and candlesticks in the windows, the garlanded mantel, the plate shelf, the straw goat and the Mora clock) and `familjerummet-julbord` (the same, with the long Christmas table laid in front), ~~`istornet`~~ **done** (the round ice room at the top of the tower: ice windows to the mountains, the icicle chandelier, the spiral stair through the floor, Elsa's table with her book of snowflakes and Mamma's window seat; icicles chime softly, and the music is the magic cue by day). ~~`tronsalen`~~ **done** (the whole east wing seen from inside along its east wall: the great doors at the north end, the carpet to the dais at the south end with the two thrones under a canopy and the princesses' smaller chairs either side (Anna's by the king's throne, Elsa's by the queen's), columns with banners, two chandeliers, and windows over the town's roofs and the clock tower; 1.6 screens wide so a scene can walk the whole way). All of them have an evening version (`-night`).
 5. ~~**`issjon`** and **`slottstradgarden`**~~ **Done.** `issjon` / `issjon-night`: the frozen mountain lake where the characters stand on the ice, with cut lines, an open channel with floating blocks, Kristoffer's sledge loaded with ice, a stack of blocks, a lantern, the mountains all round and Frusna forsen on its cliff (the ice creaks now and then). `slottstradgarden` / `slottstradgarden-night`: the garden south of the castle looking north, with the castle behind it, one rose arch and two lanterns framing the path to the gate, hedges, snowy apple trees, a bench and Elsa's snow sculptures (a hare and a star), and in front the frozen pond, on the characters' ground: in winter it is a skating rink (episode 3), and a snow cover on it is a prop (`pond-snow`) that Elsa's magic can sweep away. The garden is drawn in winter; it is the first place to get the other seasons when seasons come to the code. ~~**`stjarntornet`**~~ is also **done** (`stjarntornet`, `stjarntornet-night`: star charts, a moon map, a celestial globe, the window seat, the crank and the hatch in the roof).
-6. Everything else as stories call for it. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
+6. ~~**`stora-salen`**, **`borggarden`**, **`harangen`**, **`frusna-forsen`** and **`matsalen`**~~ **Done**, each with an evening version (`-night`).
+   `stora-salen`: the whole west wing seen facing its west wall (south on the left): the fireplace you can walk into
+   at the south end with the king's high chair at the head of the table beside it, then the queen's chair and the
+   princesses' own (Anna's purple with a heart, Elsa's ice blue with a snowflake), tall windows, woven hangings, two
+   crown chandeliers, the royal shield and the great doors to the corridor at the north end; 1.8 screens wide. The
+   one long table is furniture among the characters (`FEAST_TABLE`, z 0.45): characters further in than that sit
+   at it (`sitDown` with `hold`), characters in front stand before it. `matsalen`: the small everyday dining room
+   facing north: the tiled stove (kakelugn) in the corner, the family portrait between two candle sconces, the
+   painted cupboard, and the table (`FAMILY_TABLE`, z 0.4) with the family's own chairs in their colours (Elsa,
+   the queen, the king, Anna, from the left) and Olof's little stool at the end; porridge for breakfast.
+   `borggarden`: the courtyard from just inside the gate, in perspective, built from the castle's own parts: the
+   middle block with Entréhallen's doors and the balcony, the wings' courtyard walls with Stora salen's door on the
+   left, the corner towers over the roofs, the old well, the royal sleigh, snowball lanterns and torches that are
+   lit in the evening (the advent calendar lights candles in the snow here). `harangen`: the snow meadow with Stora
+   granen at its far edge, birches, snowy bushes, hare tracks, the hare kids' snow jump and their old stump in the
+   middle, which one can stand on (`on: "stubben"`). `frusna-forsen`: the falls close up in their cliff, icicles on
+   the ledges, frozen spray at the foot, and the frozen river in front where the characters stand; the ice glows at
+   night and the icicles chime. Bäcken now shows the falls far off on its mountain.
+7. Everything else as stories call for it. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
 
 Background ids should match place ids (`stortorget`, not `square`), so a script can name a place on the map.
 The existing six keep their ids; `world.json` maps them.

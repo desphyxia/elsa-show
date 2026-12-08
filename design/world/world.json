@@ -336,10 +336,14 @@
       "kind": "meadow",
       "x": 728,
       "y": 300,
-      "status": "planned",
+      "status": "built",
       "lx": 10,
       "ly": 26,
-      "desc": "The meadow beyond the big spruce where the hare kids play: a snow field in winter, full of flowers in summer."
+      "desc": "The meadow beyond the big spruce where the hare kids play: a snow field in winter, full of flowers in summer.",
+      "bg": [
+        "harangen",
+        "harangen-night"
+      ]
     },
     {
       "id": "issjon",
@@ -368,10 +372,14 @@
       "kind": "waterfall",
       "x": 772,
       "y": 166,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 30,
-      "desc": "A waterfall that freezes into a giant organ of icicles every winter. In spring it thunders."
+      "desc": "A waterfall that freezes into a giant organ of icicles every winter. In spring it thunders.",
+      "bg": [
+        "frusna-forsen",
+        "frusna-forsen-night"
+      ]
     },
     {
       "id": "norrskensfjallet",
@@ -899,10 +907,14 @@
       "kind": "courtyard",
       "x": 528,
       "y": 356,
-      "status": "planned",
+      "status": "built",
       "lx": 0,
       "ly": 0,
-      "desc": "The cobbled courtyard with the old well. Festivals, snowball fights and the royal sleigh."
+      "desc": "The cobbled courtyard with the old well. Festivals, snowball fights and the royal sleigh.",
+      "bg": [
+        "borggarden",
+        "borggarden-night"
+      ]
     },
     {
       "id": "porten",
@@ -1223,8 +1235,12 @@
         240,
         360
       ],
-      "status": "planned",
-      "desc": "The great feast hall fills the whole west wing: one huge table for Christmas dinner and half the town, a fireplace big enough to walk into, and the kitchen just across the corridor. Doors open to the entrance hall and the courtyard."
+      "status": "built",
+      "desc": "The great feast hall fills the whole west wing: one huge table for Christmas dinner and half the town, a fireplace big enough to walk into, and the kitchen just across the corridor. Doors open to the entrance hall and the courtyard.",
+      "bg": [
+        "stora-salen",
+        "stora-salen-night"
+      ]
     },
     {
       "id": "arbetsrummet",
@@ -1352,8 +1368,12 @@
         150,
         100
       ],
-      "status": "planned",
-      "desc": "The small dining room where the family eats every day. Stora salen is only for feasts."
+      "status": "built",
+      "desc": "The small dining room where the family eats every day. Stora salen is only for feasts.",
+      "bg": [
+        "matsalen",
+        "matsalen-night"
+      ]
     },
     {
       "id": "syrummet",
