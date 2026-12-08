@@ -3,7 +3,7 @@
 import type { Background } from './index';
 import { BASE, adventStar, softGlow, candlestick, christmasTable, christmasTree, moraClock, plateShelf, presents, strawGoat } from './christmas';
 import {
-  DAY, NIGHT, aurora, bigTrunk, cabin, castleFar, castleFront, castlePal, hallBlock, roundTower, clouds, cornerBranch, f, fence, hills, line, mound, pine, pineRow,
+  DAY, NIGHT, aurora, bigTrunk, courtyardView, cabin, castleFar, castleFront, castlePal, hallBlock, roundTower, clouds, cornerBranch, f, fence, hills, line, mound, pine, pineRow,
   rock, sky, smoke, snowfall, stars, sunOrMoon, woodpile, type Pal,
 } from './kit';
 
@@ -3078,8 +3078,8 @@ function farm(p: Pal, id: string, name: string): Background {
 }
 
 // ---------------------------------------------------------------- Lekrummet (the playroom)
-// The playroom in the west wing upstairs, next to Pysselrummet (§6), facing its west wall: two windows look out on
-// the snowy land west of the castle rise (as from Stora salen below). The rocking horse, the dolls' house, the toy
+// The playroom in the west wing upstairs, next to Pysselrummet (§6), on the courtyard side, facing its east wall:
+// two windows look across the courtyard to the east wing and Stjärntornet. The rocking horse, the dolls' house, the toy
 // box with its lid open, and the wooden model of the castle itself on a low table, built like the real one
 // (castleFront() in small: Istornet left, Stjärntornet right); building blocks and a spinning top on the rag rug, a
 // shelf of teddies and dolls, and the door to the craft room on the right.
@@ -3099,13 +3099,8 @@ function playroom(p: Pal, id: string, name: string): Background {
     magicLight: n ? 1 : 0.6,
     floor: { back: floorY / 1080, scale: 0.7, parallax: 0.92 },
     layers: [
-      // out of the windows: the snowy land west of the castle rise
-      {
-        depth: 0.5,
-        draw: (t, span) =>
-          sky(p, `${id}-sky`, span) + (n ? stars(t, span, 400, 40) + aurora(t, span) : '') + sunOrMoon(p, 1880, 330) +
-          hills(p, span, 540, 30, p.far, 341) + pineRow(p, span, 580, 120, 0.35, 0.5, 342) + hills(p, span, 620, 12, p.snow, 343, 700) + snowfall(t, span, 12, 0.8),
-      },
+      // out of the windows: across the courtyard to the east wing, with Stjärntornet at its north end (left)
+      { depth: 0.8, draw: (t, span) => courtyardView('left', false)(p, t, span) },
       {
         depth: 0.92,
         draw: (t, span) => {

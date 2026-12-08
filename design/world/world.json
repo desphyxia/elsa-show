@@ -1435,8 +1435,12 @@
         100,
         180
       ],
-      "status": "planned",
-      "desc": "Mamma's embroidery room: a loom, baskets of yarn and the flower patterns for the girls' dresses."
+      "status": "built",
+      "desc": "Mamma's embroidery room: a loom, baskets of yarn and the flower patterns for the girls' dresses.",
+      "bg": [
+        "syrummet",
+        "syrummet-night"
+      ]
     },
     {
       "id": "lekrummet",
@@ -1492,8 +1496,12 @@
         200,
         100
       ],
-      "status": "planned",
-      "desc": "The king and queen's bedroom, right next door to the girls' room, so any bad dream is only a few steps from a hug. A big bed with an embroidered canopy, and a window seat facing the hill."
+      "status": "built",
+      "desc": "The king and queen's bedroom, right next door to the girls' room, so any bad dream is only a few steps from a hug. A big bed with an embroidered canopy, and a window seat facing the hill.",
+      "bg": [
+        "foraldrarnas-rum",
+        "foraldrarnas-rum-night"
+      ]
     },
     {
       "id": "gastrummet",
@@ -1507,8 +1515,12 @@
         140,
         100
       ],
-      "status": "planned",
-      "desc": "Where Kristoffer sleeps on stormy nights (Sven sleeps in the stables, under protest)."
+      "status": "built",
+      "desc": "Where Kristoffer sleeps on stormy nights (Sven sleeps in the stables, under protest).",
+      "bg": [
+        "gastrummet",
+        "gastrummet-night"
+      ]
     },
     {
       "id": "biblioteket",
@@ -1541,9 +1553,13 @@
         760,
         40
       ],
-      "status": "planned",
+      "status": "built",
       "corridor": true,
-      "desc": "The upper corridor with a long striped rug: perfect for sliding in socks. Every bedroom opens onto it."
+      "desc": "The upper corridor with a long striped rug: perfect for sliding in socks. Every bedroom opens onto it.",
+      "bg": [
+        "langa-korridoren",
+        "langa-korridoren-night"
+      ]
     },
     {
       "id": "trapphallen",
@@ -1557,8 +1573,12 @@
         110,
         100
       ],
-      "status": "planned",
-      "desc": "The landing at the top of the grand staircase; a narrower stair goes on up to the attic."
+      "status": "built",
+      "desc": "The landing at the top of the grand staircase; a narrower stair goes on up to the attic.",
+      "bg": [
+        "trapphallen",
+        "trapphallen-night"
+      ]
     },
     {
       "id": "balsalen",
@@ -1572,8 +1592,12 @@
         170,
         100
       ],
-      "status": "planned",
-      "desc": "A great chandelier, polished wooden floor and painted Nordic patterns. The king and queen open every ball with a dance. Opens onto the balcony over the courtyard."
+      "status": "built",
+      "desc": "A great chandelier, polished wooden floor and painted Nordic patterns. The king and queen open every ball with a dance. Opens onto the balcony over the courtyard.",
+      "bg": [
+        "balsalen",
+        "balsalen-night"
+      ]
     },
     {
       "id": "balkongen",
@@ -1587,8 +1611,12 @@
         130,
         30
       ],
-      "status": "planned",
-      "desc": "The royal balcony over the courtyard and the town, for waving at festivals."
+      "status": "built",
+      "desc": "The royal balcony over the courtyard and the town, for waving at festivals.",
+      "bg": [
+        "balkongen",
+        "balkongen-night"
+      ]
     },
     {
       "id": "familjerummet",
@@ -1626,8 +1654,12 @@
         100,
         160
       ],
-      "status": "planned",
-      "desc": "A big tub on lion feet, rubber ducks and towels warming by the stove."
+      "status": "built",
+      "desc": "A big tub on lion feet, rubber ducks and towels warming by the stove.",
+      "bg": [
+        "badrummet",
+        "badrummet-night"
+      ]
     },
     {
       "id": "pysselrummet",
@@ -1641,8 +1673,12 @@
         100,
         180
       ],
-      "status": "planned",
-      "desc": "Paper, glue, paint and glitter: where the girls make cards, crowns and paper snowflakes."
+      "status": "built",
+      "desc": "Paper, glue, paint and glitter: where the girls make cards, crowns and paper snowflakes.",
+      "bg": [
+        "pysselrummet",
+        "pysselrummet-night"
+      ]
     },
     {
       "id": "musikrummet",
@@ -1656,8 +1692,12 @@
         100,
         180
       ],
-      "status": "planned",
-      "desc": "A piano, a fiddle and a harp. Mamma sings here, and Olof tries every instrument."
+      "status": "built",
+      "desc": "A piano, a fiddle and a harp. Mamma sings here, and Olof tries every instrument.",
+      "bg": [
+        "musikrummet",
+        "musikrummet-night"
+      ]
     },
     {
       "id": "sagorummet",
@@ -1671,8 +1711,12 @@
         100,
         180
       ],
-      "status": "planned",
-      "desc": "A reading tent full of cushions and a shelf of fairy-tale books. Bedtime stories happen here."
+      "status": "built",
+      "desc": "A reading tent full of cushions and a shelf of fairy-tale books. Bedtime stories happen here.",
+      "bg": [
+        "sagorummet",
+        "sagorummet-night"
+      ]
     },
     {
       "id": "kladkammaren",
@@ -1686,8 +1730,12 @@
         100,
         180
       ],
-      "status": "planned",
-      "desc": "Rails of dresses, capes and costumes. Dressing up is allowed."
+      "status": "built",
+      "desc": "Rails of dresses, capes and costumes. Dressing up is allowed.",
+      "bg": [
+        "kladkammaren",
+        "kladkammaren-night"
+      ]
     },
     {
       "id": "vinden",

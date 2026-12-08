@@ -4,7 +4,8 @@
 // lanterns, portraits, rugs). Places built with these are in places-castle.ts, places-town.ts and places-land.ts.
 import type { Background, DepthObject, Surface } from './index';
 import { softGlow } from './christmas';
-import { aurora, castlePal, clouds, f, hallBlock, hills, line, pineRow, roundTower, sky, snowfall, stars, sunOrMoon, type Pal } from './kit';
+import { aurora, castlePal, clouds, courtyardView, f, hills, line, pineRow, sky, snowfall, stars, sunOrMoon, type Pal } from './kit';
+export { courtyardView };
 import { archHole, boardFloor, clockTower, flame, townFar, windowFrame } from './places';
 
 export type Two = [string, string];
@@ -151,17 +152,6 @@ export function townView(p: Pal, t: number, span: number): string {
     `<rect x="-200" y="480" width="${span + 400}" height="120" fill="${p.water[1]}" ${line(p)}/>`;
   for (let x = -100, i = 0; x < span + 100; x += 90, i++) if (Math.abs(x - 1180) > 60) o += townFar(p, x, 640 + (i % 3) * 8, 0.3 + (i % 2) * 0.04, i);
   return o + clockTower(p, t, 1180, 650, 0.34) + snowfall(t, span, 12, 0.8);
-}
-/** Across the courtyard: the other wing's long wall and roof, with a corner tower at the far end. */
-export function courtyardView(towerAt: 'left' | 'right', ice: boolean) {
-  return (p: Pal, t: number, span: number) => {
-    const c = castlePal(p);
-    const tx = towerAt === 'left' ? 120 : span - 120;
-    return sky(p, 'room-sky-c', span) + (p.night ? stars(t, span, 300, 30) : '') + clouds(p, span, 6) +
-      roundTower(p, tx, 120, 640, 120, -60, ice) +
-      hallBlock(p, -200, span + 200, 640, 300, 200, [400, 520]) +
-      `<rect x="-200" y="640" width="${span + 400}" height="400" fill="${p.snow}" ${line(p)}/><path d="M-200 650 H${span + 200}" stroke="${c.shade}" stroke-width="6"/>` + snowfall(t, span, 12, 0.8);
-  };
 }
 /** South from the middle block: the courtyard below with its wall and gatehouse, the town's roofs and the fjord. */
 export function southView(p: Pal, t: number, span: number): string {
