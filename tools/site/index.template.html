@@ -426,7 +426,8 @@ live.addEventListener('pointerup', endDrag); live.addEventListener('pointercance
 // ---------------- the address bar: #level or #level/place, so the back button works ----------------
 function setHash(h, replace) {
   if (location.hash.slice(1) === h) return;
-  history[replace ? 'replaceState' : 'pushState'](null, '', '#' + h);
+  // Some embedded viewers refuse history changes; the site works without them, only the back button does less.
+  try { history[replace ? 'replaceState' : 'pushState'](null, '', '#' + h); } catch { /* ignore */ }
 }
 function route() {
   const [lv, id] = decodeURIComponent(location.hash.slice(1)).split('/');
