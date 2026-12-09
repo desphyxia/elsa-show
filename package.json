@@ -11,6 +11,7 @@
     "voices": "tsx tools/voice-samples.ts",
     "episode": "tsx tools/episode.ts",
     "review": "tsx tools/review.ts",
+    "voice-review": "tsx tools/voice-review.ts",
     "test": "node --import tsx --test tests/*.test.ts",
     "tableread": "tsx tools/table-read.ts",
     "site": "tsx tools/build-site.ts"

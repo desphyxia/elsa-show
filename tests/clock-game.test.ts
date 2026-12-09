@@ -65,10 +65,13 @@ test('every task happens in a place that exists', async () => {
   for (const a of ACTIVITIES) assert.ok(BACKGROUNDS[a.place], a.place);
 });
 
-test('everything the clock game says has a recording by the narrator', async () => {
+test('everything any game says has a recording by the narrator', async () => {
   const fs = await import('node:fs');
+  const { VOICED, allVoiceLines } = await import('../tools/site/games/voices');
   const { voiceLines } = await import('../tools/site/games/clock-logic');
+  assert.equal(new Set(VOICED.map((g) => g.id)).size, VOICED.length);
+  assert.ok(voiceLines().every((l) => allVoiceLines().includes(l)));
   const manifest = JSON.parse(fs.readFileSync(new URL('../assets/site-voice/manifest.json', import.meta.url), 'utf8'));
-  const missing = voiceLines().filter((l) => !manifest[l] || !fs.existsSync(new URL(`../assets/site-voice/${manifest[l]}`, import.meta.url)));
+  const missing = allVoiceLines().filter((l) => !manifest[l] || !fs.existsSync(new URL(`../assets/site-voice/${manifest[l]}`, import.meta.url)));
   assert.deepEqual(missing, []);
 });

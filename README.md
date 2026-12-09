@@ -114,7 +114,7 @@ Places, camera and props:
 - **Furniture among the characters:** a place can have furniture in depth (`furniture` in `src/backgrounds/index.ts`), such as the beds' quilts in Elsas och Annas rum, drawn over whoever lies in the bed, and surfaces to stand, sit or lie on (`on: "elsas-sang"`, `on: "annas-sang"`). The Christmas table in `familjerummet-julbord` is drawn in front of the family, so they read as sitting at it; its top is at `height: 0.2037`.
 - **Example:** `scripts/reels/world-reel.json`. Overview sheets: `design/sheets/places.png` (`npx tsx tools/places-sheet.ts && node tools/render-sheets.cjs places`) and `design/sheets/props.png`.
 - **The world:** every place the show can go (castle, capital, kingdom, neighbour lands) is designed in `docs/world-design.md`, with five map levels drawn from `design/world/world.json` (`node tools/world-maps.cjs --png`; clickable atlas: `design/world/atlas.html`).
-- **The children's site:** the maps for children to explore, where tapping a place opens its scenes, drawn live (day and evening, drag or arrows to look around wide places). `npm run site` builds it into `out/site`; `.github/workflows/pages.yml` publishes it to GitHub Pages on every push to the main branch that touches the places or the maps (turn on once: Settings → Pages → Source: GitHub Actions). Games live on the map too (a star marks their place; `tools/site/games`): **Klockan** in Klocktornet, setting and reading the clock in whole hours, half past and quarters, with the characters and places of the world. Everything the games say is recorded with the narrator's voice (`npx tsx tools/site-voice.ts --yes` records new sentences into `assets/site-voice`; a test checks none is missing).
+- **The children's site:** the maps for children to explore, where tapping a place opens its scenes, drawn live (day and evening, drag or arrows to look around wide places). `npm run site` builds it into `out/site`; `.github/workflows/pages.yml` publishes it to GitHub Pages on every push to the main branch that touches the places or the maps (turn on once: Settings → Pages → Source: GitHub Actions). Games live on the map too (a star marks their place; `tools/site/games`): **Klockan** in Klocktornet, setting and reading the clock in whole hours, half past and quarters, with the characters and places of the world. Everything the games say is recorded with the narrator's voice (`npx tsx tools/site-voice.ts --yes` records new sentences into `assets/site-voice`; a test checks none is missing), and checked on the voice review page (see *Voice review for the games*).
 
 Sound, made in code (free; `src/audio`):
 - **Music:** cues are `theme` (the intro jingle), `morning`, `mystery`, `magic`, `lullaby`, `birthday` (a festive fanfare) and `waltz` (a skating waltz), all original and in F major. Change music with `{ "type": "music", "cue": "mystery" }`; it plays until the next music beat. Without music beats, a cue is chosen per place.
@@ -178,6 +178,21 @@ note; each scene also has a row for the scene as a whole. Feedback is saved in t
 `feedback`, doc `<episode>~<item id>`, with the number in `n`), so Claude can read it and mark items as fixed
 (`resolved`, `reply`); *Kopiera feedback* gives the same as plain text. After a new render, run the command again and
 republish `out/review/`.
+
+### Voice review for the games
+
+Every game that speaks lists what it says in `tools/site/games/voices.ts` (one entry per game, its sentences in the
+game's own groups, e.g. *Ledtrådar*). `tools/site-voice.ts` records them all with the narrator, and
+`npm run voice-review` builds `out/voice-review/`: a page (`tools/voice-review/index.html`) published as a claude.ai
+artifact, with every sentence of every game, numbered per game (#1, #2…) and grouped. Tap a number to hear it, mark it
+*Bra* or *Åtgärda*, tag what is wrong (Uttal, Betoning, Tempo, Ton, Hack eller brus, Klipps av, Fel ord) and write a
+note. The bar at the bottom steps through the lines: *Spela*, then *Bra* moves on to the next unreviewed line and plays
+it (keys: space, 1, 2, arrows); *Spela gruppen* plays a whole group. Feedback is saved in the artifact's database
+(collection `voice`, one doc per sentence, doc id = the line's `key`) together with the recording it was given for, so
+a new take shows as *Ny tagning* and asks to be heard again. Fixes go into `assets/site-voice/fixes.json`, per
+sentence: `take` for a new take (`npx tsx tools/site-voice.ts --retake=list.json --yes`, list.json an array of
+sentences) or `say` for a respelling the narrator says instead (the game still shows the written sentence). Then
+record, run `npm run voice-review` again and republish `out/voice-review/`.
 
 ## Structure
 
