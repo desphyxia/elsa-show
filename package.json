@@ -12,11 +12,13 @@
     "episode": "tsx tools/episode.ts",
     "review": "tsx tools/review.ts",
     "test": "node --import tsx --test tests/*.test.ts",
-    "tableread": "tsx tools/table-read.ts"
+    "tableread": "tsx tools/table-read.ts",
+    "site": "tsx tools/build-site.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
     "@types/react": "^18.3.12",
+    "esbuild": "^0.23.1",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3"
   },
