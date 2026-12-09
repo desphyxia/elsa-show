@@ -179,13 +179,20 @@ function allTasks(): { a: Activity; T: number }[] {
   for (const a of ACTIVITIES) for (let h = a.from; h <= a.to; h++) for (const m of minutes) out.push({ a, T: norm((h % 12) * 60 + m) });
   return out;
 }
-/** All sentences the clock game can say, each once. */
-export function voiceLines(): string[] {
-  const lines = new Set<string>([ASK_SET, ASK_READ, ...PRAISE, PRAISE_LATE, ALMOST]);
+/** Everything the clock game can say, in groups as the game uses them (for recording and for the voice review). */
+export function voiceGroups(): { name: string; lines: string[] }[] {
   const tasks = allTasks();
-  for (const { a, T } of tasks) { lines.add(setLine(a, T)); lines.add(readLine(a)); lines.add(sayTime(T)); lines.add(revealLine(T)); }
-  // hints: for every right time, a wrong long hand and a wrong short hand
-  for (const { T } of tasks) { lines.add(hint(T, norm(T + 15))); lines.add(hint(T, norm(T + 60))); }
-  for (let l = 1; l < LEVELS.length; l++) lines.add(levelUpLine(l));
-  return [...lines];
+  const times = [...new Set(tasks.map(({ T }) => T))].sort((a, b) => a - b);
+  return [
+    { name: 'Frågor och beröm', lines: [ASK_SET, ASK_READ, ...PRAISE, PRAISE_LATE, ALMOST] },
+    { name: 'Ställ klockan', lines: tasks.map(({ a, T }) => setLine(a, T)) },
+    { name: 'Läs klockan', lines: ACTIVITIES.map(readLine) },
+    { name: 'Tiderna', lines: times.map(sayTime) },
+    { name: 'Så här ser det ut', lines: times.map(revealLine) },
+    // hints: for every right time, a wrong long hand and a wrong short hand
+    { name: 'Ledtrådar', lines: tasks.flatMap(({ T }) => [hint(T, norm(T + 15)), hint(T, norm(T + 60))]) },
+    { name: 'Ny nivå', lines: LEVELS.slice(1).map((_, i) => levelUpLine(i + 1)) },
+  ].map((g) => ({ ...g, lines: [...new Set(g.lines)] }));
 }
+/** All sentences the clock game can say, each once. */
+export const voiceLines = (): string[] => [...new Set(voiceGroups().flatMap((g) => g.lines))];

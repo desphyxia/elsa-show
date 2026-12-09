@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Röstgranskning spelen</title>
+<meta name="claude:search" content="A review sheet for the recorded voice lines in the children's learning games. Each sentence the narrator says is listed in the game's own groups with a play button, and is marked good or to be fixed, with tags such as pronunciation or tempo and a note. A bar at the bottom steps through the lines one by one so a whole game can be heard and judged quickly. Like a casting or dubbing review sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for one creator checking every sentence the games say, calm and quick
+   IDEA a dubbing studio's cue sheet: the line, its number, play, a tick or a cross, then the next line
+   PICTURE the listening bar at the bottom: the line being heard, large, with Bra and Åtgärda under the thumb
+   COLOUR as the episode review: snow white ground, the show's navy band, ice blue for "playing now", Anna pink for fix, spruce green for good
+   TYPE Baloo 2 (the show's title lettering) for numbers and headings + Nunito
+   LAYOUT navy band with progress; sticky group strip; numbered lines per group; fixed listening bar at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1330);--ink:light-dark(#1c1f44,#eef3ff);--soft:light-dark(#5b6190,#a9b2dc);--line:light-dark(#e3e9f4,#262c5c);--card:light-dark(#ffffff,#161b40);--navy:#2B2D5C;--ice:light-dark(#e4f4fd,#1d3a5c);--iceInk:light-dark(#1f5f86,#9fd8f7);--fix:#D9577A;--fixBg:light-dark(#fde8ee,#3a1a2c);--ok:#2E9E6B;--okBg:light-dark(#e3f5ec,#123526);--new:#E7A12E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--navy);color:#fff;padding-block:22px 14px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.top h1{font-size:clamp(28px,4.2vw,42px)}
+.meta{color:#c9d2f5;font-size:14px;margin:2px 0 12px}
+.bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#3a3d78;max-width:720px}
+.bar i{display:block;height:100%}
+.bar .b-ok{background:#5fd49a}.bar .b-fix{background:#ff8fab}.bar .b-new{background:var(--new)}
+.tally{font-size:14px;color:#dfe5ff;margin:6px 0 10px;display:flex;gap:14px;flex-wrap:wrap}
+.tally b{color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{flex:none;border:1px solid #6b70b8;background:transparent;color:#fff;border-radius:999px;padding:6px 13px;min-height:40px;font-size:15px}
+.chip[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}
+.chip small{opacity:.75;margin-left:4px}
+.copy{flex:none;margin-inline-start:auto;background:#96D4F4;color:var(--navy);border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px}
+.save{font-size:13px;color:#c9d2f5;margin-top:8px;min-height:1em}
+.groups{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:4}
+.groups button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 11px;min-height:40px;font-size:15px}
+.groups button small{color:var(--soft);margin-left:5px}
+main{max-width:1000px;padding-block:18px}
+section{margin-bottom:26px}
+section h2{font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+section h2 small{font:600 14px Nunito,sans-serif;color:var(--soft)}
+.playall{margin-inline-start:auto;font:700 14px Nunito,sans-serif;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:36px}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:6px 6px;border-radius:12px;border:2px solid transparent}
+.li+.li{border-top:1px solid var(--line)}
+.li.cur{border-color:var(--iceInk);background:var(--ice)}
+.li.fix{background:var(--fixBg)}
+.li.cur.fix{background:var(--fixBg)}
+.num{font:800 17px/1 'Baloo 2',Nunito,sans-serif;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:7px 0 4px;width:54px;min-height:40px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.num small{font:600 11px Nunito,sans-serif;opacity:.8}
+.li.playing .num{background:var(--iceInk);color:var(--bg)}
+.txt{padding:7px 0;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.txt .say,.txt .old{display:block;font-size:14px;margin-top:2px}
+.txt .say{color:var(--soft)}
+.txt .old{color:var(--soft)}
+.badge{display:inline-block;font:700 12px Nunito,sans-serif;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px;background:var(--new);color:#2b1a00}
+.v{display:flex;gap:6px;padding-top:3px}
+.v button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:4px 11px;font-weight:700;font-size:14.5px}
+.v .ok[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.v .fx[aria-pressed=true]{background:var(--fix);border-color:var(--fix);color:#fff}
+.more{grid-column:2/-1;display:grid;gap:8px;padding:2px 0 8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.t{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;min-height:36px;font-size:14.5px}
+.t[aria-pressed=true]{background:var(--ice);border-color:transparent;color:var(--iceInk);font-weight:700}
+textarea{width:100%;min-height:44px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px}
+.done{grid-column:2/-1;background:var(--okBg);color:var(--ok);border-radius:10px;padding:7px 10px;font-size:14.5px}
+.empty{color:var(--soft);padding:30px 0}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--navy);color:#fff;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 #ffffff22}
+.dock .in{max-width:1000px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
+.dock .line{font-size:clamp(16px,2.2vw,19px);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.dock .line small{display:block;font:600 13px Nunito,sans-serif;color:#c9d2f5}
+.dock .btns{display:flex;gap:6px;align-items:center}
+.dock button{border:0;border-radius:12px;min-height:48px;min-width:48px;padding:6px 14px;font-weight:800;font-size:16px;background:#3a3d78;color:#fff}
+.dock .b-ok{background:var(--ok)}.dock .b-fix{background:var(--fix)}
+.dock .b-play{background:#96D4F4;color:var(--navy)}
+.dock label{font-size:13px;color:#c9d2f5;display:flex;gap:6px;align-items:center;grid-column:1/-1}
+@media(max-width:640px){.li{grid-template-columns:auto minmax(0,1fr)}.v{grid-column:2/-1;padding-top:0}.dock .in{grid-template-columns:minmax(0,1fr)}.dock .btns{justify-content:space-between}.dock .btns button{flex:1;padding:6px 8px}.copy{margin-inline-start:0}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1>Röstgranskning</h1>
+  <p class="meta" id="meta">Laddar repliker…</p>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="tally" id="tally"></div>
+  <div class="row" id="games"></div>
+  <div class="row" style="margin-top:8px">
+    <span class="row" id="filters"></span>
+    <button class="copy" id="copy" type="button">Kopiera feedback</button>
+  </div>
+  <div class="save" id="save"></div>
+</header>
+<nav class="groups wrap" id="groups" aria-label="Grupper"></nav>
+<main class="wrap" id="main"></main>
+<div class="dock wrap" id="dock">
+  <div class="in">
+    <div class="line" id="dline">Tryck på Spela för att börja lyssna.<small>Mellanslag spelar, 1 = Bra, 2 = Åtgärda, pilar byter rad</small></div>
+    <div class="btns">
+      <button type="button" id="dprev" aria-label="Föregående">◀</button>
+      <button type="button" class="b-play" id="dplay">Spela</button>
+      <button type="button" class="b-ok" id="dok">Bra</button>
+      <button type="button" class="b-fix" id="dfix">Åtgärda</button>
+      <button type="button" id="dnext" aria-label="Nästa">▶</button>
+    </div>
+    <label><input type="checkbox" id="auto" checked> Gå vidare och spela nästa ogranskade efter Bra</label>
+  </div>
+</div>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const TAGS = ['Uttal', 'Betoning', 'Tempo', 'Ton', 'Hack eller brus', 'Klipps av', 'Fel ord'];
+const FILTERS = [['all', 'Alla'], ['todo', 'Ogranskade'], ['fix', 'Åtgärda'], ['ok', 'Bra'], ['new', 'Nya tagningar']];
+let data = null, game = null, rows = [], filter = 'all', fb = {}, db = null, unsub = null, cur = -1;
+const audio = new Audio();
+let queue = null; // a group being played through
+
+const f = (it) => fb[it.key] ?? {};
+const fresh = (it) => f(it).file === it.file;
+const verdict = (it) => (fresh(it) ? f(it).status ?? '' : '');
+const isNew = (it) => !!f(it).status && !fresh(it);
+const shown = (it) => filter === 'all' || (filter === 'todo' && !verdict(it)) || (filter === 'new' && isNew(it)) || verdict(it) === filter;
+const rowsOf = (k) => document.querySelectorAll(`.li[data-k="${k}"]`);
+
+function tally() {
+  const keys = new Map(rows.map((it) => [it.key, it]));
+  let ok = 0, fix = 0, nw = 0;
+  for (const it of keys.values()) { const v = verdict(it); if (v === 'ok') ok++; else if (v === 'fix') fix++; else if (isNew(it)) nw++; }
+  const n = keys.size, left = n - ok - fix;
+  $('#bar').innerHTML = [['b-ok', ok], ['b-fix', fix], ['b-new', nw]].map(([c, k]) => `<i class="${c}" style="width:${(100 * k) / n}%"></i>`).join('');
+  $('#tally').innerHTML = `<span><b>${ok + fix}</b> av ${n} granskade</span><span><b>${ok}</b> bra</span><span><b>${fix}</b> åtgärda</span>${nw ? `<span><b>${nw}</b> nya tagningar att lyssna på</span>` : ''}<span><b>${left}</b> kvar</span>`;
+  $('#filters').innerHTML = FILTERS.map(([k, l]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('');
+  document.querySelectorAll('#groups button').forEach((b) => {
+    const g = game.groups[+b.dataset.g];
+    b.querySelector('small').textContent = `${g.items.filter((it) => verdict(it)).length}/${g.items.length}`;
+  });
+  document.querySelectorAll('section').forEach((s) => {
+    const g = game.groups[+s.dataset.g];
+    s.querySelector('h2 small').textContent = `${g.items.filter((it) => verdict(it)).length} av ${g.items.length} granskade`;
+  });
+}
+
+function rowHtml(it, i) {
+  const v = verdict(it), x = f(it);
+  const old = isNew(it) ? `<span class="old"><span class="badge">Ny tagning</span>Förra: ${x.status === 'fix' ? 'Åtgärda' : 'Bra'}${(x.tags ?? []).length ? ` · ${esc(x.tags.join(', '))}` : ''}${x.note ? ` · ${esc(x.note)}` : ''}</span>` : '';
+  const more = v === 'fix' ? `<div class="more"><div class="tags">${TAGS.map((t) => `<button type="button" class="t" data-tag="${t}" aria-pressed="${(x.tags ?? []).includes(t)}">${t}</button>`).join('')}</div><textarea data-note placeholder="Vad är fel? T.ex. hur ordet ska låta">${esc(x.note)}</textarea></div>` : '';
+  const done = x.reply && (fresh(it) || isNew(it)) ? `<div class="done">${x.resolved ? 'Åtgärdat: ' : ''}${esc(x.reply)}</div>` : '';
+  return `<div class="li${v === 'fix' ? ' fix' : ''}${i === cur ? ' cur' : ''}" data-i="${i}" data-k="${it.key}" id="${game.id}-${it.n}">
+    <button type="button" class="num" data-play aria-label="Spela #${it.n}">#${it.n}<small>${it.dur ? it.dur.toFixed(1) + ' s' : '–'}</small></button>
+    <div class="txt">${esc(it.text)}${it.say ? `<span class="say">Berättaren säger: ${esc(it.say)}</span>` : ''}${old}</div>
+    <div class="v"><button type="button" class="ok" data-v="ok" aria-pressed="${v === 'ok'}">Bra</button><button type="button" class="fx" data-v="fix" aria-pressed="${v === 'fix'}">Åtgärda</button></div>
+    ${more}${done}</div>`;
+}
+function refresh(key) {
+  rowsOf(key).forEach((el) => {
+    const i = +el.dataset.i, it = rows[i];
+    if (el.contains(document.activeElement) && document.activeElement.matches('textarea')) return;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = rowHtml(it, i);
+    const n = tmp.firstElementChild;
+    n.hidden = !shown(it);
+    if (el.classList.contains('playing')) n.classList.add('playing');
+    el.replaceWith(n);
+  });
+}
+function build() {
+  rows = game.groups.flatMap((g) => g.items);
+  let i = 0;
+  $('#groups').innerHTML = game.groups.map((g, gi) => `<button type="button" data-g="${gi}">${esc(g.name)}<small></small></button>`).join('');
+  $('#main').innerHTML = game.groups.map((g, gi) => `<section data-g="${gi}" id="g-${gi}"><h2>${esc(g.name)}<small></small><button type="button" class="playall" data-all="${gi}">Spela gruppen</button></h2>${g.items.map((it) => rowHtml(it, i++)).join('')}</section>`).join('');
+  applyFilter();
+  dock();
+}
+function applyFilter() {
+  document.querySelectorAll('.li').forEach((el) => { el.hidden = !shown(rows[+el.dataset.i]); });
+  document.querySelectorAll('section').forEach((s) => { s.hidden = ![...s.querySelectorAll('.li')].some((el) => !el.hidden); });
+  if (!document.querySelector('.li:not([hidden])')) $('#main').insertAdjacentHTML('beforeend', '<p class="empty" id="none">Inga repliker här.</p>');
+  else $('#none')?.remove();
+  tally();
+}
+
+// listening
+function setCur(i, scroll) {
+  document.querySelectorAll('.li.cur').forEach((el) => el.classList.remove('cur'));
+  cur = i;
+  const el = document.querySelector(`.li[data-i="${i}"]`);
+  el?.classList.add('cur');
+  if (scroll && el) el.scrollIntoView({ block: 'center' });
+  dock();
+}
+function play(i, scroll = true) {
+  const it = rows[i];
+  if (!it) return;
+  setCur(i, scroll);
+  document.querySelectorAll('.li.playing').forEach((el) => el.classList.remove('playing'));
+  if (!it.file) return;
+  audio.src = `voice/${it.file}`;
+  document.querySelector(`.li[data-i="${i}"]`)?.classList.add('playing');
+  audio.play().catch(() => {});
+}
+audio.addEventListener('ended', () => {
+  document.querySelectorAll('.li.playing').forEach((el) => el.classList.remove('playing'));
+  if (queue && queue.length) setTimeout(() => queue && queue.length && play(queue.shift()), 450);
+  else queue = null;
+});
+const visible = () => rows.map((_, i) => i).filter((i) => !document.querySelector(`.li[data-i="${i}"]`)?.hidden);
+function step(d) {
+  const v = visible();
+  if (!v.length) return;
+  const at = v.indexOf(cur);
+  play(v[at < 0 ? 0 : Math.max(0, Math.min(v.length - 1, at + d))]);
+}
+function nextTodo() {
+  const v = visible();
+  const after = v.filter((i) => i > cur && !verdict(rows[i]));
+  return after[0] ?? v.find((i) => !verdict(rows[i]));
+}
+function dock() {
+  const it = rows[cur];
+  $('#dline').innerHTML = it ? `${esc(it.text)}<small>${esc(game.title)} #${it.n} · ${esc(game.groups.find((g) => g.items.includes(it)).name)}${verdict(it) ? ` · ${verdict(it) === 'ok' ? 'Bra' : 'Åtgärda'}` : ''}</small>` : 'Tryck på Spela för att börja lyssna.<small>Mellanslag spelar, 1 = Bra, 2 = Åtgärda, pilar byter rad</small>';
+}
+function judge(i, v) {
+  const it = rows[i];
+  if (!it) return;
+  queue = null;
+  setVerdict(it, verdict(it) === v ? '' : v);
+  if (v === 'ok' && verdict(it) === 'ok' && $('#auto').checked) {
+    const n = nextTodo();
+    if (n != null) play(n);
+  } else if (v === 'fix') {
+    setCur(i, true);
+  }
+}
+
+// saving: one write at a time per sentence
+const busy = new Set(), again = new Set();
+function setVerdict(it, v) {
+  const x = f(it);
+  const prev = fresh(it) || !x.status ? x.prev ?? null : { file: x.file, status: x.status, tags: x.tags ?? [], note: x.note ?? '', reply: x.reply ?? '' };
+  fb[it.key] = fresh(it) ? { ...x, status: v } : { status: v, tags: [], note: '', resolved: false, reply: '', prev };
+  if (v !== 'fix') fb[it.key].resolved = false;
+  fb[it.key].file = it.file;
+  change(it);
+}
+function change(it) {
+  refresh(it.key);
+  applyFilter();
+  dock();
+  save(it);
+}
+async function save(it) {
+  if (!db) {
+    try { localStorage.setItem('voice-review', JSON.stringify(fb)); } catch {}
+    return;
+  }
+  if (busy.has(it.key)) { again.add(it.key); return; }
+  busy.add(it.key);
+  $('#save').textContent = 'Sparar…';
+  const x = f(it), g = game.groups.find((g) => g.items.includes(it));
+  try {
+    await db.collection('voice').doc(it.key).set({
+      key: it.key, game: game.id, gameTitle: game.title, group: g.name, n: it.n, text: it.text, say: it.say ?? '', file: it.file,
+      status: x.status ?? '', tags: x.tags ?? [], note: x.note ?? '', resolved: !!x.resolved, reply: x.reply ?? '',
+      prev: x.prev ?? null, updated: new Date().toLocaleString('sv-SE'),
+    });
+    $('#save').textContent = 'Sparat';
+  } catch {
+    $('#save').textContent = 'Kunde inte spara, försök igen eller använd Kopiera';
+  }
+  busy.delete(it.key);
+  if (again.delete(it.key)) save(it);
+}
+
+function exportText() {
+  const out = [`Röstgranskning ${data.voice}`];
+  for (const g of data.games) for (const grp of g.groups) for (const it of grp.items) {
+    const x = fb[it.key];
+    if (!x || x.file !== it.file || x.status !== 'fix' || x.resolved) continue;
+    out.push(`${g.title} #${it.n} (${grp.name}) [ÅTGÄRDA${(x.tags ?? []).length ? ` · ${x.tags.join(', ')}` : ''}] "${it.text}"${x.note ? `\n   → ${x.note.trim()}` : ''}`);
+  }
+  if (out.length === 1) out.push('Inget att åtgärda.');
+  return out.join('\n');
+}
+
+// events
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  const li = t.closest('.li');
+  const i = li ? +li.dataset.i : -1;
+  if (t.dataset.f) { filter = t.dataset.f; applyFilter(); }
+  else if (t.dataset.game) { game = data.games.find((g) => g.id === t.dataset.game); cur = -1; drawGames(); build(); }
+  else if (t.dataset.g) document.getElementById(`g-${t.dataset.g}`)?.scrollIntoView();
+  else if (t.dataset.all) { const g = game.groups[+t.dataset.all]; queue = g.items.map((it) => rows.indexOf(it)).filter((k) => !document.querySelector(`.li[data-i="${k}"]`).hidden); play(queue.shift()); }
+  else if (t.hasAttribute('data-play')) { queue = null; play(i, false); }
+  else if (t.dataset.v) judge(i, t.dataset.v);
+  else if (t.dataset.tag) {
+    const it = rows[i], x = f(it), tags = new Set(x.tags ?? []);
+    tags.has(t.dataset.tag) ? tags.delete(t.dataset.tag) : tags.add(t.dataset.tag);
+    fb[it.key] = { ...x, tags: [...tags], resolved: false };
+    change(it);
+  }
+});
+let typing = null;
+document.addEventListener('input', (e) => {
+  if (!e.target.matches('textarea[data-note]')) return;
+  const it = rows[+e.target.closest('.li').dataset.i];
+  fb[it.key] = { ...f(it), note: e.target.value, resolved: false };
+  clearTimeout(typing);
+  typing = setTimeout(() => save(it), 700);
+});
+document.addEventListener('focusout', (e) => {
+  if (!e.target.matches('textarea[data-note]')) return;
+  clearTimeout(typing);
+  const it = rows[+e.target.closest('.li').dataset.i];
+  save(it);
+  setTimeout(() => { refresh(it.key); tally(); }, 0);
+});
+$('#dplay').onclick = () => { queue = null; cur < 0 ? play(nextTodo() ?? visible()[0]) : play(cur); };
+$('#dok').onclick = () => (cur < 0 ? null : judge(cur, 'ok'));
+$('#dfix').onclick = () => (cur < 0 ? null : judge(cur, 'fix'));
+$('#dprev').onclick = () => step(-1);
+$('#dnext').onclick = () => step(1);
+$('#copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(exportText()); $('#save').textContent = 'Feedbacken är kopierad'; }
+  catch { $('#save').textContent = 'Kunde inte kopiera'; }
+};
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('textarea,input') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === ' ') { e.preventDefault(); $('#dplay').click(); }
+  else if (e.key === '1' || e.key === 'b') $('#dok').click();
+  else if (e.key === '2' || e.key === 'f') $('#dfix').click();
+  else if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); step(1); }
+  else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); step(-1); }
+});
+
+function drawGames() {
+  $('#games').innerHTML = data.games.length > 1 ? data.games.map((g) => `<button class="chip" type="button" data-game="${esc(g.id)}" aria-pressed="${g === game}">${esc(g.title)}<small>${g.groups.reduce((n, x) => n + x.items.length, 0)}</small></button>`).join('') : '';
+  const n = game.groups.reduce((k, x) => k + x.items.length, 0);
+  $('#meta').textContent = `${data.games.length > 1 ? `${data.games.length} spel · ` : `${game.title} · `}${n} meningar · ${data.voice} · byggd ${new Date(data.built).toLocaleString('sv-SE', { dateStyle: 'medium', timeStyle: 'short' })}`;
+}
+function connect() {
+  unsub?.();
+  if (!db) {
+    try { fb = JSON.parse(localStorage.getItem('voice-review') ?? '{}'); } catch { fb = {}; }
+    $('#save').textContent = 'Sparas bara i den här webbläsaren, använd Kopiera';
+    build();
+    return;
+  }
+  const slow = setTimeout(() => { $('#save').textContent = 'Når inte sparad feedback än'; }, 10000);
+  unsub = db.collection('voice').onSnapshot((snap) => {
+    clearTimeout(slow);
+    const next = {};
+    for (const d of snap.docs) { const v = d.data(); if (v?.key) next[v.key] = { ...v }; }
+    const changed = Object.keys({ ...fb, ...next }).filter((k) => JSON.stringify(fb[k] ?? {}) !== JSON.stringify(next[k] ?? {}));
+    const ta = document.activeElement?.matches?.('textarea[data-note]') ? rows[+document.activeElement.closest('.li').dataset.i]?.key : null;
+    if (ta && fb[ta]) next[ta] = { ...next[ta], note: fb[ta].note };
+    fb = next;
+    changed.forEach(refresh);
+    applyFilter();
+    dock();
+  }, () => { clearTimeout(slow); $('#save').textContent = 'Kunde inte läsa sparad feedback'; });
+}
+
+(async () => {
+  try {
+    data = await (await fetch('lines.json')).json();
+    const [gid, num] = location.hash.slice(1).split(/-(?=\d+$)/);
+    game = data.games.find((g) => g.id === gid) ?? data.games[0];
+    drawGames();
+    build();
+    if (num) { const i = rows.findIndex((it) => it.n === +num); if (i >= 0) setCur(i, true); }
+  } catch {
+    $('#main').innerHTML = '<p class="empty">Replikerna kunde inte laddas.</p>';
+    return;
+  }
+  try { db = window.claude?.use ? await window.claude.use('db') : null; } catch { db = null; }
+  connect();
+})();
+}
+</script>
+</body>
+</html>
