@@ -68,14 +68,29 @@ To rename the kingdom, the capital or the castle, change `names` in `world.json`
    | Stora granen (`big-spruce`) | `bigSpruceTree()` | Harängen, at the meadow's far edge |
    | Slottet (`slottet`), from inside the courtyard | `roundTower()` and `hallBlock()` (kit.ts): the middle block with the balcony east of the doors, the centre tower with its flag, Istornet left and Stjärntornet right | Borggården |
    | The royal sleigh (Borggården) | `royalSleigh()` | Stallet, parked at the far end in winter |
-   | Stavkyrkan (`stavkyrkan`) | `staveChurch()` | (to come: Stortorget's skyline and the hills) |
    | Stortorget (`stortorget`), from the bakery | the yellow bakery's raspberry awning and bun sign; the square with the rink and fountain, `townHouse()` | Bageriet, through its shop window |
    | Slottet and the clock tower, from the north-east of town | `castleFar()` and `clockTower()` | Stavkyrkan (the castle on its rock to the right, the clock tower to the left) |
    | Slottet, from below on Slottsbacken | `castleFront()`, with the gatehouse at the top of the zigzags | Slottsbacken |
    | Slottet, from the hillside behind it | `castleFar()` (from the north-east, as from the hills) | Kälkbacken, at the foot of the slope |
    | Hamnen (`hamnen`) | `tradingShip()` and `harbourLight()` | Värdshuset's windows (and the ship model on its mantel) |
-   | Väderkvarnen (`vaderkvarnen`, not built yet) | `windmill()` | Storgården, on the ridge to the south-east |
+   | Väderkvarnen (`vaderkvarnen`) | `windmill()` | Storgården, on the ridge to the south-east |
    | Slottet, as a toy | `castleFront()` in small | Lekrummet (the wooden model of the castle) |
+   | Borggården, from the inner rooms of the wings | `courtyardView()` (kit.ts): the other wing's long wall across the courtyard, with its corner tower at the north end | Pysselrummet and Lekrummet (west wing, looking east, Stjärntornet on the left); Musikrummet and Syrummet (east wing, looking west, Istornet on the right) |
+   | Slottet, close up at the gate | `castleFront()` at three times its garden size | Porten |
+   | Slottet, from the jetty below the cliff | `castleFront()`, small, on the cliff top | Slottsbryggan |
+   | Istornet from outside (`istornet-ext`) | `roundTower(…, ice)` | Köksträdgården (big, on the left), Klipptrappan (over the cliff top), and every view of the castle |
+   | Stjärntornet from outside (`stjarntornet-ext`) | `roundTower()`, with the observatory hatch on its roof | every view of the castle |
+   | Slottsbryggan (`slottsbryggan`) | `boathouse()` and `castleBoat()` (places-grounds.ts) | Klipptrappan, far below |
+   | Hemliga gången (`hemliga-gangen`) | its arched mouth with blue sea light, the girls' chalk arrows | Slottsbryggan (the mouth at the cliff foot, behind a juniper) and Gamla förrådet (the little door behind the crates) |
+   | Familjerummet at Christmas | `adventStar()` and `strawGoat()` (christmas.ts) | Julförrådet, where they are kept the rest of the year |
+   | Klocktornet (`klocktornet`) | `clockTower()`; inside, the back of the same clock face shows the same time | Stortorget, Leksaksboden and Godisbutiken (through the shop windows, `squareView()`), Porten, Utsikten, Hamnfyren, Tronsalen |
+   | Hamnen's warehouses and fish stalls | `warehouse()` and `fishStall()` (places.ts) | Packhusen, Fisktorget |
+   | Hamnfyren (`fyren`) | `harbourLight()` | Hamnen, Fisktorget, Utsikten, Båtvarvet, Värdshuset |
+   | The trading ship | `tradingShip()` | Hamnen, Fisktorget, Packhusen, Utsikten, Hamnfyren, Båtvarvet, Värdshuset |
+   | Stavkyrkan (`stavkyrkan`) | `staveChurch()` | Skolan, over the old town's roofs |
+   | Storgården's cows | `cow()` (places.ts) | Fäboden |
+   | Kristoffer's ice tongs | the same drawing | Iskällaren (on their hook), Smedjan (in for mending) |
+   | The Sven sign (a carrot with antlers, crossed out) | the same drawing | Potatiskällaren, Köksträdgården |
 
    Add a row whenever a new place shows up in another place's background.
 
@@ -246,8 +261,8 @@ evening (open to change).
 
 ## 8. What you see from each built place
 
-The six built backgrounds are side views. Their far layers should show the right neighbours, so the places stay
-consistent with the map. The castle is on the horizon of Snökullen and Backen (built); the rest is still to do.
+The backgrounds are side views. Their far layers show the right neighbours, so the places stay consistent with the
+map.
 
 | Place (background) | Looking | On the horizon |
 |---|---|---|
@@ -271,7 +286,31 @@ consistent with the map. The castle is on the horizon of Snökullen and Backen (
 | Kälkbacken (`kalkbacken`) | south-west, down the slope | **the castle** (built) at the foot of the slope from the north-east, the town's roofs to its left, the fjord beyond |
 | Värdshuset (`vardshuset`) | south, out of its windows | **Hamnen** (built): the trading ship and the harbour light on the water |
 | Storgården (`storgarden`) | south-east | the fields of Bygden and **Väderkvarnen** on its ridge |
-| Lekrummet (`lekrummet`) | west, out of its windows | the snowy land west of the castle rise, as from Stora salen |
+| Lekrummet (`lekrummet`) | east, out of its windows | **Borggården**: the east wing's long wall and roof across the courtyard, with **Stjärntornet** at its north end on the left (`courtyardView()`) |
+| Pysselrummet, Musikrummet, Syrummet | into the courtyard | as Lekrummet; from the east wing (Musikrummet, Syrummet) looking west, with **Istornet** on the right |
+| Kapprummet, Arbetsrummet, Föräldrarnas rum, Gästrummet, Långa korridoren, Badrummet, Sagorummet, Klädkammaren | north, west or east, as their wing faces | the hillside behind the castle (`hillView()`), the snowy land to the west (`westView()`), or the town's roofs with **the clock tower** (`townView()`) |
+| Balsalen (`balsalen`), Trapphallen | south, out of the balcony doors | the courtyard wall and **the gatehouse**, the town's roofs, the fjord (`southView()`) |
+| Balkongen (`balkongen`) | south, over the courtyard | the courtyard below, the gatehouse, the town and the fjord |
+| The cellar (13 rooms) | no windows | stone vaults and lanterns; Brunnskammaren has daylight down the well shaft from the courtyard |
+| Porten (`porten`) | north, up at the gatehouse | **the castle** close up, the gate open on the courtyard; to the right, where Slottsbacken goes down, the town's roofs and **the clock tower** |
+| Köksträdgården (`kokstradgarden`) | south-east, at the castle | **Istornet** on the left, the main hall's north wall with the kitchen door, window and chimney; the wooded hill behind |
+| Utsikten (`utsikten`) | east and south, over the cliff edge | the town's roofs with **the clock tower**, **Hamnen** with its light and the trading ship, the fjord and the mountains |
+| Klipptrappan (`klipptrappan`) | south-west, down the cliff | the west wing's gable and **Istornet** over the cliff top, **Slottsbryggan** far below, the fjord |
+| Slottsbryggan (`slottsbryggan`) | north, up at the cliff | **the castle** on top of the cliff, Klipptrappan zigzagging up, the mouth of **Hemliga gången** at the foot, the fjord to the right |
+| Istornet utifrån (`istornet-ext`), Stjärntornet utifrån (`stjarntornet-ext`) | up at the tower | the main hall and the wing either side |
+| Klocktornet (`klocktornet`) | west, through the louvres | **the castle** on its rise, the town's roofs |
+| Leksaksboden, Godisbutiken | out of the shop window | **Stortorget**: the rink, the fountain, the houses opposite and **the clock tower** |
+| Fisktorget (`fisktorget`) | south, over the harbour | the harbour light, the trading ship, fishing boats and **the castle** on its headland to the right |
+| Packhusen (`packhusen`) | south, down the lane | the quay and the trading ship's masts between the warehouses |
+| Hamnfyren (`fyren`) | north, back across the harbour | the town with **the clock tower**, and **the castle** on its headland to the left |
+| Skolan (`skolan`) | north, at the school | the old town's roofs and **Stavkyrkan** |
+| Kvarnen, Smedjan, Parken | along Kvarnån | the frozen river and the houses on the far bank |
+| Båtvarvet (`batvarvet`) | south, over the harbour | the trading ship and **the harbour light** far off to the right |
+| Norrskensfjället, Fjällpasset | all round | the mountains; at night the aurora fills the sky |
+| Storsjön, Urskogen | out over the lake, into the forest | forest shores; the old trees |
+| Fiskeläget, Fyrudden, Sälskären, Havsgrottan, Sandviken | out to sea | skerries and the open sea |
+| Väderkvarnen (`vaderkvarnen`) | south-west, down from the ridge | the farmland with **Storgården**'s red barn, and the fjord far off |
+| Fäboden, Älvby, Midsommarängen | across the valley | mountains, the river, the forest |
 
 ## 9. Building it: the order
 
@@ -324,7 +363,30 @@ The world is built only as episodes need it. Suggested order, by how much it hel
    off (a cowbell and clucking hens in its sound). `lekrummet`: the playroom with the rocking horse, the dolls'
    house, the toy box, teddies and dolls on a shelf, building blocks on the rag rug, the door to Pysselrummet, and a
    wooden model of the castle.
-9. Everything else as stories call for it. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
+9. ~~**Everything else on the maps**~~ **Done**, each with an evening version (`-night`), in one file per area
+   (`src/backgrounds/places-*.ts`):
+   - **The castle** (`places-castle.ts`): Kapprummet, Arbetsrummet, Porträttgalleriet, Skafferiet, Vinden, Hemliga
+     trappan, Föräldrarnas rum, Gästrummet, Långa korridoren, Trapphallen, Balsalen, Balkongen, Badrummet,
+     Pysselrummet, Musikrummet, Sagorummet, Klädkammaren and Syrummet, built on one room template (`room()` in
+     `rooms.ts`), whose window views follow the floor plans.
+   - **The cellar** (`places-cellar.ts`): Gamla förrådet (with the little door to the secret passage behind the
+     crates), Matkällaren, Vedboden, Källargången (2.4 screens wide, a door with a sign to each store), Saftkällaren,
+     Iskällaren (the ice blocks, the stair from the kitchen, Olof's summer bed), Potatiskällaren, Julförrådet (the
+     Advent star and the straw goats), Sommarförrådet, Skidförrådet, Brunnskammaren (under the courtyard well),
+     Hemliga gången (through the rock to the jetty) and Verkstaden.
+   - **The grounds** (`places-grounds.ts`): Porten, Köksträdgården, Utsikten, Klipptrappan, Slottsbryggan (one scene
+     for both map entries), Istornet and Stjärntornet from outside.
+   - **The capital** (`places-town.ts`): Klocktornet (inside, behind the clock face), Fisktorget, Packhusen,
+     Hamnfyren, Skolan, Leksaksboden, Godisbutiken, Kvarnen (stopped by the ice), Smedjan, Parken and Båtvarvet.
+   - **The kingdom** (`places-land.ts`): Norrskensfjället, Fjällpasset, Storsjön, Urskogen, Fiskeläget, Fyrudden,
+     Sälskären, Havsgrottan, Väderkvarnen and Älvby in winter; Sandviken, Fäboden and Midsommarängen in summer
+     (`SUMMER`, with a light summer night for the evening version), since that is when they are used (§7).
+   - **The neighbour lands** (`places-world.ts`): Solön (summer), Blomsterslätten (spring), Trädlandet (autumn),
+     Ångöarna (green, steaming islands in winter) and Isvidderna (eternal ice, where the northern lights rise).
+   - Every new place has its sound in `ambience()`: indoors the wind drops, fires crackle, the clock tower chimes in
+     town, water and gulls along the coast, ice chimes where there is ice, cowbells at Fäboden, birds in the woods.
+   The map-only entries (the kingdom, Hamnstaden, Huvudbyggnaden) open a map level and have no scene.
+10. New places as stories call for them. Each new place gets its `bg` id added to `world.json`, and its status becomes `built`.
 
 Background ids should match place ids (`stortorget`, not `square`), so a script can name a place on the map.
 The existing six keep their ids; `world.json` maps them.
