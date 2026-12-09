@@ -27,22 +27,35 @@ function cellarRoom(p: Pal, id: string, name: string, s: Partial<RoomSpec> & { l
 const carrot = (x: number, y: number, a = 0, s = 1) =>
   `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M-8 0 L0 60 L8 0Z" fill="#EE9B3A" stroke="#8FA8CF" stroke-width="2" stroke-linejoin="round"/><path d="M0 0 l-8 -18 M0 0 l0 -20 M0 0 l8 -18" stroke="#78C29A" stroke-width="5" stroke-linecap="round"/></g>`;
 const apple = (k: Ctx, x: number, y: number, c = '#D9453C') => `<circle cx="${x}" cy="${y}" r="16" fill="${c}" ${k.L(2)}/><path d="M${x} ${y - 16} l4 -8" stroke="#6B4A33" stroke-width="3"/>`;
-const sled = (k: Ctx, x: number, y: number, col: string, s = 1) =>
-  `<g transform="translate(${x} ${y}) scale(${s})" ${k.L(3 / s)}><rect x="-90" y="-50" width="180" height="24" rx="6" fill="${col}"/><path d="M-70 -26 V0 M60 -26 V0" stroke="#5A4A52" stroke-width="8"/><path d="M-100 0 H90 Q124 0 120 -36" fill="none" stroke="#5A4A52" stroke-width="9"/></g>`;
+// Old things nobody uses any more (Gamla förrådet): a spinning wheel, a gilt frame turned to the wall, a rocking chair.
+const spinningWheel = (k: Ctx, x: number, y: number) => {
+  const cy = y - 200, spokes = [0, 1, 2, 3, 4, 5].map((i) => { const a = (i * Math.PI) / 6; return `M${f(x - 110 * Math.cos(a))} ${f(cy - 110 * Math.sin(a))} L${f(x + 110 * Math.cos(a))} ${f(cy + 110 * Math.sin(a))}`; }).join(' ');
+  return `<g ${k.L(3)}><path d="M${x - 150} ${y} L${x - 100} ${y - 70} H${x + 140} L${x + 190} ${y} M${x - 60} ${y - 70} L${x} ${cy} L${x + 60} ${y - 70}" fill="none" stroke="${k.c(WOOD)}" stroke-width="12" stroke-linecap="round"/>` +
+    `<circle cx="${x}" cy="${cy}" r="110" fill="none" stroke="${k.c(WOOD_DARK)}" stroke-width="14"/><path d="${spokes}" stroke="${k.c(WOOD)}" stroke-width="6"/><circle cx="${x}" cy="${cy}" r="16" fill="${k.c(WOOD_DARK)}"/>` +
+    `<path d="M${x + 150} ${y - 70} V${y - 220}" stroke="${k.c(WOOD)}" stroke-width="10" stroke-linecap="round"/><ellipse cx="${x + 150}" cy="${y - 240}" rx="20" ry="30" fill="#E8D2A8"/></g>`;
+};
+const oldFrame = (k: Ctx, x: number, y: number) =>
+  `<g transform="rotate(-8 ${x} ${y})" ${k.L(3)}><rect x="${x - 110}" y="${y - 330}" width="220" height="330" rx="8" fill="${k.n ? '#A88A3A' : '#E2B84A'}"/><rect x="${x - 84}" y="${y - 304}" width="168" height="278" fill="${k.c(WOOD_DARK)}"/>` +
+  `<path d="M${x - 130} ${y - 350} Q${x - 10} ${y - 380} ${x + 120} ${y - 330} L${x + 70} ${y - 120} Q${x - 20} ${y - 150} ${x - 120} ${y - 90}Z" fill="${k.n ? '#8A86A8' : '#ECE6DA'}"/></g>`;
+const rockingChair = (k: Ctx, x: number, y: number) =>
+  `<g ${k.L(3)} fill="none"><path d="M${x - 120} ${y - 20} Q${x} ${y + 20} ${x + 120} ${y - 30}" stroke="${k.c(WOOD_DARK)}" stroke-width="12"/>` +
+  `<path d="M${x - 80} ${y - 10} V${y - 130} M${x + 60} ${y - 14} V${y - 130} M${x - 96} ${y - 130} H${x + 70}" stroke="${k.c(WOOD)}" stroke-width="12"/>` +
+  `<path d="M${x - 80} ${y - 130} L${x - 110} ${y - 330} M${x - 30} ${y - 130} L${x - 56} ${y - 320} M${x + 20} ${y - 130} L${x - 4} ${y - 310}" stroke="${k.c(WOOD)}" stroke-width="10"/><path d="M${x - 124} ${y - 336} Q${x - 60} ${y - 356} ${x + 8} ${y - 312}" stroke="${k.c(WOOD_DARK)}" stroke-width="14"/>` +
+  `<path d="M${x - 92} ${y - 140} q80 -24 150 0" stroke="#C8704F" stroke-width="18"/></g>`;
 const kickSled = (k: Ctx, x: number, y: number, col: string) =>
   `<g ${k.L()}><path d="M${x - 140} ${y} H${x + 120} Q${x + 150} ${y} ${x + 146} ${y - 24}" fill="none" stroke="#5A4A52" stroke-width="8"/><rect x="${x - 120}" y="${y - 110}" width="120" height="20" rx="6" fill="${col}"/><path d="M${x - 110} ${y - 90} V${y} M${x - 10} ${y - 90} V${y}" stroke="${col}" stroke-width="12"/>` +
   `<path d="M${x + 20} ${y} L${x - 20} ${y - 250} H${x + 40}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round"/></g>`;
 const iceBlock = (k: Ctx, x: number, y: number, w: number, h: number) =>
   `<g ${k.L(3)}><rect x="${x}" y="${y - h}" width="${w}" height="${h}" rx="10" fill="${k.n ? '#9FC3EE' : '#CFEFFC'}" opacity="0.95"/><path d="M${x + 14} ${y - h + 20} l20 30 M${x + w - 40} ${y - 30} l16 16" stroke="#FFFFFF" stroke-width="6"/></g>`;
 
-// Gamla förrådet: old sledges, costumes and boxes nobody has opened for years; the crates on the right stand in
+// Gamla förrådet: old things nobody uses any more (a spinning wheel, a gilt frame under a dust sheet, a rocking
+// chair), costumes and boxes nobody has opened for years (the sledges live in Skidförrådet); the crates on the right stand in
 // front of the little door to the secret passage (Hemliga gången), with a crack of lantern light round it.
 function oldStore(p: Pal, id: string, name: string): Background {
   return cellarRoom(p, id, name, {
     lanterns: [500],
     wallDecor: (k) => {
-      let o = sled(k, 260, k.wallBot - 120, '#8E3F37', 1.1) + sled(k, 300, k.wallBot - 10, '#5C6E95', 1);
-      o += `<g transform="rotate(-70 700 ${k.wallBot})">${sled(k, 760, k.wallBot - 20, '#6B4A33', 1)}</g>`;
+      let o = spinningWheel(k, 260, k.wallBot) + oldFrame(k, 560, k.wallBot) + rockingChair(k, 770, k.wallBot);
       // an old costume rack: a long cape, a crown-ish hat, a plumed helmet
       o += `<path d="M880 360 H1180" stroke="#5A4A52" stroke-width="8"/><g ${k.L(2.5)}><path d="M900 370 Q880 540 870 ${k.wallBot - 40} H1000 Q990 540 970 370Z" fill="#7B4A8E"/><path d="M1060 370 l-30 240 h120 l-30 -240Z" fill="#C8704F"/>` +
         `<path d="M1180 360 q-20 -40 0 -60 q40 20 20 60Z" fill="#D9577A"/></g>`;
