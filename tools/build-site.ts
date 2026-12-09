@@ -1,6 +1,7 @@
 // Builds the children's site (out/site): every map level from design/world, clickable, and every
 // place's scenes drawn live in the browser from src/backgrounds. Published to GitHub Pages by
-// .github/workflows/pages.yml. Run: npm run site (then open out/site/index.html).
+// .github/workflows/pages.yml. The games (tools/site/games) are bundled beside the scenes.
+// Run: npm run site (then open out/site/index.html).
 import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
@@ -22,16 +23,18 @@ const data = {
   names: W.names,
   floors: W.floors.map((f: any) => ({ id: f.id, title: nm(f.name) })),
   levels: W.levels.map((l: any) => ({ id: l.id, parent: l.parent, floor: l.floor ?? null, title: nm(l.name) })),
-  places: W.places.map((p: any) => ({ id: p.id, level: p.level, title: nm(p.name), bg: p.bg ?? null, zoom: p.zoom ?? null })),
+  places: W.places.map((p: any) => ({ id: p.id, level: p.level, title: nm(p.name), bg: p.bg ?? null, zoom: p.zoom ?? null, x: p.x, y: p.y })),
 };
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-await build({
-  entryPoints: [path.join(ROOT, 'tools/site/scenes.ts')],
-  bundle: true, minify: true, format: 'iife', globalName: 'SCENES', target: 'es2020',
-  outfile: path.join(OUT, 'scenes.js'), logLevel: 'warning',
-});
+for (const [entry, globalName, out] of [['scenes.ts', 'SCENES', 'scenes.js'], ['games/index.ts', 'GAMES', 'games.js']]) {
+  await build({
+    entryPoints: [path.join(ROOT, 'tools/site', entry)],
+    bundle: true, minify: true, format: 'iife', globalName, target: 'es2020',
+    outfile: path.join(OUT, out), logLevel: 'warning',
+  });
+}
 const page = fs.readFileSync(path.join(ROOT, 'tools/site/index.template.html'), 'utf8')
   .replace('/*DATA*/', () => `const WORLD = ${JSON.stringify(data)};`)
   .replace('<!--MAPS-->', () => maps);
@@ -39,4 +42,4 @@ fs.writeFileSync(path.join(OUT, 'index.html'), page);
 fs.copyFileSync(path.join(ROOT, 'tools/site/icon.svg'), path.join(OUT, 'icon.svg'));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 const kb = (f: string) => `${(fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0)} KB`;
-console.log(`wrote out/site: index.html ${kb('index.html')}, scenes.js ${kb('scenes.js')}`);
+console.log(`wrote out/site: index.html ${kb('index.html')}, scenes.js ${kb('scenes.js')}, games.js ${kb('games.js')}`);
