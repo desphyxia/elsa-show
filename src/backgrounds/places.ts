@@ -42,7 +42,8 @@ function snowyHill(p: Pal, id: string, name: string): Background {
       {
         depth: 0.3,
         draw: (t) =>
-          `<path d="M-200 640 Q300 520 640 600 Q980 500 1300 590 Q1620 520 2400 600 V1300 H-200Z" fill="${p.far}" ${line(p)}/>` +
+          // the far hills, with the castle's rise under it (it stands on its rock, not in the air)
+          `<path d="M-200 640 Q300 520 570 590 Q620 570 680 569 L930 568 Q1000 566 1060 550 Q1180 524 1300 590 Q1620 520 2400 600 V1300 H-200Z" fill="${p.far}" ${line(p)}/>` +
           // the castle on the horizon to the south-west, above the town (docs/world-design.md §8)
           castleFar(p, 800, 566, 0.5) + townFar(p, 975, 588, 0.16, 0) + townFar(p, 1025, 584, 0.15, 3) + townFar(p, 1072, 588, 0.16, 1) +
           // Kristoffer's cabin, drawn as in its own place
