@@ -396,3 +396,15 @@ export function castleFront(p: Pal, x0: number, k: number, base: number): string
   if (p.night) o += `<ellipse cx="${f(X(500))}" cy="${f(base + 10)}" rx="${f((X(880) - X(120)) * 0.55)}" ry="40" fill="${p.window}" opacity="0.12" stroke="none"/>`;
   return o;
 }
+
+/** Across the courtyard: the other wing's long wall and roof, with a corner tower at the far end. */
+export function courtyardView(towerAt: 'left' | 'right', ice: boolean) {
+  return (p: Pal, t: number, span: number) => {
+    const c = castlePal(p);
+    const tx = towerAt === 'left' ? 120 : span - 120;
+    return sky(p, 'room-sky-c', span) + (p.night ? stars(t, span, 300, 30) : '') + clouds(p, span, 6) +
+      roundTower(p, tx, 120, 640, 120, -60, ice) +
+      hallBlock(p, -200, span + 200, 640, 300, 200, [400, 520]) +
+      `<rect x="-200" y="640" width="${span + 400}" height="400" fill="${p.snow}" ${line(p)}/><path d="M-200 650 H${span + 200}" stroke="${c.shade}" stroke-width="6"/>` + snowfall(t, span, 12, 0.8);
+  };
+}

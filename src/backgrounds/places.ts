@@ -3,20 +3,20 @@
 import type { Background } from './index';
 import { BASE, adventStar, softGlow, candlestick, christmasTable, christmasTree, moraClock, plateShelf, presents, strawGoat } from './christmas';
 import {
-  DAY, NIGHT, aurora, bigTrunk, cabin, castleFar, castleFront, castlePal, hallBlock, roundTower, clouds, cornerBranch, f, fence, hills, line, mound, pine, pineRow,
+  DAY, NIGHT, aurora, bigTrunk, courtyardView, cabin, castleFar, castleFront, castlePal, hallBlock, roundTower, clouds, cornerBranch, f, fence, hills, line, mound, pine, pineRow,
   rock, sky, smoke, snowfall, stars, sunOrMoon, woodpile, type Pal,
 } from './kit';
 
-const smooth = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+export const smooth = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
 /** Sky layer shared by most places. */
-const skyLayer = (p: Pal, id: string, sun: [number, number]) => ({
+export const skyLayer = (p: Pal, id: string, sun: [number, number]) => ({
   depth: 0.02,
   draw: (t: number, span: number) => sky(p, id, span) + (p.night ? stars(t, span, 560) + aurora(t, span) : '') + sunOrMoon(p, sun[0], sun[1]) + clouds(p, span, 3),
 });
 
 /** Front snowfall (bigger, fewer flakes in front of the characters). */
-const frontSnow = (p: Pal) => ({ depth: 1.25, front: true, draw: (t: number, span: number) => snowfall(t, span, p.night ? 6 : 9, 0.85, 1.9, 31) });
+export const frontSnow = (p: Pal) => ({ depth: 1.25, front: true, draw: (t: number, span: number) => snowfall(t, span, p.night ? 6 : 9, 0.85, 1.9, 31) });
 
 // ---------------------------------------------------------------- Snökullen
 /**
@@ -220,7 +220,7 @@ function stream(): Background {
 
 // ---------------------------------------------------------------- Stora granen
 /** Stora granen, the oldest and biggest spruce: drawn by this one function wherever it shows (Stora granen, Harängen). (x, base) = the foot of the trunk. */
-function bigSpruceTree(p: Pal, x: number, base: number, s = 1): string {
+export function bigSpruceTree(p: Pal, x: number, base: number, s = 1): string {
   let tiers = '';
   for (let i = 0; i < 6; i++) {
     const w = 520 - i * 70;
@@ -598,19 +598,19 @@ function sistersRoom(p: Pal, id: string, name: string): Background {
 }
 
 // ---------------------------------------------------------------- shared bits for rooms
-const archHole = (a: number, b: number, top: number, bot: number) => { const r = (b - a) / 2; return `M${a} ${bot} V${top + r} A${r} ${r} 0 0 1 ${b} ${top + r} V${bot}Z`; };
-function windowFrame(p: Pal, a: number, b: number, top: number, bot: number, wood: string): string {
+export const archHole = (a: number, b: number, top: number, bot: number) => { const r = (b - a) / 2; return `M${a} ${bot} V${top + r} A${r} ${r} 0 0 1 ${b} ${top + r} V${bot}Z`; };
+export function windowFrame(p: Pal, a: number, b: number, top: number, bot: number, wood: string): string {
   const r = (b - a) / 2;
   return `<path d="${archHole(a, b, top, bot)} M${(a + b) / 2} ${top} V${bot} M${a} ${top + r + (bot - top - r) * 0.45} H${b}" fill="none" stroke="${wood}" stroke-width="12" stroke-linejoin="round"/><path d="${archHole(a, b, top, bot)}" fill="none" ${line(p)}/>` +
     `<rect x="${a - 24}" y="${bot}" width="${b - a + 48}" height="18" rx="6" fill="${wood}" ${line(p)}/>`;
 }
-function boardFloor(p: Pal, span: number, top: number, fill: string, board: string): string {
+export function boardFloor(p: Pal, span: number, top: number, fill: string, board: string): string {
   let o = `<rect x="-200" y="${top}" width="${span + 400}" height="${1300 - top}" fill="${fill}" ${line(p)}/>`;
   for (let y = top + 34; y < 1300; y += 40 + (y - top) * 0.12) o += `<path d="M-200 ${f(y)} H${span + 200}" stroke="${board}" stroke-width="4"/>`;
   return o;
 }
 /** A slowly swaying flame (no flicker): style guide §12. */
-function flame(t: number, x: number, y: number, s: number, seed: number): string {
+export function flame(t: number, x: number, y: number, s: number, seed: number): string {
   const sw = 6 * Math.sin(t * 1.3 + seed) * s, h = (70 + 8 * Math.sin(t * 0.9 + seed * 2)) * s;
   return `<path d="M${f(x - 26 * s)} ${f(y)} Q${f(x - 30 * s)} ${f(y - h * 0.5)} ${f(x + sw)} ${f(y - h)} Q${f(x + 30 * s)} ${f(y - h * 0.5)} ${f(x + 26 * s)} ${f(y)}Z" fill="#F6C945" stroke="#EE9B3A" stroke-width="${f(4 * s)}" stroke-linejoin="round"/>` +
     `<path d="M${f(x - 12 * s)} ${f(y)} Q${f(x - 12 * s)} ${f(y - h * 0.3)} ${f(x + sw * 0.6)} ${f(y - h * 0.55)} Q${f(x + 12 * s)} ${f(y - h * 0.3)} ${f(x + 12 * s)} ${f(y)}Z" fill="#FFF4E0" stroke="none"/>`;
@@ -1070,7 +1070,7 @@ function throneRoom(p: Pal, id: string, name: string): Background {
 
 // ---------------------------------------------------------------- the town: shared pieces
 /** A tall Nordic wooden town house, gable to the street: coloured boards, white trim, two rows of windows. */
-function townHouse(p: Pal, x: number, base: number, w: number, h: number, col: string, o: { roof?: string; door?: string; sign?: string; signCol?: string; awning?: string } = {}): string {
+export function townHouse(p: Pal, x: number, base: number, w: number, h: number, col: string, o: { roof?: string; door?: string; sign?: string; signCol?: string; awning?: string } = {}): string {
   const L = line(p);
   const roof = o.roof ?? (p.night ? '#4E5B8C' : '#6E5A70');
   let s = `<g ${L}><rect x="${f(x - w / 2)}" y="${f(base - h)}" width="${f(w)}" height="${f(h)}" fill="${col}"/>`;
@@ -1091,12 +1091,12 @@ function townHouse(p: Pal, x: number, base: number, w: number, h: number, col: s
   return s + `</g>`;
 }
 /** The town's houses far away: the same gabled houses as on Stortorget, scaled down (s = 1 is full size). */
-const TOWN_COLS = ['#F2C14E', '#3FB0A8', '#C8453C', '#96D4F4', '#B9A2D8', '#EE9B3A', '#9ED6B6'];
-function townFar(p: Pal, x: number, base: number, s: number, i: number): string {
+export const TOWN_COLS = ['#F2C14E', '#3FB0A8', '#C8453C', '#96D4F4', '#B9A2D8', '#EE9B3A', '#9ED6B6'];
+export function townFar(p: Pal, x: number, base: number, s: number, i: number): string {
   return `<g transform="translate(${f(x)} ${f(base)}) scale(${s}) translate(${f(-x)} ${f(-base)})">${townHouse(p, x, base, 220, 300, TOWN_COLS[i % TOWN_COLS.length])}</g>`;
 }
 /** The clock tower on Stortorget: stone, a clock face, a copper spire with a weather vane. */
-function clockTower(p: Pal, t: number, x: number, base: number, s: number): string {
+export function clockTower(p: Pal, t: number, x: number, base: number, s: number): string {
   const stone = p.night ? '#AEB4D6' : '#F1EEE6', shade = p.night ? '#9AA1C8' : '#DCD6C8', copper = p.night ? '#4F8C7E' : '#7FBFAE';
   const L = line(p, 3 / s);
   const hand = (t * 0.02) % (2 * Math.PI);
@@ -1109,7 +1109,7 @@ function clockTower(p: Pal, t: number, x: number, base: number, s: number): stri
     [-44, 0, 44].map((dx) => `<rect x="${dx - 12}" y="-400" width="24" height="44" rx="12" fill="${p.window}"/>`).join('') +
     `<path d="M-30 0 V-110 Q0 -140 30 -110 V0Z" fill="${p.night ? '#4A3F5E' : '#8A5A3B'}"/></g>`;
 }
-const gull = (x: number, y: number, s: number) => `<path d="M${f(x - 26 * s)} ${f(y)} q${f(13 * s)} ${f(-14 * s)} ${f(26 * s)} 0 q${f(13 * s)} ${f(-14 * s)} ${f(26 * s)} 0" fill="none" stroke="#5A5E8C" stroke-width="${f(4 * s)}" stroke-linecap="round"/>`;
+export const gull = (x: number, y: number, s: number) => `<path d="M${f(x - 26 * s)} ${f(y)} q${f(13 * s)} ${f(-14 * s)} ${f(26 * s)} 0 q${f(13 * s)} ${f(-14 * s)} ${f(26 * s)} 0" fill="none" stroke="#5A5E8C" stroke-width="${f(4 * s)}" stroke-linecap="round"/>`;
 
 // ---------------------------------------------------------------- Stortorget (the main square)
 // From the south side of the square looking north (docs/world-design.md §5): the castle up on its rise to the west
@@ -1190,13 +1190,13 @@ function mainSquare(p: Pal, id: string, name: string): Background {
 }
 
 /** The harbour light on its breakwater: white with red bands and a yellow lamp. (x, base) = its foot. */
-function harbourLight(p: Pal, x: number, base: number, s: number): string {
+export function harbourLight(p: Pal, x: number, base: number, s: number): string {
   return (p.night ? softGlow(x, base - 188 * s, 110 * s, '#F6C945', 0.6) : '') +
     `<g transform="translate(${f(x)} ${f(base)}) scale(${s}) translate(-690 -640)" ${line(p, 3 / s)}><path d="M640 640 L660 470 L720 470 L740 640Z" fill="#FFFFFF"/><path d="M646 590 L734 590 L728 548 L652 548Z M656 512 L724 512 L721 488 L659 488Z" fill="#C8453C" stroke="none"/><path d="M640 640 L660 470 L720 470 L740 640Z" fill="none"/>` +
     `<rect x="664" y="432" width="52" height="40" rx="6" fill="#F6C945"/><path d="M656 432 L690 398 L724 432Z" fill="#C8453C"/></g>`;
 }
 /** The tall trading ship with its two masts and the raspberry pennant. (sx, sy) = the middle of its waterline. */
-function tradingShip(p: Pal, sx0: number, sy0: number, s: number): string {
+export function tradingShip(p: Pal, sx0: number, sy0: number, s: number): string {
   const sx = 1120, sy = 720;
   return `<g transform="translate(${f(sx0)} ${f(sy0)}) scale(${s}) translate(${-sx} ${-sy})">` +
     `<g ${line(p, 3 / s)}><path d="M${sx - 300} ${sy - 60} H${sx + 320} Q${sx + 280} ${sy + 30} ${sx + 200} ${sy + 40} H${sx - 220} Q${sx - 290} ${sy + 20} ${sx - 300} ${sy - 60}Z" fill="#8A5A3B"/>` +
@@ -1208,6 +1208,34 @@ function tradingShip(p: Pal, sx0: number, sy0: number, s: number): string {
     [sx - 200, sx - 80, sx + 40, sx + 160].map((wx) => `<circle cx="${wx}" cy="${sy - 10}" r="12" fill="${p.window}"/>`).join('') + `</g>` + `</g>`;
 }
 
+/** A harbour warehouse, as in Hamnen: tall, gabled, with loading doors one above the other and a hoist beam. */
+export function warehouse(p: Pal, x: number, base: number, w: number, h: number, col: string, rope = 0): string {
+  return `<g ${line(p)}><rect x="${x - w / 2}" y="${base - h}" width="${w}" height="${h}" fill="${col}"/>` +
+    `<path d="M${x - w / 2 - 14} ${base - h} L${x} ${base - h - w * 0.5} L${x + w / 2 + 14} ${base - h}Z" fill="${col}"/><path d="M${x - w / 2 - 14} ${base - h} L${x} ${base - h - w * 0.5} L${x + w / 2 + 14} ${base - h}" fill="none" stroke="${p.snow}" stroke-width="8"/>` +
+    `<rect x="${x - 34}" y="${base - h + 40}" width="68" height="80" fill="#8A5A3B"/><rect x="${x - 34}" y="${base - h + 160}" width="68" height="80" fill="#8A5A3B"/>` +
+    `<path d="M${x} ${base - h - w * 0.3} v-30 h90 v${60 + rope}" fill="none" stroke="#5A4A52" stroke-width="6"/><rect x="${x + 76}" y="${base - h - 6 + rope}" width="28" height="24" fill="#C99A6B"/>` +
+    `<rect x="${x - 50}" y="${base - 120}" width="100" height="120" fill="${p.night ? '#4A3F5E' : '#6B4A33'}"/></g>`;
+}
+/** A fish stall as at Hamnen's fish market: a counter under a blue-and-white awning, fish laid out on it. */
+export function fishStall(p: Pal, x: number, base: number, w = 460): string {
+  const x0 = x - w / 2, x1 = x + w / 2;
+  return `<g ${line(p)}><rect x="${x0}" y="${base - 90}" width="${w}" height="90" fill="#C99A6B"/>` +
+    `<path d="M${x0 - 20} ${base - 260} H${x1 + 20} L${x1} ${base - 200} H${x0}Z" fill="#5FA8D6"/>` +
+    Array.from({ length: Math.round(w / 100) }, (_, k) => `<path d="M${x0 + 20 + k * 100} ${base - 260} l-6 60" stroke="#FFFFFF" stroke-width="14" stroke-opacity="0.85"/>`).join('') +
+    `<path d="M${x0} ${base - 200} V${base - 90} M${x1} ${base - 200} V${base - 90}" stroke="#8A5A3B" stroke-width="10"/>` +
+    Array.from({ length: Math.round(w / 100) }, (_, k) => `<path d="M${x0 + 60 + k * 100} ${base - 110} q30 -20 60 0 q-30 20 -60 0 l-16 -10 v20Z" fill="${['#9AA3B8', '#F4A6B8', '#9AA3B8', '#C9CDE0'][k % 4]}"/>`).join('') + `</g>`;
+}
+/** Storgården's cow, as drawn there (white with dark patches, a bell). (x, y) = between the hooves. */
+export function cow(p: Pal, x: number, y: number, s: number, flip: boolean): string {
+  const white = p.night ? '#C9CDE6' : '#FFFFFF';
+  return `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})" ${line(p, 3 / s)}>` +
+    `<rect x="-90" y="-110" width="160" height="80" rx="34" fill="${white}"/><path d="M-60 -106 q20 30 50 10 q10 -10 -6 -18Z M20 -70 q30 -10 30 30 l-30 0Z" fill="#5A4A52" stroke="none"/>` +
+    `<path d="M-80 -40 V0 M-40 -40 V0 M30 -40 V0 M56 -40 V0" stroke="${white}" stroke-width="18" stroke-linecap="round"/><path d="M-80 -40 V0 M-40 -40 V0 M30 -40 V0 M56 -40 V0" fill="none"/>` +
+    `<path d="M60 -100 Q110 -150 130 -110 Q140 -70 110 -60 Q80 -60 70 -80Z" fill="${white}"/><ellipse cx="122" cy="-70" rx="22" ry="16" fill="#F4A6B8"/>` +
+    `<path d="M80 -126 l-14 -18 M112 -134 l10 -20" stroke="#E0B44A" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="-104" r="5" fill="#3A3440" stroke="none"/>` +
+    `<path d="M76 -82 q-6 26 10 36" fill="none" stroke="#5A4A52" stroke-width="4"/><circle cx="86" cy="-40" r="10" fill="#E0B44A"/>` +
+    `<path d="M-90 -90 q-30 10 -24 50" fill="none" stroke="#5A4A52" stroke-width="5"/></g>`;
+}
 // ---------------------------------------------------------------- Hamnen (the harbour)
 // On the quay looking south over the harbour to the fjord (docs/world-design.md §5): the warehouses on the left
 // (east), the fish market on the right (west), the fishing boats and the tall trading ship in the water, the harbour
@@ -1255,19 +1283,9 @@ function harbour(p: Pal, id: string, name: string): Background {
         depth: 0.85,
         draw: (_t, span) => {
           const base = 840;
-          const warehouse = (x: number, w: number, h: number, col: string) =>
-            `<g ${line(p)}><rect x="${x - w / 2}" y="${base - h}" width="${w}" height="${h}" fill="${col}"/>` +
-            `<path d="M${x - w / 2 - 14} ${base - h} L${x} ${base - h - w * 0.5} L${x + w / 2 + 14} ${base - h}Z" fill="${col}"/><path d="M${x - w / 2 - 14} ${base - h} L${x} ${base - h - w * 0.5} L${x + w / 2 + 14} ${base - h}" fill="none" stroke="${p.snow}" stroke-width="8"/>` +
-            `<rect x="${x - 34}" y="${base - h + 40}" width="68" height="80" fill="#8A5A3B"/><rect x="${x - 34}" y="${base - h + 160}" width="68" height="80" fill="#8A5A3B"/>` +
-            `<path d="M${x} ${base - h - w * 0.3} v-30 h90 v60" fill="none" stroke="#5A4A52" stroke-width="6"/><rect x="${x + 76}" y="${base - h - 6}" width="28" height="24" fill="#C99A6B"/>` +
-            `<rect x="${x - 50}" y="${base - 120}" width="100" height="120" fill="${p.night ? '#4A3F5E' : '#6B4A33'}"/>` + `</g>`;
-          let o = warehouse(-40, 260, 520, '#C8453C') + warehouse(260, 240, 470, '#F2C14E');
-          // the fish market: stalls under an awning, a sign with a fish
-          o += `<g ${line(p)}><rect x="${span - 760}" y="${base - 90}" width="460" height="90" fill="#C99A6B"/>` +
-            `<path d="M${span - 780} ${base - 260} H${span - 280} L${span - 300} ${base - 200} H${span - 760}Z" fill="#5FA8D6"/>` +
-            [0, 1, 2, 3, 4].map((k) => `<path d="M${span - 740 + k * 100} ${base - 260} l-6 60" stroke="#FFFFFF" stroke-width="14" stroke-opacity="0.85"/>`).join('') +
-            `<path d="M${span - 760} ${base - 200} V${base - 90} M${span - 300} ${base - 200} V${base - 90}" stroke="#8A5A3B" stroke-width="10"/>` +
-            [0, 1, 2, 3].map((k) => `<path d="M${span - 700 + k * 100} ${base - 110} q30 -20 60 0 q-30 20 -60 0 l-16 -10 v20Z" fill="#9AA3B8"/>`).join('') + `</g>`;
+          let o = warehouse(p, -40, base, 260, 520, '#C8453C') + warehouse(p, 260, base, 240, 470, '#F2C14E');
+          // the fish market: stalls under an awning
+          o += fishStall(p, span - 530, base, 460);
           return o;
         },
       },
@@ -1296,13 +1314,13 @@ function harbour(p: Pal, id: string, name: string): Background {
 
 // ---------------------------------------------------------------- the mountains: shared pieces
 /** A range of snow-capped peaks along a base line (the same peaks seen through Istornet's windows). */
-function peaks(p: Pal, base: number, list: [number, number, number][]): string {
+export function peaks(p: Pal, base: number, list: [number, number, number][]): string {
   return list.map(([x, h, w]) =>
     `<path d="M${x - w / 2} ${base} L${x} ${base - h} L${x + w / 2} ${base}Z" fill="${p.far}" ${line(p)}/>` +
     `<path d="M${f(x - w * 0.14)} ${f(base - h * 0.72)} L${x} ${base - h} L${f(x + w * 0.14)} ${f(base - h * 0.72)} Q${x} ${f(base - h * 0.64)} ${f(x - w * 0.14)} ${f(base - h * 0.72)}Z" fill="${p.snow}" ${line(p, 2)}/>`).join('');
 }
 /** Frusna forsen: the waterfall that freezes into an organ of icicles. Drawn by this one function wherever it shows. */
-function frozenFalls(p: Pal, x: number, base: number, s: number): string {
+export function frozenFalls(p: Pal, x: number, base: number, s: number): string {
   const ice = p.night ? '#9FC3EE' : '#CFEFFC', ice2 = p.night ? '#7FB0E6' : '#9BD9F7';
   let o = `<g transform="translate(${f(x)} ${f(base)}) scale(${s})" ${line(p, 3 / s)}>`;
   o += `<path d="M-260 0 L-220 -520 Q-120 -600 0 -590 Q120 -600 220 -520 L260 0Z" fill="${p.rock}"/>`;
@@ -1891,7 +1909,7 @@ function diningRoom(p: Pal, id: string, name: string): Background {
  * The royal sleigh: raspberry body, gold scrolls, curled gold runners, a fur rug on the seat. Drawn by this one
  * function wherever it shows (Borggården, Stallet). (x, y) = the middle of its runners on the ground; facing right.
  */
-function royalSleigh(p: Pal, x: number, y: number, s: number, snow: boolean): string {
+export function royalSleigh(p: Pal, x: number, y: number, s: number, snow: boolean): string {
   const n = p.night;
   return (
     `<g transform="translate(${f(x)} ${f(y)}) scale(${s})" ${line(p, 3 / s)}>` +
@@ -2626,7 +2644,7 @@ function bakery(p: Pal, id: string, name: string): Background {
 // town (castleFar()). The church itself is drawn by staveChurch(), with its stacked roofs, curled roof ends, the
 // covered gallery round its foot and a separate bell tower; lanterns along the path are lit in the evening.
 /** The stave church: drawn by this one function wherever it shows. (x, base) = the middle of its foot. */
-function staveChurch(p: Pal, t: number, x: number, base: number, s: number): string {
+export function staveChurch(p: Pal, t: number, x: number, base: number, s: number): string {
   const n = p.night;
   const wood = n ? '#4A3A48' : '#6B4A33', woodLight = n ? '#5E4A58' : '#8A5A3B', roof = n ? '#3E3238' : '#4E3524', gold = '#F2C14E';
   const w = 3 / s;
@@ -2970,7 +2988,7 @@ function inn(p: Pal, id: string, name: string): Background {
 // door, hens by their little house, a goat on the woodpile, a sledge with milk churns, and far off on the ridge
 // Väderkvarnen, the windmill (drawn by windmill(), which every view of it will use).
 /** Väderkvarnen: the old post mill on the ridge, red-brown with white sails. (x, base) = its foot. */
-function windmill(p: Pal, t: number, x: number, base: number, s: number, turning = true): string {
+export function windmill(p: Pal, t: number, x: number, base: number, s: number, turning = true): string {
   const n = p.night, body = n ? '#7A4A48' : '#B8574A', roof = n ? '#4E3A44' : '#6B4A33', sail = n ? '#C9CDE6' : '#FFF9EF';
   const a = turning ? t * 0.25 : 0.4;
   const hub = [0, -330];
@@ -2991,14 +3009,7 @@ function farm(p: Pal, id: string, name: string): Background {
   const n = p.night;
   const red = n ? '#8E3F48' : '#C8453C', redDark = n ? '#6E3036' : '#A8362F', white = n ? '#C9CDE6' : '#FFFFFF', roof = n ? '#3E3238' : '#4E3A3A';
   const L = (w = 3) => line(p, w);
-  const cow = (x: number, y: number, s: number, flip: boolean) =>
-    `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})" ${line(p, 3 / s)}>` +
-    `<rect x="-90" y="-110" width="160" height="80" rx="34" fill="${white}"/><path d="M-60 -106 q20 30 50 10 q10 -10 -6 -18Z M20 -70 q30 -10 30 30 l-30 0Z" fill="#5A4A52" stroke="none"/>` +
-    `<path d="M-80 -40 V0 M-40 -40 V0 M30 -40 V0 M56 -40 V0" stroke="${white}" stroke-width="18" stroke-linecap="round"/><path d="M-80 -40 V0 M-40 -40 V0 M30 -40 V0 M56 -40 V0" fill="none"/>` +
-    `<path d="M60 -100 Q110 -150 130 -110 Q140 -70 110 -60 Q80 -60 70 -80Z" fill="${white}"/><ellipse cx="122" cy="-70" rx="22" ry="16" fill="#F4A6B8"/>` +
-    `<path d="M80 -126 l-14 -18 M112 -134 l10 -20" stroke="#E0B44A" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="-104" r="5" fill="#3A3440" stroke="none"/>` +
-    `<path d="M76 -82 q-6 26 10 36" fill="none" stroke="#5A4A52" stroke-width="4"/><circle cx="86" cy="-40" r="10" fill="#E0B44A"/>` +
-    `<path d="M-90 -90 q-30 10 -24 50" fill="none" stroke="#5A4A52" stroke-width="5"/></g>`;
+  const cowAt = (x: number, y: number, s: number, flip: boolean) => cow(p, x, y, s, flip);
   const hen = (x: number, y: number, col: string, flip: boolean) =>
     `<g transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" ${L(2.5)}><path d="M-30 -10 Q-34 -50 0 -50 Q16 -70 30 -54 Q40 -44 30 -30 Q24 -4 -6 -4Z" fill="${col}"/><path d="M14 -68 q4 -10 10 -2 q4 -8 8 2Z" fill="#D9453C"/>` +
     `<path d="M34 -48 l12 4 l-12 4Z" fill="#F2C14E"/><circle cx="22" cy="-52" r="3" fill="#3A3440" stroke="none"/><path d="M-4 -4 v14 M8 -4 v14" stroke="#E0A93A" stroke-width="4"/><path d="M-30 -20 q-14 -18 -6 -34" fill="none"/></g>`;
@@ -3062,7 +3073,7 @@ function farm(p: Pal, id: string, name: string): Background {
         draw: (t, span) => {
           let o = hills(p, span, 880, 8, p.snow, 334, 900);
           o += `<path d="M520 880 Q600 1000 760 1300 M2240 880 Q2160 1000 2040 1300" fill="none" stroke="${p.snowShade}" stroke-width="40" stroke-linecap="round" opacity="0.7"/>`;
-          o += cow(260, 940, 0.9, false) + cow(780, 930, 0.8, true);
+          o += cowAt(260, 940, 0.9, false) + cowAt(780, 930, 0.8, true);
           o += hen(1240, 950, '#C8704F', false) + hen(1330, 966, '#FFFFFF', true) + hen(1420, 946, '#E0A93A', false);
           o += woodpile(p, 1700, 920, 1) + goat(1720, 870);
           // the sledge with milk churns
@@ -3078,8 +3089,8 @@ function farm(p: Pal, id: string, name: string): Background {
 }
 
 // ---------------------------------------------------------------- Lekrummet (the playroom)
-// The playroom in the west wing upstairs, next to Pysselrummet (§6), facing its west wall: two windows look out on
-// the snowy land west of the castle rise (as from Stora salen below). The rocking horse, the dolls' house, the toy
+// The playroom in the west wing upstairs, next to Pysselrummet (§6), on the courtyard side, facing its east wall:
+// two windows look across the courtyard to the east wing and Stjärntornet. The rocking horse, the dolls' house, the toy
 // box with its lid open, and the wooden model of the castle itself on a low table, built like the real one
 // (castleFront() in small: Istornet left, Stjärntornet right); building blocks and a spinning top on the rag rug, a
 // shelf of teddies and dolls, and the door to the craft room on the right.
@@ -3099,13 +3110,8 @@ function playroom(p: Pal, id: string, name: string): Background {
     magicLight: n ? 1 : 0.6,
     floor: { back: floorY / 1080, scale: 0.7, parallax: 0.92 },
     layers: [
-      // out of the windows: the snowy land west of the castle rise
-      {
-        depth: 0.5,
-        draw: (t, span) =>
-          sky(p, `${id}-sky`, span) + (n ? stars(t, span, 400, 40) + aurora(t, span) : '') + sunOrMoon(p, 1880, 330) +
-          hills(p, span, 540, 30, p.far, 341) + pineRow(p, span, 580, 120, 0.35, 0.5, 342) + hills(p, span, 620, 12, p.snow, 343, 700) + snowfall(t, span, 12, 0.8),
-      },
+      // out of the windows: across the courtyard to the east wing, with Stjärntornet at its north end (left)
+      { depth: 0.8, draw: (t, span) => courtyardView('left', false)(p, t, span) },
       {
         depth: 0.92,
         draw: (t, span) => {
