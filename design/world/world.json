@@ -140,8 +140,12 @@
       "kind": "sun",
       "x": 330,
       "y": 585,
-      "status": "planned",
-      "desc": "An island where it is always summer: warm sand, flower hills and lemonade stands. Olof's dream; the long trip there is a summer special."
+      "status": "built",
+      "desc": "An island where it is always summer: warm sand, flower hills and lemonade stands. Olof's dream; the long trip there is a summer special.",
+      "bg": [
+        "solon",
+        "solon-night"
+      ]
     },
     {
       "id": "blomsterslatten",
@@ -151,8 +155,12 @@
       "kind": "flowers",
       "x": 790,
       "y": 560,
-      "status": "planned",
-      "desc": "A flat land of tulip fields, canals and windmills where it is always spring. Its trading ships bring bulbs, cheese and news to the harbour."
+      "status": "built",
+      "desc": "A flat land of tulip fields, canals and windmills where it is always spring. Its trading ships bring bulbs, cheese and news to the harbour.",
+      "bg": [
+        "blomsterslatten",
+        "blomsterslatten-night"
+      ]
     },
     {
       "id": "tradlandet",
@@ -162,8 +170,12 @@
       "kind": "autumn",
       "x": 830,
       "y": 250,
-      "status": "planned",
-      "desc": "Endless forest beyond the mountain pass, forever in autumn colours. People live in tree houses joined by rope bridges; moose wander the paths."
+      "status": "built",
+      "desc": "Endless forest beyond the mountain pass, forever in autumn colours. People live in tree houses joined by rope bridges; moose wander the paths.",
+      "bg": [
+        "tradlandet",
+        "tradlandet-night"
+      ]
     },
     {
       "id": "angoarna",
@@ -173,8 +185,12 @@
       "kind": "steam",
       "x": 150,
       "y": 300,
-      "status": "planned",
-      "desc": "Green islands with sleepy, puffing hills and warm springs where you bathe in the snow. Puffins everywhere. Warmth in the middle of winter."
+      "status": "built",
+      "desc": "Green islands with sleepy, puffing hills and warm springs where you bathe in the snow. Puffins everywhere. Warmth in the middle of winter.",
+      "bg": [
+        "angoarna",
+        "angoarna-night"
+      ]
     },
     {
       "id": "isvidderna",
@@ -184,8 +200,12 @@
       "kind": "ice",
       "x": 560,
       "y": 50,
-      "status": "planned",
-      "desc": "The far north of eternal ice, where the northern lights are said to begin. The place Elsa's magic feels most at home: a once-in-a-season journey."
+      "status": "built",
+      "desc": "The far north of eternal ice, where the northern lights are said to begin. The place Elsa's magic feels most at home: a once-in-a-season journey.",
+      "bg": [
+        "isvidderna",
+        "isvidderna-night"
+      ]
     },
     {
       "id": "hamnstaden",

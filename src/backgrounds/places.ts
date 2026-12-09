@@ -1208,6 +1208,34 @@ export function tradingShip(p: Pal, sx0: number, sy0: number, s: number): string
     [sx - 200, sx - 80, sx + 40, sx + 160].map((wx) => `<circle cx="${wx}" cy="${sy - 10}" r="12" fill="${p.window}"/>`).join('') + `</g>` + `</g>`;
 }
 
+/** A harbour warehouse, as in Hamnen: tall, gabled, with loading doors one above the other and a hoist beam. */
+export function warehouse(p: Pal, x: number, base: number, w: number, h: number, col: string, rope = 0): string {
+  return `<g ${line(p)}><rect x="${x - w / 2}" y="${base - h}" width="${w}" height="${h}" fill="${col}"/>` +
+    `<path d="M${x - w / 2 - 14} ${base - h} L${x} ${base - h - w * 0.5} L${x + w / 2 + 14} ${base - h}Z" fill="${col}"/><path d="M${x - w / 2 - 14} ${base - h} L${x} ${base - h - w * 0.5} L${x + w / 2 + 14} ${base - h}" fill="none" stroke="${p.snow}" stroke-width="8"/>` +
+    `<rect x="${x - 34}" y="${base - h + 40}" width="68" height="80" fill="#8A5A3B"/><rect x="${x - 34}" y="${base - h + 160}" width="68" height="80" fill="#8A5A3B"/>` +
+    `<path d="M${x} ${base - h - w * 0.3} v-30 h90 v${60 + rope}" fill="none" stroke="#5A4A52" stroke-width="6"/><rect x="${x + 76}" y="${base - h - 6 + rope}" width="28" height="24" fill="#C99A6B"/>` +
+    `<rect x="${x - 50}" y="${base - 120}" width="100" height="120" fill="${p.night ? '#4A3F5E' : '#6B4A33'}"/></g>`;
+}
+/** A fish stall as at Hamnen's fish market: a counter under a blue-and-white awning, fish laid out on it. */
+export function fishStall(p: Pal, x: number, base: number, w = 460): string {
+  const x0 = x - w / 2, x1 = x + w / 2;
+  return `<g ${line(p)}><rect x="${x0}" y="${base - 90}" width="${w}" height="90" fill="#C99A6B"/>` +
+    `<path d="M${x0 - 20} ${base - 260} H${x1 + 20} L${x1} ${base - 200} H${x0}Z" fill="#5FA8D6"/>` +
+    Array.from({ length: Math.round(w / 100) }, (_, k) => `<path d="M${x0 + 20 + k * 100} ${base - 260} l-6 60" stroke="#FFFFFF" stroke-width="14" stroke-opacity="0.85"/>`).join('') +
+    `<path d="M${x0} ${base - 200} V${base - 90} M${x1} ${base - 200} V${base - 90}" stroke="#8A5A3B" stroke-width="10"/>` +
+    Array.from({ length: Math.round(w / 100) }, (_, k) => `<path d="M${x0 + 60 + k * 100} ${base - 110} q30 -20 60 0 q-30 20 -60 0 l-16 -10 v20Z" fill="${['#9AA3B8', '#F4A6B8', '#9AA3B8', '#C9CDE0'][k % 4]}"/>`).join('') + `</g>`;
+}
+/** Storgården's cow, as drawn there (white with dark patches, a bell). (x, y) = between the hooves. */
+export function cow(p: Pal, x: number, y: number, s: number, flip: boolean): string {
+  const white = p.night ? '#C9CDE6' : '#FFFFFF';
+  return `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})" ${line(p, 3 / s)}>` +
+    `<rect x="-90" y="-110" width="160" height="80" rx="34" fill="${white}"/><path d="M-60 -106 q20 30 50 10 q10 -10 -6 -18Z M20 -70 q30 -10 30 30 l-30 0Z" fill="#5A4A52" stroke="none"/>` +
+    `<path d="M-80 -40 V0 M-40 -40 V0 M30 -40 V0 M56 -40 V0" stroke="${white}" stroke-width="18" stroke-linecap="round"/><path d="M-80 -40 V0 M-40 -40 V0 M30 -40 V0 M56 -40 V0" fill="none"/>` +
+    `<path d="M60 -100 Q110 -150 130 -110 Q140 -70 110 -60 Q80 -60 70 -80Z" fill="${white}"/><ellipse cx="122" cy="-70" rx="22" ry="16" fill="#F4A6B8"/>` +
+    `<path d="M80 -126 l-14 -18 M112 -134 l10 -20" stroke="#E0B44A" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="-104" r="5" fill="#3A3440" stroke="none"/>` +
+    `<path d="M76 -82 q-6 26 10 36" fill="none" stroke="#5A4A52" stroke-width="4"/><circle cx="86" cy="-40" r="10" fill="#E0B44A"/>` +
+    `<path d="M-90 -90 q-30 10 -24 50" fill="none" stroke="#5A4A52" stroke-width="5"/></g>`;
+}
 // ---------------------------------------------------------------- Hamnen (the harbour)
 // On the quay looking south over the harbour to the fjord (docs/world-design.md §5): the warehouses on the left
 // (east), the fish market on the right (west), the fishing boats and the tall trading ship in the water, the harbour
@@ -1255,19 +1283,9 @@ function harbour(p: Pal, id: string, name: string): Background {
         depth: 0.85,
         draw: (_t, span) => {
           const base = 840;
-          const warehouse = (x: number, w: number, h: number, col: string) =>
-            `<g ${line(p)}><rect x="${x - w / 2}" y="${base - h}" width="${w}" height="${h}" fill="${col}"/>` +
-            `<path d="M${x - w / 2 - 14} ${base - h} L${x} ${base - h - w * 0.5} L${x + w / 2 + 14} ${base - h}Z" fill="${col}"/><path d="M${x - w / 2 - 14} ${base - h} L${x} ${base - h - w * 0.5} L${x + w / 2 + 14} ${base - h}" fill="none" stroke="${p.snow}" stroke-width="8"/>` +
-            `<rect x="${x - 34}" y="${base - h + 40}" width="68" height="80" fill="#8A5A3B"/><rect x="${x - 34}" y="${base - h + 160}" width="68" height="80" fill="#8A5A3B"/>` +
-            `<path d="M${x} ${base - h - w * 0.3} v-30 h90 v60" fill="none" stroke="#5A4A52" stroke-width="6"/><rect x="${x + 76}" y="${base - h - 6}" width="28" height="24" fill="#C99A6B"/>` +
-            `<rect x="${x - 50}" y="${base - 120}" width="100" height="120" fill="${p.night ? '#4A3F5E' : '#6B4A33'}"/>` + `</g>`;
-          let o = warehouse(-40, 260, 520, '#C8453C') + warehouse(260, 240, 470, '#F2C14E');
-          // the fish market: stalls under an awning, a sign with a fish
-          o += `<g ${line(p)}><rect x="${span - 760}" y="${base - 90}" width="460" height="90" fill="#C99A6B"/>` +
-            `<path d="M${span - 780} ${base - 260} H${span - 280} L${span - 300} ${base - 200} H${span - 760}Z" fill="#5FA8D6"/>` +
-            [0, 1, 2, 3, 4].map((k) => `<path d="M${span - 740 + k * 100} ${base - 260} l-6 60" stroke="#FFFFFF" stroke-width="14" stroke-opacity="0.85"/>`).join('') +
-            `<path d="M${span - 760} ${base - 200} V${base - 90} M${span - 300} ${base - 200} V${base - 90}" stroke="#8A5A3B" stroke-width="10"/>` +
-            [0, 1, 2, 3].map((k) => `<path d="M${span - 700 + k * 100} ${base - 110} q30 -20 60 0 q-30 20 -60 0 l-16 -10 v20Z" fill="#9AA3B8"/>`).join('') + `</g>`;
+          let o = warehouse(p, -40, base, 260, 520, '#C8453C') + warehouse(p, 260, base, 240, 470, '#F2C14E');
+          // the fish market: stalls under an awning
+          o += fishStall(p, span - 530, base, 460);
           return o;
         },
       },
@@ -2991,14 +3009,7 @@ function farm(p: Pal, id: string, name: string): Background {
   const n = p.night;
   const red = n ? '#8E3F48' : '#C8453C', redDark = n ? '#6E3036' : '#A8362F', white = n ? '#C9CDE6' : '#FFFFFF', roof = n ? '#3E3238' : '#4E3A3A';
   const L = (w = 3) => line(p, w);
-  const cow = (x: number, y: number, s: number, flip: boolean) =>
-    `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})" ${line(p, 3 / s)}>` +
-    `<rect x="-90" y="-110" width="160" height="80" rx="34" fill="${white}"/><path d="M-60 -106 q20 30 50 10 q10 -10 -6 -18Z M20 -70 q30 -10 30 30 l-30 0Z" fill="#5A4A52" stroke="none"/>` +
-    `<path d="M-80 -40 V0 M-40 -40 V0 M30 -40 V0 M56 -40 V0" stroke="${white}" stroke-width="18" stroke-linecap="round"/><path d="M-80 -40 V0 M-40 -40 V0 M30 -40 V0 M56 -40 V0" fill="none"/>` +
-    `<path d="M60 -100 Q110 -150 130 -110 Q140 -70 110 -60 Q80 -60 70 -80Z" fill="${white}"/><ellipse cx="122" cy="-70" rx="22" ry="16" fill="#F4A6B8"/>` +
-    `<path d="M80 -126 l-14 -18 M112 -134 l10 -20" stroke="#E0B44A" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="-104" r="5" fill="#3A3440" stroke="none"/>` +
-    `<path d="M76 -82 q-6 26 10 36" fill="none" stroke="#5A4A52" stroke-width="4"/><circle cx="86" cy="-40" r="10" fill="#E0B44A"/>` +
-    `<path d="M-90 -90 q-30 10 -24 50" fill="none" stroke="#5A4A52" stroke-width="5"/></g>`;
+  const cowAt = (x: number, y: number, s: number, flip: boolean) => cow(p, x, y, s, flip);
   const hen = (x: number, y: number, col: string, flip: boolean) =>
     `<g transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)" ${L(2.5)}><path d="M-30 -10 Q-34 -50 0 -50 Q16 -70 30 -54 Q40 -44 30 -30 Q24 -4 -6 -4Z" fill="${col}"/><path d="M14 -68 q4 -10 10 -2 q4 -8 8 2Z" fill="#D9453C"/>` +
     `<path d="M34 -48 l12 4 l-12 4Z" fill="#F2C14E"/><circle cx="22" cy="-52" r="3" fill="#3A3440" stroke="none"/><path d="M-4 -4 v14 M8 -4 v14" stroke="#E0A93A" stroke-width="4"/><path d="M-30 -20 q-14 -18 -6 -34" fill="none"/></g>`;
@@ -3062,7 +3073,7 @@ function farm(p: Pal, id: string, name: string): Background {
         draw: (t, span) => {
           let o = hills(p, span, 880, 8, p.snow, 334, 900);
           o += `<path d="M520 880 Q600 1000 760 1300 M2240 880 Q2160 1000 2040 1300" fill="none" stroke="${p.snowShade}" stroke-width="40" stroke-linecap="round" opacity="0.7"/>`;
-          o += cow(260, 940, 0.9, false) + cow(780, 930, 0.8, true);
+          o += cowAt(260, 940, 0.9, false) + cowAt(780, 930, 0.8, true);
           o += hen(1240, 950, '#C8704F', false) + hen(1330, 966, '#FFFFFF', true) + hen(1420, 946, '#E0A93A', false);
           o += woodpile(p, 1700, 920, 1) + goat(1720, 870);
           // the sledge with milk churns

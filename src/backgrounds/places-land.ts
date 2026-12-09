@@ -5,7 +5,7 @@
 import type { Background } from './index';
 import { softGlow } from './christmas';
 import { DAY, NIGHT, aurora, clouds, f, fence, hills, line, mound, pineRow, rock, sky, smoke, snowfall, stars, sunOrMoon, type Pal } from './kit';
-import { flame, frontSnow, gull, peaks, skyLayer, windmill } from './places';
+import { cow, flame, frontSnow, gull, peaks, skyLayer, windmill } from './places';
 import { birch } from './places-town';
 
 // ---------------------------------------------------------------- summer
@@ -30,17 +30,6 @@ export const flowers = (span: number, y0: number, y1: number, seed: number, n = 
   }).join('');
 const grass = (p: Pal, span: number, y: number) => `<path d="M-200 ${y} Q${span / 2} ${y - 20} ${span + 200} ${y} V1300 H-200Z" fill="${p.snow}" ${line(p)}/>`;
 
-/** Storgården's cow, as drawn there (white with dark patches, a bell). (x, y) = between the hooves. */
-export function cow(p: Pal, x: number, y: number, s: number, flip: boolean): string {
-  const white = p.night ? '#C9CDE6' : '#FFFFFF';
-  return `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})" ${line(p, 3 / s)}>` +
-    `<rect x="-90" y="-110" width="160" height="80" rx="34" fill="${white}"/><path d="M-60 -106 q20 30 50 10 q10 -10 -6 -18Z M20 -70 q30 -10 30 30 l-30 0Z" fill="#5A4A52" stroke="none"/>` +
-    `<path d="M-80 -40 V0 M-40 -40 V0 M30 -40 V0 M56 -40 V0" stroke="${white}" stroke-width="18" stroke-linecap="round"/><path d="M-80 -40 V0 M-40 -40 V0 M30 -40 V0 M56 -40 V0" fill="none"/>` +
-    `<path d="M60 -100 Q110 -150 130 -110 Q140 -70 110 -60 Q80 -60 70 -80Z" fill="${white}"/><ellipse cx="122" cy="-70" rx="22" ry="16" fill="#F4A6B8"/>` +
-    `<path d="M80 -126 l-14 -18 M112 -134 l10 -20" stroke="#E0B44A" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="-104" r="5" fill="#3A3440" stroke="none"/>` +
-    `<path d="M76 -82 q-6 26 10 36" fill="none" stroke="#5A4A52" stroke-width="4"/><circle cx="86" cy="-40" r="10" fill="#E0B44A"/>` +
-    `<path d="M-90 -90 q-30 10 -24 50" fill="none" stroke="#5A4A52" stroke-width="5"/></g>`;
-}
 const lanternPost = (p: Pal, t: number, x: number, y: number, s: number) =>
   (p.night ? softGlow(x, y - 150 * s, 120 * s, '#F6C945', 0.65) : '') +
   `<g ${line(p, 3)}><rect x="${f(x - 6 * s)}" y="${f(y - 130 * s)}" width="${f(12 * s)}" height="${f(130 * s)}" fill="#5A4A52"/>` +

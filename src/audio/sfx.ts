@@ -234,8 +234,8 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
     lowpass(x, 500);
   });
   // indoors the wind is only a faint murmur outside the windows
-  const indoors = /^(systrarnas-rum|koket|familjerummet|stjarntornet|istornet|tronsalen|stora-salen|matsalen|entrehallen|biblioteket|stallet|bageriet|vardshuset|lekrummet)/.test(place);
-  let out = scale(wind, place === 'hill' || place.startsWith('issjon') || place.startsWith('frusna-forsen') ? 0.9 : indoors ? 0.12 : 0.55);
+  const indoors = /^(systrarnas-rum|koket|familjerummet|stjarntornet|istornet|tronsalen|stora-salen|matsalen|entrehallen|biblioteket|stallet|bageriet|vardshuset|lekrummet|kapprummet|arbetsrummet|portrattgalleriet|skafferiet|vinden|hemliga-trappan|foraldrarnas-rum|gastrummet|langa-korridoren|trapphallen|balsalen|badrummet|pysselrummet|musikrummet|sagorummet|kladkammaren|syrummet|gamla-forradet|matkallaren|vedboden|kallargangen|saftkallaren|iskallaren|potatiskallaren|julforradet|sommarforradet|skidforradet|brunnskammaren|hemliga-gangen|verkstaden|klocktornet|leksaksboden|godisbutiken|smedjan|havsgrottan)/.test(place);
+  let out = scale(wind, place === 'hill' || /^(issjon|frusna-forsen|norrskensfjallet|fjallpasset|isvidderna)/.test(place) ? 0.9 : indoors ? 0.12 : 0.55);
   if (place === 'stream') {
     // a trickling stream: band-passed noise with gentle random gurgles
     const water = noiseBurst(seed + 1, seconds, (t) => 0.6 + 0.4 * Math.abs(Math.sin(t * 3.1) * Math.sin(t * 1.7)), (x) => bandpass(x, 1100, 0.6));
@@ -248,7 +248,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < drop.length && o + i < n; i++) out[o + i] += drop[i] * 0.06;
     }
   }
-  if (place === 'cabin-night' || /^(familjerummet|koket|stora-salen|matsalen|bageriet|vardshuset)/.test(place)) {
+  if (place === 'cabin-night' || /^(familjerummet|koket|stora-salen|matsalen|bageriet|vardshuset|smedjan|sagorummet|foraldrarnas-rum|arbetsrummet)/.test(place)) {
     // a warm crackle from the fire inside
     const rnd = noiseGen(seed + 3);
     for (let k = 0; k < seconds * 5; k++) {
@@ -258,7 +258,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < c.length && o + i < n; i++) out[o + i] += c[i] * 0.2;
     }
   }
-  if (/^(slottet|borggarden|stortorget|hamnen|bageriet|stavkyrkan|slottsbacken|vardshuset)/.test(place)) {
+  if (/^(slottet|borggarden|stortorget|hamnen|bageriet|stavkyrkan|slottsbacken|vardshuset|porten|utsikten|klocktornet|fisktorget|packhusen|fyren|skolan|leksaksboden|godisbutiken|smedjan|parken|batvarvet|balkongen)/.test(place)) {
     // the town's clock tower chiming far away now and then: the capital's sound (docs/world-design.md §4)
     for (let t = 4; t < seconds; t += 18) {
       [349.23, 440, 523.25].forEach((hz, k) => {
@@ -268,7 +268,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       });
     }
   }
-  if (place.startsWith('hamnen')) {
+  if (/^(hamnen|fisktorget|packhusen|fyren|batvarvet|slottsbryggan|klipptrappan|fiskelaget|fyrudden|salskaren|sandviken|solon|angoarna)/.test(place)) {
     // water lapping at the quay, and a gull now and then
     const lap = noiseBurst(seed + 7, seconds, (t) => 0.5 + 0.5 * Math.abs(Math.sin(t * 0.9)), (x) => bandpass(x, 500, 0.7));
     out = mix(out, scale(lap, 0.35));
@@ -281,7 +281,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       }
     }
   }
-  if (place.startsWith('istornet') || place.startsWith('frusna-forsen')) {
+  if (/^(istornet|frusna-forsen|iskallaren|havsgrottan|isvidderna)/.test(place)) {
     // icicles chiming softly now and then, high and glassy (at the falls: the organ of icicles)
     const rnd = noiseGen(seed + 6);
     for (let t = 1.5; t < seconds; t += 4 + Math.abs(rnd()) * 5) {
@@ -301,7 +301,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       }
     }
   }
-  if (place.startsWith('storgarden')) {
+  if (place.startsWith('storgarden') || place.startsWith('faboden')) {
     // the farm: a cowbell clonking now and then, and the hens clucking
     const rnd = noiseGen(seed + 11);
     for (let t = 2 + Math.abs(rnd()) * 2; t < seconds; t += 5 + Math.abs(rnd()) * 5) {
@@ -331,7 +331,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < snort.length && o + i < n; i++) out[o + i] += snort[i] * 0.25;
     }
   }
-  if (place.startsWith('issjon')) {
+  if (place.startsWith('issjon') || place.startsWith('storsjon')) {
     // the lake ice creaking now and then, deep and soft
     const rnd = noiseGen(seed + 9);
     for (let t = 2 + Math.abs(rnd()) * 4; t < seconds; t += 6 + Math.abs(rnd()) * 7) {
@@ -340,7 +340,7 @@ export function ambience(place: string, seconds: number, seed = 5): Float32Array
       for (let i = 0; i < creak.length && o + i < n; i++) out[o + i] += creak[i] * 0.05;
     }
   }
-  if (place === 'forest' || place === 'big-spruce' || place.startsWith('harangen') || place === 'slottstradgarden') {
+  if (place === 'forest' || place === 'big-spruce' || place === 'slottstradgarden' || /^(harangen|kokstradgarden|parken|urskogen|tradlandet|blomsterslatten|midsommarangen|vaderkvarnen|alvby)/.test(place)) {
     // a small winter bird now and then: "tsi-tsi"
     const rnd = noiseGen(seed + 4);
     for (let t = 2 + Math.abs(rnd()) * 3; t < seconds; t += 5 + Math.abs(rnd()) * 6) {

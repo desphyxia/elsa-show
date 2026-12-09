@@ -6,30 +6,13 @@
 import type { Background } from './index';
 import { softGlow } from './christmas';
 import { DAY, NIGHT, castleFar, clouds, f, hills, line, mound, pineRow, sky, smoke, snowfall, stars, sunOrMoon, type Pal } from './kit';
-import { clockTower, flame, frontSnow, gull, harbourLight, skyLayer, staveChurch, townFar, tradingShip } from './places';
+import { clockTower, fishStall, flame, frontSnow, gull, harbourLight, skyLayer, staveChurch, townFar, tradingShip, warehouse } from './places';
 import { COLS, crate, barrel, jar, room, shelf, table, type Ctx, type Two } from './rooms';
 
 const WOOD: Two = ['#B08868', '#6E5A70'];
 const WOOD_DARK: Two = ['#8A5A3B', '#4A3F5E'];
 
 // ---------------------------------------------------------------- shared town pieces
-/** A harbour warehouse, as in Hamnen: tall, gabled, with loading doors one above the other and a hoist beam. */
-export function warehouse(p: Pal, x: number, base: number, w: number, h: number, col: string, rope = 0): string {
-  return `<g ${line(p)}><rect x="${x - w / 2}" y="${base - h}" width="${w}" height="${h}" fill="${col}"/>` +
-    `<path d="M${x - w / 2 - 14} ${base - h} L${x} ${base - h - w * 0.5} L${x + w / 2 + 14} ${base - h}Z" fill="${col}"/><path d="M${x - w / 2 - 14} ${base - h} L${x} ${base - h - w * 0.5} L${x + w / 2 + 14} ${base - h}" fill="none" stroke="${p.snow}" stroke-width="8"/>` +
-    `<rect x="${x - 34}" y="${base - h + 40}" width="68" height="80" fill="#8A5A3B"/><rect x="${x - 34}" y="${base - h + 160}" width="68" height="80" fill="#8A5A3B"/>` +
-    `<path d="M${x} ${base - h - w * 0.3} v-30 h90 v${60 + rope}" fill="none" stroke="#5A4A52" stroke-width="6"/><rect x="${x + 76}" y="${base - h - 6 + rope}" width="28" height="24" fill="#C99A6B"/>` +
-    `<rect x="${x - 50}" y="${base - 120}" width="100" height="120" fill="${p.night ? '#4A3F5E' : '#6B4A33'}"/></g>`;
-}
-/** A fish stall as at Hamnen's fish market: a counter under a blue-and-white awning, fish laid out on it. */
-export function fishStall(p: Pal, x: number, base: number, w = 460): string {
-  const x0 = x - w / 2, x1 = x + w / 2;
-  return `<g ${line(p)}><rect x="${x0}" y="${base - 90}" width="${w}" height="90" fill="#C99A6B"/>` +
-    `<path d="M${x0 - 20} ${base - 260} H${x1 + 20} L${x1} ${base - 200} H${x0}Z" fill="#5FA8D6"/>` +
-    Array.from({ length: Math.round(w / 100) }, (_, k) => `<path d="M${x0 + 20 + k * 100} ${base - 260} l-6 60" stroke="#FFFFFF" stroke-width="14" stroke-opacity="0.85"/>`).join('') +
-    `<path d="M${x0} ${base - 200} V${base - 90} M${x1} ${base - 200} V${base - 90}" stroke="#8A5A3B" stroke-width="10"/>` +
-    Array.from({ length: Math.round(w / 100) }, (_, k) => `<path d="M${x0 + 60 + k * 100} ${base - 110} q30 -20 60 0 q-30 20 -60 0 l-16 -10 v20Z" fill="${['#9AA3B8', '#F4A6B8', '#9AA3B8', '#C9CDE0'][k % 4]}"/>`).join('') + `</g>`;
-}
 /** Through a shop window on Stortorget: the square's snowy cobbles and frozen fountain, the houses opposite and the clock tower. */
 export function squareView(p: Pal, t: number, span: number): string {
   let o = sky(p, 'room-sky-sq', span) + (p.night ? stars(t, span, 300, 30) : '') + clouds(p, span, 5);
