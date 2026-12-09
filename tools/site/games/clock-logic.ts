@@ -157,3 +157,35 @@ export function hint(target: number, got: number): string {
   if (tm === 45) return `Kvart i ${next} är strax innan ${next}. Den korta visaren är nästan framme vid ${next}.`;
   return 'Den korta visaren visar timmen. Vrid den till rätt siffra.';
 }
+
+// ---------------------------------------------------------------- what is said aloud
+// Every sentence the game says is recorded with the narrator's voice (tools/site-voice.ts); the game plays the
+// recordings in order. These builders are the only place the spoken sentences are made, so the list below and
+// the game always agree.
+export const ASK_SET = 'Kan du ställa klockan?';
+export const ASK_READ = 'Vad är klockan?';
+export const PRAISE = ['Rätt!', 'Precis!', 'Jättebra!', 'Snyggt!'];
+export const PRAISE_LATE = 'Nu blev det rätt!';
+export const ALMOST = 'Nästan!';
+export const setLine = (a: Activity, T: number) => `${a.text} ${timeWords(T)}.`;
+export const readLine = (a: Activity) => `${a.text}.`;
+export const revealLine = (T: number) => `Så här ser det ut när klockan är ${timeWords(T).replace(/^klockan /, '')}.`;
+export const levelUpLine = (from: number) => `Du kan ${LEVELS[from - 1].name.toLowerCase()}! Nu provar vi ${LEVELS[from].name.toLowerCase()}.`;
+
+/** Every time the game can ask for: each activity at each of its hours, at every quarter. */
+function allTasks(): { a: Activity; T: number }[] {
+  const minutes = [...new Set(LEVELS.flatMap((l) => l.minutes.map(([m]) => m)))];
+  const out: { a: Activity; T: number }[] = [];
+  for (const a of ACTIVITIES) for (let h = a.from; h <= a.to; h++) for (const m of minutes) out.push({ a, T: norm((h % 12) * 60 + m) });
+  return out;
+}
+/** All sentences the clock game can say, each once. */
+export function voiceLines(): string[] {
+  const lines = new Set<string>([ASK_SET, ASK_READ, ...PRAISE, PRAISE_LATE, ALMOST]);
+  const tasks = allTasks();
+  for (const { a, T } of tasks) { lines.add(setLine(a, T)); lines.add(readLine(a)); lines.add(sayTime(T)); lines.add(revealLine(T)); }
+  // hints: for every right time, a wrong long hand and a wrong short hand
+  for (const { T } of tasks) { lines.add(hint(T, norm(T + 15))); lines.add(hint(T, norm(T + 60))); }
+  for (let l = 1; l < LEVELS.length; l++) lines.add(levelUpLine(l));
+  return [...lines];
+}

@@ -3,6 +3,7 @@
 import { CHARACTERS } from '../../../src/characters';
 import { expressionState, renderCharacter } from '../../../src/rig/render';
 import type { Expression } from '../../../src/rig/types';
+import VOICE from '../../../assets/site-voice/manifest.json';
 
 export interface GameCtx {
   /** The element the game fills (full screen). */
@@ -31,29 +32,46 @@ export function character(id: string, expr: Expression = 'glad', pose = 'idle'):
 }
 
 // ---------------------------------------------------------------- reading aloud
-let voice: SpeechSynthesisVoice | null | undefined;
-function swedishVoice(): SpeechSynthesisVoice | null {
-  if (voice !== undefined && voice) return voice;
-  const all = typeof speechSynthesis !== 'undefined' ? speechSynthesis.getVoices() : [];
-  voice = all.find((v) => /^sv/i.test(v.lang) && /alva|klara|astrid/i.test(v.name)) ?? all.find((v) => /^sv/i.test(v.lang)) ?? null;
-  return voice;
+// Every sentence is a recording by the show's narrator (tools/site-voice.ts), played one after the other.
+const recordings: Record<string, string> = VOICE;
+const decoded = new Map<string, Promise<AudioBuffer | null>>();
+function recording(text: string): Promise<AudioBuffer | null> {
+  const file = recordings[text];
+  const a = audio();
+  if (!file || !a) return Promise.resolve(null);
+  if (!decoded.has(file)) {
+    decoded.set(file, fetch(`voice/${file}`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.statusText))))
+      .then((buf) => new Promise<AudioBuffer | null>((res) => a.decodeAudioData(buf, res, () => res(null))))
+      .catch(() => { decoded.delete(file); return null; }));
+  }
+  return decoded.get(file)!;
 }
-if (typeof speechSynthesis !== 'undefined') speechSynthesis.addEventListener?.('voiceschanged', () => { voice = undefined; });
-/** Read a text aloud in Swedish, if the device can. */
-export function speak(text: string): void {
-  try {
-    if (typeof speechSynthesis === 'undefined') return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'sv-SE';
-    const v = swedishVoice();
-    if (v) u.voice = v;
-    u.rate = 0.92;
-    u.pitch = 1.05;
-    speechSynthesis.speak(u);
-  } catch { /* no voice: the words are on the screen */ }
+let playing: AudioBufferSourceNode[] = [];
+let turn = 0;
+/** Say these sentences, in order, in the narrator's voice (stopping whatever was being said). */
+export async function speak(lines: string[]): Promise<void> {
+  hush();
+  const mine = turn;
+  const a = audio();
+  if (!a) return;
+  const bufs = await Promise.all(lines.map(recording));
+  if (mine !== turn) return;
+  let at = a.currentTime + 0.05;
+  for (const b of bufs) {
+    if (!b) continue;
+    const src = a.createBufferSource();
+    src.buffer = b;
+    src.connect(a.destination);
+    src.start(at);
+    playing.push(src);
+    at += b.duration + 0.25;
+  }
 }
-export const hush = () => { try { speechSynthesis.cancel(); } catch { /* ignore */ } };
+export const hush = () => { turn++; for (const s of playing) { try { s.stop(); } catch { /* already done */ } } playing = []; };
+/** Fetch sentences ahead, so they start without a wait. */
+export const preload = (lines: string[]) => { for (const l of lines) void recording(l); };
+/** Whether a sentence has a recording. */
+export const recorded = (text: string) => !!recordings[text];
 
 // ---------------------------------------------------------------- sounds (made, not loaded)
 let ac: AudioContext | null = null;

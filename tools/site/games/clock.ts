@@ -1,7 +1,7 @@
 // Klockan: the clock game in Klocktornet. Someone in the world is going somewhere at a time; the child sets the
 // clock (or reads it). Whole hours, then half past, then quarter past and quarter to, then all of them mixed.
 import * as K from './clock-logic';
-import { character, esc, hush, load, save, sfx, speak, wakeAudio, type Game, type GameCtx } from './kit';
+import { character, esc, hush, load, preload, save, sfx, speak, wakeAudio, type Game, type GameCtx } from './kit';
 
 interface Saved { level: number; progress: number; stars: number; n: number }
 
@@ -83,13 +83,15 @@ export const clockGame: Game = {
     };
     const who = (expr: Parameters<typeof character>[1], pose = 'idle') => { $('.figure').innerHTML = character(task.activity.who, expr, pose); };
     /** The bubble: the time words stand out, and the whole thing is read aloud. */
-    const say = (html: string, text: string) => { $('.say').innerHTML = html; speak(text); $('.say').dataset.text = text; };
+    let spoken: string[] = [];
+    const say = (html: string, lines: string[]) => { $('.say').innerHTML = html; spoken = lines; speak(lines); };
     const timeHtml = (t: number) => `<b>${esc(K.timeWords(t))}</b>`;
 
     function next() {
       done = false; tries = 0;
       task = K.makeTask(st.level, st.n, Math.random, lastT);
       lastT = task.T;
+      preload([...K.PRAISE, K.PRAISE_LATE, K.ALMOST, K.sayTime(task.T)]);
       const night = task.hour24 >= 17 || task.hour24 < 6;
       $<HTMLImageElement>('.gbg').src = ctx.still(task.activity.place);
       host.classList.toggle('night', night);
@@ -102,12 +104,12 @@ export const clockGame: Game = {
         do { T = st.level === 1 ? Math.floor(Math.random() * 12) * 60 : Math.floor(Math.random() * 48) * 15; } while (T === task.T);
         clock.classList.add('settable');
         act.innerHTML = `<button class="gbtn go" data-act="check">Klar!</button>`;
-        say(`${esc(task.activity.text)} ${timeHtml(task.T)}.<br><small>Kan du ställa klockan?</small>`, `${task.activity.text} ${K.timeWords(task.T)}. Kan du ställa klockan?`);
+        say(`${esc(task.activity.text)} ${timeHtml(task.T)}.<br><small>${K.ASK_SET}</small>`, [K.setLine(task.activity, task.T), K.ASK_SET]);
       } else {
         T = task.T;
         clock.classList.remove('settable');
         act.innerHTML = task.options!.map((o) => `<button class="gbtn opt" data-t="${o}">${esc(cap(K.timeWords(o)))}</button>`).join('');
-        say(`${esc(task.activity.text)}.<br><small>Vad är klockan?</small>`, `${task.activity.text}. Vad är klockan?`);
+        say(`${esc(task.activity.text)}.<br><small>${K.ASK_READ}</small>`, [K.readLine(task.activity), K.ASK_READ]);
       }
       draw();
     }
@@ -126,9 +128,9 @@ export const clockGame: Game = {
       setTimeout(() => clock.classList.remove('happy'), 900);
       const m = task.T % 60;
       if (m === 0) sfx.bell(Math.floor(task.T / 60) || 12); else sfx.ding();
-      const praise = first ? ['Rätt!', 'Precis!', 'Jättebra!', 'Snyggt!'][st.n % 4] : 'Nu blev det rätt!';
-      const lead = up ? `Du kan ${K.LEVELS[st.level - 2].name.toLowerCase()}! Nu provar vi ${K.LEVELS[st.level - 1].name.toLowerCase()}.` : '';
-      say(`${praise} ${esc(K.sayTime(task.T))}${lead ? `<br><small>${esc(lead)}</small>` : ''}`, `${praise} ${K.sayTime(task.T)} ${lead}`);
+      const praise = first ? K.PRAISE[st.n % K.PRAISE.length] : K.PRAISE_LATE;
+      const lead = up ? K.levelUpLine(st.level - 1) : '';
+      say(`${praise} ${esc(K.sayTime(task.T))}${lead ? `<br><small>${esc(lead)}</small>` : ''}`, [praise, K.sayTime(task.T), ...(lead ? [lead] : [])]);
       if (up) setTimeout(() => sfx.hooray(), m === 0 ? 600 * (Math.floor(task.T / 60) || 12) : 500);
       $('.gactions').innerHTML = `<button class="gbtn next" data-act="next">Nästa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`;
       showStars();
@@ -142,13 +144,13 @@ export const clockGame: Game = {
         // show how it looks, then go on without a star
         done = true;
         T = task.T; draw(true);
-        say(`Så här ser det ut: ${timeHtml(task.T)}.`, `Så här ser det ut när klockan är ${K.timeWords(task.T).replace(/^klockan /, '')}.`);
+        say(`Så här ser det ut: ${timeHtml(task.T)}.`, [K.revealLine(task.T)]);
         $('.gactions').innerHTML = `<button class="gbtn next" data-act="next">Nästa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`;
         st.n += 1; save('klockan', st);
         return;
       }
       const h = K.hint(task.T, got);
-      say(`Nästan! ${esc(h)}`, `Nästan! ${h}`);
+      say(`${K.ALMOST} ${esc(h)}`, [K.ALMOST, h]);
     }
     function flyStar() {
       const s = document.createElement('div');
@@ -196,7 +198,7 @@ export const clockGame: Game = {
       wakeAudio();
       const act = b.dataset.act;
       if (act === 'close') return ctx.close();
-      if (act === 'again') return speak($('.say').dataset.text ?? '');
+      if (act === 'again') return speak(spoken);
       if (act === 'levels') { $('.glevels').hidden = !$('.glevels').hidden; return; }
       if (b.dataset.level) { st.level = +b.dataset.level; st.progress = 0; save('klockan', st); $('.glevels').hidden = true; showStars(); next(); return; }
       if (act === 'next') return next();

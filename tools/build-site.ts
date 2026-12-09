@@ -40,6 +40,10 @@ const page = fs.readFileSync(path.join(ROOT, 'tools/site/index.template.html'), 
   .replace('<!--MAPS-->', () => maps);
 fs.writeFileSync(path.join(OUT, 'index.html'), page);
 fs.copyFileSync(path.join(ROOT, 'tools/site/icon.svg'), path.join(OUT, 'icon.svg'));
+// the narrator's recordings of everything the games say (tools/site-voice.ts)
+const VOICE = path.join(ROOT, 'assets/site-voice');
+fs.mkdirSync(path.join(OUT, 'voice'), { recursive: true });
+for (const f of fs.readdirSync(VOICE)) if (f.endsWith('.mp3')) fs.copyFileSync(path.join(VOICE, f), path.join(OUT, 'voice', f));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 const kb = (f: string) => `${(fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0)} KB`;
 console.log(`wrote out/site: index.html ${kb('index.html')}, scenes.js ${kb('scenes.js')}, games.js ${kb('games.js')}`);
