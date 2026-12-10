@@ -57,6 +57,29 @@ class Rig:
         ob.matrix_world = world
         return ob
 
+    def skin(self, ob, weights):
+        """Let one soft piece bend with several bones (a body that flows into its legs).
+        weights = {bone: [weight per vertex]}; call before the piece gets its outline shell."""
+        bpy.context.view_layer.update()
+        world = ob.matrix_world.copy()
+        ob.parent = self.ob
+        ob.parent_type = 'OBJECT'
+        ob.matrix_parent_inverse = self.ob.matrix_world.inverted()
+        ob.matrix_world = world
+        for bone, ws in weights.items():
+            vg = ob.vertex_groups.new(name=bone)
+            for i, w in enumerate(ws):
+                if w > 1e-4:
+                    vg.add([i], min(w, 1.0), 'REPLACE')
+        mod = ob.modifiers.new('rig', 'ARMATURE')
+        mod.object = self.ob
+        mod.use_vertex_groups = True
+        mod.use_bone_envelopes = False
+        i = ob.modifiers.find('rig')
+        if i > 0:
+            ob.modifiers.move(i, 0)  # bend first, then any outline shell
+        return ob
+
     def pose(self, rotations, reset=True):
         """rotations: {bone: (x, y, z) degrees in armature axes, relative to rest}."""
         if reset:

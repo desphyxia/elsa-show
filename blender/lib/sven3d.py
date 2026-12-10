@@ -43,6 +43,40 @@ class Sven(human3d.Human):
         self.rig.pose(rotations)
 
 
+MB_SURFACE = 0.575  # a metaball's surface lies at this fraction of its reach (stiffness 2, threshold 0.6)
+
+
+def _smooth(t):
+    t = min(1.0, max(0.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def blend(k, name, shapes, mat):
+    """One smooth mesh from overlapping ellipsoids [(centre, radii, rotation or None)] that flow
+    into each other where they meet (a metaball surface, turned into a plain mesh)."""
+    mb = bpy.data.metaballs.new(name)
+    mb.resolution = mb.render_resolution = 0.035 if k.style == 'paper' else 0.009
+    ob = bpy.data.objects.new('blend_tmp', mb)
+    bpy.context.collection.objects.link(ob)
+    for c, r, q in shapes:
+        el = mb.elements.new(type='ELLIPSOID')
+        el.co = c
+        el.radius = 1.0
+        el.stiffness = 2.0
+        el.size_x, el.size_y, el.size_z = (v / MB_SURFACE for v in r)
+        if q is not None:
+            el.rotation = q
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    me.name = name
+    bpy.data.objects.remove(ob)
+    bpy.data.metaballs.remove(mb)
+    out = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(out)
+    out.data.materials.clear()
+    return out
+
+
 def build(k, at=(0, 0, 0), look_at=None):
     o = Vector(at)
     H = Sven('sven')
@@ -98,19 +132,48 @@ def build(k, at=(0, 0, 0), look_at=None):
     rig.build()
 
     # ------------------------------------------------------------------ body, legs, tail
-    body = k.ellipsoid('sven.body', body_c, body_r, fur)
-    rig.attach(body, 'body')
+    # the body and the four upper legs are one soft surface: each thigh swells out of the body's
+    # underside like a shoulder or a haunch, and the skin bends with the leg bones
+    knees = {}
+    shapes = [(body_c, body_r, None)]
+    for name, (x, y) in legs.items():
+        back = name.startswith('b')
+        top = o + Vector((x, y, 0.7))
+        knee = o + Vector((x + (0.035 if back else -0.01), y, 0.33))  # hind legs: the hock points backward
+        knees[name] = knee
+        axis = (knee - top).normalized()
+        c = top + axis * ((top.z - 0.5) / -axis.z)  # widest just under the belly line, tapering into the knee
+        shapes.append((c, Vector((0.125, 0.09, 0.22)) if back else Vector((0.105, 0.08, 0.22)), axis.to_track_quat('Z', 'Y')))
+    trunk = blend(k, 'sven.body', shapes, fur)
+    weights = {f'leg.{n}': [] for n in legs}
+    weights['body'] = []
+    for v in trunk.data.vertices:
+        p = v.co
+        ws = {}
+        for name, (x, y) in legs.items():
+            # the leg's share: none up on the body, all of it a little below the belly line, near this leg
+            zb = body_c.z - body_r.z * math.sqrt(max(0.0, 1 - ((x - body_c.x) / body_r.x) ** 2))
+            down = _smooth((zb + 0.09 - p.z) / 0.11)
+            a = knees[name]
+            lx = x + (a.x - x) * min(1.0, max(0.0, (0.6 - p.z) / (0.6 - a.z)))
+            near = 1.0 - _smooth((math.hypot(p.x - lx, p.y - y) - 0.11) / 0.07)
+            ws[name] = down * near
+        total = sum(ws.values())
+        if total > 1.0:
+            ws = {n: w / total for n, w in ws.items()}
+        for n, w in ws.items():
+            weights[f'leg.{n}'].append(w)
+        weights['body'].append(max(0.0, 1.0 - sum(ws.values())))
+    rig.skin(trunk, weights)
+    k._finish(trunk, fur)
     rig.attach(k.ellipsoid('sven.belly', body_c + Vector((-0.02, -0.0, -0.08)), (0.36, 0.215, 0.17), cream, outline=False), 'body')
     shag = k.mat('sven.shag', '#E9DCC0', 'fabric')
     for name, (x, y) in legs.items():
-        mat = fur_dark if y > 0 else fur  # the far legs a shade darker, as in the 2D design
+        mat = fur  # the same fur as the body the legs grow out of
         back = name.startswith('b')
-        top = o + Vector((x, y, 0.62))
-        knee = o + Vector((x + (0.035 if back else -0.01), y, 0.33))  # hind legs: the hock points backward
+        knee = knees[name]
         fet = o + Vector((x - (0.01 if back else 0.0), y, 0.1))
-        # a muscular upper leg that blends into the body, a knee, a slim cannon bone, a fetlock
-        rig.attach(k.lathe('sven.thigh', top + Vector((0, 0, 0.04)), knee - top - Vector((0, 0, 0.04)),
-                           [(0, 0.13 if back else 0.11), (0.35, 0.105 if back else 0.09), (0.8, 0.066), (1, 0.058)], mat), f'leg.{name}')
+        # a knee, a slim cannon bone, a fetlock
         rig.attach(k.ellipsoid('sven.knee', knee, (0.06, 0.058, 0.062), mat, outline=False), f'shin.{name}')
         rig.attach(k.lathe('sven.cannon', knee, fet - knee, [(0, 0.052), (0.5, 0.044), (1, 0.046)], mat), f'shin.{name}')
         rig.attach(k.lump('sven.fetlock', fet + Vector((0.01, 0, 0.005)), (0.062, 0.058, 0.05), shag, seed=hash(name) % 50, rough=0.3), f'shin.{name}')
