@@ -25,6 +25,8 @@ export function timeWords(T: number): string {
   }
 }
 /** The same, as the answer to "Vad är klockan?": "Klockan är halv fyra." */
+/** The time in digits, as on a digital clock: 3:00, 3:30, 12:45. */
+export const digital = (T: number) => `${Math.floor(T / 60) % 12 || 12}:${String(T % 60).padStart(2, '0')}`;
 export const sayTime = (T: number) => `Klockan är ${timeWords(T).replace(/^klockan /, '')}.`;
 
 export const norm = (T: number) => ((Math.round(T) % 720) + 720) % 720;

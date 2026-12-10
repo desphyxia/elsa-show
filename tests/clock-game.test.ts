@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { LEVELS, angleOf, dragHour, dragMinute, hourAngle, makeTask, minuteAngle, readOptions, sayTime, timeWords } from '../tools/site/games/clock-logic';
+import { LEVELS, angleOf, digital, dragHour, dragMinute, hourAngle, makeTask, minuteAngle, readOptions, sayTime, timeWords } from '../tools/site/games/clock-logic';
 
 const t = (h: number, m: number) => h * 60 + m;
 
@@ -16,6 +16,13 @@ test('Swedish clock words, with half past and quarter to said with the next hour
   assert.equal(timeWords(t(12, 30)), 'halv ett');
   assert.equal(sayTime(t(7, 30)), 'Klockan är halv åtta.');
   assert.equal(sayTime(t(8, 0)), 'Klockan är åtta.');
+});
+
+test('the answer buttons show the time in digits', () => {
+  assert.equal(digital(t(3, 0)), '3:00');
+  assert.equal(digital(t(3, 30)), '3:30');
+  assert.equal(digital(t(0, 45)), '12:45');
+  assert.equal(digital(t(11, 15)), '11:15');
 });
 
 test('the hands: the hour hand moves on between the hours', () => {
