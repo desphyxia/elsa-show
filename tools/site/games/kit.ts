@@ -12,6 +12,8 @@ export interface GameCtx {
   close(): void;
   /** A still picture of a place (a data: URL), for backdrops. */
   still(id: string): string;
+  /** A map level to play on: its drawing (an <svg>) and its places with their map positions. */
+  map?(level: string): { svg: string; places: { id: string; name: string; x: number; y: number }[] };
 }
 export interface Game {
   id: string;
@@ -37,6 +39,7 @@ const recordings: Record<string, string> = VOICE;
 const decoded = new Map<string, Promise<AudioBuffer | null>>();
 function recording(text: string): Promise<AudioBuffer | null> {
   const file = recordings[text];
+  if (!file) console.warn('Ingen inspelning:', text); // every sentence should be in a game's voiceGroups (games/voices.ts)
   const a = audio();
   if (!file || !a) return Promise.resolve(null);
   if (!decoded.has(file)) {
@@ -106,6 +109,14 @@ export const sfx = {
   tick() { tone(0, 1800, 0.04, 0.03); },
   /** A little fanfare for a new level. */
   hooray() { [523, 659, 784, 1046].forEach((f, i) => tone(i * 0.13, f, 0.6, 0.14, BELL)); },
+  /** A piano-like note. */
+  note(freq: number, dur = 0.6, at = 0) { tone(at, freq, dur, 0.2, [[1, 1], [2, 0.3], [3, 0.12]]); },
+  /** A drum beat. */
+  drum(at = 0) { tone(at, 110, 0.25, 0.35, [[1, 1], [1.6, 0.4]]); tone(at, 2400, 0.03, 0.04); },
+  /** A coin on the counter. */
+  coin() { tone(0, 2093, 0.18, 0.08, BELL); tone(0.05, 2637, 0.25, 0.06, BELL); },
+  /** Something put down. */
+  pop() { tone(0, 660, 0.09, 0.08); },
 };
 /** Wake the sound on the first touch (phones only allow it then). */
 export const wakeAudio = () => { audio(); };
