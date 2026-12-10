@@ -91,6 +91,10 @@ To rename the kingdom, the capital or the castle, change `names` in `world.json`
    | Storgården's cows | `cow()` (places.ts) | Fäboden |
    | Kristoffer's ice tongs | the same drawing | Iskällaren (on their hook), Smedjan (in for mending) |
    | The Sven sign (a carrot with antlers, crossed out) | the same drawing | Potatiskällaren, Köksträdgården |
+   | Storgården (`storgarden`, `storgarden-night`) | the place itself (`renderFlat()`), with the haystack `haystack()` and the windmill `windmill()` | Anna's telescope in Stjärntornet (episode 4: `scope-view-farm`, `scope-view-farm-night` in `src/props/farm.ts`) |
+   | Klocktornet (`klocktornet`), from Stjärntornet | `clockTower()` and `townFar()` | Anna's telescope (`scope-view-clock`, upside down, and tiny the wrong way round) |
+   | Riket, the kingdom map (`2-kingdom.svg`) | the generated map itself (`tools/map-module.ts` → `src/backgrounds/map-kingdom.ts`) | Kartan (`kartan`, the map on the king's desk in Arbetsrummet), never a redrawn copy |
+   | Getrud, Storgården's goat | `goat()` on the woodpile (places.ts); her kid `stjarna` (`src/characters/goat.ts`) has her off-white coat and red collar with a bell | Storgården, Anna's telescope |
 
    Add a row whenever a new place shows up in another place's background.
 

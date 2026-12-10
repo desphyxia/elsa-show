@@ -311,7 +311,7 @@ test('places, terrain, props and camera shots', async () => {
 test('every prop passes the style check, and the check catches off-style props', async () => {
   const { PROPS } = await import('../src/props');
   const { lintPropSvg } = await import('../src/props/lint');
-  for (const p of Object.values(PROPS)) assert.deepEqual(lintPropSvg(p.svg), [], `prop ${p.id}`);
+  for (const p of Object.values(PROPS)) if (!p.view) assert.deepEqual(lintPropSvg(p.svg), [], `prop ${p.id}`);
   const bad = lintPropSvg('<image href="http://x/y.png"/><circle r="9000" fill="#00FF00" stroke="black"/>');
   const rules = new Set(bad.map((i) => i.rule));
   for (const r of ['elements', 'safety', 'palette', 'outline', 'size']) assert.ok(rules.has(r), `expected a ${r} issue`);

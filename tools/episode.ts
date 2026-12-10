@@ -5,6 +5,7 @@
 //   --no-sound  skip music and sound effects (voices only)
 //   --draft     half resolution, about twice as fast (for checking timing and staging) -> out/<name>-draft.mp4
 //   --scene N   render only scene N (0 = the first), e.g. to check a fix -> out/<name>-scene-N.mp4
+//   --timeline-only  stop after the voices and the timeline (out/<name>.timeline.json): for checking timings
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -114,6 +115,7 @@ if (!flag('--no-sound')) {
 }
 fs.writeFileSync(outFile.replace(/\.mp4$/, '.timeline.json'), JSON.stringify(timeline));
 console.log(`  Tidslinje: ${timeline.durationInFrames} frames = ${(timeline.durationInFrames / timeline.fps).toFixed(1)} s`);
+if (flag('--timeline-only')) process.exit(0);
 
 // 5. render
 const browserExecutable =

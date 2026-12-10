@@ -1,8 +1,8 @@
 # Avsnitt 4: Vad ser du, Anna?
 
-*Manus, utkast 1 (förslag). Cirka 7 minuter. Efter idén: Anna tittar långt bort i stjärnkikaren och ser en plats som står på kartan. De åker dit och gör något roligt. Kristoffer är sjuk och kan inte följa med, men de får något på Storgården som de tar med hem till honom.*
+*Manus, så som avsnittet är byggt (`scripts/ep04.json`). Cirka 9 minuter. Efter idén: Anna tittar långt bort i stjärnkikaren och ser en plats som står på kartan. De åker dit och gör något roligt. Kristoffer är sjuk och kan inte följa med, men de får något på Storgården som de tar med hem till honom.*
 
-**Medverkande:** BERÄTTARE · ELSA · ANNA · OLOF · KRISTOFFER · DROTTNINGEN (Hiduna) · KUNGEN (Agnarr) · SVEN (pratar inte, fnyser och visar med öronen) · **STINA**, bondmora på Storgården (ny) · geten **GETRUD** och hennes killing (nya, pratar inte)
+**Medverkande:** BERÄTTARE · ELSA · ANNA · OLOF · KRISTOFFER · DROTTNINGEN (Hiduna) · KUNGEN (Agnarr) · SVEN (pratar inte, fnyser och visar med öronen) · **STINA**, bondmora på Storgården (ny) · geten **GETRUD** (den ritade geten på vedtraven) och hennes killing **STJÄRNA** (ny, pratar inte, bräker)
 
 *Kursiv text = vad som syns och händer. Röster i VERSALER. Ljudeffekter i [hakparentes].*
 
@@ -52,7 +52,9 @@
 
 **KRISTOFFER:** Du tittar i fel ände, Olof.
 
-*Kristoffer rycker till. Han nyser så att stjärnkartorna fladdrar. [ATJOO]*
+**KRISTOFFER:** A… atjoo!
+
+*Han nyser så att stjärnkartorna fladdrar.*
 
 **ELSA:** Prosit!
 
@@ -62,11 +64,11 @@
 
 **ANNA:** Långt bort finns en väderkvarn. Den snurrar!
 
-**ANNA:** Och ett jättestort rött hus. Och kossor!
+**ANNA:** Och ett jättestort rött hus. Och höns!
 
-**ANNA:** *(flämtar)* Och en pytteliten get! Den hoppar upp på en höstack!
+**ANNA:** *(flämtar)* Och en pytteliten get! Den står på en höstack!
 
-**OLOF:** En get som hoppar på en höstack? Det vill jag också!
+**OLOF:** En get på en höstack? Där vill jag också stå!
 
 **ANNA:** Vad heter det där stället?
 
@@ -76,25 +78,35 @@
 
 ## SCEN 2. ARBETSRUMMET, FÖRMIDDAG
 
-*Kungens arbetsrum. Den stora globen, skrivbordet med fjäderpennan, och på väggen kartan över hela riket. Kungen rullar ut en stor karta på skrivbordet. Alla samlas runt den.*
+*Kungens arbetsrum. Den stora globen, skrivbordet med fjäderpennan, och på väggen kartan över hela riket. Alla samlas runt skrivbordet.*
 
 **BERÄTTARE:** Det här är kungens arbetsrum. Här finns kartan över hela riket.
 
-**KUNGEN:** Här är slottet. Och kikaren tittade… åt det här hållet.
+**KUNGEN:** Titta här, Anna.
 
-*Kungen drar fingret från slottet, längs stranden, österut.*
+*Kartan, nära (`kartan`). En guldring runt slottet.*
+
+**KUNGEN:** Här är slottet.
+
+**KUNGEN:** Och kikaren tittade… åt det här hållet.
+
+*Prickar ritar sig från slottet, över ån, söderut.*
 
 **BERÄTTARE:** Kan du hjälpa Anna? Leta efter ett rött hus och en väderkvarn.
 
-**ANNA:** Där! Ett rött hus! Och väderkvarnen bakom!
+**ANNA:** Där! Ett rött hus! Och en väderkvarn bredvid!
+
+*En guldring runt Storgården.*
 
 **KUNGEN:** Kan du läsa vad det står?
 
-**ANNA:** *(läser långsamt)* S… T… O… R… Stor-går-den. Storgården!
+**ANNA:** *(läser långsamt)* Ess. Te. O. Ärr…
+
+**ANNA:** Stor… går… den. Storgården!
 
 **KUNGEN:** *(stolt)* Det är rätt.
 
-*Drottningen kommer in genom dörren.*
+*Tillbaka i arbetsrummet. Drottningen kommer in genom dörren.*
 
 **DROTTNINGEN:** Storgården? Där bor Stina, med sina kor och höns.
 
@@ -104,7 +116,7 @@
 
 **KUNGEN:** Det är en slädtur bort. Vi kan åka nu på förmiddagen.
 
-**OLOF:** Får jag hoppa på höstacken?
+**OLOF:** Får jag hoppa i höstacken?
 
 **KUNGEN:** *(skrattar)* Det får du fråga Stina.
 
@@ -120,7 +132,9 @@
 
 **KRISTOFFER:** *(sätter sig upp)* Storgården? Där bor ju Getrud. Sven kommer att bli så—
 
-*Han nyser. [ATJOO] Och en gång till. [ATJOO]*
+**KRISTOFFER:** A… atjoo!
+
+**KRISTOFFER:** Atjoo!
 
 *Drottningen lägger handen på hans panna.*
 
@@ -136,7 +150,7 @@
 
 **KRISTOFFER:** *(torrt)* Han gillar morötter.
 
-*Elsa tar en handduk från tvättstället. Hon blåser försiktigt på den. Frost glittrar i tyget. [GLITTERKLANG] Hon lägger den på Kristoffers panna.*
+*Elsa tar en handduk. Hon blåser försiktigt på den. Frost glittrar i tyget. [GLITTERKLANG] Hon lägger den på Kristoffers panna.*
 
 **ELSA:** Lite svalt. För pannan.
 
@@ -174,9 +188,9 @@
 
 *Sven fnyser och drar iväg. Pulkan glider ut genom porten. [BJÄLLROR]*
 
-*Kartan: en prickad linje ritar sig från slottet, längs stranden, ut till Storgården.*
+*Kartan: den lilla pulkan med Sven glider från slottet, över ån och söderut, och prickarna ritar sig efter den ut till Storgården (regel 6).*
 
-**BERÄTTARE:** Längs stranden, förbi fälten, ända bort till Storgården.
+**BERÄTTARE:** Över ån, förbi fälten, ända bort till Storgården.
 
 ---
 
@@ -186,7 +200,7 @@
 
 **STINA:** Nej men titta! Välkomna till Storgården!
 
-*Geten Getrud står på vedtraven. Hon bräker. [MÄÄÄ] Sven springer fram, och de nosar varandra på näsan.*
+*Geten Getrud står på vedtraven. Hon bräker. [MÄÄÄ] Sven travar fram mot vedtraven och nosar.*
 
 **STINA:** Och Sven! Var har du Kristoffer i dag då?
 
@@ -194,11 +208,11 @@
 
 **STINA:** Åh, stackars Kristoffer.
 
-**ANNA:** Stina, jag såg en liten get i min kikare. Den hoppade på höstacken!
+**ANNA:** Stina, jag såg en liten get i min kikare. Den stod på höstacken!
 
 **STINA:** Då såg du Getruds killing. Hon är bara några veckor gammal.
 
-*Upp på höstacken skuttar en pytteliten vit killing. Hon hoppar ner, och upp igen. [MÄ!]*
+*Uppe på höstacken står en pytteliten vit killing. Hon hoppar ner och skuttar runt barnen. [MÄ!]*
 
 **OLOF:** Vad är en killing?
 
@@ -220,11 +234,11 @@
 
 **STINA:** *(skrattar)* Det är det roligaste som finns. Hoppa på!
 
-*Olof klättrar upp på vedtraven och hoppar. [PLOFF] Han försvinner rakt ner i höet. Bara kvisthänderna sticker upp.*
+*Olof tar sats och hoppar. [PLOFF] Han försvinner ner i höet, och huvudet trillar av.*
 
 **OLOF:** *(inifrån höet)* Har någon sett mitt huvud?
 
-*Huvudet poppar upp på andra sidan höstacken. Anna skrattar så hon kiknar och hoppar efter. Sedan Elsa. Till sist tar kungen sats.*
+*Anna skrattar och hoppar efter. Sedan Elsa. Till sist tar kungen sats.*
 
 **KUNGEN:** Akta er! Nu kommer kungen!
 
@@ -256,17 +270,17 @@
 
 **OLOF:** *(tittar på burken)* Det är sommar i burken!
 
-**KUNGEN:** Nu börjar det bli mörkt. Dags att åka hem.
+**KUNGEN:** Snart blir det mörkt. Dags att åka hem.
 
 **ANNA:** Hej då, Stina! Hej då, Stjärna!
 
-*Sven och Getrud nosar på varandra en sista gång. Pulkan glider iväg åt höger, hemåt.*
+*Stina vinkar. Pulkan glider iväg åt vänster, hemåt (regel 5: hemåt går från höger till vänster).*
 
 ---
 
 ## SCEN 6. GÄSTRUMMET, KVÄLL
 
-*Det är mörkt ute. Ett ljus brinner på bordet. Kristoffer ligger i sängen. Drottningen sitter bredvid och läser. Dörren öppnas. Anna kommer in, försiktigt, med en stor mugg i händerna. Efter henne kommer Elsa, Olof, kungen, och Sven som precis får plats i dörren.*
+*Det är mörkt ute. Ett ljus brinner på bordet. Kristoffer ligger i sängen. Drottningen står bredvid. Dörren öppnas. Anna kommer in, försiktigt, med en stor mugg i händerna. Efter henne kommer Elsa, Olof, kungen, och Sven som precis får plats i dörren.*
 
 **ANNA:** *(viskar)* Kristoffer? Vi har varit på Storgården.
 
@@ -304,7 +318,7 @@
 
 **ANNA:** Och då tar jag med kikaren!
 
-*Kristoffer gäspar. Drottningen lägger filten tillrätta. Alla smyger ut på tå.*
+*Kristoffer lägger sig ner och somnar. Alla smyger ut på tå.*
 
 **BERÄTTARE:** Godnatt, Kristoffer. Krya på dig.
 
@@ -312,7 +326,7 @@
 
 ## SCEN 7. STJÄRNTORNET, KVÄLL
 
-*Stjärnorna har tänts. Anna står vid kikaren i fönstret, med Elsa bredvid sig.*
+*Stjärnorna har tänts. Anna står vid kikaren i fönstret, med Elsa bredvid sig. I kikaren: Storgårdens upplysta fönster, och Getrud och Stjärna på vedtraven.*
 
 **ANNA:** *(tittar)* Jag ser Storgården. Det lyser i fönstret.
 
@@ -381,24 +395,22 @@
 
 **Till tittaren:** berättaren frågar vad klockan är, ber tittaren leta efter det röda huset på kartan, frågar vad en getunge heter, och till sist vad man kan se långt bort från sitt eget fönster i kväll.
 
-**Längd:** omkring 100 repliker, ungefär lika många som avsnitt 3 (100 repliker, knappt 7 minuter). Om det blir för långt är det lättast att korta på två ställen: Borggården (scen 4) kan bli bara kartan, och sista scenen i Stjärntornet (scen 7) kan strykas så att avsnittet slutar i Gästrummet.
+**Längd:** 111 repliker, 9 minuter (avsnitt 3: 100 repliker, knappt 7 minuter). Om det blir för långt är det lättast att korta på två ställen: Borggården (scen 4) kan bli bara kartan, och sista scenen i Stjärntornet (scen 7) kan strykas så att avsnittet slutar i Gästrummet.
 
 **Namn:** flickorna säger "kungen" och "drottningen", aldrig "mamma" och "pappa".
 
-## Att bygga
+## Byggt för 2D
 
-Alla platser finns redan färdiga. Det nya är figurerna, rekvisitan och några rörelser.
+Alla platser fanns redan. Det här är nytt:
 
-| Vad | Status |
+| Vad | Hur |
 |---|---|
-| Platser: `stjarntornet` och `stjarntornet-night`, `arbetsrummet`, `gastrummet` och `gastrummet-night`, `borggarden`, `storgarden` | färdiga |
-| **Stina**, bondmora på Storgården: ny figur med egen rigg och egen röst. Hon blir den första av stadens och bygdens människor (världen, §5). | ny |
-| **Getrud och Stjärna**: geten och killingen som rör sig (skutta, bräka, nosa), som enkla riggar utan repliker, som snöharen. Getrud ska se ut som geten på vedtraven i `storgarden` (regel 8), och den ritade geten tas bort när Getrud står där. | ny |
-| Vyerna genom kikaren på dagen: klocktornet och Storgården långt bort, ritade med `clockTower()`, `windmill()` och samma lada och hus som i `storgarden` (regel 8). Även en upp-och-ner-vy och en jättelitet-vy (Olof i fel ände). | ny rekvisita |
-| Kartan som kungen rullar ut: rikskartan (`design/world/maps/2-kingdom.png`) som rekvisita, och kartstunden med den prickade linjen (regel 6) | ny |
-| Sängen i Gästrummet som möbel man kan ligga under (`on`, `lieDown`), som sängarna i systrarnas rum | ny |
-| Höstacken framför ladan, som man kan hoppa ner i och försvinna i | ny rekvisita |
-| Honungsburken, muggen, handduken och tussen med hö | ny rekvisita |
-| Ljud: get som bräker, kor, höns, bjällror på pulkan | nya ljud |
-
-**Om vi inte vill bygga Stina nu** kan presenten komma från djuren i stället. Anna letar i hönshuset, och hönan värper ett ägg rakt i hennes hand: "Hon gav mig ett ägg till Kristoffer!" Kungen och Elsa tar då Stinas repliker om djurungarna. Då behövs ingen ny figur med röst, men honungen och "sommar i burken" försvinner.
+| **Stina** (`stina`, `src/characters/stina.ts`) | röd prickig huvudduk med knut, gul stickad sjal, rostbrun kjol och vitt förkläde med blå rand, fräknar. Rösten är Sarah (`src/voices.ts`), stadig som de andra. |
+| **Stjärna** (`stjarna`, `src/characters/goat.ts`) | killingen: en liten get med Getruds benvita päls och röda halsband med bjällra, små hornknoppar och hängöron. Pratar inte, bräker (`bleatSmall`). Getrud är fortfarande den ritade geten på vedtraven i `storgarden` (regel 8 för givet). |
+| Kikarvyerna (`src/props/farm.ts`) | klocktornet klockan nio (`clockTower()`), samma vy upp och ner, och jättelitet åt fel håll. Storgården på dagen och på kvällen ritas av platsen själv (`renderFlat`), med Stjärna på höstacken och på kvällen bredvid Getrud. Vyerna är markerade `view: true`, så stilkontrollen för rekvisita hoppar över dem. |
+| Kartan (`kartan`, `src/backgrounds/map.ts`) | rikskartan nära, som en egen plats. Den genereras från `design/world/maps/2-kingdom.svg` med `npx tsx tools/map-module.ts`, och `mapToStage()` placerar prickar, ringar och den lilla pulkan (`map-dot`, `map-ring`, `map-sled`) på kartan. |
+| Sängen i Gästrummet | lapptäcket och fotgaveln är möbler framför den som ligger i sängen (`on: "gastsangen"`). Täcket når golvet, så när Kristoffer sätter sig upp flyttar han ner från madrassen och ser ut att sitta i sängen med täcket över benen. |
+| Höstacken på Storgården (`haystack()` i `places.ts`) | står framför ladan. Man står på toppen med `on: "hostacken"`, och den som är längre in än djup 0,4 försvinner i höet upp till bröstet. |
+| Rekvisita | honungsburken, muggen med mjölk, handduken och frosthandduken, tussen med hö, pulkan för sju vänd åt vänster för hemvägen (`new-sled-home`) |
+| Ljud (`src/audio/sfx.ts`) | `bleat` (Getrud), `bleatSmall` (Stjärna), `jingle` (bjällror på pulkan), `rustle` (någon som hoppar i höet) |
+| `--timeline-only` | `npm run episode -- scripts/ep04.json --timeline-only --yes` gör rösterna och tidslinjen men ingen video, för att räkna ut när Kristoffer ska sätta sig upp |
