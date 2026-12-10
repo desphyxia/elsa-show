@@ -100,8 +100,6 @@ function tone(at: number, freq: number, dur: number, gain: number, partials: [nu
 }
 const BELL: [number, number][] = [[1, 1], [2, 0.5], [2.76, 0.35], [5.4, 0.15]];
 export const sfx = {
-  /** The tower bell, struck `n` times. */
-  bell(n: number) { for (let i = 0; i < n; i++) tone(i * 0.6, 196, 2.2, 0.22, BELL); },
   /** A bright two-note "right!". */
   ding() { tone(0, 784, 0.5, 0.18, BELL); tone(0.14, 1046, 0.8, 0.18, BELL); },
   /** A soft "not quite". */

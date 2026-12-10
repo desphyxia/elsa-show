@@ -108,7 +108,7 @@ export const clockGame: Game = {
       } else {
         T = task.T;
         clock.classList.remove('settable');
-        act.innerHTML = task.options!.map((o) => `<button class="gbtn opt" data-t="${o}">${esc(cap(K.timeWords(o)))}</button>`).join('');
+        act.innerHTML = task.options!.map((o) => `<button class="gbtn opt" data-t="${o}" aria-label="${esc(cap(K.timeWords(o)))}">${K.digital(o)}</button>`).join('');
         say(`${esc(task.activity.text)}.<br><small>${K.ASK_READ}</small>`, [K.readLine(task.activity), K.ASK_READ]);
       }
       draw();
@@ -126,12 +126,11 @@ export const clockGame: Game = {
       who('skrattar', 'armsUp');
       clock.classList.add('happy');
       setTimeout(() => clock.classList.remove('happy'), 900);
-      const m = task.T % 60;
-      if (m === 0) sfx.bell(Math.floor(task.T / 60) || 12); else sfx.ding();
+      sfx.ding();
       const praise = first ? K.PRAISE[st.n % K.PRAISE.length] : K.PRAISE_LATE;
       const lead = up ? K.levelUpLine(st.level - 1) : '';
       say(`${praise} ${esc(K.sayTime(task.T))}${lead ? `<br><small>${esc(lead)}</small>` : ''}`, [praise, K.sayTime(task.T), ...(lead ? [lead] : [])]);
-      if (up) setTimeout(() => sfx.hooray(), m === 0 ? 600 * (Math.floor(task.T / 60) || 12) : 500);
+      if (up) setTimeout(() => sfx.hooray(), 500);
       $('.gactions').innerHTML = `<button class="gbtn next" data-act="next">Nästa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`;
       showStars();
       flyStar();
@@ -179,9 +178,8 @@ export const clockGame: Game = {
     clock.addEventListener('pointerdown', (e) => {
       wakeAudio();
       if (task.mode !== 'set' || done) return;
-      const onHand = (e.target as Element).closest('.hand');
-      const { d } = pointAngle(e);
-      dragging = onHand ? (onHand.classList.contains('hour') ? 'hour' : 'minute') : d < 66 ? 'hour' : 'minute';
+      const { a, d } = pointAngle(e);
+      dragging = K.pickHand(T, a, d);
       clock.setPointerCapture(e.pointerId);
       clock.classList.add('dragging', dragging);
       move(e);

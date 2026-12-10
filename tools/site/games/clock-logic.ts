@@ -25,6 +25,8 @@ export function timeWords(T: number): string {
   }
 }
 /** The same, as the answer to "Vad är klockan?": "Klockan är halv fyra." */
+/** The time in digits, as on a digital clock: 3:00, 3:30, 12:45. */
+export const digital = (T: number) => `${Math.floor(T / 60) % 12 || 12}:${String(T % 60).padStart(2, '0')}`;
 export const sayTime = (T: number) => `Klockan är ${timeWords(T).replace(/^klockan /, '')}.`;
 
 export const norm = (T: number) => ((Math.round(T) % 720) + 720) % 720;
@@ -48,6 +50,26 @@ export function dragHour(T: number, angle: number): number {
   const m = norm(T) % 60;
   const h = Math.round(angle / 30 - m / 60);
   return norm(h * 60 + m);
+}
+/** Lengths of the hands and half the width of what can be grabbed (in the clock's units, its rim at 120). */
+export const HOUR_LEN = 62, MINUTE_LEN = 96, GRAB = 18;
+/** Whether a point (angle, distance from the centre) is on a hand pointing at `handAngle`, `len` long. */
+const onHand = (angle: number, dist: number, handAngle: number, len: number) => {
+  const r = ((angle - handAngle) * Math.PI) / 180;
+  const along = dist * Math.cos(r), across = Math.abs(dist * Math.sin(r));
+  return along >= -12 && along <= len + 10 && across <= GRAB;
+};
+/**
+ * Which hand a press at (angle, distance) takes. Where the two lie on top of each other, the short one is taken
+ * along its length and the long one beyond its tip; away from the hands, the inner part of the face turns the
+ * short hand and the outer part the long one.
+ */
+export function pickHand(T: number, angle: number, dist: number): 'hour' | 'minute' {
+  const h = onHand(angle, dist, hourAngle(T), HOUR_LEN), m = onHand(angle, dist, minuteAngle(T), MINUTE_LEN);
+  if (h && m) return dist <= HOUR_LEN + 10 ? 'hour' : 'minute';
+  if (h) return 'hour';
+  if (m) return 'minute';
+  return dist < 66 ? 'hour' : 'minute';
 }
 /** Pointer position (relative to the centre, y down) to a clock angle. */
 export const angleOf = (dx: number, dy: number) => ((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360;
