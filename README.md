@@ -138,8 +138,8 @@ Sound, made in code (free; `src/audio`):
 - **The mix:** sounds come from where the character stands, and music and place sound dip under dialogue (about 19 dB below the voices).
 - **Caching:** the soundtrack is cached by the timeline's content. `--no-sound` gives voices only.
 - **The intro:** `npm run episode -- scripts/intro.json`.
-- **Episode 1:** `npm run episode -- scripts/ep01.json` (intro, title card and all 11 scenes of "Var är Olofs morot?", about 6½ minutes).
-- **Episode 2:** `npm run episode -- scripts/ep02.json` ("Äntligen julafton!", about 5 minutes; screenplay in `docs/episode-2-script.md`).
+- **Episode 1:** `npm run episode -- scripts/ep01.json` (intro, title card and all 11 scenes of "Var är Olofs morot?", about 8 minutes).
+- **Episode 2:** `npm run episode -- scripts/ep02.json` ("Äntligen julafton!", about 6 minutes; screenplay in `docs/episode-2-script.md`).
 - **Episode 3:** `npm run episode -- scripts/ep03.json` ("Grattis, Anna!", about 7 minutes; the script is `docs/episode-3-script.md`).
 - **Episode 4:** `npm run episode -- scripts/ep04.json` ("Vad ser du, Anna?", about 9 minutes; the script is `docs/episode-4-script.md`).
 
