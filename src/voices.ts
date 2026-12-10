@@ -66,6 +66,7 @@ export const CAST_VOICES: Record<string, VoiceConfig> = {
   kristoffer: steady('Chris'),
   mamma: steady('Matilda'), // the queen; chosen after the voice tasting (episode 2)
   pappa: steady('George'), // the king; chosen
+  stina: steady('Sarah'), // Stina at Storgården (episode 4): warm and grown-up, unlike the queen's Matilda
   narrator: steady('Will'), // moved to the steadier model too, after listening (episode 2)
 };
 
@@ -78,6 +79,7 @@ export const VOICE_CANDIDATES: Record<string, { line: string; voices: Candidate[
   olof: { line: 'Hej hej! Jag är Olof, och jag älskar varma kramar!', voices: ['Charlie'] },
   kristoffer: { line: 'Jaha. Det där isblocket bär sig inte själv, Sven.', voices: ['Chris'] },
   mamma: { line: 'Godnatt, mina älsklingar. Sov gott, så ses vi i morgon.', voices: ['Matilda', 'Alice', 'Sarah', 'Laura', 'Lily'] },
+  stina: { line: 'Nej men titta! Välkomna till Storgården!', voices: ['Sarah', 'Laura', 'Alice', 'Lily'] },
   pappa: { line: 'Ho ho! Vem vill ha snöbollskrig med kungen?', voices: ['George', 'Daniel', 'Bill', 'Brian'] },
   narrator: {
     line: 'Det här är Olof. Olof är en snögubbe. Och Olof sover fortfarande.',

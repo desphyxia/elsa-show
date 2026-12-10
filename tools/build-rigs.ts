@@ -27,7 +27,7 @@ const EXPR_LABEL: Record<Expression, string> = {
   sover: 'sover',
   frustrerad: 'frustrerad',
 };
-const DESIGN_POSE: Record<string, string> = { elsa: 'magic', anna: 'wave', olof: 'hello', kristoffer: 'idle', sven: 'happy', mamma: 'idle', pappa: 'wave' };
+const DESIGN_POSE: Record<string, string> = { elsa: 'magic', anna: 'wave', olof: 'hello', kristoffer: 'idle', sven: 'happy', mamma: 'idle', pappa: 'wave', stina: 'wave', stjarna: 'happy' };
 
 function writeParts(rig: CharacterRig) {
   const dir = path.join(ROOT, 'assets/characters', rig.id, 'parts');

@@ -305,14 +305,25 @@ function parentsRoom(p: Pal, id: string, name: string): Background {
   });
 }
 // Gästrummet: on the north side; where Kristoffer sleeps on stormy nights: a simple bed with a patchwork quilt, his
-// hat and scarf on a hook, his ice tongs by the door, a drawing of Sven pinned to the wall.
+// hat and scarf on a hook, his ice tongs by the door, a drawing of Sven pinned to the wall. The bed stands against the
+// back wall with its head to the left, like the girls' beds: the headboard, mattress and pillow are on the wall, and
+// the patchwork quilt and the footboard are furniture (objects) drawn over whoever lies in it (episode 4: Kristoffer
+// in bed with a cold). The quilt reaches the floor, so someone standing behind it at depth 1 (a move off the bed,
+// without `on`) looks like sitting up in bed. In the script: { "character": "kristoffer", "x": 0.3, "depth": 1, "on": "gastsangen" } with a
+// held lieDown toward left.
+export const GUEST_BED = { x0: 300, x1: 900 };
 function guestRoom(p: Pal, id: string, name: string): Background {
+  const { x0, x1 } = GUEST_BED;
   return room(p, id, name, {
     width: 1.1, wall: ['#F2E8D6', '#746A8E'], panel: { col: WOOD, h: 200 }, floor: FLOOR, board: BOARD,
     windows: [[1260, 1520]], winTop: 260, winBot: 580, view: hillView, glow: [[900, 400, 500]],
     wallDecor: (k, t) => {
-      let o = bed(k, 300, 900, '#C8704F', '#FFFFFF', k.c(WOOD), 200);
-      for (let i = 0; i < 6; i++) o += `<rect x="${300 + i * 100}" y="${k.wallBot - 120}" width="100" height="55" fill="${COLS[i % COLS.length]}" stroke="none" opacity="0.8"/>`;
+      const top = k.floorY - 180;
+      // the bed's back half: headboard, mattress, side rail and pillow
+      let o = `<g ${k.L()}><rect x="${x0}" y="${top - 70}" width="34" height="${k.floorY - top + 70}" rx="14" fill="${k.c(WOOD_DARK)}"/>` +
+        `<rect x="${x0 + 20}" y="${top + 20}" width="${x1 - x0 - 40}" height="44" rx="10" fill="#FFF9EF"/>` +
+        `<rect x="${x0 + 26}" y="${top + 58}" width="${x1 - x0 - 50}" height="50" rx="8" fill="${k.c(WOOD)}"/>` +
+        `<ellipse cx="${x0 + 92}" cy="${top + 4}" rx="56" ry="22" fill="#FFFFFF"/></g>`;
       // a drawing of Sven, pinned up
       o += `<g ${k.L(2.5)}><rect x="500" y="330" width="200" height="160" fill="#FFF9EF" transform="rotate(-3 600 410)"/><path d="M550 460 q10 -60 70 -60 q40 0 40 40 q0 20 -30 20 l-40 0" fill="none" stroke="#A8714A" stroke-width="8"/><path d="M590 400 l-14 -30 M620 398 l10 -32" stroke="#A8714A" stroke-width="6"/><circle cx="636" cy="430" r="5" fill="#3A3440"/></g><circle cx="600" cy="334" r="7" fill="#D9453C" ${k.L(2)}/>`;
       // Kristoffer's hat and scarf on a hook, his ice tongs leaning by the door
@@ -322,6 +333,25 @@ function guestRoom(p: Pal, id: string, name: string): Background {
       return o;
     },
     floorDecor: (k) => ragRug(k, 600, 990, 360, 60, ['#C8704F', '#F2C14E', '#78C29A']) + `<path d="M1240 ${k.wallBot + 60} q30 -40 60 0 M1310 ${k.wallBot + 70} q30 -40 60 0" fill="#6B4A33" ${k.L(2.5)}/>`,
+    objects: (k) => {
+      const top = k.floorY - 180;
+      const patches = ['#C8704F', '#F2C14E', '#78C29A', '#5FA8D6', '#D9577A'];
+      return [{
+        z: 0.97,
+        depth: 0.92,
+        draw: () => {
+          // the puffy patchwork quilt (room underneath for someone lying in bed) and the footboard
+          let b = `<defs><clipPath id="gastsang-quilt"><path d="M${x0 + 150} ${top + 14} C${x0 + 150} ${top - 60} ${x0 + 260} ${top - 80} ${x0 + 340} ${top - 70} C${x1 - 200} ${top - 84} ${x1 - 80} ${top - 50} ${x1 - 34} ${top + 10} L${x1 - 30} ${k.floorY + 8} Q${(x0 + x1) / 2 + 60} ${k.floorY + 14} ${x0 + 150} ${k.floorY + 8}Z"/></clipPath></defs>`;
+          b += `<g clip-path="url(#gastsang-quilt)" stroke="none">`;
+          for (let i = 0; i < 8; i++) for (let r = 0; r < 4; r++) b += `<rect x="${x0 + 150 + i * 60}" y="${top - 90 + r * 60}" width="60" height="60" fill="${patches[(i + r * 2) % patches.length]}"/>`;
+          b += `</g><path d="M${x0 + 150} ${top + 14} C${x0 + 150} ${top - 60} ${x0 + 260} ${top - 80} ${x0 + 340} ${top - 70} C${x1 - 200} ${top - 84} ${x1 - 80} ${top - 50} ${x1 - 34} ${top + 10} L${x1 - 30} ${k.floorY + 8} Q${(x0 + x1) / 2 + 60} ${k.floorY + 14} ${x0 + 150} ${k.floorY + 8}Z" fill="none" ${k.L()}/>`;
+          b += `<path d="M${x0 + 150} ${top + 14} Q${x0 + 140} ${top - 30} ${x0 + 170} ${top - 56}" fill="none" stroke="#FFF9EF" stroke-width="10" stroke-linecap="round"/>`;
+          b += `<rect x="${x1 - 30}" y="${top - 10}" width="30" height="${k.floorY - top + 10}" rx="12" fill="${k.c(WOOD_DARK)}" ${k.L()}/>`;
+          return b;
+        },
+      }];
+    },
+    surfaces: { gastsangen: { x0: x0 + 40, x1: x1 - 40, y: 868 - 180 + 22 } },
   });
 }
 // Långa korridoren: the upper corridor facing its north wall: every bedroom's door with its own sign (the girls'

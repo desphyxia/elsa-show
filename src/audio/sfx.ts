@@ -198,6 +198,53 @@ export function snore(seed: number): Float32Array {
   return out;
 }
 
+/** A goat's bleat: a wavering, nasal "mää-ää" (a small kid bleats higher and shorter). Friendly, never loud. */
+export function bleat(seed: number, size = 1): Float32Array {
+  const dur = 0.5 + 0.35 * size;
+  const n = Math.ceil(dur * SR);
+  const out = new Float32Array(n);
+  const f0 = 380 / Math.sqrt(size);
+  let ph = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR;
+    // the pitch rises a little, then falls; the bleat's flutter is a fast tremolo
+    const hz = f0 * (1 + 0.08 * Math.sin(Math.PI * Math.min(1, t / dur)) - 0.06 * (t / dur));
+    ph += (2 * Math.PI * hz) / SR;
+    let v = 0;
+    for (let k = 1; k <= 10; k++) v += Math.sin(k * ph) / k;
+    const trem = 0.55 + 0.45 * Math.sin(2 * Math.PI * (8 + (seed % 3)) * t);
+    out[i] = v * trem * adEnv(t, 0.04, dur * 0.5) * Math.min(1, (dur - t) / 0.12);
+  }
+  const nasal = out.slice();
+  bandpass(out, 1000 * Math.sqrt(1 / size), 1.4);
+  bandpass(nasal, 2400, 2);
+  return scale(mix(out, scale(nasal, 0.6)), 0.5);
+}
+
+/** Sleigh bells on the long sled, jingling along for `dur` seconds. */
+export function jingle(seed: number, dur = 2): Float32Array {
+  const n = Math.ceil((dur + 0.4) * SR);
+  const out = new Float32Array(n);
+  const rnd = noiseGen(seed);
+  for (let t = 0, k = 0; t < dur; t += 0.11 + 0.05 * Math.abs(rnd()), k++) {
+    const hit = sleigh(seed + k, 0.6 + 0.4 * Math.abs(rnd()));
+    const o = Math.round(t * SR);
+    const g = Math.min(1, t / 0.3) * Math.min(1, (dur - t) / 0.5);
+    for (let i = 0; i < hit.length && o + i < n; i++) out[o + i] += hit[i] * g;
+  }
+  return out;
+}
+
+/** Landing in hay: a dry, scratchy rustle with a soft thump. */
+export function rustle(seed: number, dur = 0.7): Float32Array {
+  const rnd = noiseGen(seed);
+  const straw = noiseBurst(seed, dur, (t) => adEnv(t, 0.01, dur * 0.35), (x) => {
+    for (let i = 0; i < x.length; i++) x[i] *= Math.abs(rnd()) > 0.8 ? 2.2 : 0.4;
+    bandpass(x, 3400, 0.8);
+  });
+  return mix(scale(straw, 0.9), scale(pomf(seed + 1, 1.2), 0.5));
+}
+
 export function makeSfx(name: Sfx, seed: number, opts: { dur?: number; size?: number } = {}): Float32Array {
   switch (name) {
     case 'crunch': return crunch(seed, opts.size ?? 1);
@@ -223,6 +270,10 @@ export function makeSfx(name: Sfx, seed: number, opts: { dur?: number; size?: nu
     case 'creak': return creak(seed, opts.dur ?? 0.5);
     case 'shimmer': return shimmer(seed, opts.dur ?? 1.5);
     case 'snore': return snore(seed);
+    case 'bleat': return bleat(seed, opts.size ?? 1);
+    case 'bleatSmall': return bleat(seed, 0.55);
+    case 'jingle': return jingle(seed, opts.dur ?? 2.5);
+    case 'rustle': return rustle(seed, opts.dur ?? 0.7);
   }
 }
 

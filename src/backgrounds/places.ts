@@ -3006,6 +3006,32 @@ export function windmill(p: Pal, t: number, x: number, base: number, s: number, 
     `<rect x="-24" y="-250" width="48" height="60" rx="6" fill="${p.window}"/><path d="M-26 -120 V-170 Q0 -194 26 -170 V-120Z" fill="${roof}"/>` +
     sails + `<circle cx="${hub[0]}" cy="${hub[1]}" r="18" fill="${roof}"/></g>`;
 }
+/**
+ * Storgården's big haystack, forked out in the farmyard for the cows (episode 4): it stands among the characters at
+ * depth HAYSTACK.z, so whoever is further in is hidden in the hay up to the chest (jumping into it), and its top is a
+ * surface to stand on (`on: "hostacken"`: the goat kid). x in design px, (x0..x1) its foot, `top` its crown.
+ */
+export const HAYSTACK = { x0: 840, x1: 1240, top: 640, z: 0.3 };
+export function haystack(p: Pal, x0 = HAYSTACK.x0, x1 = HAYSTACK.x1, top = HAYSTACK.top, base = 972 - 102.6 * HAYSTACK.z): string {
+  const n = p.night, hay = n ? '#B8A066' : '#F2D27A', shade = n ? '#9A8452' : '#E0B44A', mid = (x0 + x1) / 2, w = x1 - x0;
+  const dome = `M${x0} ${f(base)} C${f(x0 + w * 0.02)} ${f(top + 120)} ${f(mid - w * 0.36)} ${top} ${mid} ${top} C${f(mid + w * 0.36)} ${top} ${f(x1 - w * 0.02)} ${f(top + 120)} ${x1} ${f(base)} Q${mid} ${f(base + 16)} ${x0} ${f(base)}Z`;
+  let o = `<defs><clipPath id="hostack-${n ? 'n' : 'd'}-${x0}"><path d="${dome}"/></clipPath></defs>`;
+  // a pitchfork stuck in its side, behind the hay
+  o += `<g ${line(p, 3)}><path d="M${x1 - 60} ${top + 40} L${x1 + 50} ${f(top - 120)}" stroke="#2B2D5C" stroke-width="16" stroke-linecap="round"/><path d="M${x1 - 60} ${top + 40} L${x1 + 50} ${f(top - 120)}" stroke="#B08868" stroke-width="9" stroke-linecap="round"/></g>`;
+  o += `<path d="${dome}" fill="${hay}"/>`;
+  o += `<g clip-path="url(#hostack-${n ? 'n' : 'd'}-${x0})" stroke="none"><path d="M${f(mid + w * 0.1)} ${top} C${f(mid + w * 0.4)} ${top + 40} ${f(x1 - 10)} ${f(top + 160)} ${x1} ${f(base)} L${f(mid + w * 0.18)} ${f(base)} Q${f(mid + w * 0.3)} ${top + 140} ${f(mid + w * 0.1)} ${top}Z" fill="${shade}"/></g>`;
+  // straws
+  let strands = '';
+  for (let i = 0; i < 18; i++) {
+    const u = (i * 0.618) % 1, x = x0 + 40 + u * (w - 80), y = top + 50 + ((i * 37) % 100) / 100 * (base - top - 80);
+    strands += `M${f(x)} ${f(y)} q${(i % 2 ? 1 : -1) * 14} -10 ${(i % 2 ? 1 : -1) * 30} -4 `;
+  }
+  o += `<path d="${strands}" fill="none" stroke="${shade}" stroke-width="4" stroke-linecap="round"/>`;
+  o += `<path d="${dome}" fill="none" ${line(p, 3)}/>`;
+  // a few loose wisps on top
+  o += `<path d="M${mid - 40} ${top + 6} q-10 -26 4 -34 M${mid + 10} ${top + 2} q6 -24 24 -28 M${mid - 4} ${top} q-2 -20 -14 -26" fill="none" stroke="${hay}" stroke-width="7" stroke-linecap="round"/>`;
+  return o;
+}
 function farm(p: Pal, id: string, name: string): Background {
   const n = p.night;
   const red = n ? '#8E3F48' : '#C8453C', redDark = n ? '#6E3036' : '#A8362F', white = n ? '#C9CDE6' : '#FFFFFF', roof = n ? '#3E3238' : '#4E3A3A';
@@ -3024,6 +3050,9 @@ function farm(p: Pal, id: string, name: string): Background {
     ground: 0.9,
     width: 1.5,
     magicLight: n ? 1 : 0.5,
+    // the haystack among the characters, and its top to stand on
+    objects: [{ z: HAYSTACK.z, depth: 1, draw: () => haystack(p) }],
+    surfaces: { hostacken: { x0: HAYSTACK.x0 + 140, x1: HAYSTACK.x1 - 140, y: HAYSTACK.top + 8 } },
     layers: [
       skyLayer(p, `${id}-sky`, [2400, 160]),
       // the rolling fields of Bygden, and Väderkvarnen on its ridge to the south-east

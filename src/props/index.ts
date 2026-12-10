@@ -5,6 +5,11 @@ export interface Prop {
   id: string;
   name: string; // Swedish
   svg: string;
+  /**
+   * A view of a place seen from far off (in Anna's telescope): drawn by the place's own code (world-design rule 8),
+   * so it keeps the place's palette, clip paths and size, and the prop style check (for things one holds) skips it.
+   */
+  view?: boolean;
 }
 
 const O = 'stroke="#2B2D5C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
@@ -16,6 +21,7 @@ const carrot = (len = 64, w = 15): string =>
 
 import { BIRTHDAY_PROPS } from './birthday';
 import { CHRISTMAS_PROPS } from './christmas';
+import { FARM_PROPS } from './farm';
 import { GENERATED_PROPS } from './generated';
 
 const BUILTIN: Record<string, Prop> = {
@@ -78,4 +84,4 @@ const BUILTIN: Record<string, Prop> = {
   },
 };
 
-export const PROPS: Record<string, Prop> = { ...BUILTIN, ...CHRISTMAS_PROPS, ...BIRTHDAY_PROPS, ...GENERATED_PROPS };
+export const PROPS: Record<string, Prop> = { ...BUILTIN, ...CHRISTMAS_PROPS, ...BIRTHDAY_PROPS, ...FARM_PROPS, ...GENERATED_PROPS };
