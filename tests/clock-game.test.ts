@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { LEVELS, angleOf, digital, dragHour, dragMinute, hourAngle, makeTask, minuteAngle, readOptions, sayTime, timeWords } from '../tools/site/games/clock-logic';
+import { LEVELS, angleOf, digital, pickHand, dragHour, dragMinute, hourAngle, makeTask, minuteAngle, readOptions, sayTime, timeWords } from '../tools/site/games/clock-logic';
 
 const t = (h: number, m: number) => h * 60 + m;
 
@@ -23,6 +23,22 @@ test('the answer buttons show the time in digits', () => {
   assert.equal(digital(t(3, 30)), '3:30');
   assert.equal(digital(t(0, 45)), '12:45');
   assert.equal(digital(t(11, 15)), '11:15');
+});
+
+test('grabbing a hand: where both overlap, the short one is taken along its length', () => {
+  // twelve o'clock: both hands point up
+  assert.equal(pickHand(t(12, 0), 0, 40), 'hour');
+  assert.equal(pickHand(t(12, 0), 2, 60), 'hour');
+  assert.equal(pickHand(t(12, 0), 0, 90), 'minute');
+  // 3:15 — the hour hand a little past three, the minute hand on three
+  assert.equal(pickHand(t(3, 15), 92, 30), 'hour');
+  assert.equal(pickHand(t(3, 15), 90, 95), 'minute');
+  // apart: each hand is taken all along it
+  assert.equal(pickHand(t(3, 30), 180, 30), 'minute');
+  assert.equal(pickHand(t(3, 30), 105, 50), 'hour');
+  // away from both: inner face the short hand, outer the long one
+  assert.equal(pickHand(t(3, 30), 300, 30), 'hour');
+  assert.equal(pickHand(t(3, 30), 300, 100), 'minute');
 });
 
 test('the hands: the hour hand moves on between the hours', () => {

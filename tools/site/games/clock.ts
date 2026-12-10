@@ -178,9 +178,8 @@ export const clockGame: Game = {
     clock.addEventListener('pointerdown', (e) => {
       wakeAudio();
       if (task.mode !== 'set' || done) return;
-      const onHand = (e.target as Element).closest('.hand');
-      const { d } = pointAngle(e);
-      dragging = onHand ? (onHand.classList.contains('hour') ? 'hour' : 'minute') : d < 66 ? 'hour' : 'minute';
+      const { a, d } = pointAngle(e);
+      dragging = K.pickHand(T, a, d);
       clock.setPointerCapture(e.pointerId);
       clock.classList.add('dragging', dragging);
       move(e);
