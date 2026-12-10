@@ -213,7 +213,7 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None, cam=None):
     if d.get('blink') or d.get('eyes') == 'closed':
         C.lids(1.0, lower)
     elif d.get('eyes') == 'happy':
-        C.lids(0.22, 1.0)
+        C.lids(EXPRESSIONS['skrattar']['lid'], EXPRESSIONS['skrattar']['lower'])  # laughing eyes
     if hasattr(C, 'cross'):
         C.cross(d.get('cross', 0.0))
     if hasattr(C, 'nose'):

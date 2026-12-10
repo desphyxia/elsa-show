@@ -27,11 +27,11 @@ from rig import Rig, origin_to_center, parent_keep
 # look: gaze offset (x, z); scale: eye size; mouth: the resting mouth shape for the expression.
 EXPRESSIONS = {
     'neutral':    dict(mouth='rest', lid=0.0, lower=0.0, brow=(0, 0), look=(0, 0), scale=1.0),
-    'glad':       dict(mouth='smile', lid=0.0, lower=0.35, brow=(-5, 0), look=(0, 0), scale=1.0),
+    'glad':       dict(mouth='smile', lid=0.0, lower=0.0, brow=(-5, 0), look=(0, 0), scale=1.0),
     'ledsen':     dict(mouth='sad', lid=0.32, lower=0.0, brow=(-2, -16), look=(0, -0.25), scale=1.0),
     'forvanad':   dict(mouth='surprised', lid=0.0, lower=0.0, brow=(-12, 0), look=(0, 0), scale=1.1),
     'fundersam':  dict(mouth='thinking', lid=0.18, lower=0.0, brow=(-9, -8), look=(0.25, 0.25), scale=1.0, asym=(3, -6)),
-    'skrattar':   dict(mouth='smile', lid=0.22, lower=1.0, brow=(-8, 0), look=(0, 0), scale=1.0),
+    'skrattar':   dict(mouth='smile', lid=0.05, lower=0.0, brow=(-8, 0), look=(0, 0), scale=1.0),
     'blyg':       dict(mouth='rest', lid=0.25, lower=0.1, brow=(-2, -6), look=(0.2, -0.25), scale=1.0),
     'stolt':      dict(mouth='rest', lid=0.35, lower=0.1, brow=(-3, 0), look=(0, 0.08), scale=1.0),
     'somnig':     dict(mouth='rest', lid=0.6, lower=0.1, brow=(2, 0), look=(0, -0.1), scale=1.0),
@@ -47,13 +47,13 @@ MOUTHS = {
     'e':         (1.1, 14.0, 0.0, 3.0, 0, False),
     'o':         (0.5, 24.0, 0.0, 0.0, 0, True),
     'u':         (0.36, 14.0, 0.0, 0.0, 0, True),
-    'smile':     (1.1, 22.0, 3.0, 8.0, 0, False),
+    'smile':     (1.1, 15.0, 3.0, 8.0, 0, False),  # a friendly open smile: mostly teeth, not a big dark hole
     'sad':       (0.9, 2.5, -1.0, -6.0, 0, False),
     'surprised': (0.45, 30.0, 0.0, 0.0, 0, True),
     'thinking':  (0.55, 2.5, 0.0, -1.5, 8, False),
 }
 SHOW_TEETH = {'a', 'e', 'smile'}
-SHOW_TONGUE = {'a', 'o', 'surprised', 'smile'}
+SHOW_TONGUE = {'a', 'o', 'surprised'}  # not 'smile': a smile shows teeth, not the tongue
 
 
 def facing(n):
@@ -103,7 +103,7 @@ def make_eyes(k, H, name, ev, surf, U, face, skin):
             bpy.context.collection.objects.link(ob)
             k._finish(ob, skin, outline=False)
             sol = ob.modifiers.new('thick', 'SOLIDIFY')
-            sol.thickness = 0.05
+            sol.thickness = 0.025  # thin: no ledge under the eye
             ob.parent = eye
             ob.matrix_parent_inverse.identity()
             ob.location = (0, 0, 0)
@@ -126,7 +126,7 @@ def make_eyes(k, H, name, ev, surf, U, face, skin):
             ob.parent = upper
             ob.matrix_parent_inverse.identity()
         H.eyes.append({'ob': eye, 'radii': eye_r.copy(), 'upper': upper, 'lower': lower,
-                       'open': ev.get('open', 50), 'low_open': ev.get('low_open', 58)})
+                       'open': ev.get('open', 50), 'low_open': ev.get('low_open', 76)})
 
 
     return H
@@ -301,8 +301,8 @@ def make_mouth(k, H, name, head, head_c, surf, U, mv, face, inside_default='#4A1
         hw = mw / 2 * wf
         low = (mcy + opn * 0.35 + opn / 2) if rnd else (mcy + opn)  # the lower lip's middle
         p, _ = surf(mcx + xoff, low - min(opn * 0.28, 6.0), 0.0)
-        H.tongue_at[shape] = (tongue.location.copy() + (p - n0 * 0.016) - head_c,
-                              Vector((hw * U * 0.62, min(opn * 0.3, 7.0) * U * 0.9, 0.014)))
+        H.tongue_at[shape] = (tongue.location.copy() + (p - n0 * 0.028) - head_c,  # set back in the mouth
+                              Vector((hw * U * 0.55, min(opn * 0.3, 7.0) * U * 0.65, 0.014)))
 
     return H
 
