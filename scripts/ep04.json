@@ -2287,6 +2287,7 @@
      "type": "line",
      "character": "olof",
      "text": "Vad är en killing?",
+     "say": "Vad är en tjilling?",
      "expression": "fundersam",
      "toward": "stina"
     },
@@ -2294,6 +2295,7 @@
      "type": "line",
      "character": "narrator",
      "text": "Vet du det? En killing är en getunge.",
+     "say": "Vet du det? En tjilling är en getunge.",
      "pauseAfter": 0.6
     },
     {
@@ -2320,6 +2322,7 @@
      "type": "line",
      "character": "stina",
      "text": "Killingen har inget namn än. Vill du hitta på ett, Anna?",
+     "say": "Tjillingen har inget namn än. Vill du hitta på ett, Anna?",
      "expression": "glad",
      "toward": "anna"
     },
@@ -3500,6 +3503,7 @@
      "type": "line",
      "character": "anna",
      "text": "Godnatt, Stjärna.",
+     "say": "Godnatt, Skärna.",
      "expression": "somnig",
      "pauseAfter": 0.8
     },
