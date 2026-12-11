@@ -1220,7 +1220,7 @@
      "character": "kristoffer",
      "action": "sitUp",
      "toward": "left",
-     "seconds": 61.37,
+     "seconds": 61.57,
      "wait": false
     },
     {
@@ -1415,6 +1415,7 @@
      "type": "line",
      "character": "anna",
      "text": "Vi tar med något till dig. Något som gör dig frisk!",
+     "say": "Vi tar med oss något till dig. Något som gör dig frisk!",
      "expression": "glad",
      "toward": "kristoffer"
     },
@@ -1571,6 +1572,7 @@
      "type": "line",
      "character": "anna",
      "text": "Vi tar med något till honom. Det lovar jag.",
+     "say": "Vi tar med oss något till honom. Det lovar jag.",
      "expression": "glad"
     },
     {
@@ -2298,6 +2300,7 @@
      "type": "line",
      "character": "stina",
      "text": "Och en kounge heter kalv. Och en hönsunge heter kyckling.",
+     "say": "Och en ko-unge heter kalv. Och en hönsunge heter kyckling.",
      "expression": "glad"
     },
     {
@@ -2741,6 +2744,7 @@
      "type": "line",
      "character": "anna",
      "text": "Har du bin? Var är de?",
+     "say": "Har du biin? Var är de?",
      "expression": "forvanad"
     },
     {
