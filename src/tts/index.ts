@@ -215,7 +215,7 @@ export async function getLine(
 export const PART_MARK = '|';
 const textParts = (text: string): string[] => text.split(PART_MARK).map((t) => t.trim()).filter(Boolean);
 const JOIN_PAD = 0.01; // seconds of quiet kept on each side where two parts meet
-const JOIN_FADE = 0.03; // the parts overlap this long, fading into each other, so no gap is heard
+const JOIN_FADE = 0.015; // the parts overlap this long, fading into each other, so no gap is heard (short, so a final "s" is not faded away)
 const JOIN_QUIET = 0.006; // RMS below this is silence (a soft "s" sits around 0.01-0.02)
 
 /** First and last moment with sound in some samples, in seconds. */
