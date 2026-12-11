@@ -280,8 +280,7 @@
           "type": "line",
           "character": "anna",
           "text": "Det snöar…",
-          "expression": "forvanad",
-          "take": 2
+          "expression": "forvanad"
         },
         {
           "type": "music",
@@ -344,8 +343,7 @@
           "text": "God jul, Anna.",
           "expression": "glad",
           "action": "hug",
-          "toward": "anna",
-          "take": 2
+          "toward": "anna"
         },
         {
           "type": "line",
@@ -541,8 +539,7 @@
           "character": "olof",
           "text": "God jul! God jul! God jul allihop!",
           "action": "dance",
-          "expression": "skrattar",
-          "take": 1
+          "expression": "skrattar"
         },
         {
           "type": "line",
@@ -578,16 +575,14 @@
           "character": "kristoffer",
           "text": "Alla? På en pulka?",
           "expression": "forvanad",
-          "toward": "anna",
-          "take": 3
+          "toward": "anna"
         },
         {
           "type": "line",
           "character": "anna",
           "text": "Alla!",
           "expression": "skrattar",
-          "action": "clap",
-          "take": 1
+          "action": "clap"
         },
         {
           "type": "magic",
@@ -711,15 +706,13 @@
           "type": "line",
           "character": "kristoffer",
           "text": "Det här kommer inte att gå bra.",
-          "expression": "frustrerad",
-          "take": 3
+          "expression": "frustrerad"
         },
         {
           "type": "line",
           "character": "anna",
           "text": "Kör!",
-          "expression": "skrattar",
-          "take": 1
+          "expression": "skrattar"
         },
         {
           "type": "sfx",
@@ -919,8 +912,7 @@
           "type": "line",
           "character": "olof",
           "text": "Igen! Igen!",
-          "expression": "skrattar",
-          "take": 3
+          "expression": "skrattar"
         },
         {
           "type": "camera",
@@ -961,8 +953,7 @@
           "type": "line",
           "character": "kristoffer",
           "text": "Typiskt.",
-          "expression": "frustrerad",
-          "take": 2
+          "expression": "frustrerad"
         },
         {
           "type": "action",
@@ -995,8 +986,7 @@
           "type": "line",
           "character": "kristoffer",
           "text": "Nej. Det är… förmiddag.",
-          "expression": "fundersam",
-          "take": 1
+          "expression": "fundersam"
         },
         {
           "type": "line",
@@ -1350,8 +1340,7 @@
           "character": "pappa",
           "text": "Nu!",
           "expression": "skrattar",
-          "action": "clap",
-          "take": 1
+          "action": "clap"
         },
         {
           "type": "music",
@@ -2167,8 +2156,7 @@
           "character": "kristoffer",
           "text": "Jag smakar bara.",
           "expression": "glad",
-          "action": "munch",
-          "take": 2
+          "action": "munch"
         },
         {
           "type": "camera",
@@ -2718,8 +2706,7 @@
           "type": "line",
           "character": "elsa",
           "text": "Godnatt, Anna. God jul.",
-          "expression": "sover",
-          "take": 3
+          "expression": "sover"
         },
         {
           "type": "action",
