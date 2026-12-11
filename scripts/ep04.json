@@ -570,6 +570,7 @@
      "type": "line",
      "character": "elsa",
      "text": "Prosit!",
+     "say": "Prosit",
      "expression": "forvanad",
      "toward": "kristoffer"
     },

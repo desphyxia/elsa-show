@@ -502,7 +502,7 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
       const hip = rig.ground - 0.3 * (rig.ground - rig.faceBox[1]);
       out.pivot = [rig.size[0] / 2, hip];
       out.rot = (dir * 8 * up) / e;
-      out.lift = 0.15 * (rig.ground - rig.faceBox[1]) * up; // down (lift is in the frame's y, like lieDown's)
+      out.lift = 0.05 * (rig.ground - rig.faceBox[1]) * up; // down (lift is in the frame's y, like lieDown's)
       // hands resting on the quilt in front; the legs folded away under it
       const legs = rig.parts.filter((p) => /^(leg|foot)-/.test(p.id)).map((p) => [p.id, { sy: 0.05 }]);
       out.target = { ...arms(rig, 22, 30, -22, -30), ...Object.fromEntries(legs) };
