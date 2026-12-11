@@ -12,6 +12,7 @@ import math
 import bpy
 from mathutils import Matrix, Quaternion, Vector
 
+import kit
 from kit import hex_rgb
 
 MPX = 0.0022
@@ -345,7 +346,8 @@ class Snowflakes(Spell):
         pb = C.rig.ob.pose.bones if C else None
         if pb is None or 'head' not in pb:
             return self.hand()
-        return C.rig.ob.matrix_world @ pb['head'].tail + Vector((0, -0.08, 0.12))
+        from rig import bone_point
+        return bone_point(C.rig.ob, 'head') + Vector((0, -0.08, 0.12))
 
     def frame(self, t, dur):
         ev = self.ev
@@ -518,11 +520,9 @@ class IceBridge(Spell):
             slope = (self.surf(x + 0.005) - self.surf(x - 0.005)) / 0.01
             w = L / self.N + 8 * MPX
             hgt = 46 * MPX
-            bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0))
-            blk = bpy.context.object
-            blk.name = 'fx.block'
+            blk = kit.cube('fx.block', 1)
             blk.scale = (w, 0.8, hgt)
-            bpy.ops.object.transform_apply(scale=True)
+            kit.apply_scale(blk)
             bev = blk.modifiers.new('round', 'BEVEL')
             bev.width = 0.025
             bev.segments = 3
@@ -805,9 +805,7 @@ class FrostWriting(Spell):
         bpy.context.view_layer.update()
         self.half = ob.dimensions.x / 2 + 0.05
         # reveal from left to right: the writing is cut by a box that grows
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0))
-        box = bpy.context.object
-        box.name = 'fx.reveal'
+        box = kit.cube('fx.reveal', 1)
         box.hide_render = True
         box.display_type = 'WIRE'
         self.box = box
@@ -974,7 +972,8 @@ class Magic:
             return Vector((X(ev['cx'] * 1920), 0, 0.6))
         pb = C.rig.ob.pose.bones
         sides = ['l', 'r'] if ev['kind'] in ('snowCreature', 'nightLight') else ['l' if ev['dir'] < 0 else 'r']
-        pts = [C.rig.ob.matrix_world @ pb[f'hand.{s}'].tail for s in sides if f'hand.{s}' in pb]
+        from rig import bone_point
+        pts = [bone_point(C.rig.ob, f'hand.{s}') for s in sides if f'hand.{s}' in pb]
         if not pts:
             return C.rig.ob.matrix_world.translation + Vector((0, -0.1, 0.6))
         return sum(pts, Vector()) / len(pts)

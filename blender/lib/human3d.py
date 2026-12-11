@@ -18,6 +18,7 @@ import bpy
 from mathutils import Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
+import kit
 from kit import Design, on_ellipsoid, world_bvh
 from rig import Rig, origin_to_center, parent_keep
 
@@ -236,8 +237,7 @@ def make_mouth(k, H, name, head, head_c, surf, U, mv, face, inside_default='#4A1
     bo.solver = 'EXACT'
     bo.material_mode = 'TRANSFER'
     for m in [m for m in head.modifiers if m.type == 'SOLIDIFY']:
-        bpy.context.view_layer.objects.active = head
-        bpy.ops.object.modifier_move_to_index(modifier=m.name, index=len(head.modifiers) - 1)
+        head.modifiers.move(head.modifiers.find(m.name), len(head.modifiers) - 1)
     H.cutter = cut
     # check every mouth shape cuts cleanly; if one doesn't, use the faster, more forgiving solver
     keys = cut.data.shape_keys.key_blocks
@@ -288,9 +288,7 @@ def make_mouth(k, H, name, head, head_c, surf, U, mv, face, inside_default='#4A1
             kb.data[i].co = v
     H.teeth = face(teeth)
 
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1, location=head_c)
-    tongue = bpy.context.object
-    tongue.name = f'{name}.tongue'
+    tongue = kit.uv_sphere(f'{name}.tongue', 32, 16, 1, head_c)
     tongue.rotation_mode = 'QUATERNION'
     tongue.rotation_quaternion = facing(n0)
     k._finish(tongue, k.mat(f'{name}.tongue', mv.get('tongue', '#FF8FA3'), 'matte'), outline=False)
@@ -322,9 +320,9 @@ class Human:
 
     # ------------------------------------------------------------------ face
     def look_at(self, target, offset=(0.0, 0.0)):
-        bpy.context.view_layer.update()
+        from rig import world_matrix
         for e in self.eyes:
-            loc = e['ob'].matrix_world.inverted() @ Vector(target)
+            loc = world_matrix(e['ob']).inverted() @ Vector(target)
             u = loc.normalized()
             g = Vector((u.x + offset[0], u.z + offset[1]))
             if g.length > 0.5:
@@ -424,9 +422,7 @@ def build_human(k, spec, at=(0, 0, 0), look_at=None):
     skin = k.skin(f'{name}.skin', spec['skin'], kind='skin',
                   blush=[(Vector((D.x(X), -head_r.y * 0.78, D.z(Y) - (head_c.z - o.z))), spec.get('blush_r', 0.055)) for X, Y in spec['blush']])
     segs = (12, 8) if k.style == 'paper' else (96, 64)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=segs[0], ring_count=segs[1], radius=1, location=head_c)
-    head = bpy.context.object
-    head.name = f'{name}.head'
+    head = kit.uv_sphere(f'{name}.head', segs[0], segs[1], 1, head_c)
 
     def bump(d, cx, cz, w):
         return math.exp(-((d.x - cx) ** 2 + (d.z - cz) ** 2) / w)

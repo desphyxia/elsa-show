@@ -9,6 +9,7 @@ import bpy
 from mathutils import Quaternion, Vector
 
 import human3d
+import kit
 from kit import hex_rgb
 from rig import Rig, origin_to_center, parent_keep
 
@@ -24,9 +25,9 @@ class Hare:
         self.eyes, self._pose = [], {}
 
     def look_at(self, target, offset=(0.0, 0.0)):
-        bpy.context.view_layer.update()
+        from rig import world_matrix
         for e in self.eyes:
-            loc = e['ob'].parent.matrix_world.inverted() @ Vector(target)
+            loc = world_matrix(e['ob'].parent).inverted() @ Vector(target)
             d = (loc - e['rest']).normalized()
             e['glint'].location = e['glint_rest'] + Vector((d.x, 0, d.z)) * 0.004
 
@@ -53,7 +54,7 @@ class Hare:
         p = dict(self._pose)
         p['ear.l'] = (-up, 0, 0)
         p['ear.r'] = (-up, 0, 0)
-        self.rig.pose(p)
+        self.rig.pose(p, update=False)
 
     def pose(self, rotations):
         self._pose = dict(rotations)
@@ -132,11 +133,9 @@ def build(k, at=(0, 0, 0), look_at=None, kind='snowhare', size=1.0):
         e = k.lump(f'{name}.eye', p, Vector((0.016, 0.01, 0.021)) * s, coal, seed=2 + sx, rough=0.06)
         parent_keep(e, head)
         origin_to_center(e)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=1)
-        g = bpy.context.object
-        g.name = f'{name}.glint'
+        g = kit.uv_sphere(f'{name}.glint', 12, 6, 1)
         g.scale = Vector((0.005, 0.003, 0.005)) * s
-        bpy.ops.object.transform_apply(scale=True)
+        kit.apply_scale(g)
         k._finish(g, glint, outline=False)
         g.parent = e
         g.matrix_parent_inverse.identity()
@@ -158,8 +157,8 @@ def build(k, at=(0, 0, 0), look_at=None, kind='snowhare', size=1.0):
             a, b = rnd.uniform(0, 2 * math.pi), rnd.uniform(-1, 1)
             dvec = Vector((math.cos(a) * math.sqrt(1 - b * b), math.sin(a) * math.sqrt(1 - b * b), b))
             p = body_c + Vector((dvec.x * 0.14, dvec.y * 0.11, dvec.z * 0.12)) * s * 1.01
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rnd.uniform(0.0025, 0.0045) * s, location=p)
-            rig.attach(k._finish(bpy.context.object, sp, outline=False), 'body')
+            ob = kit.ico_sphere('Icosphere', 1, rnd.uniform(0.0025, 0.0045) * s, p)
+            rig.attach(k._finish(ob, sp, outline=False), 'body')
     rig.pose({})
     H.head = head
     H.mouth('rest')

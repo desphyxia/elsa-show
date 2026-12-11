@@ -74,8 +74,7 @@ def hair_cap(ctx, name, mat, edge, curl=0.012, ridges=11):
     sol = cap.modifiers.new('thick', 'SOLIDIFY')
     sol.thickness = 0.018
     sol.offset = -1
-    bpy.context.view_layer.objects.active = cap
-    bpy.ops.object.modifier_move_to_index(modifier='thick', index=0)
+    cap.modifiers.move(cap.modifiers.find('thick'), 0)
     ctx.face(cap)
     # strands: soft ridges combed from the crown down the back and sides, so it reads as hair from every angle
     for i in range(ridges):
@@ -153,8 +152,7 @@ def clothes(ctx):
     cp = k.mesh_from('elsa.cape', verts, faces, cape, outline=True)
     cs = cp.modifiers.new('thick', 'SOLIDIFY')
     cs.thickness = 0.006
-    bpy.context.view_layer.objects.active = cp
-    bpy.ops.object.modifier_move_to_index(modifier='thick', index=0)
+    cp.modifiers.move(cp.modifiers.find('thick'), 0)
     ctx.rig.attach(cp, 'chest')
 
 

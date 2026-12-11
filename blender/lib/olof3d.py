@@ -10,6 +10,7 @@ import bpy
 from mathutils import Quaternion, Vector
 
 import human3d
+import kit
 from kit import Design, on_ellipsoid, world_bvh
 
 U = 0.0025  # metres per design unit -> Olof is about 1.04 m tall
@@ -148,9 +149,9 @@ class Olof:
     def look_at(self, target, offset=(0.0, 0.0)):
         self._target = Vector(target)
         # coal eyes are solid: the whole coal shifts a little toward the target
-        bpy.context.view_layer.update()
+        from rig import world_matrix
         for e in self.eyes:
-            loc = e['ob'].parent.matrix_world.inverted() @ Vector(target)
+            loc = world_matrix(e['ob'].parent).inverted() @ Vector(target)
             d = (loc - e['rest']).normalized()
             e['look'] = Vector((d.x + offset[0], 0, d.z + offset[1])) * 0.012
             self._place_eye(e)
@@ -224,6 +225,7 @@ def rig_olof(k, objs, D, head_ob, head_c, look_at=None):
     rig.add('foot.l', o + Vector((-26 * U, 0, D.z(540))), o + Vector((-26 * U, -0.05, D.z(540))), 'root')
     rig.add('foot.r', o + Vector((26 * U, 0, D.z(540))), o + Vector((26 * U, -0.05, D.z(540))), 'root')
     rig.build()
+    bpy.context.view_layer.update()  # the pieces' places (matrix_world) are read below
     O.nose_obs = []
     for ob in objs:
         n = ob.name
@@ -258,11 +260,9 @@ def rig_olof(k, objs, D, head_ob, head_c, look_at=None):
         origin_to_center(ob)
         side = 'l' if len(O.eyes) == 0 else 'r'
         # a little catchlight on the coal: it shows where Olof is looking
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1)
-        g = bpy.context.object
-        g.name = 'olof.glint'
+        g = kit.uv_sphere('olof.glint', 16, 8, 1)
         g.scale = (0.0062, 0.003, 0.0062)
-        bpy.ops.object.transform_apply(scale=True)
+        kit.apply_scale(g)
         k._finish(g, glint_mat, outline=False)
         g.parent = ob
         g.matrix_parent_inverse.identity()

@@ -14,6 +14,8 @@ import random
 import bpy
 from mathutils import Vector
 
+import kit
+
 MPX = 0.0022  # metres per 2D stage pixel (same as motion3d.MPX)
 
 DAY = {
@@ -127,10 +129,9 @@ def cabin(k, base, s=1.0, rot=0.0, pal=DAY, door=False, lights=False, windows=No
     glow = k.mat('window' + sfx, pal['window'], 'glow', strength=4.0 if pal['night'] else 2.5)
     dark = k.mat('door' + sfx, '#6B3A33', 'wood')
     made = []
-    bpy.ops.mesh.primitive_cube_add(size=1, location=b + Vector((0, 0, 0.6 * s)))
-    ob = bpy.context.object
+    ob = kit.cube('Cube', 1, b + Vector((0, 0, 0.6 * s)))
     ob.scale = (2.0 * s, 1.5 * s, 1.2 * s)
-    bpy.ops.object.transform_apply(scale=True)
+    kit.apply_scale(ob)
     made.append(k._finish(ob, wall))
     # log lines on the front
     for i in range(6):
@@ -149,15 +150,13 @@ def cabin(k, base, s=1.0, rot=0.0, pal=DAY, door=False, lights=False, windows=No
                            k.mat('ice' + sfx, '#CFEFFC', 'ice'), outline=False))
     wins = (-0.55, 0.55) if door else (-0.5, 0.5)
     for x in wins:
-        bpy.ops.mesh.primitive_cube_add(size=1, location=b + Vector((x * s, -0.76 * s, 0.72 * s)))
-        win = bpy.context.object
+        win = kit.cube('Cube', 1, b + Vector((x * s, -0.76 * s, 0.72 * s)))
         win.scale = (0.36 * s, 0.03, 0.34 * s)
         if windows is not None:
             windows.append(b + Vector((x * s, -0.8 * s, 0.72 * s)))
         made.append(k._finish(win, glow, outline=False))
         for dx, dz, sx, sz in ((0, 0, 0.4 * s, 0.025 * s), (0, 0, 0.025 * s, 0.36 * s)):
-            bpy.ops.mesh.primitive_cube_add(size=1, location=b + Vector((x * s + dx, -0.78 * s, 0.72 * s + dz)))
-            bar = bpy.context.object
+            bar = kit.cube('Cube', 1, b + Vector((x * s + dx, -0.78 * s, 0.72 * s + dz)))
             bar.scale = (sx, 0.02, sz)
             made.append(k._finish(bar, dark, outline=False))
         if lights:
@@ -169,8 +168,7 @@ def cabin(k, base, s=1.0, rot=0.0, pal=DAY, door=False, lights=False, windows=No
             bpy.context.collection.objects.link(lo)
             lo.location = b + Vector((x * s, -1.1 * s, 0.75 * s))
     if door:
-        bpy.ops.mesh.primitive_cube_add(size=1, location=b + Vector((0, -0.76 * s, 0.42 * s)))
-        dr = bpy.context.object
+        dr = kit.cube('Cube', 1, b + Vector((0, -0.76 * s, 0.42 * s)))
         dr.scale = (0.42 * s, 0.04, 0.84 * s)
         made.append(k._finish(dr, dark))
     made.append(k.cone('chimney', b + Vector((0.7 * s, 0.3 * s, 1.3 * s)), (0, 0, 1), 0.7 * s, 0.16 * s, 0.16 * s, wall))
@@ -184,7 +182,7 @@ def cabin(k, base, s=1.0, rot=0.0, pal=DAY, door=False, lights=False, windows=No
         import mathutils
         R = mathutils.Matrix.Rotation(rot, 4, 'Z')
         for o in made:
-            o.matrix_world = mathutils.Matrix.Translation(piv) @ R @ mathutils.Matrix.Translation(-piv) @ o.matrix_world
+            o.matrix_basis = mathutils.Matrix.Translation(piv) @ R @ mathutils.Matrix.Translation(-piv) @ o.matrix_basis
     return made
 
 
@@ -258,8 +256,7 @@ def snowfall(k, place, n=320, seed=3, x0=-6, x1=8, night=False):
         top = 1.6 + y * 0.45
         r = rnd.uniform(0.006, 0.014) * (1 + max(0, y) * 0.05)
         if me is None:
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1)
-            proto = bpy.context.object
+            proto = kit.ico_sphere('Icosphere', 1, 1)
             k._finish(proto, flake, outline=False)
             me = proto.data
             ob = proto

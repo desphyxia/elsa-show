@@ -96,19 +96,20 @@ cam = k.camera((0, -5, 1), (0, 0, 0.6), lens=35)
 # characters stand in depth lanes: when two come close, they step apart front to back (smoothly)
 DEPTH = lanes.compute(frames, M['fps'])
 
-t_start = time.time()
-done = 0
-for fr in frames:
-    f = fr['f']
-    if only and f not in only:
-        continue
-    if not only and (f < f0 or f > f1 or (f - f0) % every):
-        continue
-    si = scene_at(f)
-    place = place_of_scene(si)
-    for pid, pl in places.items():
+by_f = {fr['f']: fr for fr in frames}
+
+
+def show_place(place):
+    for pl in places.values():
         pl.collection.hide_render = pl is not place
     scene.world = place.world
+
+
+def pose_frame(fr):
+    """Put everyone and everything where they are in this frame (the place must already be showing)."""
+    f = fr['f']
+    si = scene_at(f)
+    place = place_of_scene(si)
     place.update(f / M['fps'])
     loc, aim = motion3d.camera_from_2d(fr['cam'])
     gz = place.height(aim.x, 0.0)  # follow the ground (the hill)
@@ -124,18 +125,89 @@ for fr in frames:
             motion3d.apply_frame(who, C, d, depth=DEPTH.get(who, {}).get(f, 0.0), ground=place.height, cam=loc)
     props.update(f, si)
     magic.update(f, M['fps'], night=place.night)
-    if dry:
+
+
+def frame_path(f):
+    return os.path.join(out_dir, f'frame-{f:05d}.png')
+
+
+def broken(path):
+    """An empty or cut-off picture (left by a render that was stopped while saving)."""
+    size = os.path.getsize(path)
+    if size < 12:
+        return True
+    with open(path, 'rb') as fh:
+        fh.seek(size - 12)
+        return fh.read()[4:8] != b'IEND'
+
+
+t_start = time.time()
+done = 0
+if dry or only:
+    # pose frame by frame (and render each with its own call): for checks and crash hunting
+    for fr in frames:
+        f = fr['f']
+        if only and f not in only:
+            continue
+        if not only and (f < f0 or f > f1 or (f - f0) % every):
+            continue
+        show_place(place_of_scene(scene_at(f)))
+        pose_frame(fr)
+        if dry:
+            done += 1
+            if done % 500 == 0:
+                print(f'dry run: frame {f} ok ({done} frames, {time.time() - t_start:.0f} s)', flush=True)
+            continue
+        path = frame_path(f)
+        if resume and os.path.exists(path) and os.path.getsize(path) > 0:
+            continue
+        scene.render.filepath = path
+        bpy.ops.render.render(write_still=True)
         done += 1
-        if done % 500 == 0:
-            print(f'dry run: frame {f} ok ({done} frames, {time.time() - t_start:.0f} s)', flush=True)
-        continue
-    path = os.path.join(out_dir, f'frame-{f:05d}.png')
-    if resume and os.path.exists(path) and os.path.getsize(path) > 0:
-        continue
-    scene.render.filepath = path
-    bpy.ops.render.render(write_still=True)
-    done += 1
-    if done % 10 == 0:
-        el = time.time() - t_start
-        print(f'frame {f}: {done} done, {el / done:.1f} s/frame')
-print('DONE', out_dir, done, 'frames')
+    print('DONE', out_dir, done, 'frames')
+else:
+    # The whole stretch as Blender animations, one per place: Blender keeps the scene ready between
+    # frames and calls pose_frame for each one, about three times faster than a render call per frame.
+    todo = []
+    for fr in frames:
+        f = fr['f']
+        if f0 <= f <= f1 and (f - f0) % every == 0:
+            path = frame_path(f)
+            if resume and os.path.exists(path):
+                if not broken(path):
+                    continue
+                os.remove(path)
+            todo.append(f)
+    print(f'{len(todo)} frames to render', flush=True)
+    segments = []  # (first, last, place): runs of frames in one place
+    for f in todo:
+        place = place_of_scene(scene_at(f))
+        if segments and segments[-1][2] is place and f - segments[-1][1] <= every * 50:
+            segments[-1][1] = f
+        else:
+            segments.append([f, f, place])
+
+    posed = {'n': 0}
+
+    def on_frame(scn, *_):
+        fr = by_f.get(scn.frame_current)
+        if fr is None:
+            return
+        pose_frame(fr)
+        posed['n'] += 1
+        if posed['n'] % 10 == 0:
+            el = time.time() - t_start
+            print(f'frame {fr["f"]}: {posed["n"]} done, {el / posed["n"]:.1f} s/frame', flush=True)
+
+    scene.render.filepath = os.path.join(out_dir, 'frame-#####')
+    scene.render.use_file_extension = True
+    scene.render.use_overwrite = not resume  # frames already there (rendered before this one) are skipped
+    scene.render.use_placeholder = False
+    scene.render.use_lock_interface = True
+    scene.frame_step = every
+    bpy.app.handlers.frame_change_pre.append(on_frame)
+    for a, b, place in segments:
+        show_place(place)
+        scene.frame_start, scene.frame_end = a, b
+        bpy.ops.render.render(animation=True)
+    print('DONE', out_dir, posed['n'], 'frames')

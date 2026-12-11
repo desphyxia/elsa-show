@@ -7,6 +7,7 @@ eyes read. He has the same eyes, brows and mouth system as the humans, plus ears
 on bones.
 """
 import math
+import zlib
 
 import bpy
 from mathutils import Quaternion, Vector
@@ -36,7 +37,7 @@ class Sven(human3d.Human):
         p = dict(getattr(self, '_pose', {}))
         p['ear.l'] = (0, up, 0)
         p['ear.r'] = (0, -up, 0)
-        self.rig.pose(p)
+        self.rig.pose(p, update=False)
 
     def pose(self, rotations):
         self._pose = dict(rotations)
@@ -176,7 +177,7 @@ def build(k, at=(0, 0, 0), look_at=None):
         # a knee, a slim cannon bone, a fetlock
         rig.attach(k.ellipsoid('sven.knee', knee, (0.06, 0.058, 0.062), mat, outline=False), f'shin.{name}')
         rig.attach(k.lathe('sven.cannon', knee, fet - knee, [(0, 0.052), (0.5, 0.044), (1, 0.046)], mat), f'shin.{name}')
-        rig.attach(k.lump('sven.fetlock', fet + Vector((0.01, 0, 0.005)), (0.062, 0.058, 0.05), shag, seed=hash(name) % 50, rough=0.3), f'shin.{name}')
+        rig.attach(k.lump('sven.fetlock', fet + Vector((0.01, 0, 0.005)), (0.062, 0.058, 0.05), shag, seed=zlib.crc32(name.encode()) % 50, rough=0.3), f'shin.{name}')
         # a cloven hoof: two rounded toes and two little dewclaws behind
         for t in (-1, 1):
             toe = fet + Vector((-0.026, t * 0.027, -0.058))

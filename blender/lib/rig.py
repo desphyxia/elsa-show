@@ -9,7 +9,7 @@ to the rest pose, applied at each bone's root: {'forearm.r': (-60, 0, 0)} bends 
 import math
 
 import bpy
-from mathutils import Euler, Quaternion, Vector
+from mathutils import Euler, Matrix, Quaternion, Vector
 
 
 class Rig:
@@ -46,26 +46,26 @@ class Rig:
 
     def attach(self, ob, bone):
         """Let a piece ride on a bone, keeping where it is now (rest pose)."""
-        bpy.context.view_layer.update()  # make sure matrix_world reflects the latest location/scale
-        world = ob.matrix_world.copy()
+        world = world_matrix(ob)
+        rig_world = world_matrix(self.ob)
         ob.parent = self.ob
         ob.parent_type = 'BONE'
         ob.parent_bone = bone
         b = self.ob.data.bones[bone]
         # bone-parented children live in the space of the bone's tail
-        ob.matrix_parent_inverse = (self.ob.matrix_world @ b.matrix_local @ _translate(0, b.length, 0)).inverted()
-        ob.matrix_world = world
+        ob.matrix_parent_inverse = (rig_world @ b.matrix_local @ _translate(0, b.length, 0)).inverted()
+        _keep(ob, world)
         return ob
 
     def skin(self, ob, weights):
         """Let one soft piece bend with several bones (a body that flows into its legs).
         weights = {bone: [weight per vertex]}; call before the piece gets its outline shell."""
-        bpy.context.view_layer.update()
-        world = ob.matrix_world.copy()
+        world = world_matrix(ob)
+        rig_world = world_matrix(self.ob)
         ob.parent = self.ob
         ob.parent_type = 'OBJECT'
-        ob.matrix_parent_inverse = self.ob.matrix_world.inverted()
-        ob.matrix_world = world
+        ob.matrix_parent_inverse = rig_world.inverted()
+        _keep(ob, world)
         for bone, ws in weights.items():
             vg = ob.vertex_groups.new(name=bone)
             for i, w in enumerate(ws):
@@ -80,8 +80,9 @@ class Rig:
             ob.modifiers.move(i, 0)  # bend first, then any outline shell
         return ob
 
-    def pose(self, rotations, reset=True):
-        """rotations: {bone: (x, y, z) degrees in armature axes, relative to rest}."""
+    def pose(self, rotations, reset=True, update=True):
+        """rotations: {bone: (x, y, z) degrees in armature axes, relative to rest}.
+        update=False skips the scene update (when nothing reads the posed matrices right away)."""
         if reset:
             for pb in self.ob.pose.bones:
                 pb.rotation_quaternion = (1, 0, 0, 0)
@@ -93,7 +94,8 @@ class Rig:
             rest = pb.bone.matrix_local.to_quaternion()
             q = Euler([math.radians(a) for a in r], 'XYZ').to_quaternion()
             pb.rotation_quaternion = rest.inverted() @ q @ rest
-        bpy.context.view_layer.update()
+        if update:
+            bpy.context.view_layer.update()
 
     def move(self, bone, offset):
         """Move a bone (e.g. the root) by an offset in armature axes."""
@@ -107,23 +109,77 @@ def _translate(x, y, z):
     return Matrix.Translation((x, y, z))
 
 
+def pose_matrix(arm, bone):
+    """A posed bone's matrix in the armature's space, worked out from the pose as it is set now
+    (pose_bones[...].matrix is only right after a scene update). Bones here inherit everything
+    from their parents and have no constraints."""
+    pb = arm.pose.bones[bone]
+    b = pb.bone
+    if pb.rotation_mode == 'QUATERNION':
+        rot = pb.rotation_quaternion
+    elif pb.rotation_mode == 'AXIS_ANGLE':
+        a = pb.rotation_axis_angle
+        rot = Quaternion(Vector((a[1], a[2], a[3])), a[0])
+    else:
+        rot = pb.rotation_euler.to_quaternion()
+    basis = Matrix.LocRotScale(pb.location, rot.normalized(), pb.scale)
+    if b.parent is None:
+        return b.matrix_local @ basis
+    return pose_matrix(arm, b.parent.name) @ b.parent.matrix_local.inverted() @ b.matrix_local @ basis
+
+
+def bone_point(arm, bone, end='tail'):
+    """Where a posed bone's head or tail is in the world (no scene update needed)."""
+    m = world_matrix(arm) @ pose_matrix(arm, bone)
+    return m @ Vector((0, arm.pose.bones[bone].bone.length if end == 'tail' else 0, 0))
+
+
+def _parent_matrix(ob):
+    """The matrix an object's parent puts it in (before its parent inverse)."""
+    p = ob.parent
+    if ob.parent_type == 'BONE' and p.type == 'ARMATURE' and ob.parent_bone:
+        b = p.data.bones[ob.parent_bone]
+        return world_matrix(p) @ pose_matrix(p, ob.parent_bone) @ _translate(0, b.length, 0)
+    return world_matrix(p)
+
+
+def world_matrix(ob):
+    """Where an object is in the world, worked out from its own and its parents' transforms.
+    Reading matrix_world would need a scene update first, which is slow once the scene is big
+    (thousands of pieces): building a character used to spend most of its time on them."""
+    m = ob.matrix_basis.copy()
+    p = ob.parent
+    if ob.constraints or (p and p.constraints) or ob.parent_type not in ('OBJECT', 'BONE'):
+        bpy.context.view_layer.update()
+        return ob.matrix_world.copy()
+    if p is None:
+        return m
+    return _parent_matrix(ob) @ ob.matrix_parent_inverse @ m
+
+
+def _keep(ob, world):
+    """Put a freshly parented object back where it was in the world."""
+    ob.matrix_basis = (_parent_matrix(ob) @ ob.matrix_parent_inverse).inverted() @ world
+
+
 def parent_keep(child, parent):
     """Plain object parenting that keeps the child where it is."""
-    bpy.context.view_layer.update()
-    world = child.matrix_world.copy()
+    world = world_matrix(child)
+    parent_world = world_matrix(parent)
     child.parent = parent
-    child.matrix_parent_inverse = parent.matrix_world.inverted()
-    child.matrix_world = world
+    child.matrix_parent_inverse = parent_world.inverted()
+    _keep(child, world)
     return child
 
 
 def origin_to_center(ob):
     """Put an object's origin at the middle of its geometry (so it turns around itself)."""
-    bpy.context.view_layer.objects.active = ob
-    for o in bpy.context.selected_objects:
-        o.select_set(False)
-    ob.select_set(True)
-    bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY', center='BOUNDS')
+    vs = [v.co for v in ob.data.vertices]
+    lo = Vector((min(v.x for v in vs), min(v.y for v in vs), min(v.z for v in vs)))
+    hi = Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs)))
+    c = (lo + hi) / 2
+    ob.data.transform(_translate(*(-c)))
+    ob.matrix_basis = ob.matrix_basis @ _translate(*c)
     return ob
 
 

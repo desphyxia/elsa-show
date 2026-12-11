@@ -213,7 +213,8 @@ class Props:
                     show = False
                 else:
                     bone, local = self.local(a['character'], a['part'], a['at'], a.get('rot', st.get('rot', 0)) or 0, st.get('scale', 1))
-                    root.matrix_world = C.rig.ob.matrix_world @ C.rig.ob.pose.bones[bone].matrix @ local
+                    from rig import pose_matrix, world_matrix
+                    root.matrix_world = world_matrix(C.rig.ob) @ pose_matrix(C.rig.ob, bone) @ local
             elif show:
                 x = (st['x'] * 1920 - 960) * MPX
                 y = 0.35 if st.get('layer', 'back') == 'back' else -0.35

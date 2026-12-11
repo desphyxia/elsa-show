@@ -11,7 +11,7 @@ import math
 
 from mathutils import Euler, Matrix, Quaternion, Vector
 
-from rig import reset_pose, set_bone
+from rig import bone_point, reset_pose, set_bone
 
 MPX = 0.0022  # metres per 2D stage pixel (at 1080p): the 2D and 3D cast have the same proportions
 SVEN_SIT_TILT = 45.0  # degrees Sven tips back when he sits
@@ -218,7 +218,7 @@ def apply_frame(who, C, d, origin_px=960.0, depth=0.0, ground=None, cam=None):
         C.cross(d.get('cross', 0.0))
     if hasattr(C, 'nose'):
         C.nose('nose' not in d.get('hidden', []))
-    head = ob.matrix_world @ ob.pose.bones['head'].head
+    head = bone_point(ob, 'head', 'head')
     lx, ly = d.get('look', (0, 0))
     if cam is not None:
         # eyes look out at the audience (the camera); the 2D gaze becomes a small glance around it

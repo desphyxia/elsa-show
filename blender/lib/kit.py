@@ -22,6 +22,59 @@ MIXES = {'filmsoft': 'film', 'filmpaint': 'film'}
 NAVY = (0.169, 0.176, 0.361)  # the show's outline colour, #2B2D5C
 
 
+# ---------------------------------------------------------------------- fast primitives
+# The same shapes as bpy.ops.mesh.primitive_*_add, built straight into mesh data. An operator
+# makes Blender refresh the whole scene each time, which grows slow with thousands of pieces
+# (a quarter of a second each by the end of an episode's setup); these take a millisecond.
+
+def _prim(name, location, make):
+    import bmesh
+    bm = bmesh.new()
+    bm.loops.layers.uv.new('UVMap')
+    make(bm)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    ob.location = location
+    bpy.context.collection.objects.link(ob)
+    return ob
+
+
+def uv_sphere(name, segments=32, ring_count=16, radius=1.0, location=(0, 0, 0)):
+    import bmesh
+    return _prim(name, location, lambda bm: bmesh.ops.create_uvsphere(
+        bm, u_segments=segments, v_segments=ring_count, radius=radius, calc_uvs=True))
+
+
+def ico_sphere(name, subdivisions=2, radius=1.0, location=(0, 0, 0)):
+    import bmesh
+    return _prim(name, location, lambda bm: bmesh.ops.create_icosphere(
+        bm, subdivisions=subdivisions, radius=radius, calc_uvs=True))
+
+
+def cone(name, vertices=32, radius1=1.0, radius2=0.0, depth=2.0, location=(0, 0, 0)):
+    import bmesh
+    return _prim(name, location, lambda bm: bmesh.ops.create_cone(
+        bm, cap_ends=True, cap_tris=False, segments=vertices, radius1=radius1, radius2=radius2, depth=depth, calc_uvs=True))
+
+
+def cube(name, size=2.0, location=(0, 0, 0)):
+    import bmesh
+    return _prim(name, location, lambda bm: bmesh.ops.create_cube(bm, size=size, calc_uvs=True))
+
+
+def apply_scale(ob):
+    """Bake an object's scale into its mesh (like Apply > Scale)."""
+    from mathutils import Matrix
+    s = ob.scale
+    ob.data.transform(Matrix.Diagonal((s[0], s[1], s[2], 1.0)))
+    if s[0] * s[1] * s[2] < 0:
+        ob.data.flip_normals()
+    ob.scale = (1, 1, 1)
+    return ob
+
+
 def hex_rgb(h):
     """'#F28C38' -> linear RGB (Blender works in linear colour)."""
     h = h.lstrip('#')
@@ -274,22 +327,18 @@ class Kit:
         segs, rings = (9, 6) if self.style == 'paper' else (48, 24)
         if seg:
             segs, rings = seg
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=segs, ring_count=rings, radius=1, location=loc)
-        ob = bpy.context.object
-        ob.name = name
+        ob = uv_sphere(name, segs, rings, 1, loc)
         ob.scale = radii
+        apply_scale(ob)
         if rot is not None:
             ob.rotation_mode = 'QUATERNION'
             ob.rotation_quaternion = rot
-        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
         return self._finish(ob, mat, outline)
 
     def cone(self, name, base, direction, length, r0, r1, mat, outline=True):
         d = Vector(direction).normalized()
         verts = 8 if self.style == 'paper' else 32
-        bpy.ops.mesh.primitive_cone_add(vertices=verts, radius1=r0, radius2=r1, depth=length, location=Vector(base) + d * length / 2)
-        ob = bpy.context.object
-        ob.name = name
+        ob = cone(name, verts, r0, r1, length, Vector(base) + d * length / 2)
         ob.rotation_mode = 'QUATERNION'
         ob.rotation_quaternion = d.to_track_quat('Z', 'Y')
         return self._finish(ob, mat, outline)
@@ -307,12 +356,13 @@ class Kit:
             sp.points[i].co = (*p, 1)
             if taper:
                 sp.points[i].radius = taper[i]
-        ob = bpy.data.objects.new(name, cu)
+        tmp = bpy.data.objects.new(name, cu)  # not in the scene: only to turn the curve into a mesh
+        me = bpy.data.meshes.new_from_object(tmp)
+        me.name = name
+        bpy.data.objects.remove(tmp)
+        bpy.data.curves.remove(cu)
+        ob = bpy.data.objects.new(name, me)
         bpy.context.collection.objects.link(ob)
-        bpy.context.view_layer.objects.active = ob
-        ob.select_set(True)
-        bpy.ops.object.convert(target='MESH')
-        ob = bpy.context.object
         return self._finish(ob, mat, outline)
 
     def mesh_from(self, name, verts, faces, mat, outline=False, smooth=True):
@@ -468,9 +518,7 @@ def _kit_extras():
     def lump(self, name, loc, radii, mat, seed=0, rough=0.18, rot=None, outline=False, subdiv=None):
         """An irregular lump (a piece of coal, a clump of snow): a jittered icosphere."""
         sub = subdiv or (1 if self.style == 'paper' else 3)
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=1, location=loc)
-        ob = bpy.context.object
-        ob.name = name
+        ob = ico_sphere(name, sub, 1, loc)
         rnd = _random.Random(seed)
         bumps = [(Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))).normalized(), rnd.uniform(0.5, 1.0)) for _ in range(7)]
         for v in ob.data.vertices:
@@ -478,10 +526,10 @@ def _kit_extras():
             k = sum(w * max(0.0, p.dot(b)) ** 3 for b, w in bumps) / 3
             v.co = p * (1 + rough * (k - 0.25) + rough * 0.25 * rnd.uniform(-0.3, 0.3))
         ob.scale = radii
+        apply_scale(ob)
         if rot is not None:
             ob.rotation_mode = 'QUATERNION'
             ob.rotation_quaternion = rot
-        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
         return self._finish(ob, mat, outline, smooth=True)
 
     def snowy(self, ob, strength=0.006, scale=0.06, seed=0):
@@ -500,8 +548,7 @@ def _kit_extras():
         dm.mid_level = 0.5
         # keep outline (solidify) last
         for m in [m for m in ob.modifiers if m.type == 'SOLIDIFY']:
-            bpy.context.view_layer.objects.active = ob
-            bpy.ops.object.modifier_move_to_index(modifier=m.name, index=len(ob.modifiers) - 1)
+            ob.modifiers.move(ob.modifiers.find(m.name), len(ob.modifiers) - 1)
         return ob
 
     def eye(self, name, loc, radii, rot, iris, look=(0.0, 0.0), pupil='#1F2A55', iris_size=0.62, pupil_size=0.3):
@@ -555,9 +602,7 @@ def _kit_extras():
             nt.links.new(mix.outputs['Result'], p.inputs['Base Color'])
             nt.links.new(p.outputs[0], out.inputs['Surface'])
         segs = (12, 8) if self.style == 'paper' else (48, 32)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=segs[0], ring_count=segs[1], radius=1, location=loc)
-        ob = bpy.context.object
-        ob.name = name
+        ob = uv_sphere(name, segs[0], segs[1], 1, loc)
         ob.scale = radii  # not applied: the iris pattern stays round in the eye's own space
         ob.rotation_mode = 'QUATERNION'
         ob.rotation_quaternion = rot
