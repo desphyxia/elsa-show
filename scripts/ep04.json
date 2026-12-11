@@ -1216,6 +1216,14 @@
      "wait": false
     },
     {
+     "type": "action",
+     "character": "kristoffer",
+     "action": "sitUp",
+     "toward": "left",
+     "seconds": 61.37,
+     "wait": false
+    },
+    {
      "type": "line",
      "character": "kristoffer",
      "text": "Storgården? Där bor ju Getrud. Sven kommer att bli så…",
@@ -1638,28 +1646,32 @@
      "type": "action",
      "character": "anna",
      "action": "sledRide",
-     "seconds": 20,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "elsa",
      "action": "sledRide",
-     "seconds": 20,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "olof",
      "action": "sledRide",
-     "seconds": 20,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "pappa",
      "action": "sledRide",
-     "seconds": 20,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
@@ -1699,45 +1711,41 @@
     {
      "type": "move",
      "character": "sven",
-     "to": 1.45,
+     "to": 1.9,
      "gait": "gallop",
-     "seconds": 3.2,
+     "seconds": 3.4,
      "wait": false
     },
     {
      "type": "move",
      "character": "anna",
-     "to": 1.21,
+     "to": 1.62,
      "gait": "slide",
-     "seconds": 3.2,
+     "seconds": 3.4,
      "wait": false
     },
     {
      "type": "move",
      "character": "elsa",
-     "to": 1.146,
+     "to": 1.556,
      "gait": "slide",
-     "seconds": 3.2,
+     "seconds": 3.4,
      "wait": false
     },
     {
      "type": "move",
      "character": "olof",
-     "to": 1.082,
+     "to": 1.492,
      "gait": "slide",
-     "seconds": 3.2,
+     "seconds": 3.4,
      "wait": false
     },
     {
      "type": "move",
      "character": "pappa",
-     "to": 1.018,
+     "to": 1.428,
      "gait": "slide",
-     "seconds": 3.2
-    },
-    {
-     "type": "pause",
-     "seconds": 0.4
+     "seconds": 3.4
     }
    ]
   },
@@ -2846,28 +2854,32 @@
      "type": "action",
      "character": "anna",
      "action": "sledRide",
-     "seconds": 6,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "elsa",
      "action": "sledRide",
-     "seconds": 6,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "olof",
      "action": "sledRide",
-     "seconds": 6,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "pappa",
      "action": "sledRide",
-     "seconds": 6,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
@@ -2886,7 +2898,7 @@
     {
      "type": "move",
      "character": "sven",
-     "to": -0.4,
+     "to": -0.5,
      "gait": "trot",
      "seconds": 3.6,
      "wait": false
@@ -2894,7 +2906,7 @@
     {
      "type": "move",
      "character": "anna",
-     "to": -0.16,
+     "to": -0.26,
      "gait": "slide",
      "seconds": 3.6,
      "wait": false
@@ -2902,7 +2914,7 @@
     {
      "type": "move",
      "character": "elsa",
-     "to": -0.096,
+     "to": -0.196,
      "gait": "slide",
      "seconds": 3.6,
      "wait": false
@@ -2910,7 +2922,7 @@
     {
      "type": "move",
      "character": "olof",
-     "to": -0.032,
+     "to": -0.132,
      "gait": "slide",
      "seconds": 3.6,
      "wait": false
@@ -2918,13 +2930,13 @@
     {
      "type": "move",
      "character": "pappa",
-     "to": 0.032,
+     "to": -0.068,
      "gait": "slide",
      "seconds": 3.6
     },
     {
      "type": "pause",
-     "seconds": 0.6
+     "seconds": 0.3
     }
    ]
   },
@@ -3048,6 +3060,14 @@
      "to": 0.33,
      "depth": 1,
      "seconds": 0.5,
+     "wait": false
+    },
+    {
+     "type": "action",
+     "character": "kristoffer",
+     "action": "sitUp",
+     "toward": "left",
+     "seconds": 55.57,
      "wait": false
     },
     {

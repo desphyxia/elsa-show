@@ -37,6 +37,11 @@ const Line = z.object({
     .min(1)
     .max(MAX_LINE_CHARS, `Repliken är för lång (max ${MAX_LINE_CHARS} tecken). Dela upp den.`)
     .refine((t) => t.trim().split(/\s+/).length <= MAX_LINE_WORDS, `Max ${MAX_LINE_WORDS} ord per replik.`),
+  /**
+   * How the voice should say it, when it gets a word wrong: the same line respelt for the voice ("Sjärna" for
+   * Stjärna, "ko-unge" for kounge). The script, the review page and the screenplay keep `text`.
+   */
+  say: z.string().min(1).max(MAX_LINE_CHARS + 20).optional(),
   /** Kristoffer talking for Sven in his silly voice. */
   voice: z.enum(['sven-voice']).optional(),
   /** Others who say the same line at the same time ("ALLA: SVEN!"). Each speaks in their own voice. */
@@ -57,8 +62,8 @@ const Action = z.object({
   expression: ExpressionId.optional(),
   /** Who/where the gesture is aimed at (point, hug, holdHand, highFive…). Default: the nearest character. */
   toward: Toward.optional(),
-  /** Override the action's length (e.g. hold a thinking pose, or stay seated on a sled for a whole ride). */
-  seconds: z.number().min(0.3).max(60).optional(),
+  /** Override the action's length (e.g. hold a thinking pose, stay seated on a sled for a whole ride, or sit up in bed through a scene until lying down again). */
+  seconds: z.number().min(0.3).max(120).optional(),
   /** Wait for the action to finish before the next beat (default true). */
   wait: z.boolean().default(true),
   /**
@@ -272,3 +277,6 @@ export const Script = z.object({
 export type Script = z.infer<typeof Script>;
 export type Scene = z.infer<typeof Scene>;
 export type Beat = z.infer<typeof Beat>;
+
+/** What the voice says for a line: its `say` (a respelling for the voice) or else its text. */
+export const spoken = (b: { text: string; say?: string }): string => b.say ?? b.text;

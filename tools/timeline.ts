@@ -3,7 +3,7 @@
 // Never calls the voice API: lines that aren't cached yet are an error (run `npm run episode` for those).
 import fs from 'node:fs';
 import path from 'node:path';
-import { Script } from '../src/script/schema';
+import { Script, spoken } from '../src/script/schema';
 import { buildTimeline, type LineAudio } from '../src/timeline/build';
 import { getLine, pendingCharsBatch } from '../src/tts';
 import { contextFor, lineContexts } from '../src/tts/context';
@@ -30,7 +30,7 @@ const speakers = (b: { character: string; chorus?: string[] }) => [b.character, 
 const lines = script.scenes.flatMap((s, si) => s.beats.map((b, bi) => ({ b, si, bi })));
 const contexts = lineContexts(script);
 const batch = lines.flatMap(({ b, si, bi }) =>
-  b.type === 'line' ? speakers(b).map((w) => ({ text: b.text, voice: voiceOf(w, b), context: contextFor(voiceOf(w, b), contexts, si, bi), take: b.take })) : [],
+  b.type === 'line' ? speakers(b).map((w) => ({ text: spoken(b), voice: voiceOf(w, b), context: contextFor(voiceOf(w, b), contexts, si, bi), take: b.take })) : [],
 );
 if (!fake && pendingCharsBatch(CACHE, batch, false) > 0) {
   console.error('Some lines have no recorded voice yet. Use --fake, or run `npm run episode` for this script first.');
@@ -39,7 +39,7 @@ if (!fake && pendingCharsBatch(CACHE, batch, false) > 0) {
 const audio = new Map<string, LineAudio>();
 for (const { b, si, bi } of lines) {
   if (b.type !== 'line') continue;
-  for (const w of speakers(b)) audio.set(`${si}:${bi}:${w}`, await getLine(CACHE, b.text, voiceOf(w, b), fake, contextFor(voiceOf(w, b), contexts, si, bi), b.take));
+  for (const w of speakers(b)) audio.set(`${si}:${bi}:${w}`, await getLine(CACHE, spoken(b), voiceOf(w, b), fake, contextFor(voiceOf(w, b), contexts, si, bi), b.take));
 }
 const tl = buildTimeline(script, (si, bi, w) => audio.get(`${si}:${bi}:${w}`)!);
 const out = path.resolve(opt('--out') ?? path.join(ROOT, 'out', `${path.basename(scriptPath, '.json')}.timeline.json`));

@@ -4,7 +4,7 @@
 // tools/voice-check.py and put the chosen take in the script as the line's "take".
 import fs from 'node:fs';
 import path from 'node:path';
-import { Script } from '../src/script/schema';
+import { Script, spoken } from '../src/script/schema';
 import { getLine, pendingChars } from '../src/tts';
 import { MODEL_COST, loadEnv } from '../src/tts/elevenlabs';
 import { contextFor, lineContexts } from '../src/tts/context';
@@ -32,7 +32,7 @@ for (const [si, sc] of s.scenes.entries())
       const label = sven ? 'kristoffer (Sven-röst)' : who;
       if (seen.has(label + b.text)) continue;
       seen.add(label + b.text);
-      for (let take = 0; take < N; take++) jobs.push({ who, label, text: b.text, v, ctx, take });
+      for (let take = 0; take < N; take++) jobs.push({ who, label, text: spoken(b), v, ctx, take });
     }
   }
 const credits = jobs.reduce((n, j) => n + pendingChars(CACHE, j.text, j.v, false, j.ctx, j.take) * (MODEL_COST[j.v.model] ?? 1), 0);
