@@ -1,8 +1,8 @@
 # Publishes the children's site (the world map with every place's scenes) to GitHub Pages.
 # Built by `npm run site` (tools/build-site.ts) into out/site. Turn it on once in the repository:
 # Settings → Pages → Build and deployment → Source: GitHub Actions.
-# The episodes' videos (Sagorummet) are not in git: they are assets of the release "avsnitt", uploaded by
-# tools/publish-episode.ts, and downloaded here before the build. Their posters, subtitles and list are in episodes/.
+# The episodes' videos (Sagorummet) are not in git: they are in Cloudflare R2, uploaded by tools/publish-episode.ts,
+# and the site plays them from there. Each episode's entry (with the link), poster and subtitles are in episodes/.
 name: Barnsidan (GitHub Pages)
 
 on:
@@ -42,15 +42,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Fetch the episodes' videos (release "avsnitt")
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p out/web
-          if gh release view avsnitt --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release download avsnitt --repo "$GITHUB_REPOSITORY" --pattern '*.mp4' --dir out/web --clobber
-          fi
-          ls -la out/web
       - run: npm run site
       - uses: actions/upload-pages-artifact@v3
         with:

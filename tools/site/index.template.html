@@ -766,7 +766,7 @@ function openEpisode(id, opts = {}) {
   endcard.hidden = true;
   video.querySelectorAll('track').forEach((t) => t.remove());
   video.poster = `avsnitt/${id}.jpg`;
-  video.src = `avsnitt/${id}.mp4`;
+  video.src = ep.video || `avsnitt/${id}.mp4`;
   $('#subs').hidden = !ep.subtitles;
   if (ep.subtitles) {
     const track = document.createElement('track');

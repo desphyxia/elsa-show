@@ -17,6 +17,10 @@ export interface Episode {
   published: string;
   /** Whether it has subtitles (<id>.vtt, made from the timeline). */
   subtitles: boolean;
+  /** The web video's public address (Cloudflare R2), once uploaded. */
+  video?: string;
+  /** Its name in the bucket, so the next version can replace it. */
+  key?: string;
 }
 
 /** The title as the shelf shows it: without the series' name in front ("Elsas Vinterland: Var är Olofs morot?"). */
