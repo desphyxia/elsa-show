@@ -713,7 +713,7 @@ function epCard(ep, label) {
   const w = watched[ep.id] || {};
   const part = !w.done && w.t > 15 ? Math.min(100, (100 * w.t) / ep.seconds) : 0;
   return `<button type="button" class="ep" data-ep="${ep.id}" aria-label="${label || `Avsnitt ${ep.n}`}: ${ep.title}">`
-    + `<span class="poster"><img alt="" loading="lazy" src="avsnitt/${ep.id}.jpg"><span class="bigplay">${PLAY}</span>`
+    + `<span class="poster"><img alt="" loading="lazy" src="episodes/${ep.id}.jpg"><span class="bigplay">${PLAY}</span>`
     + (w.done ? '<span class="seen">Sedd</span>' : '') + (part ? `<span class="prog"><i style="width:${part.toFixed(1)}%"></i></span>` : '') + '</span>'
     + `<span class="info"><small>${label || `Avsnitt ${ep.n}`} · ${minutes(ep.seconds)}</small><b>${ep.title}</b></span></button>`;
 }
@@ -765,12 +765,12 @@ function openEpisode(id, opts = {}) {
   playing = ep;
   endcard.hidden = true;
   video.querySelectorAll('track').forEach((t) => t.remove());
-  video.poster = `avsnitt/${id}.jpg`;
-  video.src = ep.video || `avsnitt/${id}.mp4`;
+  video.poster = `episodes/${id}.jpg`;
+  video.src = ep.video || `episodes/${id}.mp4`;
   $('#subs').hidden = !ep.subtitles;
   if (ep.subtitles) {
     const track = document.createElement('track');
-    Object.assign(track, { kind: 'subtitles', srclang: 'sv', label: 'Svenska', src: `avsnitt/${id}.vtt`, default: subsOn });
+    Object.assign(track, { kind: 'subtitles', srclang: 'sv', label: 'Svenska', src: `episodes/${id}.vtt`, default: subsOn });
     video.append(track);
     setSubs(subsOn);
     track.addEventListener('load', () => setSubs(subsOn));

@@ -56,11 +56,11 @@ const VOICE = path.join(ROOT, 'assets/site-voice');
 fs.mkdirSync(path.join(OUT, 'voice'), { recursive: true });
 for (const f of fs.readdirSync(VOICE)) if (f.endsWith('.mp3')) fs.copyFileSync(path.join(VOICE, f), path.join(OUT, 'voice', f));
 // each episode: its poster and its subtitles (and, in a local build, a video not uploaded yet)
-fs.mkdirSync(path.join(OUT, 'avsnitt'), { recursive: true });
+fs.mkdirSync(path.join(OUT, 'episodes'), { recursive: true });
 for (const e of episodes) {
-  if (local(e)) fs.copyFileSync(path.join(WEB, `${e.id}.mp4`), path.join(OUT, 'avsnitt', `${e.id}.mp4`), fs.constants.COPYFILE_FICLONE);
-  for (const ext of e.subtitles ? ['jpg', 'vtt'] : ['jpg']) fs.copyFileSync(path.join(EPISODES, `${e.id}.${ext}`), path.join(OUT, 'avsnitt', `${e.id}.${ext}`));
+  if (local(e)) fs.copyFileSync(path.join(WEB, `${e.id}.mp4`), path.join(OUT, 'episodes', `${e.id}.mp4`), fs.constants.COPYFILE_FICLONE);
+  for (const ext of e.subtitles ? ['jpg', 'vtt'] : ['jpg']) fs.copyFileSync(path.join(EPISODES, `${e.id}.${ext}`), path.join(OUT, 'episodes', `${e.id}.${ext}`));
 }
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 const kb = (f: string) => `${(fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0)} KB`;
-console.log(`wrote out/site: index.html ${kb('index.html')}, scenes.js ${kb('scenes.js')}, games.js ${kb('games.js')}, ${episodes.length} avsnitt`);
+console.log(`wrote out/site: index.html ${kb('index.html')}, scenes.js ${kb('scenes.js')}, games.js ${kb('games.js')}, ${episodes.length} episodes`);
