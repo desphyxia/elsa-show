@@ -1,5 +1,6 @@
-// The episodes on the children's site (Sagorummet): the list in episodes/episodes.json and the subtitles made
-// from an episode's timeline. Used by tools/publish-episode.ts and tools/build-site.ts.
+// The episodes on the children's site (Sagorummet): one small file per episode in episodes/ (episodes/ep04.json, so
+// sessions publishing different episodes never touch the same file) and the subtitles made from an episode's timeline.
+// Used by tools/publish-episode.ts and tools/build-site.ts.
 import type { Timeline } from '../../src/timeline/build';
 
 export interface Episode {
@@ -24,10 +25,8 @@ export const shelfTitle = (title: string) => title.replace(/^Elsas Vinterland:\s
 /** The episode's number from its id (ep04 → 4). */
 export const numberOf = (id: string) => Number(/(\d+)/.exec(id)?.[1] ?? 0);
 
-/** Put an episode into the list, replacing an older entry with the same id, in the order of the series. */
-export function upsert(list: Episode[], ep: Episode): Episode[] {
-  return [...list.filter((e) => e.id !== ep.id), ep].sort((a, b) => a.n - b.n || a.id.localeCompare(b.id));
-}
+/** The episodes in the order of the series. */
+export const inOrder = (list: Episode[]): Episode[] => [...list].sort((a, b) => a.n - b.n || a.id.localeCompare(b.id));
 
 const stamp = (s: number) => {
   const ms = Math.max(0, Math.round(s * 1000));

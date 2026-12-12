@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
-import type { Episode } from './site/episodes';
+import { inOrder, type Episode } from './site/episodes';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'out', 'site');
@@ -31,7 +31,7 @@ const data = {
 // them from the release "avsnitt" into out/web/ before this runs, and only an episode whose video is there is listed.
 const EPISODES = path.join(ROOT, 'episodes');
 const WEB = path.join(ROOT, 'out', 'web');
-const listed: Episode[] = fs.existsSync(path.join(EPISODES, 'episodes.json')) ? JSON.parse(fs.readFileSync(path.join(EPISODES, 'episodes.json'), 'utf8')) : [];
+const listed: Episode[] = inOrder(fs.existsSync(EPISODES) ? fs.readdirSync(EPISODES).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(EPISODES, f), 'utf8'))) : []);
 const episodes = listed.filter((e) => fs.existsSync(path.join(WEB, `${e.id}.mp4`)));
 for (const e of listed) if (!episodes.includes(e)) console.warn(`  (${e.id} saknar out/web/${e.id}.mp4 och visas inte)`);
 

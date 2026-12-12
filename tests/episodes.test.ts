@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { numberOf, shelfTitle, subtitles, upsert, wrap, type Episode } from '../tools/site/episodes';
+import { inOrder, numberOf, shelfTitle, subtitles, wrap, type Episode } from '../tools/site/episodes';
 
 const ep = (id: string, title = id): Episode => ({ id, n: numberOf(id), title, seconds: 60, bytes: 1, published: '2026-12-12', subtitles: true });
 
@@ -13,9 +13,8 @@ test('the shelf title drops the series name, and the number comes from the id', 
   assert.equal(numberOf('ep04'), 4);
 });
 
-test('publishing again replaces the entry and keeps the series in order', () => {
-  const list = upsert(upsert(upsert([], ep('ep04')), ep('ep01')), ep('ep04', 'Ny'));
-  assert.deepEqual(list.map((e) => [e.id, e.title]), [['ep01', 'ep01'], ['ep04', 'Ny']]);
+test('the shelf shows the series in order', () => {
+  assert.deepEqual(inOrder([ep('ep10'), ep('ep04'), ep('ep01')]).map((e) => e.id), ['ep01', 'ep04', 'ep10']);
 });
 
 test('a long line is broken into two rows near the middle', () => {
@@ -37,7 +36,10 @@ test('subtitles: one cue per line, a chorus once, never running into the next li
 
 test('every listed episode has its poster, and its subtitles if it has any, in episodes/', () => {
   const dir = path.resolve(import.meta.dirname, '..', 'episodes');
-  const file = path.join(dir, 'episodes.json');
-  const list: Episode[] = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-  for (const e of list) for (const ext of e.subtitles ? ['jpg', 'vtt'] : ['jpg']) assert.ok(fs.existsSync(path.join(dir, `${e.id}.${ext}`)), `${e.id}.${ext}`);
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
+  for (const f of files) {
+    const e: Episode = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    assert.equal(`${e.id}.json`, f);
+    for (const ext of e.subtitles ? ['jpg', 'vtt'] : ['jpg']) assert.ok(fs.existsSync(path.join(dir, `${e.id}.${ext}`)), `${e.id}.${ext}`);
+  }
 });

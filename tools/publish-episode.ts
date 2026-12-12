@@ -1,7 +1,7 @@
 // Put a finished episode on the children's site, where it plays in Sagorummet (and can be sent to the TV with AirPlay).
 //
 //   npx tsx tools/publish-episode.ts ep04            # out/ep04.mp4 + out/ep04.timeline.json -> out/web/ep04.mp4,
-//                                                    # episodes/ep04.jpg, episodes/ep04.vtt, episodes/episodes.json
+//                                                    # episodes/ep04.json (its entry), ep04.jpg (poster), ep04.vtt (text)
 //   npx tsx tools/publish-episode.ts ep04 --upload   # and upload out/web/ep04.mp4 to the release "avsnitt"
 //   npx tsx tools/publish-episode.ts ep04 --upload-only   # just upload the web video made before
 //   npx tsx tools/publish-episode.ts ep04 --video ~/Downloads/ep04.mp4 --upload   # a render from elsewhere
@@ -12,13 +12,14 @@
 // The web video is H.264 (High) + AAC stereo with the index at the front (+faststart), so a phone starts playing at
 // once, seeks without downloading everything, and an Apple TV plays it straight from the site over AirPlay.
 // The videos are too big for git: they live as assets of the GitHub release "avsnitt", and the Pages workflow
-// (.github/workflows/pages.yml) downloads them into the site. The poster, the subtitles and the list are committed.
-// Commit and push episodes/ afterwards: that rebuilds the site.
+// (.github/workflows/pages.yml) downloads them into the site. The entry, the poster and the subtitles are committed:
+// commit episodes/<id>.* and merge into the default branch afterwards; that rebuilds the site.
+// The whole routine, for any session: .claude/skills/publish-episode/SKILL.md.
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Timeline } from '../src/timeline/build';
-import { numberOf, shelfTitle, subtitles, upsert, type Episode } from './site/episodes';
+import { numberOf, shelfTitle, subtitles, type Episode } from './site/episodes';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -31,7 +32,6 @@ if (!id || !/^[a-z0-9-]+$/.test(id)) {
 }
 const RELEASE = 'avsnitt';
 const EPISODES = path.join(ROOT, 'episodes');
-const LIST = path.join(EPISODES, 'episodes.json');
 const WEB = path.join(ROOT, 'out', 'web');
 const web = path.join(WEB, `${id}.mp4`);
 
@@ -67,7 +67,6 @@ if (!flag('--upload-only')) {
   const vtt = path.join(EPISODES, `${id}.vtt`);
   if (tl) fs.writeFileSync(vtt, subtitles(tl)); else fs.rmSync(vtt, { force: true });
 
-  const list: Episode[] = fs.existsSync(LIST) ? JSON.parse(fs.readFileSync(LIST, 'utf8')) : [];
   const ep: Episode = {
     id,
     n: numberOf(id),
@@ -77,8 +76,8 @@ if (!flag('--upload-only')) {
     published: new Date().toISOString().slice(0, 10),
     subtitles: !!tl,
   };
-  fs.writeFileSync(LIST, JSON.stringify(upsert(list, ep), null, 2) + '\n');
-  console.log(`  out/web/${id}.mp4 ${(ep.bytes / 1e6).toFixed(0)} MB, ${Math.round(ep.seconds / 60)} min · episodes/${id}.jpg${tl ? ` · episodes/${id}.vtt` : ''} · episodes/episodes.json`);
+  fs.writeFileSync(path.join(EPISODES, `${id}.json`), JSON.stringify(ep, null, 2) + '\n');
+  console.log(`  out/web/${id}.mp4 ${(ep.bytes / 1e6).toFixed(0)} MB, ${Math.round(ep.seconds / 60)} min · episodes/${id}.json · episodes/${id}.jpg${tl ? ` · episodes/${id}.vtt` : ''}`);
 }
 
 if (flag('--upload') || flag('--upload-only')) {
@@ -90,17 +89,23 @@ if (flag('--upload') || flag('--upload-only')) {
   const origin = execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: ROOT, encoding: 'utf8' }).trim();
   const repo = /github\.com[/:]([^/]+\/[^/.]+)/.exec(origin)?.[1];
   if (!repo) throw new Error(`Kan inte läsa GitHub-repot ur ${origin}`);
-  let release: { id: number; assets: { id: number; name: string }[] };
-  try {
-    release = JSON.parse(gh(['api', `repos/${repo}/releases/tags/${RELEASE}`]));
-  } catch {
+  type Release = { id: number; assets: { id: number; name: string }[] };
+  const find = (): Release | null => { try { return JSON.parse(gh(['api', `repos/${repo}/releases/tags/${RELEASE}`])); } catch { return null; } };
+  let release = find();
+  if (!release) {
     console.log(`  Skapar releasen "${RELEASE}"`);
-    release = JSON.parse(gh(['api', '-X', 'POST', `repos/${repo}/releases`, '-f', `tag_name=${RELEASE}`, '-f', 'name=Avsnitten',
-      '-f', 'body=Avsnittens videor för barnsidan (Sagorummet). Laddas upp av tools/publish-episode.ts och hämtas av Pages-bygget.']));
+    try {
+      release = JSON.parse(gh(['api', '-X', 'POST', `repos/${repo}/releases`, '-f', `tag_name=${RELEASE}`, '-f', 'name=Avsnitten',
+        '-f', 'body=Avsnittens videor för barnsidan (Sagorummet). Laddas upp av tools/publish-episode.ts och hämtas av Pages-bygget.']));
+    } catch (e) {
+      release = find(); // another session made it at the same moment
+      if (!release) throw e;
+    }
   }
+  release = release!;
   for (const a of release.assets.filter((x) => x.name === `${id}.mp4`)) gh(['api', '-X', 'DELETE', `repos/${repo}/releases/assets/${a.id}`]);
   console.log(`  Laddar upp ${id}.mp4 (${(fs.statSync(web).size / 1e6).toFixed(0)} MB) till releasen "${RELEASE}"`);
   gh(['api', '-X', 'POST', `https://uploads.github.com/repos/${repo}/releases/${release.id}/assets?name=${id}.mp4`,
     '-H', 'Content-Type: video/mp4', '--input', web]);
-  console.log('  Klart. Committa och pusha episodes/ så byggs sidan om med avsnittet.');
+  console.log(`  Klart. Committa episodes/${id}.* och merga in i standardgrenen, så byggs sidan om med avsnittet.`);
 }
