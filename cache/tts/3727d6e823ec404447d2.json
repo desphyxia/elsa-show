@@ -1,0 +1,87 @@
+{
+ "key": "3727d6e823ec404447d2",
+ "text": "De är perfekta.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.8808163265306121,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "e",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "r",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.64
+  },
+  {
+   "char": "p",
+   "start": 0.64,
+   "end": 0.7
+  },
+  {
+   "char": "e",
+   "start": 0.7,
+   "end": 0.76
+  },
+  {
+   "char": "r",
+   "start": 0.76,
+   "end": 0.82
+  },
+  {
+   "char": "f",
+   "start": 0.82,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "char": "k",
+   "start": 1,
+   "end": 1.12
+  },
+  {
+   "char": "t",
+   "start": 1.12,
+   "end": 1.24
+  },
+  {
+   "char": "a",
+   "start": 1.24,
+   "end": 1.36
+  },
+  {
+   "char": ".",
+   "start": 1.36,
+   "end": 1.84
+  }
+ ],
+ "audio": "tts/3727d6e823ec404447d2.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:53.893Z"
+}

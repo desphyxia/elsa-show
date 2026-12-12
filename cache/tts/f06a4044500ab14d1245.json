@@ -1,0 +1,157 @@
+{
+ "key": "f06a4044500ab14d1245",
+ "text": "I den nya. Med plats för sju.",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.96,
+ "timings": [
+  {
+   "char": "I",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "d",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "e",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "n",
+   "start": 0.56,
+   "end": 0.693
+  },
+  {
+   "char": "y",
+   "start": 0.693,
+   "end": 0.827
+  },
+  {
+   "char": "a",
+   "start": 0.827,
+   "end": 0.96
+  },
+  {
+   "char": ".",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.52
+  },
+  {
+   "char": "M",
+   "start": 1.52,
+   "end": 1.573
+  },
+  {
+   "char": "e",
+   "start": 1.573,
+   "end": 1.627
+  },
+  {
+   "char": "d",
+   "start": 1.627,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "p",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "l",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": "a",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "t",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "s",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "f",
+   "start": 2.16,
+   "end": 2.187
+  },
+  {
+   "char": "ö",
+   "start": 2.187,
+   "end": 2.213
+  },
+  {
+   "char": "r",
+   "start": 2.213,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "s",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "j",
+   "start": 2.4,
+   "end": 2.52
+  },
+  {
+   "char": "u",
+   "start": 2.52,
+   "end": 2.64
+  },
+  {
+   "char": ".",
+   "start": 2.64,
+   "end": 2.96
+  }
+ ],
+ "audio": "tts/f06a4044500ab14d1245.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:25.058Z"
+}

@@ -1,0 +1,102 @@
+{
+ "key": "ee9efa2833718e4cf352",
+ "text": "Med plats för sju.",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 2.0375510204081633,
+ "timings": [
+  {
+   "char": "M",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "e",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "d",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "p",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "l",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "a",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "t",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "s",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "f",
+   "start": 0.72,
+   "end": 0.773
+  },
+  {
+   "char": "ö",
+   "start": 0.773,
+   "end": 0.827
+  },
+  {
+   "char": "r",
+   "start": 0.827,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "s",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "j",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": "u",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "char": ".",
+   "start": 1.36,
+   "end": 2
+  }
+ ],
+ "audio": "tts/ee9efa2833718e4cf352.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:05.457Z"
+}

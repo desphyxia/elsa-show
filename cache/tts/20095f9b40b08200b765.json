@@ -1,0 +1,57 @@
+{
+ "key": "20095f9b40b08200b765",
+ "text": "En mössa!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.4889795918367348,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "char": "n",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "m",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "ö",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "s",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "char": "s",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "char": "a",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "char": "!",
+   "start": 1.04,
+   "end": 1.44
+  }
+ ],
+ "audio": "tts/20095f9b40b08200b765.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:15.534Z"
+}

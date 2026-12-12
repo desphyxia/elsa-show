@@ -1,0 +1,242 @@
+{
+ "key": "8c9dcdcc407f4f7c8230",
+ "text": "Elsa och Anna delar rum. Och just nu sover de.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.12734693877551,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "l",
+   "start": 0.16,
+   "end": 0.267
+  },
+  {
+   "char": "s",
+   "start": 0.267,
+   "end": 0.373
+  },
+  {
+   "char": "a",
+   "start": 0.373,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "o",
+   "start": 0.56,
+   "end": 0.613
+  },
+  {
+   "char": "c",
+   "start": 0.613,
+   "end": 0.667
+  },
+  {
+   "char": "h",
+   "start": 0.667,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "A",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "n",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "n",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "a",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "d",
+   "start": 1.2,
+   "end": 1.253
+  },
+  {
+   "char": "e",
+   "start": 1.253,
+   "end": 1.307
+  },
+  {
+   "char": "l",
+   "start": 1.307,
+   "end": 1.36
+  },
+  {
+   "char": "a",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "r",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.72
+  },
+  {
+   "char": "r",
+   "start": 1.72,
+   "end": 1.787
+  },
+  {
+   "char": "u",
+   "start": 1.787,
+   "end": 1.853
+  },
+  {
+   "char": "m",
+   "start": 1.853,
+   "end": 1.92
+  },
+  {
+   "char": ".",
+   "start": 1.92,
+   "end": 2.2
+  },
+  {
+   "char": " ",
+   "start": 2.2,
+   "end": 2.48
+  },
+  {
+   "char": "O",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "char": "c",
+   "start": 2.52,
+   "end": 2.54
+  },
+  {
+   "char": "h",
+   "start": 2.54,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "j",
+   "start": 2.64,
+   "end": 2.7
+  },
+  {
+   "char": "u",
+   "start": 2.7,
+   "end": 2.76
+  },
+  {
+   "char": "s",
+   "start": 2.76,
+   "end": 2.82
+  },
+  {
+   "char": "t",
+   "start": 2.82,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "n",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "u",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "s",
+   "start": 3.2,
+   "end": 3.32
+  },
+  {
+   "char": "o",
+   "start": 3.32,
+   "end": 3.44
+  },
+  {
+   "char": "v",
+   "start": 3.44,
+   "end": 3.493
+  },
+  {
+   "char": "e",
+   "start": 3.493,
+   "end": 3.547
+  },
+  {
+   "char": "r",
+   "start": 3.547,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.72
+  },
+  {
+   "char": "d",
+   "start": 3.72,
+   "end": 3.78
+  },
+  {
+   "char": "e",
+   "start": 3.78,
+   "end": 3.84
+  },
+  {
+   "char": ".",
+   "start": 3.84,
+   "end": 4.08
+  }
+ ],
+ "audio": "tts/8c9dcdcc407f4f7c8230.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:06.829Z"
+}

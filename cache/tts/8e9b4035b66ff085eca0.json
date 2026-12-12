@@ -1,0 +1,42 @@
+{
+ "key": "8e9b4035b66ff085eca0",
+ "text": "Ååååh…",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.4889795918367348,
+ "timings": [
+  {
+   "char": "Å",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "char": "å",
+   "start": 0.32,
+   "end": 0.453
+  },
+  {
+   "char": "å",
+   "start": 0.453,
+   "end": 0.587
+  },
+  {
+   "char": "å",
+   "start": 0.587,
+   "end": 0.72
+  },
+  {
+   "char": "h",
+   "start": 0.72,
+   "end": 1.04
+  },
+  {
+   "char": "…",
+   "start": 1.04,
+   "end": 1.44
+  }
+ ],
+ "audio": "tts/8e9b4035b66ff085eca0.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:48.424Z"
+}

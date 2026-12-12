@@ -1,0 +1,197 @@
+{
+ "key": "22c8753fd00e0d3e14b8",
+ "text": "Olof! Har du gett bort din näsa igen?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.2,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "l",
+   "start": 0.16,
+   "end": 0.28
+  },
+  {
+   "char": "o",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "char": "f",
+   "start": 0.4,
+   "end": 0.64
+  },
+  {
+   "char": "!",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 1.04
+  },
+  {
+   "char": "H",
+   "start": 1.04,
+   "end": 1.067
+  },
+  {
+   "char": "a",
+   "start": 1.067,
+   "end": 1.093
+  },
+  {
+   "char": "r",
+   "start": 1.093,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "d",
+   "start": 1.16,
+   "end": 1.18
+  },
+  {
+   "char": "u",
+   "start": 1.18,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.32
+  },
+  {
+   "char": "g",
+   "start": 1.32,
+   "end": 1.35
+  },
+  {
+   "char": "e",
+   "start": 1.35,
+   "end": 1.38
+  },
+  {
+   "char": "t",
+   "start": 1.38,
+   "end": 1.41
+  },
+  {
+   "char": "t",
+   "start": 1.41,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "b",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "o",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "r",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "t",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "d",
+   "start": 1.84,
+   "end": 1.867
+  },
+  {
+   "char": "i",
+   "start": 1.867,
+   "end": 1.893
+  },
+  {
+   "char": "n",
+   "start": 1.893,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "n",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "ä",
+   "start": 2.08,
+   "end": 2.24
+  },
+  {
+   "char": "s",
+   "start": 2.24,
+   "end": 2.36
+  },
+  {
+   "char": "a",
+   "start": 2.36,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.68
+  },
+  {
+   "char": "i",
+   "start": 2.68,
+   "end": 2.73
+  },
+  {
+   "char": "g",
+   "start": 2.73,
+   "end": 2.78
+  },
+  {
+   "char": "e",
+   "start": 2.78,
+   "end": 2.83
+  },
+  {
+   "char": "n",
+   "start": 2.83,
+   "end": 2.88
+  },
+  {
+   "char": "?",
+   "start": 2.88,
+   "end": 3.2
+  }
+ ],
+ "audio": "tts/22c8753fd00e0d3e14b8.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:00.727Z"
+}

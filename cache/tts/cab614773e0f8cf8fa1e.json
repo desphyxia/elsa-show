@@ -1,0 +1,27 @@
+{
+ "key": "cab614773e0f8cf8fa1e",
+ "text": "Mm.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.0710204081632653,
+ "timings": [
+  {
+   "char": "M",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "m",
+   "start": 0.16,
+   "end": 0.56
+  },
+  {
+   "char": ".",
+   "start": 0.56,
+   "end": 1.04
+  }
+ ],
+ "audio": "tts/cab614773e0f8cf8fa1e.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:22.180Z"
+}

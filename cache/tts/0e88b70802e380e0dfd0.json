@@ -1,0 +1,217 @@
+{
+ "key": "0e88b70802e380e0dfd0",
+ "text": "Nu längtar jag redan till nästa julafton.",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.28,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "u",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "l",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "ä",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "n",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "g",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "t",
+   "start": 0.64,
+   "end": 0.693
+  },
+  {
+   "char": "a",
+   "start": 0.693,
+   "end": 0.747
+  },
+  {
+   "char": "r",
+   "start": 0.747,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.853
+  },
+  {
+   "char": "j",
+   "start": 0.853,
+   "end": 0.907
+  },
+  {
+   "char": "a",
+   "start": 0.907,
+   "end": 0.933
+  },
+  {
+   "char": "g",
+   "start": 0.933,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "r",
+   "start": 1.04,
+   "end": 1.147
+  },
+  {
+   "char": "e",
+   "start": 1.147,
+   "end": 1.253
+  },
+  {
+   "char": "d",
+   "start": 1.253,
+   "end": 1.36
+  },
+  {
+   "char": "a",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "n",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "t",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "i",
+   "start": 1.68,
+   "end": 1.707
+  },
+  {
+   "char": "l",
+   "start": 1.707,
+   "end": 1.733
+  },
+  {
+   "char": "l",
+   "start": 1.733,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "n",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "ä",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "s",
+   "start": 2,
+   "end": 2.053
+  },
+  {
+   "char": "t",
+   "start": 2.053,
+   "end": 2.107
+  },
+  {
+   "char": "a",
+   "start": 2.107,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "j",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "u",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "l",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "a",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "f",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "t",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "o",
+   "start": 2.72,
+   "end": 2.84
+  },
+  {
+   "char": "n",
+   "start": 2.84,
+   "end": 2.96
+  },
+  {
+   "char": ".",
+   "start": 2.96,
+   "end": 3.28
+  }
+ ],
+ "audio": "tts/0e88b70802e380e0dfd0.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:23.199Z"
+}

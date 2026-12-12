@@ -1,0 +1,397 @@
+{
+ "key": "dab323eb1d5aedb70022",
+ "text": "Det gör ingenting. Jag kan ändå inte lukta… …för att jag inte har någon näsa.",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 5.7208163265306125,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.027
+  },
+  {
+   "char": "e",
+   "start": 0.027,
+   "end": 0.053
+  },
+  {
+   "char": "t",
+   "start": 0.053,
+   "end": 0.08
+  },
+  {
+   "char": " ",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "char": "g",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ö",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "r",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.587
+  },
+  {
+   "char": "n",
+   "start": 0.587,
+   "end": 0.613
+  },
+  {
+   "char": "g",
+   "start": 0.613,
+   "end": 0.64
+  },
+  {
+   "char": "e",
+   "start": 0.64,
+   "end": 0.707
+  },
+  {
+   "char": "n",
+   "start": 0.707,
+   "end": 0.773
+  },
+  {
+   "char": "t",
+   "start": 0.773,
+   "end": 0.84
+  },
+  {
+   "char": "i",
+   "start": 0.84,
+   "end": 0.907
+  },
+  {
+   "char": "n",
+   "start": 0.907,
+   "end": 0.973
+  },
+  {
+   "char": "g",
+   "start": 0.973,
+   "end": 1.04
+  },
+  {
+   "char": ".",
+   "start": 1.04,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "J",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "g",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.72
+  },
+  {
+   "char": "k",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "a",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "n",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "ä",
+   "start": 1.92,
+   "end": 1.973
+  },
+  {
+   "char": "n",
+   "start": 1.973,
+   "end": 2.027
+  },
+  {
+   "char": "d",
+   "start": 2.027,
+   "end": 2.08
+  },
+  {
+   "char": "å",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "i",
+   "start": 2.28,
+   "end": 2.31
+  },
+  {
+   "char": "n",
+   "start": 2.31,
+   "end": 2.34
+  },
+  {
+   "char": "t",
+   "start": 2.34,
+   "end": 2.37
+  },
+  {
+   "char": "e",
+   "start": 2.37,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "l",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": "u",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "k",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "t",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "a",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "…",
+   "start": 2.8,
+   "end": 3.36
+  },
+  {
+   "char": " ",
+   "start": 3.36,
+   "end": 3.413
+  },
+  {
+   "char": "…",
+   "start": 3.413,
+   "end": 3.467
+  },
+  {
+   "char": "f",
+   "start": 3.467,
+   "end": 3.484
+  },
+  {
+   "char": "ö",
+   "start": 3.484,
+   "end": 3.502
+  },
+  {
+   "char": "r",
+   "start": 3.502,
+   "end": 3.52
+  },
+  {
+   "char": " ",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": "a",
+   "start": 3.6,
+   "end": 3.627
+  },
+  {
+   "char": "t",
+   "start": 3.627,
+   "end": 3.653
+  },
+  {
+   "char": "t",
+   "start": 3.653,
+   "end": 3.68
+  },
+  {
+   "char": " ",
+   "start": 3.68,
+   "end": 3.707
+  },
+  {
+   "char": "j",
+   "start": 3.707,
+   "end": 3.733
+  },
+  {
+   "char": "a",
+   "start": 3.733,
+   "end": 3.747
+  },
+  {
+   "char": "g",
+   "start": 3.747,
+   "end": 3.76
+  },
+  {
+   "char": " ",
+   "start": 3.76,
+   "end": 3.88
+  },
+  {
+   "char": "i",
+   "start": 3.88,
+   "end": 3.91
+  },
+  {
+   "char": "n",
+   "start": 3.91,
+   "end": 3.94
+  },
+  {
+   "char": "t",
+   "start": 3.94,
+   "end": 3.97
+  },
+  {
+   "char": "e",
+   "start": 3.97,
+   "end": 4
+  },
+  {
+   "char": " ",
+   "start": 4,
+   "end": 4.08
+  },
+  {
+   "char": "h",
+   "start": 4.08,
+   "end": 4.107
+  },
+  {
+   "char": "a",
+   "start": 4.107,
+   "end": 4.133
+  },
+  {
+   "char": "r",
+   "start": 4.133,
+   "end": 4.16
+  },
+  {
+   "char": " ",
+   "start": 4.16,
+   "end": 4.187
+  },
+  {
+   "char": "n",
+   "start": 4.187,
+   "end": 4.213
+  },
+  {
+   "char": "å",
+   "start": 4.213,
+   "end": 4.24
+  },
+  {
+   "char": "g",
+   "start": 4.24,
+   "end": 4.293
+  },
+  {
+   "char": "o",
+   "start": 4.293,
+   "end": 4.347
+  },
+  {
+   "char": "n",
+   "start": 4.347,
+   "end": 4.4
+  },
+  {
+   "char": " ",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "char": "n",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "char": "ä",
+   "start": 4.56,
+   "end": 4.8
+  },
+  {
+   "char": "s",
+   "start": 4.8,
+   "end": 4.92
+  },
+  {
+   "char": "a",
+   "start": 4.92,
+   "end": 5.04
+  },
+  {
+   "char": ".",
+   "start": 5.04,
+   "end": 5.68
+  }
+ ],
+ "audio": "tts/dab323eb1d5aedb70022.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:11.889Z"
+}

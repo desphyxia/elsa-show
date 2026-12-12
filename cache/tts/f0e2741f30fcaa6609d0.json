@@ -1,0 +1,177 @@
+{
+ "key": "f0e2741f30fcaa6609d0",
+ "text": "Vad tror du ligger i Olofs paket?",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 2.690612244897959,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "d",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "t",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "o",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "r",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "d",
+   "start": 0.44,
+   "end": 0.46
+  },
+  {
+   "char": "u",
+   "start": 0.46,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "l",
+   "start": 0.56,
+   "end": 0.68
+  },
+  {
+   "char": "i",
+   "start": 0.68,
+   "end": 0.704
+  },
+  {
+   "char": "g",
+   "start": 0.704,
+   "end": 0.728
+  },
+  {
+   "char": "g",
+   "start": 0.728,
+   "end": 0.752
+  },
+  {
+   "char": "e",
+   "start": 0.752,
+   "end": 0.776
+  },
+  {
+   "char": "r",
+   "start": 0.776,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "i",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "O",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "l",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "o",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "f",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "s",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.627
+  },
+  {
+   "char": "p",
+   "start": 1.627,
+   "end": 1.813
+  },
+  {
+   "char": "a",
+   "start": 1.813,
+   "end": 1.86
+  },
+  {
+   "char": "k",
+   "start": 1.86,
+   "end": 1.907
+  },
+  {
+   "char": "e",
+   "start": 1.907,
+   "end": 1.953
+  },
+  {
+   "char": "t",
+   "start": 1.953,
+   "end": 2
+  },
+  {
+   "char": "?",
+   "start": 2,
+   "end": 2.64
+  }
+ ],
+ "audio": "tts/f0e2741f30fcaa6609d0.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:59.740Z"
+}

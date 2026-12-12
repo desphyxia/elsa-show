@@ -1,0 +1,72 @@
+{
+ "key": "43fb36b1f99fc603bee1",
+ "text": "En ny pulka!",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 1.68,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "n",
+   "start": 0.12,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "y",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "p",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": "u",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "char": "l",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "char": "k",
+   "start": 0.96,
+   "end": 1.28
+  },
+  {
+   "char": "a",
+   "start": 1.28,
+   "end": 1.6
+  },
+  {
+   "char": "!",
+   "start": 1.6,
+   "end": 1.68
+  }
+ ],
+ "audio": "tts/43fb36b1f99fc603bee1.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:04.837Z"
+}

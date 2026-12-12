@@ -1,0 +1,67 @@
+{
+ "key": "a0bec50297910eda4a22",
+ "text": "…ingenting?",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 1.2277551020408164,
+ "timings": [
+  {
+   "char": "…",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "i",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "g",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "e",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "n",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "t",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "i",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "n",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "g",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "?",
+   "start": 0.72,
+   "end": 1.2
+  }
+ ],
+ "audio": "tts/a0bec50297910eda4a22.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:01.293Z"
+}

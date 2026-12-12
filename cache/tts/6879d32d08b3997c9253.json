@@ -1,0 +1,157 @@
+{
+ "key": "6879d32d08b3997c9253",
+ "text": "Men tomten har säkert vaknat!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.56,
+ "timings": [
+  {
+   "char": "M",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "e",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "n",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "t",
+   "start": 0.4,
+   "end": 0.453
+  },
+  {
+   "char": "o",
+   "start": 0.453,
+   "end": 0.507
+  },
+  {
+   "char": "m",
+   "start": 0.507,
+   "end": 0.56
+  },
+  {
+   "char": "t",
+   "start": 0.56,
+   "end": 0.613
+  },
+  {
+   "char": "e",
+   "start": 0.613,
+   "end": 0.667
+  },
+  {
+   "char": "n",
+   "start": 0.667,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "h",
+   "start": 0.8,
+   "end": 0.827
+  },
+  {
+   "char": "a",
+   "start": 0.827,
+   "end": 0.853
+  },
+  {
+   "char": "r",
+   "start": 0.853,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "char": "s",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "ä",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "k",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "e",
+   "start": 1.28,
+   "end": 1.333
+  },
+  {
+   "char": "r",
+   "start": 1.333,
+   "end": 1.387
+  },
+  {
+   "char": "t",
+   "start": 1.387,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "v",
+   "start": 1.52,
+   "end": 1.627
+  },
+  {
+   "char": "a",
+   "start": 1.627,
+   "end": 1.733
+  },
+  {
+   "char": "k",
+   "start": 1.733,
+   "end": 1.84
+  },
+  {
+   "char": "n",
+   "start": 1.84,
+   "end": 1.973
+  },
+  {
+   "char": "a",
+   "start": 1.973,
+   "end": 2.107
+  },
+  {
+   "char": "t",
+   "start": 2.107,
+   "end": 2.24
+  },
+  {
+   "char": "!",
+   "start": 2.24,
+   "end": 2.56
+  }
+ ],
+ "audio": "tts/6879d32d08b3997c9253.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:10.951Z"
+}

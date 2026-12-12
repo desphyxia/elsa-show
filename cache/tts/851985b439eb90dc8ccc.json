@@ -1,0 +1,32 @@
+{
+ "key": "851985b439eb90dc8ccc",
+ "text": "Nej?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 0.72,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "e",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": "j",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "?",
+   "start": 0.4,
+   "end": 0.72
+  }
+ ],
+ "audio": "tts/851985b439eb90dc8ccc.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:15.467Z"
+}

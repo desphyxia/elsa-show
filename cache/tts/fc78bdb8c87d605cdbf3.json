@@ -1,0 +1,87 @@
+{
+ "key": "fc78bdb8c87d605cdbf3",
+ "text": "Vad är det där?",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 1.0710204081632653,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "d",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "ä",
+   "start": 0.28,
+   "end": 0.3
+  },
+  {
+   "char": "r",
+   "start": 0.3,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "d",
+   "start": 0.4,
+   "end": 0.427
+  },
+  {
+   "char": "e",
+   "start": 0.427,
+   "end": 0.453
+  },
+  {
+   "char": "t",
+   "start": 0.453,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "d",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "ä",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "char": "r",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "char": "?",
+   "start": 0.88,
+   "end": 1.04
+  }
+ ],
+ "audio": "tts/fc78bdb8c87d605cdbf3.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:08.820Z"
+}

@@ -1,0 +1,77 @@
+{
+ "key": "67374db397e9cae0f588",
+ "text": "Fortfarande?!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.44,
+ "timings": [
+  {
+   "char": "F",
+   "start": 0,
+   "end": 0.25
+  },
+  {
+   "char": "o",
+   "start": 0.25,
+   "end": 0.3
+  },
+  {
+   "char": "r",
+   "start": 0.3,
+   "end": 0.35
+  },
+  {
+   "char": "t",
+   "start": 0.35,
+   "end": 0.4
+  },
+  {
+   "char": "f",
+   "start": 0.4,
+   "end": 0.507
+  },
+  {
+   "char": "a",
+   "start": 0.507,
+   "end": 0.613
+  },
+  {
+   "char": "r",
+   "start": 0.613,
+   "end": 0.72
+  },
+  {
+   "char": "a",
+   "start": 0.72,
+   "end": 0.82
+  },
+  {
+   "char": "n",
+   "start": 0.82,
+   "end": 0.92
+  },
+  {
+   "char": "d",
+   "start": 0.92,
+   "end": 1.02
+  },
+  {
+   "char": "e",
+   "start": 1.02,
+   "end": 1.12
+  },
+  {
+   "char": "?",
+   "start": 1.12,
+   "end": 1.36
+  },
+  {
+   "char": "!",
+   "start": 1.36,
+   "end": 1.44
+  }
+ ],
+ "audio": "tts/67374db397e9cae0f588.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:37.220Z"
+}

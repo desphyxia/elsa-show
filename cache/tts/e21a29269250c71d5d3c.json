@@ -1,0 +1,52 @@
+{
+ "key": "e21a29269250c71d5d3c",
+ "text": "Typiskt.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 1.3061224489795917,
+ "timings": [
+  {
+   "char": "T",
+   "start": 0,
+   "end": 0.107
+  },
+  {
+   "char": "y",
+   "start": 0.107,
+   "end": 0.213
+  },
+  {
+   "char": "p",
+   "start": 0.213,
+   "end": 0.32
+  },
+  {
+   "char": "i",
+   "start": 0.32,
+   "end": 0.427
+  },
+  {
+   "char": "s",
+   "start": 0.427,
+   "end": 0.533
+  },
+  {
+   "char": "k",
+   "start": 0.533,
+   "end": 0.64
+  },
+  {
+   "char": "t",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": ".",
+   "start": 0.72,
+   "end": 1.28
+  }
+ ],
+ "audio": "tts/e21a29269250c71d5d3c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:24.795Z"
+}

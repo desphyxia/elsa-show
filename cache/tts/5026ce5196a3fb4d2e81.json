@@ -1,0 +1,242 @@
+{
+ "key": "5026ce5196a3fb4d2e81",
+ "text": "Vet du vad man gör när man väntar på julafton?",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 3.0040816326530613,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "e",
+   "start": 0.12,
+   "end": 0.18
+  },
+  {
+   "char": "t",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "d",
+   "start": 0.28,
+   "end": 0.3
+  },
+  {
+   "char": "u",
+   "start": 0.3,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "v",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "a",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "d",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "m",
+   "start": 0.56,
+   "end": 0.587
+  },
+  {
+   "char": "a",
+   "start": 0.587,
+   "end": 0.613
+  },
+  {
+   "char": "n",
+   "start": 0.613,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "g",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": "ö",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "r",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "n",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": "ä",
+   "start": 0.96,
+   "end": 0.98
+  },
+  {
+   "char": "r",
+   "start": 0.98,
+   "end": 1
+  },
+  {
+   "char": " ",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "m",
+   "start": 1.04,
+   "end": 1.067
+  },
+  {
+   "char": "a",
+   "start": 1.067,
+   "end": 1.093
+  },
+  {
+   "char": "n",
+   "start": 1.093,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "v",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "ä",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": "n",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "t",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": "a",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "r",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "p",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "å",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": " ",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": "j",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "u",
+   "start": 1.68,
+   "end": 1.787
+  },
+  {
+   "char": "l",
+   "start": 1.787,
+   "end": 1.893
+  },
+  {
+   "char": "a",
+   "start": 1.893,
+   "end": 2
+  },
+  {
+   "char": "f",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "t",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "o",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "n",
+   "start": 2.28,
+   "end": 2.4
+  },
+  {
+   "char": "?",
+   "start": 2.4,
+   "end": 2.96
+  }
+ ],
+ "audio": "tts/5026ce5196a3fb4d2e81.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:15.069Z"
+}

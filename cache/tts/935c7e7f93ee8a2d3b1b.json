@@ -1,0 +1,97 @@
+{
+ "key": "935c7e7f93ee8a2d3b1b",
+ "text": "Jag luktar morot!",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 1.9591836734693877,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "g",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "l",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "u",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "k",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "t",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "a",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "r",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.8
+  },
+  {
+   "char": "m",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "o",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "r",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "o",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": "t",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "char": "!",
+   "start": 1.36,
+   "end": 1.92
+  }
+ ],
+ "audio": "tts/935c7e7f93ee8a2d3b1b.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:26.885Z"
+}

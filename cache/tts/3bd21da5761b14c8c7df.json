@@ -1,0 +1,192 @@
+{
+ "key": "3bd21da5761b14c8c7df",
+ "text": "Det här är familjerummet på slottet.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 2.5861224489795918,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.107
+  },
+  {
+   "char": "e",
+   "start": 0.107,
+   "end": 0.133
+  },
+  {
+   "char": "t",
+   "start": 0.133,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "h",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "r",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "ä",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "r",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "f",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "char": "a",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "m",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": "i",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "l",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "j",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "e",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "r",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "u",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "m",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": "m",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "e",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "t",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "p",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": "å",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": " ",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "s",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "l",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": "o",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "t",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "t",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "e",
+   "start": 2.08,
+   "end": 2.2
+  },
+  {
+   "char": "t",
+   "start": 2.2,
+   "end": 2.32
+  },
+  {
+   "char": ".",
+   "start": 2.32,
+   "end": 2.56
+  }
+ ],
+ "audio": "tts/3bd21da5761b14c8c7df.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:41.579Z"
+}

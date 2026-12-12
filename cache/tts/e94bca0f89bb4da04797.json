@@ -1,0 +1,107 @@
+{
+ "key": "e94bca0f89bb4da04797",
+ "text": "Ja! Gör snö-grejen!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.48,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.3
+  },
+  {
+   "char": "a",
+   "start": 0.3,
+   "end": 0.4
+  },
+  {
+   "char": "!",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.8
+  },
+  {
+   "char": "G",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "ö",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "r",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "s",
+   "start": 1.12,
+   "end": 1.24
+  },
+  {
+   "char": "n",
+   "start": 1.24,
+   "end": 1.36
+  },
+  {
+   "char": "ö",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "-",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "g",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "r",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "e",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "j",
+   "start": 1.76,
+   "end": 1.893
+  },
+  {
+   "char": "e",
+   "start": 1.893,
+   "end": 2.027
+  },
+  {
+   "char": "n",
+   "start": 2.027,
+   "end": 2.16
+  },
+  {
+   "char": "!",
+   "start": 2.16,
+   "end": 2.48
+  }
+ ],
+ "audio": "tts/e94bca0f89bb4da04797.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:39.680Z"
+}

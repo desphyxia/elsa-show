@@ -1,0 +1,322 @@
+{
+ "key": "c8e4b480bb12f726bd0f",
+ "text": "Sven nosade och nosade… hela vägen hem till Kristoffers stuga.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 5.328979591836735,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "v",
+   "start": 0.08,
+   "end": 0.187
+  },
+  {
+   "char": "e",
+   "start": 0.187,
+   "end": 0.293
+  },
+  {
+   "char": "n",
+   "start": 0.293,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "n",
+   "start": 0.48,
+   "end": 0.613
+  },
+  {
+   "char": "o",
+   "start": 0.613,
+   "end": 0.747
+  },
+  {
+   "char": "s",
+   "start": 0.747,
+   "end": 0.88
+  },
+  {
+   "char": "a",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "d",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "e",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "o",
+   "start": 1.2,
+   "end": 1.253
+  },
+  {
+   "char": "c",
+   "start": 1.253,
+   "end": 1.307
+  },
+  {
+   "char": "h",
+   "start": 1.307,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "n",
+   "start": 1.44,
+   "end": 1.547
+  },
+  {
+   "char": "o",
+   "start": 1.547,
+   "end": 1.653
+  },
+  {
+   "char": "s",
+   "start": 1.653,
+   "end": 1.76
+  },
+  {
+   "char": "a",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "d",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "e",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "…",
+   "start": 2,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "h",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "e",
+   "start": 2.64,
+   "end": 2.747
+  },
+  {
+   "char": "l",
+   "start": 2.747,
+   "end": 2.853
+  },
+  {
+   "char": "a",
+   "start": 2.853,
+   "end": 2.96
+  },
+  {
+   "char": " ",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "v",
+   "start": 3.04,
+   "end": 3.08
+  },
+  {
+   "char": "ä",
+   "start": 3.08,
+   "end": 3.12
+  },
+  {
+   "char": "g",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "e",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "n",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": " ",
+   "start": 3.36,
+   "end": 3.48
+  },
+  {
+   "char": "h",
+   "start": 3.48,
+   "end": 3.52
+  },
+  {
+   "char": "e",
+   "start": 3.52,
+   "end": 3.56
+  },
+  {
+   "char": "m",
+   "start": 3.56,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.64
+  },
+  {
+   "char": "t",
+   "start": 3.64,
+   "end": 3.68
+  },
+  {
+   "char": "i",
+   "start": 3.68,
+   "end": 3.707
+  },
+  {
+   "char": "l",
+   "start": 3.707,
+   "end": 3.733
+  },
+  {
+   "char": "l",
+   "start": 3.733,
+   "end": 3.76
+  },
+  {
+   "char": " ",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "char": "K",
+   "start": 3.84,
+   "end": 3.888
+  },
+  {
+   "char": "r",
+   "start": 3.888,
+   "end": 3.936
+  },
+  {
+   "char": "i",
+   "start": 3.936,
+   "end": 3.984
+  },
+  {
+   "char": "s",
+   "start": 3.984,
+   "end": 4.032
+  },
+  {
+   "char": "t",
+   "start": 4.032,
+   "end": 4.08
+  },
+  {
+   "char": "o",
+   "start": 4.08,
+   "end": 4.133
+  },
+  {
+   "char": "f",
+   "start": 4.133,
+   "end": 4.187
+  },
+  {
+   "char": "f",
+   "start": 4.187,
+   "end": 4.24
+  },
+  {
+   "char": "e",
+   "start": 4.24,
+   "end": 4.293
+  },
+  {
+   "char": "r",
+   "start": 4.293,
+   "end": 4.347
+  },
+  {
+   "char": "s",
+   "start": 4.347,
+   "end": 4.4
+  },
+  {
+   "char": " ",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "char": "s",
+   "start": 4.48,
+   "end": 4.52
+  },
+  {
+   "char": "t",
+   "start": 4.52,
+   "end": 4.56
+  },
+  {
+   "char": "u",
+   "start": 4.56,
+   "end": 4.667
+  },
+  {
+   "char": "g",
+   "start": 4.667,
+   "end": 4.773
+  },
+  {
+   "char": "a",
+   "start": 4.773,
+   "end": 4.88
+  },
+  {
+   "char": ".",
+   "start": 4.88,
+   "end": 5.28
+  }
+ ],
+ "audio": "tts/c8e4b480bb12f726bd0f.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:28.486Z"
+}

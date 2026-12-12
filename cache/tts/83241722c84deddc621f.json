@@ -1,0 +1,252 @@
+{
+ "key": "83241722c84deddc621f",
+ "text": "Vänta. Sven har fått vittring! Vad är det, Sven?",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 3.866122448979592,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ä",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "t",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "a",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": ".",
+   "start": 0.48,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "S",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "v",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "e",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "n",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "h",
+   "start": 1.32,
+   "end": 1.333
+  },
+  {
+   "char": "a",
+   "start": 1.333,
+   "end": 1.347
+  },
+  {
+   "char": "r",
+   "start": 1.347,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "f",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": "å",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "t",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "t",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "char": "v",
+   "start": 1.76,
+   "end": 1.813
+  },
+  {
+   "char": "i",
+   "start": 1.813,
+   "end": 1.867
+  },
+  {
+   "char": "t",
+   "start": 1.867,
+   "end": 1.92
+  },
+  {
+   "char": "t",
+   "start": 1.92,
+   "end": 1.984
+  },
+  {
+   "char": "r",
+   "start": 1.984,
+   "end": 2.048
+  },
+  {
+   "char": "i",
+   "start": 2.048,
+   "end": 2.112
+  },
+  {
+   "char": "n",
+   "start": 2.112,
+   "end": 2.176
+  },
+  {
+   "char": "g",
+   "start": 2.176,
+   "end": 2.24
+  },
+  {
+   "char": "!",
+   "start": 2.24,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "V",
+   "start": 2.8,
+   "end": 2.84
+  },
+  {
+   "char": "a",
+   "start": 2.84,
+   "end": 2.86
+  },
+  {
+   "char": "d",
+   "start": 2.86,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "ä",
+   "start": 2.96,
+   "end": 3
+  },
+  {
+   "char": "r",
+   "start": 3,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.08
+  },
+  {
+   "char": "d",
+   "start": 3.08,
+   "end": 3.093
+  },
+  {
+   "char": "e",
+   "start": 3.093,
+   "end": 3.107
+  },
+  {
+   "char": "t",
+   "start": 3.107,
+   "end": 3.12
+  },
+  {
+   "char": ",",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "S",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": "v",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "e",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "n",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "?",
+   "start": 3.52,
+   "end": 3.84
+  }
+ ],
+ "audio": "tts/83241722c84deddc621f.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:26.115Z"
+}

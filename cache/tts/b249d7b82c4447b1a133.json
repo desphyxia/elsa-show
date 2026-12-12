@@ -1,0 +1,242 @@
+{
+ "key": "b249d7b82c4447b1a133",
+ "text": "Granen är nästan klar. Det saknas bara en sak.",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 4.284081632653061,
+ "timings": [
+  {
+   "char": "G",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "r",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "a",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "n",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "e",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "ä",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "r",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "n",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": "ä",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "char": "s",
+   "start": 0.96,
+   "end": 1.02
+  },
+  {
+   "char": "t",
+   "start": 1.02,
+   "end": 1.08
+  },
+  {
+   "char": "a",
+   "start": 1.08,
+   "end": 1.14
+  },
+  {
+   "char": "n",
+   "start": 1.14,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "k",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "l",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "a",
+   "start": 1.44,
+   "end": 1.56
+  },
+  {
+   "char": "r",
+   "start": 1.56,
+   "end": 1.68
+  },
+  {
+   "char": ".",
+   "start": 1.68,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "D",
+   "start": 2.16,
+   "end": 2.187
+  },
+  {
+   "char": "e",
+   "start": 2.187,
+   "end": 2.213
+  },
+  {
+   "char": "t",
+   "start": 2.213,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "s",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "a",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "k",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": "n",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "a",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "s",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "char": "b",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "a",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "r",
+   "start": 2.96,
+   "end": 3
+  },
+  {
+   "char": "a",
+   "start": 3,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.2
+  },
+  {
+   "char": "e",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "n",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": " ",
+   "start": 3.36,
+   "end": 3.4
+  },
+  {
+   "char": "s",
+   "start": 3.4,
+   "end": 3.44
+  },
+  {
+   "char": "a",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "char": "k",
+   "start": 3.6,
+   "end": 3.76
+  },
+  {
+   "char": ".",
+   "start": 3.76,
+   "end": 4.24
+  }
+ ],
+ "audio": "tts/b249d7b82c4447b1a133.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:46.179Z"
+}

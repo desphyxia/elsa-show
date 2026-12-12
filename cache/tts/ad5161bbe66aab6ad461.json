@@ -1,0 +1,167 @@
+{
+ "key": "ad5161bbe66aab6ad461",
+ "text": "Det här kommer inte att gå bra.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 2.3510204081632655,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.027
+  },
+  {
+   "char": "e",
+   "start": 0.027,
+   "end": 0.053
+  },
+  {
+   "char": "t",
+   "start": 0.053,
+   "end": 0.08
+  },
+  {
+   "char": " ",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "h",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "r",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "k",
+   "start": 0.48,
+   "end": 0.507
+  },
+  {
+   "char": "o",
+   "start": 0.507,
+   "end": 0.533
+  },
+  {
+   "char": "m",
+   "start": 0.533,
+   "end": 0.56
+  },
+  {
+   "char": "m",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "e",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "r",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "i",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "n",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "t",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "e",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "a",
+   "start": 1.28,
+   "end": 1.307
+  },
+  {
+   "char": "t",
+   "start": 1.307,
+   "end": 1.333
+  },
+  {
+   "char": "t",
+   "start": 1.333,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "g",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": "å",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "char": "b",
+   "start": 1.68,
+   "end": 1.733
+  },
+  {
+   "char": "r",
+   "start": 1.733,
+   "end": 1.787
+  },
+  {
+   "char": "a",
+   "start": 1.787,
+   "end": 1.84
+  },
+  {
+   "char": ".",
+   "start": 1.84,
+   "end": 2.32
+  }
+ ],
+ "audio": "tts/ad5161bbe66aab6ad461.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:31.152Z"
+}

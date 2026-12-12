@@ -1,0 +1,27 @@
+{
+ "key": "2e530da031c3813272b9",
+ "text": "Nu!",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 0.8359183673469388,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.2
+  },
+  {
+   "char": "u",
+   "start": 0.2,
+   "end": 0.4
+  },
+  {
+   "char": "!",
+   "start": 0.4,
+   "end": 0.8
+  }
+ ],
+ "audio": "tts/2e530da031c3813272b9.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:50.948Z"
+}

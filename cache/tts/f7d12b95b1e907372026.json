@@ -1,0 +1,187 @@
+{
+ "key": "f7d12b95b1e907372026",
+ "text": "Ett. Två. Tre. Fyra. Fem. Sex. Sju!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 6.48,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "t",
+   "start": 0.16,
+   "end": 0.28
+  },
+  {
+   "char": "t",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "char": ".",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.96
+  },
+  {
+   "char": "T",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "v",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "å",
+   "start": 1.12,
+   "end": 1.36
+  },
+  {
+   "char": ".",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.92
+  },
+  {
+   "char": "T",
+   "start": 1.92,
+   "end": 2.053
+  },
+  {
+   "char": "r",
+   "start": 2.053,
+   "end": 2.187
+  },
+  {
+   "char": "e",
+   "start": 2.187,
+   "end": 2.32
+  },
+  {
+   "char": ".",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.88
+  },
+  {
+   "char": "F",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "y",
+   "start": 2.96,
+   "end": 3.12
+  },
+  {
+   "char": "r",
+   "start": 3.12,
+   "end": 3.28
+  },
+  {
+   "char": "a",
+   "start": 3.28,
+   "end": 3.44
+  },
+  {
+   "char": ".",
+   "start": 3.44,
+   "end": 3.68
+  },
+  {
+   "char": " ",
+   "start": 3.68,
+   "end": 3.92
+  },
+  {
+   "char": "F",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "e",
+   "start": 4,
+   "end": 4.16
+  },
+  {
+   "char": "m",
+   "start": 4.16,
+   "end": 4.32
+  },
+  {
+   "char": ".",
+   "start": 4.32,
+   "end": 4.6
+  },
+  {
+   "char": " ",
+   "start": 4.6,
+   "end": 4.88
+  },
+  {
+   "char": "S",
+   "start": 4.88,
+   "end": 5.04
+  },
+  {
+   "char": "e",
+   "start": 5.04,
+   "end": 5.2
+  },
+  {
+   "char": "x",
+   "start": 5.2,
+   "end": 5.36
+  },
+  {
+   "char": ".",
+   "start": 5.36,
+   "end": 5.56
+  },
+  {
+   "char": " ",
+   "start": 5.56,
+   "end": 5.76
+  },
+  {
+   "char": "S",
+   "start": 5.76,
+   "end": 5.84
+  },
+  {
+   "char": "j",
+   "start": 5.84,
+   "end": 6
+  },
+  {
+   "char": "u",
+   "start": 6,
+   "end": 6.16
+  },
+  {
+   "char": "!",
+   "start": 6.16,
+   "end": 6.48
+  }
+ ],
+ "audio": "tts/f7d12b95b1e907372026.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:06.940Z"
+}

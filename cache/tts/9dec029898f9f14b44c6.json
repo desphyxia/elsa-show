@@ -1,0 +1,102 @@
+{
+ "key": "9dec029898f9f14b44c6",
+ "text": "God morgon, solen.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.8024489795918368,
+ "timings": [
+  {
+   "char": "G",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "char": "o",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "char": "d",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "m",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "o",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "r",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "g",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "o",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "n",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": ",",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": " ",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": "s",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "o",
+   "start": 0.88,
+   "end": 0.98
+  },
+  {
+   "char": "l",
+   "start": 0.98,
+   "end": 1.08
+  },
+  {
+   "char": "e",
+   "start": 1.08,
+   "end": 1.18
+  },
+  {
+   "char": "n",
+   "start": 1.18,
+   "end": 1.28
+  },
+  {
+   "char": ".",
+   "start": 1.28,
+   "end": 1.76
+  }
+ ],
+ "audio": "tts/9dec029898f9f14b44c6.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:32:53.780Z"
+}

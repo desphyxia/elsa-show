@@ -1,0 +1,117 @@
+{
+ "key": "ff23c361ea75787775b9",
+ "text": "Vi har bara en pulka.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 2.1942857142857144,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "i",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.28
+  },
+  {
+   "char": "h",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "a",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "r",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "b",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "a",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": "r",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "a",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "e",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "char": "n",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "p",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": "u",
+   "start": 1.2,
+   "end": 1.32
+  },
+  {
+   "char": "l",
+   "start": 1.32,
+   "end": 1.44
+  },
+  {
+   "char": "k",
+   "start": 1.44,
+   "end": 1.56
+  },
+  {
+   "char": "a",
+   "start": 1.56,
+   "end": 1.68
+  },
+  {
+   "char": ".",
+   "start": 1.68,
+   "end": 2.16
+  }
+ ],
+ "audio": "tts/ff23c361ea75787775b9.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:24.685Z"
+}

@@ -1,0 +1,242 @@
+{
+ "key": "9b2ac2f74378c3b2a3f4",
+ "text": "Den smälter aldrig. Den är gjord av lugn magi.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 4.440816326530612,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "e",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "s",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "m",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "ä",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "l",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "t",
+   "start": 0.64,
+   "end": 0.747
+  },
+  {
+   "char": "e",
+   "start": 0.747,
+   "end": 0.853
+  },
+  {
+   "char": "r",
+   "start": 0.853,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "a",
+   "start": 1.04,
+   "end": 1.16
+  },
+  {
+   "char": "l",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
+   "char": "d",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "r",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "i",
+   "start": 1.44,
+   "end": 1.56
+  },
+  {
+   "char": "g",
+   "start": 1.56,
+   "end": 1.68
+  },
+  {
+   "char": ".",
+   "start": 1.68,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "D",
+   "start": 2.16,
+   "end": 2.187
+  },
+  {
+   "char": "e",
+   "start": 2.187,
+   "end": 2.213
+  },
+  {
+   "char": "n",
+   "start": 2.213,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "ä",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "r",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.427
+  },
+  {
+   "char": "g",
+   "start": 2.427,
+   "end": 2.453
+  },
+  {
+   "char": "j",
+   "start": 2.453,
+   "end": 2.48
+  },
+  {
+   "char": "o",
+   "start": 2.48,
+   "end": 2.533
+  },
+  {
+   "char": "r",
+   "start": 2.533,
+   "end": 2.587
+  },
+  {
+   "char": "d",
+   "start": 2.587,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.76
+  },
+  {
+   "char": "a",
+   "start": 2.76,
+   "end": 2.82
+  },
+  {
+   "char": "v",
+   "start": 2.82,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 3.04
+  },
+  {
+   "char": "l",
+   "start": 3.04,
+   "end": 3.093
+  },
+  {
+   "char": "u",
+   "start": 3.093,
+   "end": 3.147
+  },
+  {
+   "char": "g",
+   "start": 3.147,
+   "end": 3.2
+  },
+  {
+   "char": "n",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": " ",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "m",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "a",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "g",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": "i",
+   "start": 3.6,
+   "end": 3.92
+  },
+  {
+   "char": ".",
+   "start": 3.92,
+   "end": 4.4
+  }
+ ],
+ "audio": "tts/9b2ac2f74378c3b2a3f4.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:55.868Z"
+}

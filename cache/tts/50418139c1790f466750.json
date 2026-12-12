@@ -1,0 +1,122 @@
+{
+ "key": "50418139c1790f466750",
+ "text": "Det är ju vi! Allihop!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.32,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.107
+  },
+  {
+   "char": "e",
+   "start": 0.107,
+   "end": 0.133
+  },
+  {
+   "char": "t",
+   "start": 0.133,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "ä",
+   "start": 0.2,
+   "end": 0.22
+  },
+  {
+   "char": "r",
+   "start": 0.22,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "j",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "u",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "v",
+   "start": 0.48,
+   "end": 0.68
+  },
+  {
+   "char": "i",
+   "start": 0.68,
+   "end": 0.88
+  },
+  {
+   "char": "!",
+   "start": 0.88,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.4
+  },
+  {
+   "char": "A",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": "l",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "l",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "i",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "h",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "o",
+   "start": 1.68,
+   "end": 1.88
+  },
+  {
+   "char": "p",
+   "start": 1.88,
+   "end": 2.08
+  },
+  {
+   "char": "!",
+   "start": 2.08,
+   "end": 2.32
+  }
+ ],
+ "audio": "tts/50418139c1790f466750.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:54.596Z"
+}

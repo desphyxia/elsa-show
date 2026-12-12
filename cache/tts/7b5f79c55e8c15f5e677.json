@@ -1,0 +1,257 @@
+{
+ "key": "7b5f79c55e8c15f5e677",
+ "text": "När Elsa är orolig blir hennes magi lite… knasig.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 5.067755102040817,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ä",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "r",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "E",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "l",
+   "start": 0.32,
+   "end": 0.427
+  },
+  {
+   "char": "s",
+   "start": 0.427,
+   "end": 0.533
+  },
+  {
+   "char": "a",
+   "start": 0.533,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "ä",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "r",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "char": "o",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "r",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "o",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "l",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "i",
+   "start": 1.28,
+   "end": 1.4
+  },
+  {
+   "char": "g",
+   "start": 1.4,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "char": "b",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "l",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "i",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "r",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "char": "h",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": "e",
+   "start": 1.92,
+   "end": 1.968
+  },
+  {
+   "char": "n",
+   "start": 1.968,
+   "end": 2.016
+  },
+  {
+   "char": "n",
+   "start": 2.016,
+   "end": 2.064
+  },
+  {
+   "char": "e",
+   "start": 2.064,
+   "end": 2.112
+  },
+  {
+   "char": "s",
+   "start": 2.112,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "m",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": "a",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "g",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": "i",
+   "start": 2.4,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "l",
+   "start": 2.64,
+   "end": 2.76
+  },
+  {
+   "char": "i",
+   "start": 2.76,
+   "end": 2.88
+  },
+  {
+   "char": "t",
+   "start": 2.88,
+   "end": 3
+  },
+  {
+   "char": "e",
+   "start": 3,
+   "end": 3.12
+  },
+  {
+   "char": "…",
+   "start": 3.12,
+   "end": 3.52
+  },
+  {
+   "char": " ",
+   "start": 3.52,
+   "end": 3.64
+  },
+  {
+   "char": "k",
+   "start": 3.64,
+   "end": 3.7
+  },
+  {
+   "char": "n",
+   "start": 3.7,
+   "end": 3.76
+  },
+  {
+   "char": "a",
+   "start": 3.76,
+   "end": 3.92
+  },
+  {
+   "char": "s",
+   "start": 3.92,
+   "end": 4.08
+  },
+  {
+   "char": "i",
+   "start": 4.08,
+   "end": 4.2
+  },
+  {
+   "char": "g",
+   "start": 4.2,
+   "end": 4.32
+  },
+  {
+   "char": ".",
+   "start": 4.32,
+   "end": 5.04
+  }
+ ],
+ "audio": "tts/7b5f79c55e8c15f5e677.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:45.540Z"
+}

@@ -1,0 +1,282 @@
+{
+ "key": "5d0a97a0cbb41ce4efc9",
+ "text": "Och så skrattade alla så att de ramlade omkull i snön.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 3.6,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "char": "c",
+   "start": 0.04,
+   "end": 0.06
+  },
+  {
+   "char": "h",
+   "start": 0.06,
+   "end": 0.08
+  },
+  {
+   "char": " ",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "s",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "å",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "s",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "k",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "r",
+   "start": 0.48,
+   "end": 0.6
+  },
+  {
+   "char": "a",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": "t",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "t",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": "a",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "d",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "a",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "l",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "l",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "a",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "s",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": "å",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": " ",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.547
+  },
+  {
+   "char": "t",
+   "start": 1.547,
+   "end": 1.573
+  },
+  {
+   "char": "t",
+   "start": 1.573,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "d",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "e",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "r",
+   "start": 1.84,
+   "end": 1.893
+  },
+  {
+   "char": "a",
+   "start": 1.893,
+   "end": 1.947
+  },
+  {
+   "char": "m",
+   "start": 1.947,
+   "end": 2
+  },
+  {
+   "char": "l",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "a",
+   "start": 2.08,
+   "end": 2.107
+  },
+  {
+   "char": "d",
+   "start": 2.107,
+   "end": 2.133
+  },
+  {
+   "char": "e",
+   "start": 2.133,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "o",
+   "start": 2.28,
+   "end": 2.34
+  },
+  {
+   "char": "m",
+   "start": 2.34,
+   "end": 2.4
+  },
+  {
+   "char": "k",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "u",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "l",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "l",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "i",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "s",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "n",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "ö",
+   "start": 3.04,
+   "end": 3.2
+  },
+  {
+   "char": "n",
+   "start": 3.2,
+   "end": 3.36
+  },
+  {
+   "char": ".",
+   "start": 3.36,
+   "end": 3.6
+  }
+ ],
+ "audio": "tts/5d0a97a0cbb41ce4efc9.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:17.860Z"
+}

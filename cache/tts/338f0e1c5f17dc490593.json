@@ -1,0 +1,337 @@
+{
+ "key": "338f0e1c5f17dc490593",
+ "text": "Godnatt, Elsa. Godnatt, Anna. Godnatt, Kristoffer. Godnatt, Sven.",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 5.955918367346939,
+ "timings": [
+  {
+   "char": "G",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "o",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "d",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "n",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "a",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "t",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "t",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": ",",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "E",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": "l",
+   "start": 0.64,
+   "end": 0.747
+  },
+  {
+   "char": "s",
+   "start": 0.747,
+   "end": 0.853
+  },
+  {
+   "char": "a",
+   "start": 0.853,
+   "end": 0.96
+  },
+  {
+   "char": ".",
+   "start": 0.96,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "G",
+   "start": 1.68,
+   "end": 1.733
+  },
+  {
+   "char": "o",
+   "start": 1.733,
+   "end": 1.787
+  },
+  {
+   "char": "d",
+   "start": 1.787,
+   "end": 1.84
+  },
+  {
+   "char": "n",
+   "start": 1.84,
+   "end": 1.96
+  },
+  {
+   "char": "a",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "t",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "t",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": ",",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.32
+  },
+  {
+   "char": "A",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "n",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": "n",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "a",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": ".",
+   "start": 2.48,
+   "end": 2.96
+  },
+  {
+   "char": " ",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "G",
+   "start": 3.04,
+   "end": 3.093
+  },
+  {
+   "char": "o",
+   "start": 3.093,
+   "end": 3.147
+  },
+  {
+   "char": "d",
+   "start": 3.147,
+   "end": 3.2
+  },
+  {
+   "char": "n",
+   "start": 3.2,
+   "end": 3.32
+  },
+  {
+   "char": "a",
+   "start": 3.32,
+   "end": 3.36
+  },
+  {
+   "char": "t",
+   "start": 3.36,
+   "end": 3.4
+  },
+  {
+   "char": "t",
+   "start": 3.4,
+   "end": 3.44
+  },
+  {
+   "char": ",",
+   "start": 3.44,
+   "end": 3.48
+  },
+  {
+   "char": " ",
+   "start": 3.48,
+   "end": 3.52
+  },
+  {
+   "char": "K",
+   "start": 3.52,
+   "end": 3.568
+  },
+  {
+   "char": "r",
+   "start": 3.568,
+   "end": 3.616
+  },
+  {
+   "char": "i",
+   "start": 3.616,
+   "end": 3.664
+  },
+  {
+   "char": "s",
+   "start": 3.664,
+   "end": 3.712
+  },
+  {
+   "char": "t",
+   "start": 3.712,
+   "end": 3.76
+  },
+  {
+   "char": "o",
+   "start": 3.76,
+   "end": 3.824
+  },
+  {
+   "char": "f",
+   "start": 3.824,
+   "end": 3.888
+  },
+  {
+   "char": "f",
+   "start": 3.888,
+   "end": 3.952
+  },
+  {
+   "char": "e",
+   "start": 3.952,
+   "end": 4.016
+  },
+  {
+   "char": "r",
+   "start": 4.016,
+   "end": 4.08
+  },
+  {
+   "char": ".",
+   "start": 4.08,
+   "end": 4.56
+  },
+  {
+   "char": " ",
+   "start": 4.56,
+   "end": 4.64
+  },
+  {
+   "char": "G",
+   "start": 4.64,
+   "end": 4.693
+  },
+  {
+   "char": "o",
+   "start": 4.693,
+   "end": 4.747
+  },
+  {
+   "char": "d",
+   "start": 4.747,
+   "end": 4.8
+  },
+  {
+   "char": "n",
+   "start": 4.8,
+   "end": 4.92
+  },
+  {
+   "char": "a",
+   "start": 4.92,
+   "end": 4.96
+  },
+  {
+   "char": "t",
+   "start": 4.96,
+   "end": 5
+  },
+  {
+   "char": "t",
+   "start": 5,
+   "end": 5.04
+  },
+  {
+   "char": ",",
+   "start": 5.04,
+   "end": 5.067
+  },
+  {
+   "char": " ",
+   "start": 5.067,
+   "end": 5.093
+  },
+  {
+   "char": "S",
+   "start": 5.093,
+   "end": 5.12
+  },
+  {
+   "char": "v",
+   "start": 5.12,
+   "end": 5.227
+  },
+  {
+   "char": "e",
+   "start": 5.227,
+   "end": 5.333
+  },
+  {
+   "char": "n",
+   "start": 5.333,
+   "end": 5.44
+  },
+  {
+   "char": ".",
+   "start": 5.44,
+   "end": 5.92
+  }
+ ],
+ "audio": "tts/338f0e1c5f17dc490593.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:30.188Z"
+}

@@ -1,0 +1,242 @@
+{
+ "key": "a8fb9ab2de17f2dc3bbd",
+ "text": "Hej. Var inte rädda. Har ni byggt en snögubbe?",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 4.2057142857142855,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "e",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "j",
+   "start": 0.16,
+   "end": 0.4
+  },
+  {
+   "char": ".",
+   "start": 0.4,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "V",
+   "start": 0.88,
+   "end": 0.907
+  },
+  {
+   "char": "a",
+   "start": 0.907,
+   "end": 0.933
+  },
+  {
+   "char": "r",
+   "start": 0.933,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.08
+  },
+  {
+   "char": "i",
+   "start": 1.08,
+   "end": 1.11
+  },
+  {
+   "char": "n",
+   "start": 1.11,
+   "end": 1.14
+  },
+  {
+   "char": "t",
+   "start": 1.14,
+   "end": 1.17
+  },
+  {
+   "char": "e",
+   "start": 1.17,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "r",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "ä",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": "d",
+   "start": 1.36,
+   "end": 1.493
+  },
+  {
+   "char": "d",
+   "start": 1.493,
+   "end": 1.627
+  },
+  {
+   "char": "a",
+   "start": 1.627,
+   "end": 1.76
+  },
+  {
+   "char": ".",
+   "start": 1.76,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "H",
+   "start": 2.24,
+   "end": 2.267
+  },
+  {
+   "char": "a",
+   "start": 2.267,
+   "end": 2.293
+  },
+  {
+   "char": "r",
+   "start": 2.293,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "n",
+   "start": 2.36,
+   "end": 2.38
+  },
+  {
+   "char": "i",
+   "start": 2.38,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "b",
+   "start": 2.48,
+   "end": 2.5
+  },
+  {
+   "char": "y",
+   "start": 2.5,
+   "end": 2.52
+  },
+  {
+   "char": "g",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "char": "g",
+   "start": 2.56,
+   "end": 2.6
+  },
+  {
+   "char": "t",
+   "start": 2.6,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "e",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "n",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "s",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "n",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "ö",
+   "start": 2.96,
+   "end": 3.08
+  },
+  {
+   "char": "g",
+   "start": 3.08,
+   "end": 3.2
+  },
+  {
+   "char": "u",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "b",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "b",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "e",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "?",
+   "start": 3.52,
+   "end": 4.16
+  }
+ ],
+ "audio": "tts/a8fb9ab2de17f2dc3bbd.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:05.433Z"
+}

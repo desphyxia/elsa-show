@@ -1,0 +1,192 @@
+{
+ "key": "dde92b0c80d47229d110",
+ "text": "Den där sparar du till julafton, va?",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 2.690612244897959,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "char": "e",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "char": "n",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "d",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "s",
+   "start": 0.4,
+   "end": 0.46
+  },
+  {
+   "char": "p",
+   "start": 0.46,
+   "end": 0.52
+  },
+  {
+   "char": "a",
+   "start": 0.52,
+   "end": 0.58
+  },
+  {
+   "char": "r",
+   "start": 0.58,
+   "end": 0.64
+  },
+  {
+   "char": "a",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "r",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "d",
+   "start": 0.8,
+   "end": 0.84
+  },
+  {
+   "char": "u",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.933
+  },
+  {
+   "char": "t",
+   "start": 0.933,
+   "end": 0.987
+  },
+  {
+   "char": "i",
+   "start": 0.987,
+   "end": 1.004
+  },
+  {
+   "char": "l",
+   "start": 1.004,
+   "end": 1.022
+  },
+  {
+   "char": "l",
+   "start": 1.022,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "j",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": "u",
+   "start": 1.12,
+   "end": 1.227
+  },
+  {
+   "char": "l",
+   "start": 1.227,
+   "end": 1.333
+  },
+  {
+   "char": "a",
+   "start": 1.333,
+   "end": 1.44
+  },
+  {
+   "char": "f",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "t",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "o",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "n",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": ",",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": " ",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": "v",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "a",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "?",
+   "start": 1.84,
+   "end": 2.64
+  }
+ ],
+ "audio": "tts/dde92b0c80d47229d110.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:36.642Z"
+}

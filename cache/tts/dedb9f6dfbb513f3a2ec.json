@@ -1,0 +1,142 @@
+{
+ "key": "dedb9f6dfbb513f3a2ec",
+ "text": "Jag vet ett snabbare sätt.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.9591836734693877,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "g",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "v",
+   "start": 0.24,
+   "end": 0.293
+  },
+  {
+   "char": "e",
+   "start": 0.293,
+   "end": 0.347
+  },
+  {
+   "char": "t",
+   "start": 0.347,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "e",
+   "start": 0.48,
+   "end": 0.507
+  },
+  {
+   "char": "t",
+   "start": 0.507,
+   "end": 0.533
+  },
+  {
+   "char": "t",
+   "start": 0.533,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "s",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "n",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "a",
+   "start": 0.8,
+   "end": 0.853
+  },
+  {
+   "char": "b",
+   "start": 0.853,
+   "end": 0.907
+  },
+  {
+   "char": "b",
+   "start": 0.907,
+   "end": 0.96
+  },
+  {
+   "char": "a",
+   "start": 0.96,
+   "end": 1.013
+  },
+  {
+   "char": "r",
+   "start": 1.013,
+   "end": 1.067
+  },
+  {
+   "char": "e",
+   "start": 1.067,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "s",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "ä",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "t",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "t",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": ".",
+   "start": 1.52,
+   "end": 1.92
+  }
+ ],
+ "audio": "tts/dedb9f6dfbb513f3a2ec.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:19.888Z"
+}

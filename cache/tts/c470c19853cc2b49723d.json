@@ -1,0 +1,232 @@
+{
+ "key": "c470c19853cc2b49723d",
+ "text": "Ingen fara! Vi hittar den. Kom igen, vi kör!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.92,
+ "timings": [
+  {
+   "char": "I",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "n",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": "g",
+   "start": 0.24,
+   "end": 0.293
+  },
+  {
+   "char": "e",
+   "start": 0.293,
+   "end": 0.347
+  },
+  {
+   "char": "n",
+   "start": 0.347,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "f",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "a",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "char": "r",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "char": "a",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "char": "!",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.44
+  },
+  {
+   "char": "V",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "i",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "h",
+   "start": 1.6,
+   "end": 1.72
+  },
+  {
+   "char": "i",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "t",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "t",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": "a",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "char": "r",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2.04
+  },
+  {
+   "char": "d",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": "e",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "char": "n",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "char": ".",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.48
+  },
+  {
+   "char": "K",
+   "start": 2.48,
+   "end": 2.533
+  },
+  {
+   "char": "o",
+   "start": 2.533,
+   "end": 2.587
+  },
+  {
+   "char": "m",
+   "start": 2.587,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.8
+  },
+  {
+   "char": "i",
+   "start": 2.8,
+   "end": 2.84
+  },
+  {
+   "char": "g",
+   "start": 2.84,
+   "end": 2.88
+  },
+  {
+   "char": "e",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "n",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": ",",
+   "start": 2.96,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "v",
+   "start": 3.16,
+   "end": 3.18
+  },
+  {
+   "char": "i",
+   "start": 3.18,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "k",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "ö",
+   "start": 3.36,
+   "end": 3.52
+  },
+  {
+   "char": "r",
+   "start": 3.52,
+   "end": 3.68
+  },
+  {
+   "char": "!",
+   "start": 3.68,
+   "end": 3.92
+  }
+ ],
+ "audio": "tts/c470c19853cc2b49723d.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:08.710Z"
+}

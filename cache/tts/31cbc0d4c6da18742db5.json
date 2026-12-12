@@ -1,0 +1,92 @@
+{
+ "key": "31cbc0d4c6da18742db5",
+ "text": "Det är julafton!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.84,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "e",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "t",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ä",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "r",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "j",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": "u",
+   "start": 0.64,
+   "end": 0.773
+  },
+  {
+   "char": "l",
+   "start": 0.773,
+   "end": 0.907
+  },
+  {
+   "char": "a",
+   "start": 0.907,
+   "end": 1.04
+  },
+  {
+   "char": "f",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "t",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "o",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "char": "n",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "char": "!",
+   "start": 1.52,
+   "end": 1.84
+  }
+ ],
+ "audio": "tts/31cbc0d4c6da18742db5.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:08.160Z"
+}

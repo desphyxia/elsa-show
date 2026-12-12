@@ -1,0 +1,252 @@
+{
+ "key": "f4ba7ce37226d8c9e5a0",
+ "text": "Han är jättefin. Och näsan passar honom perfekt.",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 4.362448979591837,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "ä",
+   "start": 0.36,
+   "end": 0.42
+  },
+  {
+   "char": "r",
+   "start": 0.42,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "j",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "ä",
+   "start": 0.64,
+   "end": 0.76
+  },
+  {
+   "char": "t",
+   "start": 0.76,
+   "end": 0.88
+  },
+  {
+   "char": "t",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "char": "e",
+   "start": 1,
+   "end": 1.12
+  },
+  {
+   "char": "f",
+   "start": 1.12,
+   "end": 1.227
+  },
+  {
+   "char": "i",
+   "start": 1.227,
+   "end": 1.333
+  },
+  {
+   "char": "n",
+   "start": 1.333,
+   "end": 1.44
+  },
+  {
+   "char": ".",
+   "start": 1.44,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "O",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "c",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "h",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "char": "n",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "char": "ä",
+   "start": 2.16,
+   "end": 2.32
+  },
+  {
+   "char": "s",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "a",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "n",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.68
+  },
+  {
+   "char": "p",
+   "start": 2.68,
+   "end": 2.71
+  },
+  {
+   "char": "a",
+   "start": 2.71,
+   "end": 2.74
+  },
+  {
+   "char": "s",
+   "start": 2.74,
+   "end": 2.77
+  },
+  {
+   "char": "s",
+   "start": 2.77,
+   "end": 2.8
+  },
+  {
+   "char": "a",
+   "start": 2.8,
+   "end": 2.84
+  },
+  {
+   "char": "r",
+   "start": 2.84,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "h",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "o",
+   "start": 2.96,
+   "end": 3.02
+  },
+  {
+   "char": "n",
+   "start": 3.02,
+   "end": 3.08
+  },
+  {
+   "char": "o",
+   "start": 3.08,
+   "end": 3.14
+  },
+  {
+   "char": "m",
+   "start": 3.14,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.4
+  },
+  {
+   "char": "p",
+   "start": 3.4,
+   "end": 3.45
+  },
+  {
+   "char": "e",
+   "start": 3.45,
+   "end": 3.5
+  },
+  {
+   "char": "r",
+   "start": 3.5,
+   "end": 3.55
+  },
+  {
+   "char": "f",
+   "start": 3.55,
+   "end": 3.6
+  },
+  {
+   "char": "e",
+   "start": 3.6,
+   "end": 3.707
+  },
+  {
+   "char": "k",
+   "start": 3.707,
+   "end": 3.813
+  },
+  {
+   "char": "t",
+   "start": 3.813,
+   "end": 3.92
+  },
+  {
+   "char": ".",
+   "start": 3.92,
+   "end": 4.32
+  }
+ ],
+ "audio": "tts/f4ba7ce37226d8c9e5a0.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:08.289Z"
+}

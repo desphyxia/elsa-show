@@ -1,0 +1,202 @@
+{
+ "key": "fd93920065a4b981c780",
+ "text": "Tack! Nu är jag en tomte. En snötomte.",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 4.284081632653061,
+ "timings": [
+  {
+   "char": "T",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.187
+  },
+  {
+   "char": "c",
+   "start": 0.187,
+   "end": 0.293
+  },
+  {
+   "char": "k",
+   "start": 0.293,
+   "end": 0.4
+  },
+  {
+   "char": "!",
+   "start": 0.4,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "N",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "u",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "ä",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "r",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.227
+  },
+  {
+   "char": "j",
+   "start": 1.227,
+   "end": 1.253
+  },
+  {
+   "char": "a",
+   "start": 1.253,
+   "end": 1.267
+  },
+  {
+   "char": "g",
+   "start": 1.267,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "e",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "n",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.72
+  },
+  {
+   "char": "t",
+   "start": 1.72,
+   "end": 1.787
+  },
+  {
+   "char": "o",
+   "start": 1.787,
+   "end": 1.853
+  },
+  {
+   "char": "m",
+   "start": 1.853,
+   "end": 1.92
+  },
+  {
+   "char": "t",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "e",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": ".",
+   "start": 2.08,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "E",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "n",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "char": "s",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "n",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "ö",
+   "start": 3.04,
+   "end": 3.28
+  },
+  {
+   "char": "t",
+   "start": 3.28,
+   "end": 3.387
+  },
+  {
+   "char": "o",
+   "start": 3.387,
+   "end": 3.493
+  },
+  {
+   "char": "m",
+   "start": 3.493,
+   "end": 3.6
+  },
+  {
+   "char": "t",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "e",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": ".",
+   "start": 3.76,
+   "end": 4.24
+  }
+ ],
+ "audio": "tts/fd93920065a4b981c780.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:23.964Z"
+}

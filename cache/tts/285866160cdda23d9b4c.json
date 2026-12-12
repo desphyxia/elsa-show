@@ -1,0 +1,187 @@
+{
+ "key": "285866160cdda23d9b4c",
+ "text": "Elsa! Elsa! Vakna! Det är julafton!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 4.08,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0
+  },
+  {
+   "char": "l",
+   "start": 0,
+   "end": 0
+  },
+  {
+   "char": "s",
+   "start": 0,
+   "end": 0
+  },
+  {
+   "char": "a",
+   "start": 0,
+   "end": 0
+  },
+  {
+   "char": "!",
+   "start": 0,
+   "end": 0
+  },
+  {
+   "char": " ",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "E",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "l",
+   "start": 0.16,
+   "end": 0.293
+  },
+  {
+   "char": "s",
+   "start": 0.293,
+   "end": 0.427
+  },
+  {
+   "char": "a",
+   "start": 0.427,
+   "end": 0.56
+  },
+  {
+   "char": "!",
+   "start": 0.56,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.093
+  },
+  {
+   "char": "V",
+   "start": 1.093,
+   "end": 1.227
+  },
+  {
+   "char": "a",
+   "start": 1.227,
+   "end": 1.36
+  },
+  {
+   "char": "k",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "n",
+   "start": 1.44,
+   "end": 1.76
+  },
+  {
+   "char": "a",
+   "start": 1.76,
+   "end": 1.92
+  },
+  {
+   "char": "!",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "D",
+   "start": 2.08,
+   "end": 2.667
+  },
+  {
+   "char": "e",
+   "start": 2.667,
+   "end": 2.693
+  },
+  {
+   "char": "t",
+   "start": 2.693,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "ä",
+   "start": 2.8,
+   "end": 2.84
+  },
+  {
+   "char": "r",
+   "start": 2.84,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "j",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "u",
+   "start": 2.96,
+   "end": 3.093
+  },
+  {
+   "char": "l",
+   "start": 3.093,
+   "end": 3.227
+  },
+  {
+   "char": "a",
+   "start": 3.227,
+   "end": 3.36
+  },
+  {
+   "char": "f",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "t",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "o",
+   "start": 3.52,
+   "end": 3.64
+  },
+  {
+   "char": "n",
+   "start": 3.64,
+   "end": 3.76
+  },
+  {
+   "char": "!",
+   "start": 3.76,
+   "end": 4.08
+  }
+ ],
+ "audio": "tts/285866160cdda23d9b4c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:09.326Z"
+}

@@ -1,0 +1,102 @@
+{
+ "key": "fa409596b83e70c6266e",
+ "text": "Elsa? Är du vaken?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "l",
+   "start": 0.08,
+   "end": 0.213
+  },
+  {
+   "char": "s",
+   "start": 0.213,
+   "end": 0.347
+  },
+  {
+   "char": "a",
+   "start": 0.347,
+   "end": 0.48
+  },
+  {
+   "char": "?",
+   "start": 0.48,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "Ä",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "r",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "d",
+   "start": 1.08,
+   "end": 1.1
+  },
+  {
+   "char": "u",
+   "start": 1.1,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "v",
+   "start": 1.2,
+   "end": 1.44
+  },
+  {
+   "char": "a",
+   "start": 1.44,
+   "end": 1.5
+  },
+  {
+   "char": "k",
+   "start": 1.5,
+   "end": 1.56
+  },
+  {
+   "char": "e",
+   "start": 1.56,
+   "end": 1.62
+  },
+  {
+   "char": "n",
+   "start": 1.62,
+   "end": 1.68
+  },
+  {
+   "char": "?",
+   "start": 1.68,
+   "end": 2
+  }
+ ],
+ "audio": "tts/fa409596b83e70c6266e.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:21.704Z"
+}

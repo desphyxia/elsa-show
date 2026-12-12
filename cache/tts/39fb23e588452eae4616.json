@@ -1,0 +1,42 @@
+{
+ "key": "39fb23e588452eae4616",
+ "text": "Titta!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 0.9142857142857143,
+ "timings": [
+  {
+   "char": "T",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "i",
+   "start": 0.08,
+   "end": 0.18
+  },
+  {
+   "char": "t",
+   "start": 0.18,
+   "end": 0.28
+  },
+  {
+   "char": "t",
+   "start": 0.28,
+   "end": 0.38
+  },
+  {
+   "char": "a",
+   "start": 0.38,
+   "end": 0.48
+  },
+  {
+   "char": "!",
+   "start": 0.48,
+   "end": 0.88
+  }
+ ],
+ "audio": "tts/39fb23e588452eae4616.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:03.005Z"
+}

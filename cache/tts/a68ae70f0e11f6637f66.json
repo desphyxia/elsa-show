@@ -1,0 +1,157 @@
+{
+ "key": "a68ae70f0e11f6637f66",
+ "text": "Inte här… inte här… En kotte!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.76,
+ "timings": [
+  {
+   "char": "I",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "n",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "t",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "e",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "h",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "ä",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "r",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": "…",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 1.36
+  },
+  {
+   "char": "i",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "n",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "t",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "e",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "h",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "ä",
+   "start": 1.76,
+   "end": 1.96
+  },
+  {
+   "char": "r",
+   "start": 1.96,
+   "end": 2.16
+  },
+  {
+   "char": "…",
+   "start": 2.16,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "E",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "n",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "k",
+   "start": 2.88,
+   "end": 3.16
+  },
+  {
+   "char": "o",
+   "start": 3.16,
+   "end": 3.23
+  },
+  {
+   "char": "t",
+   "start": 3.23,
+   "end": 3.3
+  },
+  {
+   "char": "t",
+   "start": 3.3,
+   "end": 3.37
+  },
+  {
+   "char": "e",
+   "start": 3.37,
+   "end": 3.44
+  },
+  {
+   "char": "!",
+   "start": 3.44,
+   "end": 3.76
+  }
+ ],
+ "audio": "tts/a68ae70f0e11f6637f66.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:11.794Z"
+}

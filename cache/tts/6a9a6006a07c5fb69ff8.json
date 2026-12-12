@@ -1,0 +1,102 @@
+{
+ "key": "6a9a6006a07c5fb69ff8",
+ "text": "Alla? På en pulka?",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 2.3510204081632655,
+ "timings": [
+  {
+   "char": "A",
+   "start": 0,
+   "end": 0.107
+  },
+  {
+   "char": "l",
+   "start": 0.107,
+   "end": 0.213
+  },
+  {
+   "char": "l",
+   "start": 0.213,
+   "end": 0.32
+  },
+  {
+   "char": "a",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "?",
+   "start": 0.48,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "P",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": "å",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "e",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "n",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "p",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": "u",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "char": "l",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "char": "k",
+   "start": 1.6,
+   "end": 1.72
+  },
+  {
+   "char": "a",
+   "start": 1.72,
+   "end": 1.84
+  },
+  {
+   "char": "?",
+   "start": 1.84,
+   "end": 2.32
+  }
+ ],
+ "audio": "tts/6a9a6006a07c5fb69ff8.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:26.361Z"
+}

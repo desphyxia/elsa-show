@@ -1,0 +1,157 @@
+{
+ "key": "f7597af4ae72b56cbca6",
+ "text": "Sven… det är ju din julmorot.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 3.239183673469388,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "v",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "char": "e",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "n",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": "…",
+   "start": 0.64,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "d",
+   "start": 1.16,
+   "end": 1.173
+  },
+  {
+   "char": "e",
+   "start": 1.173,
+   "end": 1.187
+  },
+  {
+   "char": "t",
+   "start": 1.187,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "ä",
+   "start": 1.24,
+   "end": 1.26
+  },
+  {
+   "char": "r",
+   "start": 1.26,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "j",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "u",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "d",
+   "start": 1.52,
+   "end": 1.627
+  },
+  {
+   "char": "i",
+   "start": 1.627,
+   "end": 1.733
+  },
+  {
+   "char": "n",
+   "start": 1.733,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "j",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "u",
+   "start": 2,
+   "end": 2.12
+  },
+  {
+   "char": "l",
+   "start": 2.12,
+   "end": 2.24
+  },
+  {
+   "char": "m",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "o",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "r",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "o",
+   "start": 2.48,
+   "end": 2.6
+  },
+  {
+   "char": "t",
+   "start": 2.6,
+   "end": 2.72
+  },
+  {
+   "char": ".",
+   "start": 2.72,
+   "end": 3.2
+  }
+ ],
+ "audio": "tts/f7597af4ae72b56cbca6.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:12.861Z"
+}
