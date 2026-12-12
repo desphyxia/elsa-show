@@ -1,6 +1,6 @@
 {
   "r2": {
-    "bucket": null,
-    "folder": "elsa-show/avsnitt"
+    "bucket": "elsa-show",
+    "folder": "avsnitt"
   }
 }
