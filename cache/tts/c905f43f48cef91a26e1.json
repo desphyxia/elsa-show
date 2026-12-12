@@ -1,0 +1,137 @@
+{
+ "key": "c905f43f48cef91a26e1",
+ "text": "En liten snöboll, kanske.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 2.3510204081632655,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "char": "n",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "char": " ",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "l",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "char": "i",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "t",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "e",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "n",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": "s",
+   "start": 0.64,
+   "end": 0.76
+  },
+  {
+   "char": "n",
+   "start": 0.76,
+   "end": 0.88
+  },
+  {
+   "char": "ö",
+   "start": 0.88,
+   "end": 1.12
+  },
+  {
+   "char": "b",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "o",
+   "start": 1.2,
+   "end": 1.253
+  },
+  {
+   "char": "l",
+   "start": 1.253,
+   "end": 1.307
+  },
+  {
+   "char": "l",
+   "start": 1.307,
+   "end": 1.36
+  },
+  {
+   "char": ",",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": " ",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": "k",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.584
+  },
+  {
+   "char": "n",
+   "start": 1.584,
+   "end": 1.648
+  },
+  {
+   "char": "s",
+   "start": 1.648,
+   "end": 1.712
+  },
+  {
+   "char": "k",
+   "start": 1.712,
+   "end": 1.776
+  },
+  {
+   "char": "e",
+   "start": 1.776,
+   "end": 1.84
+  },
+  {
+   "char": ".",
+   "start": 1.84,
+   "end": 2.32
+  }
+ ],
+ "audio": "tts/c905f43f48cef91a26e1.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:33.559Z"
+}

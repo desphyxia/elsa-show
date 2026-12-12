@@ -1,0 +1,27 @@
+{
+ "key": "aeeea0f089d57e2d3da4",
+ "text": "Pro",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 0.3657142857142857,
+ "timings": [
+  {
+   "char": "P",
+   "start": 0,
+   "end": 0.107
+  },
+  {
+   "char": "r",
+   "start": 0.107,
+   "end": 0.213
+  },
+  {
+   "char": "o",
+   "start": 0.213,
+   "end": 0.32
+  }
+ ],
+ "audio": "tts/aeeea0f089d57e2d3da4.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T23:15:44.974Z"
+}

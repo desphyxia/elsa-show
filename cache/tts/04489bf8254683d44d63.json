@@ -1,0 +1,257 @@
+{
+ "key": "04489bf8254683d44d63",
+ "text": "Hälsa Stina. Och låt inte Sven äta upp hennes hö.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 4.2057142857142855,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ä",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "char": "l",
+   "start": 0.24,
+   "end": 0.293
+  },
+  {
+   "char": "s",
+   "start": 0.293,
+   "end": 0.347
+  },
+  {
+   "char": "a",
+   "start": 0.347,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "S",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "t",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.667
+  },
+  {
+   "char": "n",
+   "start": 0.667,
+   "end": 0.773
+  },
+  {
+   "char": "a",
+   "start": 0.773,
+   "end": 0.88
+  },
+  {
+   "char": ".",
+   "start": 0.88,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.467
+  },
+  {
+   "char": "O",
+   "start": 1.467,
+   "end": 1.493
+  },
+  {
+   "char": "c",
+   "start": 1.493,
+   "end": 1.507
+  },
+  {
+   "char": "h",
+   "start": 1.507,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "l",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": "å",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "t",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "i",
+   "start": 1.76,
+   "end": 1.82
+  },
+  {
+   "char": "n",
+   "start": 1.82,
+   "end": 1.88
+  },
+  {
+   "char": "t",
+   "start": 1.88,
+   "end": 1.94
+  },
+  {
+   "char": "e",
+   "start": 1.94,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "S",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "v",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "e",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "n",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "ä",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "t",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "a",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "u",
+   "start": 2.8,
+   "end": 2.827
+  },
+  {
+   "char": "p",
+   "start": 2.827,
+   "end": 2.853
+  },
+  {
+   "char": "p",
+   "start": 2.853,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "h",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "e",
+   "start": 2.96,
+   "end": 3.008
+  },
+  {
+   "char": "n",
+   "start": 3.008,
+   "end": 3.056
+  },
+  {
+   "char": "n",
+   "start": 3.056,
+   "end": 3.104
+  },
+  {
+   "char": "e",
+   "start": 3.104,
+   "end": 3.152
+  },
+  {
+   "char": "s",
+   "start": 3.152,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "h",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": "ö",
+   "start": 3.28,
+   "end": 3.6
+  },
+  {
+   "char": ".",
+   "start": 3.6,
+   "end": 4.16
+  }
+ ],
+ "audio": "tts/04489bf8254683d44d63.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:14.258Z"
+}

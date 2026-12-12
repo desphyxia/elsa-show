@@ -1,0 +1,322 @@
+{
+ "key": "1be1eb7aca72ffbf59b9",
+ "text": "Kan du hjälpa Anna? Leta efter ett rött hus och en väderkvarn.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.7542857142857144,
+ "timings": [
+  {
+   "char": "K",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "n",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "d",
+   "start": 0.2,
+   "end": 0.22
+  },
+  {
+   "char": "u",
+   "start": 0.22,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "h",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "j",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "ä",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "l",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "p",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "a",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "A",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "n",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "n",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "a",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "?",
+   "start": 1.04,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "L",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "char": "e",
+   "start": 1.76,
+   "end": 1.813
+  },
+  {
+   "char": "t",
+   "start": 1.813,
+   "end": 1.867
+  },
+  {
+   "char": "a",
+   "start": 1.867,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "e",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "f",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": "t",
+   "start": 2.08,
+   "end": 2.107
+  },
+  {
+   "char": "e",
+   "start": 2.107,
+   "end": 2.133
+  },
+  {
+   "char": "r",
+   "start": 2.133,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "e",
+   "start": 2.24,
+   "end": 2.267
+  },
+  {
+   "char": "t",
+   "start": 2.267,
+   "end": 2.293
+  },
+  {
+   "char": "t",
+   "start": 2.293,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "r",
+   "start": 2.4,
+   "end": 2.52
+  },
+  {
+   "char": "ö",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "char": "t",
+   "start": 2.56,
+   "end": 2.6
+  },
+  {
+   "char": "t",
+   "start": 2.6,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "h",
+   "start": 2.72,
+   "end": 2.827
+  },
+  {
+   "char": "u",
+   "start": 2.827,
+   "end": 2.933
+  },
+  {
+   "char": "s",
+   "start": 2.933,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "o",
+   "start": 3.12,
+   "end": 3.147
+  },
+  {
+   "char": "c",
+   "start": 3.147,
+   "end": 3.173
+  },
+  {
+   "char": "h",
+   "start": 3.173,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "e",
+   "start": 3.24,
+   "end": 3.26
+  },
+  {
+   "char": "n",
+   "start": 3.26,
+   "end": 3.28
+  },
+  {
+   "char": " ",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "v",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "ä",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "d",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": "e",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "r",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": "k",
+   "start": 3.76,
+   "end": 3.88
+  },
+  {
+   "char": "v",
+   "start": 3.88,
+   "end": 3.92
+  },
+  {
+   "char": "a",
+   "start": 3.92,
+   "end": 3.96
+  },
+  {
+   "char": "r",
+   "start": 3.96,
+   "end": 4
+  },
+  {
+   "char": "n",
+   "start": 4,
+   "end": 4.16
+  },
+  {
+   "char": ".",
+   "start": 4.16,
+   "end": 4.72
+  }
+ ],
+ "audio": "tts/1be1eb7aca72ffbf59b9.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:49.107Z"
+}

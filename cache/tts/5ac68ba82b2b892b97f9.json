@@ -1,0 +1,162 @@
+{
+ "key": "5ac68ba82b2b892b97f9",
+ "text": "Stjärna. Det är ett fint namn.",
+ "voice": "Sarah",
+ "model": "eleven_v4",
+ "durationSec": 3.0040816326530613,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "char": "t",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "char": "j",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "ä",
+   "start": 0.16,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "a",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "char": ".",
+   "start": 0.72,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "D",
+   "start": 1.28,
+   "end": 1.307
+  },
+  {
+   "char": "e",
+   "start": 1.307,
+   "end": 1.333
+  },
+  {
+   "char": "t",
+   "start": 1.333,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.387
+  },
+  {
+   "char": "ä",
+   "start": 1.387,
+   "end": 1.4
+  },
+  {
+   "char": "r",
+   "start": 1.4,
+   "end": 1.413
+  },
+  {
+   "char": " ",
+   "start": 1.413,
+   "end": 1.44
+  },
+  {
+   "char": "e",
+   "start": 1.44,
+   "end": 1.493
+  },
+  {
+   "char": "t",
+   "start": 1.493,
+   "end": 1.547
+  },
+  {
+   "char": "t",
+   "start": 1.547,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "f",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": "i",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "n",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "t",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "n",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "a",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "m",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "n",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": ".",
+   "start": 2.32,
+   "end": 2.96
+  }
+ ],
+ "audio": "tts/5ac68ba82b2b892b97f9.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:36.404Z"
+}

@@ -1,0 +1,127 @@
+{
+ "key": "d6f8f98dd3a681049139",
+ "text": "Det får du fråga Stina.",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 1.8808163265306121,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.027
+  },
+  {
+   "char": "e",
+   "start": 0.027,
+   "end": 0.053
+  },
+  {
+   "char": "t",
+   "start": 0.053,
+   "end": 0.08
+  },
+  {
+   "char": " ",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "f",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "å",
+   "start": 0.2,
+   "end": 0.22
+  },
+  {
+   "char": "r",
+   "start": 0.22,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "d",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "u",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "f",
+   "start": 0.44,
+   "end": 0.46
+  },
+  {
+   "char": "r",
+   "start": 0.46,
+   "end": 0.48
+  },
+  {
+   "char": "å",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "g",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "a",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "char": "S",
+   "start": 0.84,
+   "end": 0.9
+  },
+  {
+   "char": "t",
+   "start": 0.9,
+   "end": 0.96
+  },
+  {
+   "char": "i",
+   "start": 0.96,
+   "end": 1.093
+  },
+  {
+   "char": "n",
+   "start": 1.093,
+   "end": 1.227
+  },
+  {
+   "char": "a",
+   "start": 1.227,
+   "end": 1.36
+  },
+  {
+   "char": ".",
+   "start": 1.36,
+   "end": 1.84
+  }
+ ],
+ "audio": "tts/d6f8f98dd3a681049139.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:58.776Z"
+}

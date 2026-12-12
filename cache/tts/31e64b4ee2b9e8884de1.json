@@ -1,0 +1,57 @@
+{
+ "key": "31e64b4ee2b9e8884de1",
+ "text": "A… atjoo!",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 1.4889795918367348,
+ "timings": [
+  {
+   "char": "A",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "…",
+   "start": 0.08,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": "a",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "t",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "j",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "o",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "o",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "!",
+   "start": 1.04,
+   "end": 1.44
+  }
+ ],
+ "audio": "tts/31e64b4ee2b9e8884de1.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:35.282Z"
+}

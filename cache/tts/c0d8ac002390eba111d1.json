@@ -1,0 +1,32 @@
+{
+ "key": "c0d8ac002390eba111d1",
+ "text": "Kör!",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 0.8,
+ "timings": [
+  {
+   "char": "K",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ö",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.48
+  },
+  {
+   "char": "!",
+   "start": 0.48,
+   "end": 0.8
+  }
+ ],
+ "audio": "tts/c0d8ac002390eba111d1.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:21.659Z"
+}

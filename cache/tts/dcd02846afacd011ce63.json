@@ -1,0 +1,107 @@
+{
+ "key": "dcd02846afacd011ce63",
+ "text": "Vad är en tjilling?",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 1.7240816326530612,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "d",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ä",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "r",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.52
+  },
+  {
+   "char": "e",
+   "start": 0.52,
+   "end": 0.58
+  },
+  {
+   "char": "n",
+   "start": 0.58,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "t",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": "j",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "i",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "l",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "l",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "i",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "n",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "g",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "?",
+   "start": 1.28,
+   "end": 1.68
+  }
+ ],
+ "audio": "tts/dcd02846afacd011ce63.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T23:04:32.968Z"
+}

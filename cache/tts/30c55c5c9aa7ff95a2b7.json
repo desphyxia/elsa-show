@@ -1,0 +1,297 @@
+{
+ "key": "30c55c5c9aa7ff95a2b7",
+ "text": "En stjärnkikare vänder på allt. Stjärnorna bryr sig inte.",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 4.675918367346939,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "char": "n",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "char": " ",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "s",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "t",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "j",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ä",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "r",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.52
+  },
+  {
+   "char": "k",
+   "start": 0.52,
+   "end": 0.64
+  },
+  {
+   "char": "i",
+   "start": 0.64,
+   "end": 0.76
+  },
+  {
+   "char": "k",
+   "start": 0.76,
+   "end": 0.88
+  },
+  {
+   "char": "a",
+   "start": 0.88,
+   "end": 0.933
+  },
+  {
+   "char": "r",
+   "start": 0.933,
+   "end": 0.987
+  },
+  {
+   "char": "e",
+   "start": 0.987,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "v",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "char": "ä",
+   "start": 1.28,
+   "end": 1.312
+  },
+  {
+   "char": "n",
+   "start": 1.312,
+   "end": 1.344
+  },
+  {
+   "char": "d",
+   "start": 1.344,
+   "end": 1.376
+  },
+  {
+   "char": "e",
+   "start": 1.376,
+   "end": 1.408
+  },
+  {
+   "char": "r",
+   "start": 1.408,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "p",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "å",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "a",
+   "start": 1.76,
+   "end": 1.867
+  },
+  {
+   "char": "l",
+   "start": 1.867,
+   "end": 1.973
+  },
+  {
+   "char": "l",
+   "start": 1.973,
+   "end": 2.08
+  },
+  {
+   "char": "t",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": ".",
+   "start": 2.16,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "S",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "t",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": "j",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "ä",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "r",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "n",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "o",
+   "start": 3.04,
+   "end": 3.08
+  },
+  {
+   "char": "r",
+   "start": 3.08,
+   "end": 3.12
+  },
+  {
+   "char": "n",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "a",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "b",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "r",
+   "start": 3.36,
+   "end": 3.4
+  },
+  {
+   "char": "y",
+   "start": 3.4,
+   "end": 3.44
+  },
+  {
+   "char": "r",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": " ",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": "s",
+   "start": 3.6,
+   "end": 3.627
+  },
+  {
+   "char": "i",
+   "start": 3.627,
+   "end": 3.653
+  },
+  {
+   "char": "g",
+   "start": 3.653,
+   "end": 3.68
+  },
+  {
+   "char": " ",
+   "start": 3.68,
+   "end": 3.88
+  },
+  {
+   "char": "i",
+   "start": 3.88,
+   "end": 3.93
+  },
+  {
+   "char": "n",
+   "start": 3.93,
+   "end": 3.98
+  },
+  {
+   "char": "t",
+   "start": 3.98,
+   "end": 4.03
+  },
+  {
+   "char": "e",
+   "start": 4.03,
+   "end": 4.08
+  },
+  {
+   "char": ".",
+   "start": 4.08,
+   "end": 4.64
+  }
+ ],
+ "audio": "tts/30c55c5c9aa7ff95a2b7.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:28.610Z"
+}

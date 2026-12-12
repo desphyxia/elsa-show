@@ -1,0 +1,92 @@
+{
+ "key": "dbcd54307349933c69f6",
+ "text": "Ess. Te. O. Ärr…",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.5526530612244898,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "char": "s",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "s",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": ".",
+   "start": 0.48,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "char": "T",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "e",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": ".",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.68
+  },
+  {
+   "char": "O",
+   "start": 1.68,
+   "end": 1.92
+  },
+  {
+   "char": ".",
+   "start": 1.92,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.64
+  },
+  {
+   "char": "Ä",
+   "start": 2.64,
+   "end": 2.88
+  },
+  {
+   "char": "r",
+   "start": 2.88,
+   "end": 3
+  },
+  {
+   "char": "r",
+   "start": 3,
+   "end": 3.12
+  },
+  {
+   "char": "…",
+   "start": 3.12,
+   "end": 3.36
+  }
+ ],
+ "audio": "tts/dbcd54307349933c69f6.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:51.878Z"
+}

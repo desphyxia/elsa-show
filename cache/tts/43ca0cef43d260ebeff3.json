@@ -1,0 +1,112 @@
+{
+ "key": "43ca0cef43d260ebeff3",
+ "text": "Allt är upp och ner!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.92,
+ "timings": [
+  {
+   "char": "A",
+   "start": 0,
+   "end": 0.213
+  },
+  {
+   "char": "l",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "char": "l",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "char": "t",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": " ",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "ä",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "r",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "char": "u",
+   "start": 0.72,
+   "end": 0.773
+  },
+  {
+   "char": "p",
+   "start": 0.773,
+   "end": 0.827
+  },
+  {
+   "char": "p",
+   "start": 0.827,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "o",
+   "start": 0.92,
+   "end": 0.933
+  },
+  {
+   "char": "c",
+   "start": 0.933,
+   "end": 0.947
+  },
+  {
+   "char": "h",
+   "start": 0.947,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "char": "n",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "char": "e",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "char": "r",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "char": "!",
+   "start": 1.6,
+   "end": 1.92
+  }
+ ],
+ "audio": "tts/43ca0cef43d260ebeff3.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:27.474Z"
+}

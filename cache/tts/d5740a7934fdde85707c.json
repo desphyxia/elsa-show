@@ -1,0 +1,297 @@
+{
+ "key": "d5740a7934fdde85707c",
+ "text": "Kan du se vad klockan är? Den lilla visaren pekar på nio.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.12734693877551,
+ "timings": [
+  {
+   "char": "K",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "n",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "d",
+   "start": 0.2,
+   "end": 0.22
+  },
+  {
+   "char": "u",
+   "start": 0.22,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "s",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "e",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.507
+  },
+  {
+   "char": "v",
+   "start": 0.507,
+   "end": 0.533
+  },
+  {
+   "char": "a",
+   "start": 0.533,
+   "end": 0.547
+  },
+  {
+   "char": "d",
+   "start": 0.547,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "k",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "char": "l",
+   "start": 0.8,
+   "end": 0.84
+  },
+  {
+   "char": "o",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "char": "c",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "k",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": "a",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "n",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "ä",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "r",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "?",
+   "start": 1.28,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "D",
+   "start": 1.84,
+   "end": 1.867
+  },
+  {
+   "char": "e",
+   "start": 1.867,
+   "end": 1.893
+  },
+  {
+   "char": "n",
+   "start": 1.893,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "l",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "i",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "l",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": "l",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "char": "a",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "v",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "i",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "s",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "a",
+   "start": 2.48,
+   "end": 2.54
+  },
+  {
+   "char": "r",
+   "start": 2.54,
+   "end": 2.6
+  },
+  {
+   "char": "e",
+   "start": 2.6,
+   "end": 2.66
+  },
+  {
+   "char": "n",
+   "start": 2.66,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "p",
+   "start": 2.8,
+   "end": 2.84
+  },
+  {
+   "char": "e",
+   "start": 2.84,
+   "end": 2.88
+  },
+  {
+   "char": "k",
+   "start": 2.88,
+   "end": 2.933
+  },
+  {
+   "char": "a",
+   "start": 2.933,
+   "end": 2.987
+  },
+  {
+   "char": "r",
+   "start": 2.987,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.08
+  },
+  {
+   "char": "p",
+   "start": 3.08,
+   "end": 3.12
+  },
+  {
+   "char": "å",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "n",
+   "start": 3.28,
+   "end": 3.44
+  },
+  {
+   "char": "i",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "char": "o",
+   "start": 3.6,
+   "end": 3.76
+  },
+  {
+   "char": ".",
+   "start": 3.76,
+   "end": 4.08
+  }
+ ],
+ "audio": "tts/d5740a7934fdde85707c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:31.592Z"
+}

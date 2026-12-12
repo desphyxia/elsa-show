@@ -1,0 +1,167 @@
+{
+ "key": "4f4b6454047b71e69b74",
+ "text": "Kan vi åka dit? Snälla, snälla?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.2,
+ "timings": [
+  {
+   "char": "K",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "n",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "v",
+   "start": 0.2,
+   "end": 0.22
+  },
+  {
+   "char": "i",
+   "start": 0.22,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "å",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "k",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "a",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.72
+  },
+  {
+   "char": "d",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "i",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "t",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "?",
+   "start": 0.96,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "char": "S",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "n",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "ä",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "l",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "l",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "a",
+   "start": 1.84,
+   "end": 2
+  },
+  {
+   "char": ",",
+   "start": 2,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "s",
+   "start": 2.28,
+   "end": 2.34
+  },
+  {
+   "char": "n",
+   "start": 2.34,
+   "end": 2.4
+  },
+  {
+   "char": "ä",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "l",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "l",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "a",
+   "start": 2.64,
+   "end": 2.88
+  },
+  {
+   "char": "?",
+   "start": 2.88,
+   "end": 3.2
+  }
+ ],
+ "audio": "tts/4f4b6454047b71e69b74.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:56.504Z"
+}

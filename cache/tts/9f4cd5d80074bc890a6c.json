@@ -1,0 +1,217 @@
+{
+ "key": "9f4cd5d80074bc890a6c",
+ "text": "Jag ser Storgården. Det lyser i fönstret.",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.76,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "g",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "s",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "e",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "r",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "S",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "t",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "o",
+   "start": 0.72,
+   "end": 0.827
+  },
+  {
+   "char": "r",
+   "start": 0.827,
+   "end": 0.933
+  },
+  {
+   "char": "g",
+   "start": 0.933,
+   "end": 1.04
+  },
+  {
+   "char": "å",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "r",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "d",
+   "start": 1.2,
+   "end": 1.307
+  },
+  {
+   "char": "e",
+   "start": 1.307,
+   "end": 1.413
+  },
+  {
+   "char": "n",
+   "start": 1.413,
+   "end": 1.52
+  },
+  {
+   "char": ".",
+   "start": 1.52,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 2
+  },
+  {
+   "char": "D",
+   "start": 2,
+   "end": 2.027
+  },
+  {
+   "char": "e",
+   "start": 2.027,
+   "end": 2.053
+  },
+  {
+   "char": "t",
+   "start": 2.053,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "l",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "y",
+   "start": 2.28,
+   "end": 2.4
+  },
+  {
+   "char": "s",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "e",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "r",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": "i",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "f",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "ö",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "n",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "s",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "t",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "r",
+   "start": 3.12,
+   "end": 3.227
+  },
+  {
+   "char": "e",
+   "start": 3.227,
+   "end": 3.333
+  },
+  {
+   "char": "t",
+   "start": 3.333,
+   "end": 3.44
+  },
+  {
+   "char": ".",
+   "start": 3.44,
+   "end": 3.76
+  }
+ ],
+ "audio": "tts/9f4cd5d80074bc890a6c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:22:05.705Z"
+}

@@ -1,0 +1,32 @@
+{
+ "key": "0c4b3d0bb47fed7d87d4",
+ "text": "Kör!",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 0.9142857142857143,
+ "timings": [
+  {
+   "char": "K",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ö",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.48
+  },
+  {
+   "char": "!",
+   "start": 0.48,
+   "end": 0.88
+  }
+ ],
+ "audio": "tts/0c4b3d0bb47fed7d87d4.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:20.770Z"
+}

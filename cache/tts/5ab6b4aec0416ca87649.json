@@ -1,0 +1,52 @@
+{
+ "key": "5ab6b4aec0416ca87649",
+ "text": "Prrosit!",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.1493877551020408,
+ "timings": [
+  {
+   "char": "P",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "char": "r",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "char": "r",
+   "start": 0.08,
+   "end": 0.187
+  },
+  {
+   "char": "o",
+   "start": 0.187,
+   "end": 0.293
+  },
+  {
+   "char": "s",
+   "start": 0.293,
+   "end": 0.4
+  },
+  {
+   "char": "i",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "t",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "char": "!",
+   "start": 0.72,
+   "end": 1.12
+  }
+ ],
+ "audio": "tts/5ab6b4aec0416ca87649.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T23:10:13.416Z"
+}

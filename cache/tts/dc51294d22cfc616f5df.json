@@ -1,0 +1,247 @@
+{
+ "key": "dc51294d22cfc616f5df",
+ "text": "Stina? Vad blir man frisk av när man har feber?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.52,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "t",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "i",
+   "start": 0.16,
+   "end": 0.293
+  },
+  {
+   "char": "n",
+   "start": 0.293,
+   "end": 0.427
+  },
+  {
+   "char": "a",
+   "start": 0.427,
+   "end": 0.56
+  },
+  {
+   "char": "?",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 1.12
+  },
+  {
+   "char": "V",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "a",
+   "start": 1.16,
+   "end": 1.18
+  },
+  {
+   "char": "d",
+   "start": 1.18,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "b",
+   "start": 1.28,
+   "end": 1.3
+  },
+  {
+   "char": "l",
+   "start": 1.3,
+   "end": 1.32
+  },
+  {
+   "char": "i",
+   "start": 1.32,
+   "end": 1.34
+  },
+  {
+   "char": "r",
+   "start": 1.34,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "m",
+   "start": 1.44,
+   "end": 1.467
+  },
+  {
+   "char": "a",
+   "start": 1.467,
+   "end": 1.493
+  },
+  {
+   "char": "n",
+   "start": 1.493,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "f",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "r",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": "i",
+   "start": 1.68,
+   "end": 1.787
+  },
+  {
+   "char": "s",
+   "start": 1.787,
+   "end": 1.893
+  },
+  {
+   "char": "k",
+   "start": 1.893,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "a",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "v",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": "n",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": "ä",
+   "start": 2.32,
+   "end": 2.34
+  },
+  {
+   "char": "r",
+   "start": 2.34,
+   "end": 2.36
+  },
+  {
+   "char": " ",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": "m",
+   "start": 2.4,
+   "end": 2.427
+  },
+  {
+   "char": "a",
+   "start": 2.427,
+   "end": 2.453
+  },
+  {
+   "char": "n",
+   "start": 2.453,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "h",
+   "start": 2.56,
+   "end": 2.587
+  },
+  {
+   "char": "a",
+   "start": 2.587,
+   "end": 2.613
+  },
+  {
+   "char": "r",
+   "start": 2.613,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "f",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "e",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "b",
+   "start": 2.88,
+   "end": 2.987
+  },
+  {
+   "char": "e",
+   "start": 2.987,
+   "end": 3.093
+  },
+  {
+   "char": "r",
+   "start": 3.093,
+   "end": 3.2
+  },
+  {
+   "char": "?",
+   "start": 3.2,
+   "end": 3.52
+  }
+ ],
+ "audio": "tts/dc51294d22cfc616f5df.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:44.064Z"
+}

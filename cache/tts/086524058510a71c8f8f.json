@@ -1,0 +1,87 @@
+{
+ "key": "086524058510a71c8f8f",
+ "text": "Klockan är nio!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.7240816326530612,
+ "timings": [
+  {
+   "char": "K",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "l",
+   "start": 0.08,
+   "end": 0.14
+  },
+  {
+   "char": "o",
+   "start": 0.14,
+   "end": 0.2
+  },
+  {
+   "char": "c",
+   "start": 0.2,
+   "end": 0.26
+  },
+  {
+   "char": "k",
+   "start": 0.26,
+   "end": 0.32
+  },
+  {
+   "char": "a",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "ä",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "r",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "n",
+   "start": 0.72,
+   "end": 0.907
+  },
+  {
+   "char": "i",
+   "start": 0.907,
+   "end": 1.093
+  },
+  {
+   "char": "o",
+   "start": 1.093,
+   "end": 1.28
+  },
+  {
+   "char": "!",
+   "start": 1.28,
+   "end": 1.68
+  }
+ ],
+ "audio": "tts/086524058510a71c8f8f.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:32.202Z"
+}

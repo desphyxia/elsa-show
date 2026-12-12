@@ -1,0 +1,42 @@
+{
+ "key": "dbb6ba2c207d5a5d6b4e",
+ "text": "Wiiii!",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.2277551020408164,
+ "timings": [
+  {
+   "char": "W",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "i",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "char": "i",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "i",
+   "start": 0.4,
+   "end": 0.64
+  },
+  {
+   "char": "i",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "char": "!",
+   "start": 0.88,
+   "end": 1.2
+  }
+ ],
+ "audio": "tts/dbb6ba2c207d5a5d6b4e.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:40.619Z"
+}

@@ -1,0 +1,312 @@
+{
+ "key": "21843ad3ca20b266a9cc",
+ "text": "Nu är stormen över. Och Anna har bråttom upp i Stjärntornet.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.83265306122449,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "u",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "s",
+   "start": 0.4,
+   "end": 0.464
+  },
+  {
+   "char": "t",
+   "start": 0.464,
+   "end": 0.528
+  },
+  {
+   "char": "o",
+   "start": 0.528,
+   "end": 0.592
+  },
+  {
+   "char": "r",
+   "start": 0.592,
+   "end": 0.656
+  },
+  {
+   "char": "m",
+   "start": 0.656,
+   "end": 0.72
+  },
+  {
+   "char": "e",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "n",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "ö",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "char": "v",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "e",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "r",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": ".",
+   "start": 1.36,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "char": "O",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": "c",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "h",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "A",
+   "start": 2.08,
+   "end": 2.14
+  },
+  {
+   "char": "n",
+   "start": 2.14,
+   "end": 2.2
+  },
+  {
+   "char": "n",
+   "start": 2.2,
+   "end": 2.26
+  },
+  {
+   "char": "a",
+   "start": 2.26,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "h",
+   "start": 2.4,
+   "end": 2.427
+  },
+  {
+   "char": "a",
+   "start": 2.427,
+   "end": 2.453
+  },
+  {
+   "char": "r",
+   "start": 2.453,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "b",
+   "start": 2.56,
+   "end": 2.6
+  },
+  {
+   "char": "r",
+   "start": 2.6,
+   "end": 2.64
+  },
+  {
+   "char": "å",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "t",
+   "start": 2.72,
+   "end": 2.84
+  },
+  {
+   "char": "t",
+   "start": 2.84,
+   "end": 2.96
+  },
+  {
+   "char": "o",
+   "start": 2.96,
+   "end": 3
+  },
+  {
+   "char": "m",
+   "start": 3,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "u",
+   "start": 3.12,
+   "end": 3.147
+  },
+  {
+   "char": "p",
+   "start": 3.147,
+   "end": 3.173
+  },
+  {
+   "char": "p",
+   "start": 3.173,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "i",
+   "start": 3.28,
+   "end": 3.32
+  },
+  {
+   "char": " ",
+   "start": 3.32,
+   "end": 3.36
+  },
+  {
+   "char": "S",
+   "start": 3.36,
+   "end": 3.4
+  },
+  {
+   "char": "t",
+   "start": 3.4,
+   "end": 3.44
+  },
+  {
+   "char": "j",
+   "start": 3.44,
+   "end": 3.48
+  },
+  {
+   "char": "ä",
+   "start": 3.48,
+   "end": 3.5
+  },
+  {
+   "char": "r",
+   "start": 3.5,
+   "end": 3.52
+  },
+  {
+   "char": "n",
+   "start": 3.52,
+   "end": 3.64
+  },
+  {
+   "char": "t",
+   "start": 3.64,
+   "end": 3.76
+  },
+  {
+   "char": "o",
+   "start": 3.76,
+   "end": 3.813
+  },
+  {
+   "char": "r",
+   "start": 3.813,
+   "end": 3.867
+  },
+  {
+   "char": "n",
+   "start": 3.867,
+   "end": 3.92
+  },
+  {
+   "char": "e",
+   "start": 3.92,
+   "end": 4.04
+  },
+  {
+   "char": "t",
+   "start": 4.04,
+   "end": 4.16
+  },
+  {
+   "char": ".",
+   "start": 4.16,
+   "end": 4.8
+  }
+ ],
+ "audio": "tts/21843ad3ca20b266a9cc.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:25.123Z"
+}

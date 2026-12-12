@@ -1,0 +1,262 @@
+{
+ "key": "71579e3dbe2e9fda8652",
+ "text": "Stjärna! För att jag såg henne i min stjärnkikare!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.76,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "t",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": "j",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "ä",
+   "start": 0.36,
+   "end": 0.42
+  },
+  {
+   "char": "r",
+   "start": 0.42,
+   "end": 0.48
+  },
+  {
+   "char": "n",
+   "start": 0.48,
+   "end": 0.6
+  },
+  {
+   "char": "a",
+   "start": 0.6,
+   "end": 0.72
+  },
+  {
+   "char": "!",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 1.12
+  },
+  {
+   "char": "F",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "ö",
+   "start": 1.16,
+   "end": 1.18
+  },
+  {
+   "char": "r",
+   "start": 1.18,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "a",
+   "start": 1.24,
+   "end": 1.253
+  },
+  {
+   "char": "t",
+   "start": 1.253,
+   "end": 1.267
+  },
+  {
+   "char": "t",
+   "start": 1.267,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "j",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "a",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "g",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "s",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": "å",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "char": "g",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "h",
+   "start": 1.92,
+   "end": 1.947
+  },
+  {
+   "char": "e",
+   "start": 1.947,
+   "end": 1.973
+  },
+  {
+   "char": "n",
+   "start": 1.973,
+   "end": 2
+  },
+  {
+   "char": "n",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "e",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "char": "i",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "m",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": "i",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "n",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "s",
+   "start": 2.44,
+   "end": 2.46
+  },
+  {
+   "char": "t",
+   "start": 2.46,
+   "end": 2.48
+  },
+  {
+   "char": "j",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "ä",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "r",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "n",
+   "start": 2.72,
+   "end": 2.84
+  },
+  {
+   "char": "k",
+   "start": 2.84,
+   "end": 2.96
+  },
+  {
+   "char": "i",
+   "start": 2.96,
+   "end": 3.08
+  },
+  {
+   "char": "k",
+   "start": 3.08,
+   "end": 3.2
+  },
+  {
+   "char": "a",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "r",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "e",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "!",
+   "start": 3.44,
+   "end": 3.76
+  }
+ ],
+ "audio": "tts/71579e3dbe2e9fda8652.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:35.628Z"
+}

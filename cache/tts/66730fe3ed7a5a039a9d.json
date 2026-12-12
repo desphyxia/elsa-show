@@ -1,0 +1,127 @@
+{
+ "key": "66730fe3ed7a5a039a9d",
+ "text": "Det är sommar i burken!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.27265306122449,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.027
+  },
+  {
+   "char": "e",
+   "start": 0.027,
+   "end": 0.053
+  },
+  {
+   "char": "t",
+   "start": 0.053,
+   "end": 0.08
+  },
+  {
+   "char": " ",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "ä",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "r",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "s",
+   "start": 0.48,
+   "end": 0.533
+  },
+  {
+   "char": "o",
+   "start": 0.533,
+   "end": 0.587
+  },
+  {
+   "char": "m",
+   "start": 0.587,
+   "end": 0.64
+  },
+  {
+   "char": "m",
+   "start": 0.64,
+   "end": 0.693
+  },
+  {
+   "char": "a",
+   "start": 0.693,
+   "end": 0.747
+  },
+  {
+   "char": "r",
+   "start": 0.747,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "i",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "char": "b",
+   "start": 1.12,
+   "end": 1.173
+  },
+  {
+   "char": "u",
+   "start": 1.173,
+   "end": 1.227
+  },
+  {
+   "char": "r",
+   "start": 1.227,
+   "end": 1.28
+  },
+  {
+   "char": "k",
+   "start": 1.28,
+   "end": 1.493
+  },
+  {
+   "char": "e",
+   "start": 1.493,
+   "end": 1.707
+  },
+  {
+   "char": "n",
+   "start": 1.707,
+   "end": 1.92
+  },
+  {
+   "char": "!",
+   "start": 1.92,
+   "end": 2.24
+  }
+ ],
+ "audio": "tts/66730fe3ed7a5a039a9d.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:49.099Z"
+}

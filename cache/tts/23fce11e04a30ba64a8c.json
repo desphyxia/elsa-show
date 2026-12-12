@@ -1,0 +1,342 @@
+{
+ "key": "23fce11e04a30ba64a8c",
+ "text": "Jag är inte sjuk. Jag är bara lite kall. Och lite varm. Samtidigt.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 5.36,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "g",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "ä",
+   "start": 0.2,
+   "end": 0.22
+  },
+  {
+   "char": "r",
+   "start": 0.22,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "i",
+   "start": 0.36,
+   "end": 0.39
+  },
+  {
+   "char": "n",
+   "start": 0.39,
+   "end": 0.42
+  },
+  {
+   "char": "t",
+   "start": 0.42,
+   "end": 0.45
+  },
+  {
+   "char": "e",
+   "start": 0.45,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "s",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "j",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "u",
+   "start": 0.72,
+   "end": 1.04
+  },
+  {
+   "char": "k",
+   "start": 1.04,
+   "end": 1.36
+  },
+  {
+   "char": ".",
+   "start": 1.36,
+   "end": 1.387
+  },
+  {
+   "char": " ",
+   "start": 1.387,
+   "end": 1.413
+  },
+  {
+   "char": "J",
+   "start": 1.413,
+   "end": 1.44
+  },
+  {
+   "char": "a",
+   "start": 1.44,
+   "end": 1.46
+  },
+  {
+   "char": "g",
+   "start": 1.46,
+   "end": 1.48
+  },
+  {
+   "char": " ",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "ä",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "r",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "b",
+   "start": 1.68,
+   "end": 1.7
+  },
+  {
+   "char": "a",
+   "start": 1.7,
+   "end": 1.72
+  },
+  {
+   "char": "r",
+   "start": 1.72,
+   "end": 1.74
+  },
+  {
+   "char": "a",
+   "start": 1.74,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.88
+  },
+  {
+   "char": "l",
+   "start": 1.88,
+   "end": 1.91
+  },
+  {
+   "char": "i",
+   "start": 1.91,
+   "end": 1.94
+  },
+  {
+   "char": "t",
+   "start": 1.94,
+   "end": 1.97
+  },
+  {
+   "char": "e",
+   "start": 1.97,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "k",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "a",
+   "start": 2.16,
+   "end": 2.4
+  },
+  {
+   "char": "l",
+   "start": 2.4,
+   "end": 2.64
+  },
+  {
+   "char": "l",
+   "start": 2.64,
+   "end": 2.88
+  },
+  {
+   "char": ".",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": " ",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "O",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "c",
+   "start": 3.04,
+   "end": 3.08
+  },
+  {
+   "char": "h",
+   "start": 3.08,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "l",
+   "start": 3.2,
+   "end": 3.26
+  },
+  {
+   "char": "i",
+   "start": 3.26,
+   "end": 3.32
+  },
+  {
+   "char": "t",
+   "start": 3.32,
+   "end": 3.38
+  },
+  {
+   "char": "e",
+   "start": 3.38,
+   "end": 3.44
+  },
+  {
+   "char": " ",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "char": "v",
+   "start": 3.6,
+   "end": 3.653
+  },
+  {
+   "char": "a",
+   "start": 3.653,
+   "end": 3.707
+  },
+  {
+   "char": "r",
+   "start": 3.707,
+   "end": 3.76
+  },
+  {
+   "char": "m",
+   "start": 3.76,
+   "end": 4.16
+  },
+  {
+   "char": ".",
+   "start": 4.16,
+   "end": 4.2
+  },
+  {
+   "char": " ",
+   "start": 4.2,
+   "end": 4.24
+  },
+  {
+   "char": "S",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "char": "a",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "char": "m",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "char": "t",
+   "start": 4.48,
+   "end": 4.533
+  },
+  {
+   "char": "i",
+   "start": 4.533,
+   "end": 4.587
+  },
+  {
+   "char": "d",
+   "start": 4.587,
+   "end": 4.64
+  },
+  {
+   "char": "i",
+   "start": 4.64,
+   "end": 4.853
+  },
+  {
+   "char": "g",
+   "start": 4.853,
+   "end": 5.067
+  },
+  {
+   "char": "t",
+   "start": 5.067,
+   "end": 5.28
+  },
+  {
+   "char": ".",
+   "start": 5.28,
+   "end": 5.36
+  }
+ ],
+ "audio": "tts/23fce11e04a30ba64a8c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:05.709Z"
+}

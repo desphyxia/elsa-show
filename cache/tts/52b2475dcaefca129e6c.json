@@ -1,0 +1,92 @@
+{
+ "key": "52b2475dcaefca129e6c",
+ "text": "Nu är den lagom.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.6457142857142857,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "u",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "d",
+   "start": 0.4,
+   "end": 0.427
+  },
+  {
+   "char": "e",
+   "start": 0.427,
+   "end": 0.453
+  },
+  {
+   "char": "n",
+   "start": 0.453,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "l",
+   "start": 0.56,
+   "end": 0.667
+  },
+  {
+   "char": "a",
+   "start": 0.667,
+   "end": 0.773
+  },
+  {
+   "char": "g",
+   "start": 0.773,
+   "end": 0.88
+  },
+  {
+   "char": "o",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "char": "m",
+   "start": 1,
+   "end": 1.12
+  },
+  {
+   "char": ".",
+   "start": 1.12,
+   "end": 1.6
+  }
+ ],
+ "audio": "tts/52b2475dcaefca129e6c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:55.024Z"
+}

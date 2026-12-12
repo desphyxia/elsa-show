@@ -1,0 +1,367 @@
+{
+ "key": "a48641790ab0f14eac4c",
+ "text": "Det är tråkigt att vara sjuk. Men när man är sjuk behöver kroppen vila.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 5.328979591836735,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.027
+  },
+  {
+   "char": "e",
+   "start": 0.027,
+   "end": 0.053
+  },
+  {
+   "char": "t",
+   "start": 0.053,
+   "end": 0.08
+  },
+  {
+   "char": " ",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "ä",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "r",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "t",
+   "start": 0.36,
+   "end": 0.42
+  },
+  {
+   "char": "r",
+   "start": 0.42,
+   "end": 0.48
+  },
+  {
+   "char": "å",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": "k",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "i",
+   "start": 0.72,
+   "end": 0.773
+  },
+  {
+   "char": "g",
+   "start": 0.773,
+   "end": 0.827
+  },
+  {
+   "char": "t",
+   "start": 0.827,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "a",
+   "start": 0.92,
+   "end": 0.933
+  },
+  {
+   "char": "t",
+   "start": 0.933,
+   "end": 0.947
+  },
+  {
+   "char": "t",
+   "start": 0.947,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "v",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "a",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": "r",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "a",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "s",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "j",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": "u",
+   "start": 1.36,
+   "end": 1.56
+  },
+  {
+   "char": "k",
+   "start": 1.56,
+   "end": 1.76
+  },
+  {
+   "char": ".",
+   "start": 1.76,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.56
+  },
+  {
+   "char": "M",
+   "start": 2.56,
+   "end": 2.613
+  },
+  {
+   "char": "e",
+   "start": 2.613,
+   "end": 2.667
+  },
+  {
+   "char": "n",
+   "start": 2.667,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "n",
+   "start": 2.8,
+   "end": 2.84
+  },
+  {
+   "char": "ä",
+   "start": 2.84,
+   "end": 2.86
+  },
+  {
+   "char": "r",
+   "start": 2.86,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "m",
+   "start": 2.96,
+   "end": 2.987
+  },
+  {
+   "char": "a",
+   "start": 2.987,
+   "end": 3.013
+  },
+  {
+   "char": "n",
+   "start": 3.013,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "ä",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "r",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "s",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "j",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "u",
+   "start": 3.44,
+   "end": 3.56
+  },
+  {
+   "char": "k",
+   "start": 3.56,
+   "end": 3.68
+  },
+  {
+   "char": " ",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": "b",
+   "start": 3.76,
+   "end": 3.813
+  },
+  {
+   "char": "e",
+   "start": 3.813,
+   "end": 3.867
+  },
+  {
+   "char": "h",
+   "start": 3.867,
+   "end": 3.92
+  },
+  {
+   "char": "ö",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "v",
+   "start": 4,
+   "end": 4.027
+  },
+  {
+   "char": "e",
+   "start": 4.027,
+   "end": 4.053
+  },
+  {
+   "char": "r",
+   "start": 4.053,
+   "end": 4.08
+  },
+  {
+   "char": " ",
+   "start": 4.08,
+   "end": 4.12
+  },
+  {
+   "char": "k",
+   "start": 4.12,
+   "end": 4.16
+  },
+  {
+   "char": "r",
+   "start": 4.16,
+   "end": 4.22
+  },
+  {
+   "char": "o",
+   "start": 4.22,
+   "end": 4.28
+  },
+  {
+   "char": "p",
+   "start": 4.28,
+   "end": 4.34
+  },
+  {
+   "char": "p",
+   "start": 4.34,
+   "end": 4.4
+  },
+  {
+   "char": "e",
+   "start": 4.4,
+   "end": 4.44
+  },
+  {
+   "char": "n",
+   "start": 4.44,
+   "end": 4.48
+  },
+  {
+   "char": " ",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "char": "v",
+   "start": 4.56,
+   "end": 4.64
+  },
+  {
+   "char": "i",
+   "start": 4.64,
+   "end": 4.773
+  },
+  {
+   "char": "l",
+   "start": 4.773,
+   "end": 4.907
+  },
+  {
+   "char": "a",
+   "start": 4.907,
+   "end": 5.04
+  },
+  {
+   "char": ".",
+   "start": 5.04,
+   "end": 5.28
+  }
+ ],
+ "audio": "tts/a48641790ab0f14eac4c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:15.867Z"
+}

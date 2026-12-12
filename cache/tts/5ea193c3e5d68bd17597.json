@@ -1,0 +1,57 @@
+{
+ "key": "5ea193c3e5d68bd17597",
+ "text": "Pruh-sit!",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.2277551020408164,
+ "timings": [
+  {
+   "char": "P",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "r",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "u",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "h",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "-",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "s",
+   "start": 0.36,
+   "end": 0.48
+  },
+  {
+   "char": "i",
+   "start": 0.48,
+   "end": 0.6
+  },
+  {
+   "char": "t",
+   "start": 0.6,
+   "end": 0.72
+  },
+  {
+   "char": "!",
+   "start": 0.72,
+   "end": 1.2
+  }
+ ],
+ "audio": "tts/5ea193c3e5d68bd17597.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T23:14:40.774Z"
+}

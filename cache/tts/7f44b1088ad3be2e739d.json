@@ -1,0 +1,22 @@
+{
+ "key": "7f44b1088ad3be2e739d",
+ "text": "it",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 0.1306122448979592,
+ "timings": [
+  {
+   "char": "i",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "char": "t",
+   "start": 0.04,
+   "end": 0.08
+  }
+ ],
+ "audio": "tts/7f44b1088ad3be2e739d.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T23:29:22.675Z"
+}

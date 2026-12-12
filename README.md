@@ -30,7 +30,7 @@ The characters are rigged SVG puppets controlled by a JSON script. That gives th
    A full 6½-minute episode takes about 15 minutes to render on 4 cores (drawing the frames is the slow part); a draft about 6.
    The run then does everything by itself:
    1. It validates the script against the library: only existing characters, backgrounds, actions and expressions; short lines; only speaking characters get lines.
-   2. It generates the voices. Each line is cached under a hash of text + voice + model + settings, so **only changed lines are generated again**.
+   2. It generates the voices. Each line is cached under a hash of text + voice + model + settings, so **only changed lines are generated again**. The recorded takes (`cache/tts/<key>.json` + `.mp3`) are committed, so a fresh checkout renders with the same takes and no credits; `cache/` is otherwise ignored, so add new takes with `git add -f` (fake `.wav` takes and pitched or joined copies are rebuilt and stay out).
    3. It builds the timeline from the audio lengths, pauses and action lengths. There are no hand-placed frame numbers.
    4. It renders the MP4 with Remotion: 1920×1080, 30 fps, H.264 + AAC.
 4. **Result:** `out/<name>.mp4`, plus `out/<name>.timeline.json`.

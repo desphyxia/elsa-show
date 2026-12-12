@@ -1,0 +1,297 @@
+{
+ "key": "79e36d03439bf960faf8",
+ "text": "Det kallas feber. Och då ska man ligga i sängen och vila.",
+ "voice": "Matilda",
+ "model": "eleven_v4",
+ "durationSec": 4.675918367346939,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.027
+  },
+  {
+   "char": "e",
+   "start": 0.027,
+   "end": 0.053
+  },
+  {
+   "char": "t",
+   "start": 0.053,
+   "end": 0.08
+  },
+  {
+   "char": " ",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "char": "k",
+   "start": 0.24,
+   "end": 0.44
+  },
+  {
+   "char": "a",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": "l",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "l",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "a",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "s",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "f",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "char": "e",
+   "start": 0.84,
+   "end": 0.96
+  },
+  {
+   "char": "b",
+   "start": 0.96,
+   "end": 1.067
+  },
+  {
+   "char": "e",
+   "start": 1.067,
+   "end": 1.173
+  },
+  {
+   "char": "r",
+   "start": 1.173,
+   "end": 1.28
+  },
+  {
+   "char": ".",
+   "start": 1.28,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "O",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": "c",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "char": "h",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "d",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "å",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "s",
+   "start": 2.16,
+   "end": 2.2
+  },
+  {
+   "char": "k",
+   "start": 2.2,
+   "end": 2.22
+  },
+  {
+   "char": "a",
+   "start": 2.22,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "m",
+   "start": 2.32,
+   "end": 2.347
+  },
+  {
+   "char": "a",
+   "start": 2.347,
+   "end": 2.373
+  },
+  {
+   "char": "n",
+   "start": 2.373,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "l",
+   "start": 2.48,
+   "end": 2.507
+  },
+  {
+   "char": "i",
+   "start": 2.507,
+   "end": 2.533
+  },
+  {
+   "char": "g",
+   "start": 2.533,
+   "end": 2.56
+  },
+  {
+   "char": "g",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "a",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "i",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "s",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "ä",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "n",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "g",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "e",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "n",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": " ",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "o",
+   "start": 3.44,
+   "end": 3.467
+  },
+  {
+   "char": "c",
+   "start": 3.467,
+   "end": 3.493
+  },
+  {
+   "char": "h",
+   "start": 3.493,
+   "end": 3.52
+  },
+  {
+   "char": " ",
+   "start": 3.52,
+   "end": 3.56
+  },
+  {
+   "char": "v",
+   "start": 3.56,
+   "end": 3.6
+  },
+  {
+   "char": "i",
+   "start": 3.6,
+   "end": 3.733
+  },
+  {
+   "char": "l",
+   "start": 3.733,
+   "end": 3.867
+  },
+  {
+   "char": "a",
+   "start": 3.867,
+   "end": 4
+  },
+  {
+   "char": ".",
+   "start": 4,
+   "end": 4.64
+  }
+ ],
+ "audio": "tts/79e36d03439bf960faf8.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:06.890Z"
+}

@@ -1,0 +1,32 @@
+{
+ "key": "cf7d6b812697f02ea591",
+ "text": "Prop",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 0.3657142857142857,
+ "timings": [
+  {
+   "char": "P",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "r",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "o",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "p",
+   "start": 0.24,
+   "end": 0.32
+  }
+ ],
+ "audio": "tts/cf7d6b812697f02ea591.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T23:23:14.166Z"
+}

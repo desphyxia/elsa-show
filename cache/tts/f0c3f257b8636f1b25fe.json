@@ -1,0 +1,257 @@
+{
+ "key": "f0c3f257b8636f1b25fe",
+ "text": "Sven… Kristoffer är sjuk. Han kan inte följa med.",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 4.08,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "v",
+   "start": 0.16,
+   "end": 0.293
+  },
+  {
+   "char": "e",
+   "start": 0.293,
+   "end": 0.427
+  },
+  {
+   "char": "n",
+   "start": 0.427,
+   "end": 0.56
+  },
+  {
+   "char": "…",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "K",
+   "start": 1.2,
+   "end": 1.248
+  },
+  {
+   "char": "r",
+   "start": 1.248,
+   "end": 1.296
+  },
+  {
+   "char": "i",
+   "start": 1.296,
+   "end": 1.344
+  },
+  {
+   "char": "s",
+   "start": 1.344,
+   "end": 1.392
+  },
+  {
+   "char": "t",
+   "start": 1.392,
+   "end": 1.44
+  },
+  {
+   "char": "o",
+   "start": 1.44,
+   "end": 1.488
+  },
+  {
+   "char": "f",
+   "start": 1.488,
+   "end": 1.536
+  },
+  {
+   "char": "f",
+   "start": 1.536,
+   "end": 1.584
+  },
+  {
+   "char": "e",
+   "start": 1.584,
+   "end": 1.632
+  },
+  {
+   "char": "r",
+   "start": 1.632,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "ä",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "r",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "s",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "j",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "u",
+   "start": 2,
+   "end": 2.2
+  },
+  {
+   "char": "k",
+   "start": 2.2,
+   "end": 2.4
+  },
+  {
+   "char": ".",
+   "start": 2.4,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "char": "H",
+   "start": 2.72,
+   "end": 2.773
+  },
+  {
+   "char": "a",
+   "start": 2.773,
+   "end": 2.827
+  },
+  {
+   "char": "n",
+   "start": 2.827,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "k",
+   "start": 2.96,
+   "end": 2.987
+  },
+  {
+   "char": "a",
+   "start": 2.987,
+   "end": 3.013
+  },
+  {
+   "char": "n",
+   "start": 3.013,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "i",
+   "start": 3.12,
+   "end": 3.14
+  },
+  {
+   "char": "n",
+   "start": 3.14,
+   "end": 3.16
+  },
+  {
+   "char": "t",
+   "start": 3.16,
+   "end": 3.18
+  },
+  {
+   "char": "e",
+   "start": 3.18,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "f",
+   "start": 3.28,
+   "end": 3.32
+  },
+  {
+   "char": "ö",
+   "start": 3.32,
+   "end": 3.34
+  },
+  {
+   "char": "l",
+   "start": 3.34,
+   "end": 3.36
+  },
+  {
+   "char": "j",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "a",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": " ",
+   "start": 3.52,
+   "end": 3.68
+  },
+  {
+   "char": "m",
+   "start": 3.68,
+   "end": 3.733
+  },
+  {
+   "char": "e",
+   "start": 3.733,
+   "end": 3.787
+  },
+  {
+   "char": "d",
+   "start": 3.787,
+   "end": 3.84
+  },
+  {
+   "char": ".",
+   "start": 3.84,
+   "end": 4.08
+  }
+ ],
+ "audio": "tts/f0c3f257b8636f1b25fe.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:16.845Z"
+}

@@ -1,0 +1,107 @@
+{
+ "key": "3a8b51c6d1c8b356d49f",
+ "text": "Ahh. Det var skönt.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 2.507755102040816,
+ "timings": [
+  {
+   "char": "A",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "h",
+   "start": 0.16,
+   "end": 0.36
+  },
+  {
+   "char": "h",
+   "start": 0.36,
+   "end": 0.56
+  },
+  {
+   "char": ".",
+   "start": 0.56,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "D",
+   "start": 1.04,
+   "end": 1.067
+  },
+  {
+   "char": "e",
+   "start": 1.067,
+   "end": 1.093
+  },
+  {
+   "char": "t",
+   "start": 1.093,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "v",
+   "start": 1.2,
+   "end": 1.253
+  },
+  {
+   "char": "a",
+   "start": 1.253,
+   "end": 1.307
+  },
+  {
+   "char": "r",
+   "start": 1.307,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "s",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "k",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "ö",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "char": "n",
+   "start": 1.68,
+   "end": 1.8
+  },
+  {
+   "char": "t",
+   "start": 1.8,
+   "end": 1.92
+  },
+  {
+   "char": ".",
+   "start": 1.92,
+   "end": 2.48
+  }
+ ],
+ "audio": "tts/3a8b51c6d1c8b356d49f.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:11.131Z"
+}

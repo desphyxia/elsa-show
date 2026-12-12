@@ -1,0 +1,322 @@
+{
+ "key": "4d6488cc8e44682d5bbf",
+ "text": "De sover i sin kupa hela vintern. Honungen gjorde de i somras.",
+ "voice": "Sarah",
+ "model": "eleven_v4",
+ "durationSec": 5.12,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "char": "e",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "char": " ",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "char": "s",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "o",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "v",
+   "start": 0.48,
+   "end": 0.533
+  },
+  {
+   "char": "e",
+   "start": 0.533,
+   "end": 0.587
+  },
+  {
+   "char": "r",
+   "start": 0.587,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "i",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "char": "s",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "char": "i",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "n",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "k",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "u",
+   "start": 1.12,
+   "end": 1.253
+  },
+  {
+   "char": "p",
+   "start": 1.253,
+   "end": 1.387
+  },
+  {
+   "char": "a",
+   "start": 1.387,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "h",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": "e",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "l",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "a",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "char": "v",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": "i",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "char": "n",
+   "start": 2.08,
+   "end": 2.24
+  },
+  {
+   "char": "t",
+   "start": 2.24,
+   "end": 2.4
+  },
+  {
+   "char": "e",
+   "start": 2.4,
+   "end": 2.56
+  },
+  {
+   "char": "r",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "char": "n",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "char": ".",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": " ",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "H",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "o",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "n",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "u",
+   "start": 3.2,
+   "end": 3.248
+  },
+  {
+   "char": "n",
+   "start": 3.248,
+   "end": 3.296
+  },
+  {
+   "char": "g",
+   "start": 3.296,
+   "end": 3.344
+  },
+  {
+   "char": "e",
+   "start": 3.344,
+   "end": 3.392
+  },
+  {
+   "char": "n",
+   "start": 3.392,
+   "end": 3.44
+  },
+  {
+   "char": " ",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "g",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": "j",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "o",
+   "start": 3.68,
+   "end": 3.7
+  },
+  {
+   "char": "r",
+   "start": 3.7,
+   "end": 3.72
+  },
+  {
+   "char": "d",
+   "start": 3.72,
+   "end": 3.74
+  },
+  {
+   "char": "e",
+   "start": 3.74,
+   "end": 3.76
+  },
+  {
+   "char": " ",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "char": "d",
+   "start": 3.84,
+   "end": 3.88
+  },
+  {
+   "char": "e",
+   "start": 3.88,
+   "end": 3.92
+  },
+  {
+   "char": " ",
+   "start": 3.92,
+   "end": 3.96
+  },
+  {
+   "char": "i",
+   "start": 3.96,
+   "end": 4
+  },
+  {
+   "char": " ",
+   "start": 4,
+   "end": 4.08
+  },
+  {
+   "char": "s",
+   "start": 4.08,
+   "end": 4.16
+  },
+  {
+   "char": "o",
+   "start": 4.16,
+   "end": 4.24
+  },
+  {
+   "char": "m",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "char": "r",
+   "start": 4.32,
+   "end": 4.56
+  },
+  {
+   "char": "a",
+   "start": 4.56,
+   "end": 4.8
+  },
+  {
+   "char": "s",
+   "start": 4.8,
+   "end": 5.04
+  },
+  {
+   "char": ".",
+   "start": 5.04,
+   "end": 5.12
+  }
+ ],
+ "audio": "tts/4d6488cc8e44682d5bbf.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:48.315Z"
+}

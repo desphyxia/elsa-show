@@ -1,0 +1,202 @@
+{
+ "key": "5c6afbe555b0ffadc7da",
+ "text": "Det står på kartan. Kom, så tittar vi.",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 3.28,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "char": "e",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "char": "t",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "s",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "t",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "å",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "r",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "p",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "å",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "k",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "a",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "r",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "t",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "a",
+   "start": 0.96,
+   "end": 1.08
+  },
+  {
+   "char": "n",
+   "start": 1.08,
+   "end": 1.2
+  },
+  {
+   "char": ".",
+   "start": 1.2,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "char": "K",
+   "start": 1.84,
+   "end": 1.893
+  },
+  {
+   "char": "o",
+   "start": 1.893,
+   "end": 1.947
+  },
+  {
+   "char": "m",
+   "start": 1.947,
+   "end": 2
+  },
+  {
+   "char": ",",
+   "start": 2,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": "s",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": "å",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "t",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": "i",
+   "start": 2.48,
+   "end": 2.533
+  },
+  {
+   "char": "t",
+   "start": 2.533,
+   "end": 2.587
+  },
+  {
+   "char": "t",
+   "start": 2.587,
+   "end": 2.64
+  },
+  {
+   "char": "a",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": "r",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.84
+  },
+  {
+   "char": "v",
+   "start": 2.84,
+   "end": 2.9
+  },
+  {
+   "char": "i",
+   "start": 2.9,
+   "end": 2.96
+  },
+  {
+   "char": ".",
+   "start": 2.96,
+   "end": 3.28
+  }
+ ],
+ "audio": "tts/5c6afbe555b0ffadc7da.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:42.373Z"
+}

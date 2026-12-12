@@ -1,0 +1,42 @@
+{
+ "key": "6a4c37bc06ef28ea708b",
+ "text": "Atjoo!",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 1.1493877551020408,
+ "timings": [
+  {
+   "char": "A",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "t",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "char": "j",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "o",
+   "start": 0.4,
+   "end": 0.52
+  },
+  {
+   "char": "o",
+   "start": 0.52,
+   "end": 0.64
+  },
+  {
+   "char": "!",
+   "start": 0.64,
+   "end": 1.12
+  }
+ ],
+ "audio": "tts/6a4c37bc06ef28ea708b.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:03.442Z"
+}
