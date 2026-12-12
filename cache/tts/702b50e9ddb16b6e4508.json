@@ -1,0 +1,142 @@
+{
+ "key": "702b50e9ddb16b6e4508",
+ "text": "Vad heter det där stället?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.92,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "d",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "h",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "e",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "t",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": "e",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "r",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "d",
+   "start": 0.64,
+   "end": 0.667
+  },
+  {
+   "char": "e",
+   "start": 0.667,
+   "end": 0.693
+  },
+  {
+   "char": "t",
+   "start": 0.693,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "d",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": "ä",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "r",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "s",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "t",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": "ä",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "l",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": "l",
+   "start": 1.2,
+   "end": 1.333
+  },
+  {
+   "char": "e",
+   "start": 1.333,
+   "end": 1.467
+  },
+  {
+   "char": "t",
+   "start": 1.467,
+   "end": 1.6
+  },
+  {
+   "char": "?",
+   "start": 1.6,
+   "end": 1.92
+  }
+ ],
+ "audio": "tts/702b50e9ddb16b6e4508.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:41.397Z"
+}

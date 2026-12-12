@@ -1,0 +1,217 @@
+{
+ "key": "bc71daebda9765568f8a",
+ "text": "Och vi hoppade i höstacken! Kungen också!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.6,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "c",
+   "start": 0.16,
+   "end": 0.18
+  },
+  {
+   "char": "h",
+   "start": 0.18,
+   "end": 0.2
+  },
+  {
+   "char": " ",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "v",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "i",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "h",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "o",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "p",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "p",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "a",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "d",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "e",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "i",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "h",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "ö",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "char": "s",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "t",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "a",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "c",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "k",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "e",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "n",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "!",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.4
+  },
+  {
+   "char": "K",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "u",
+   "start": 2.48,
+   "end": 2.544
+  },
+  {
+   "char": "n",
+   "start": 2.544,
+   "end": 2.608
+  },
+  {
+   "char": "g",
+   "start": 2.608,
+   "end": 2.672
+  },
+  {
+   "char": "e",
+   "start": 2.672,
+   "end": 2.736
+  },
+  {
+   "char": "n",
+   "start": 2.736,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "o",
+   "start": 2.88,
+   "end": 2.94
+  },
+  {
+   "char": "c",
+   "start": 2.94,
+   "end": 3
+  },
+  {
+   "char": "k",
+   "start": 3,
+   "end": 3.06
+  },
+  {
+   "char": "s",
+   "start": 3.06,
+   "end": 3.12
+  },
+  {
+   "char": "å",
+   "start": 3.12,
+   "end": 3.28
+  },
+  {
+   "char": "!",
+   "start": 3.28,
+   "end": 3.6
+  }
+ ],
+ "audio": "tts/bc71daebda9765568f8a.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:58.923Z"
+}

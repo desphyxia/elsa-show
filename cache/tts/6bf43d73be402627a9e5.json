@@ -1,0 +1,47 @@
+{
+ "key": "6bf43d73be402627a9e5",
+ "text": "Prosit!",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.1493877551020408,
+ "timings": [
+  {
+   "char": "P",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "r",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "o",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "s",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "i",
+   "start": 0.32,
+   "end": 0.52
+  },
+  {
+   "char": "t",
+   "start": 0.52,
+   "end": 0.72
+  },
+  {
+   "char": "!",
+   "start": 0.72,
+   "end": 1.12
+  }
+ ],
+ "audio": "tts/6bf43d73be402627a9e5.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:35.676Z"
+}

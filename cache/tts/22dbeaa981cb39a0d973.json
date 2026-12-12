@@ -1,0 +1,147 @@
+{
+ "key": "22dbeaa981cb39a0d973",
+ "text": "Stor… går… den. Storgården!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 4.56,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "t",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "o",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "r",
+   "start": 0.32,
+   "end": 0.52
+  },
+  {
+   "char": "…",
+   "start": 0.52,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 1.12
+  },
+  {
+   "char": "g",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "char": "å",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "r",
+   "start": 1.36,
+   "end": 1.56
+  },
+  {
+   "char": "…",
+   "start": 1.56,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 2.36
+  },
+  {
+   "char": "d",
+   "start": 2.36,
+   "end": 2.427
+  },
+  {
+   "char": "e",
+   "start": 2.427,
+   "end": 2.493
+  },
+  {
+   "char": "n",
+   "start": 2.493,
+   "end": 2.56
+  },
+  {
+   "char": ".",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 3.2
+  },
+  {
+   "char": "S",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "t",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "o",
+   "start": 3.36,
+   "end": 3.467
+  },
+  {
+   "char": "r",
+   "start": 3.467,
+   "end": 3.573
+  },
+  {
+   "char": "g",
+   "start": 3.573,
+   "end": 3.68
+  },
+  {
+   "char": "å",
+   "start": 3.68,
+   "end": 3.8
+  },
+  {
+   "char": "r",
+   "start": 3.8,
+   "end": 3.92
+  },
+  {
+   "char": "d",
+   "start": 3.92,
+   "end": 4.027
+  },
+  {
+   "char": "e",
+   "start": 4.027,
+   "end": 4.133
+  },
+  {
+   "char": "n",
+   "start": 4.133,
+   "end": 4.24
+  },
+  {
+   "char": "!",
+   "start": 4.24,
+   "end": 4.56
+  }
+ ],
+ "audio": "tts/22dbeaa981cb39a0d973.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:52.923Z"
+}

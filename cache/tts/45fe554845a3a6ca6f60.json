@@ -1,0 +1,187 @@
+{
+ "key": "45fe554845a3a6ca6f60",
+ "text": "Hö? Tack, Sven. Det är typiskt dig.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 3.5526530612244898,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ö",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "char": "?",
+   "start": 0.32,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "T",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "a",
+   "start": 0.96,
+   "end": 1.013
+  },
+  {
+   "char": "c",
+   "start": 1.013,
+   "end": 1.067
+  },
+  {
+   "char": "k",
+   "start": 1.067,
+   "end": 1.12
+  },
+  {
+   "char": ",",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": " ",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": "S",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "v",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "e",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "n",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": ".",
+   "start": 1.52,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "D",
+   "start": 1.92,
+   "end": 1.947
+  },
+  {
+   "char": "e",
+   "start": 1.947,
+   "end": 1.973
+  },
+  {
+   "char": "t",
+   "start": 1.973,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "ä",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "char": "r",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "t",
+   "start": 2.24,
+   "end": 2.347
+  },
+  {
+   "char": "y",
+   "start": 2.347,
+   "end": 2.453
+  },
+  {
+   "char": "p",
+   "start": 2.453,
+   "end": 2.56
+  },
+  {
+   "char": "i",
+   "start": 2.56,
+   "end": 2.613
+  },
+  {
+   "char": "s",
+   "start": 2.613,
+   "end": 2.667
+  },
+  {
+   "char": "k",
+   "start": 2.667,
+   "end": 2.72
+  },
+  {
+   "char": "t",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": " ",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": "d",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "i",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "g",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": ".",
+   "start": 3.04,
+   "end": 3.52
+  }
+ ],
+ "audio": "tts/45fe554845a3a6ca6f60.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:59.999Z"
+}

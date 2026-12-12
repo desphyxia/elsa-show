@@ -1,0 +1,32 @@
+{
+ "key": "30ec6c4c166971ae0533",
+ "text": "Jag!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 0.9926530612244898,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "char": "g",
+   "start": 0.28,
+   "end": 0.48
+  },
+  {
+   "char": "!",
+   "start": 0.48,
+   "end": 0.96
+  }
+ ],
+ "audio": "tts/30ec6c4c166971ae0533.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:08.101Z"
+}

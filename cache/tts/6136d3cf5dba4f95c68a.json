@@ -1,0 +1,207 @@
+{
+ "key": "6136d3cf5dba4f95c68a",
+ "text": "Snart blir det mörkt. Dags att åka hem.",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 3.3959183673469386,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "n",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "a",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "r",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "t",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "b",
+   "start": 0.44,
+   "end": 0.46
+  },
+  {
+   "char": "l",
+   "start": 0.46,
+   "end": 0.48
+  },
+  {
+   "char": "i",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "r",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "d",
+   "start": 0.64,
+   "end": 0.667
+  },
+  {
+   "char": "e",
+   "start": 0.667,
+   "end": 0.693
+  },
+  {
+   "char": "t",
+   "start": 0.693,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "m",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": "ö",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "r",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "k",
+   "start": 0.96,
+   "end": 1.08
+  },
+  {
+   "char": "t",
+   "start": 1.08,
+   "end": 1.2
+  },
+  {
+   "char": ".",
+   "start": 1.2,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "D",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "a",
+   "start": 1.84,
+   "end": 1.893
+  },
+  {
+   "char": "g",
+   "start": 1.893,
+   "end": 1.947
+  },
+  {
+   "char": "s",
+   "start": 1.947,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "a",
+   "start": 2.08,
+   "end": 2.107
+  },
+  {
+   "char": "t",
+   "start": 2.107,
+   "end": 2.133
+  },
+  {
+   "char": "t",
+   "start": 2.133,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.2
+  },
+  {
+   "char": "å",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "char": "k",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "a",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "h",
+   "start": 2.48,
+   "end": 2.587
+  },
+  {
+   "char": "e",
+   "start": 2.587,
+   "end": 2.693
+  },
+  {
+   "char": "m",
+   "start": 2.693,
+   "end": 2.8
+  },
+  {
+   "char": ".",
+   "start": 2.8,
+   "end": 3.36
+  }
+ ],
+ "audio": "tts/6136d3cf5dba4f95c68a.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:50.039Z"
+}

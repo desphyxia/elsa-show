@@ -1,0 +1,257 @@
+{
+ "key": "f3b8aa120058a6cfe68a",
+ "text": "Över ån, förbi fälten, ända bort till Storgården.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.24,
+ "timings": [
+  {
+   "char": "Ö",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "v",
+   "start": 0.16,
+   "end": 0.213
+  },
+  {
+   "char": "e",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "char": "r",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "å",
+   "start": 0.4,
+   "end": 0.6
+  },
+  {
+   "char": "n",
+   "start": 0.6,
+   "end": 0.8
+  },
+  {
+   "char": ",",
+   "start": 0.8,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "f",
+   "start": 1.12,
+   "end": 1.173
+  },
+  {
+   "char": "ö",
+   "start": 1.173,
+   "end": 1.227
+  },
+  {
+   "char": "r",
+   "start": 1.227,
+   "end": 1.28
+  },
+  {
+   "char": "b",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "i",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "f",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "ä",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "l",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "t",
+   "start": 1.76,
+   "end": 1.867
+  },
+  {
+   "char": "e",
+   "start": 1.867,
+   "end": 1.973
+  },
+  {
+   "char": "n",
+   "start": 1.973,
+   "end": 2.08
+  },
+  {
+   "char": ",",
+   "start": 2.08,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "char": "ä",
+   "start": 2.48,
+   "end": 2.533
+  },
+  {
+   "char": "n",
+   "start": 2.533,
+   "end": 2.587
+  },
+  {
+   "char": "d",
+   "start": 2.587,
+   "end": 2.64
+  },
+  {
+   "char": "a",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "b",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": "o",
+   "start": 2.8,
+   "end": 2.853
+  },
+  {
+   "char": "r",
+   "start": 2.853,
+   "end": 2.907
+  },
+  {
+   "char": "t",
+   "start": 2.907,
+   "end": 2.96
+  },
+  {
+   "char": " ",
+   "start": 2.96,
+   "end": 3.013
+  },
+  {
+   "char": "t",
+   "start": 3.013,
+   "end": 3.067
+  },
+  {
+   "char": "i",
+   "start": 3.067,
+   "end": 3.084
+  },
+  {
+   "char": "l",
+   "start": 3.084,
+   "end": 3.102
+  },
+  {
+   "char": "l",
+   "start": 3.102,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "S",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "t",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": "o",
+   "start": 3.28,
+   "end": 3.387
+  },
+  {
+   "char": "r",
+   "start": 3.387,
+   "end": 3.493
+  },
+  {
+   "char": "g",
+   "start": 3.493,
+   "end": 3.6
+  },
+  {
+   "char": "å",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "r",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": "d",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "char": "e",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "char": "n",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": ".",
+   "start": 4,
+   "end": 4.24
+  }
+ ],
+ "audio": "tts/f3b8aa120058a6cfe68a.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:22.762Z"
+}

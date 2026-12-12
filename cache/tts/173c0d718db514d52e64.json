@@ -1,0 +1,302 @@
+{
+ "key": "173c0d718db514d52e64",
+ "text": "Vad kan du se långt, långt bort från ditt fönster i kväll?",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.597551020408163,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "d",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "k",
+   "start": 0.24,
+   "end": 0.267
+  },
+  {
+   "char": "a",
+   "start": 0.267,
+   "end": 0.293
+  },
+  {
+   "char": "n",
+   "start": 0.293,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "d",
+   "start": 0.48,
+   "end": 0.55
+  },
+  {
+   "char": "u",
+   "start": 0.55,
+   "end": 0.62
+  },
+  {
+   "char": " ",
+   "start": 0.62,
+   "end": 0.76
+  },
+  {
+   "char": "s",
+   "start": 0.76,
+   "end": 0.83
+  },
+  {
+   "char": "e",
+   "start": 0.83,
+   "end": 0.9
+  },
+  {
+   "char": " ",
+   "start": 0.9,
+   "end": 1.04
+  },
+  {
+   "char": "l",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "å",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "n",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "g",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "t",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "char": ",",
+   "start": 1.52,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "l",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "å",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "n",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "g",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "t",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "b",
+   "start": 2.32,
+   "end": 2.44
+  },
+  {
+   "char": "o",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": "r",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "char": "t",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "f",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": "r",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": "å",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "n",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "d",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "i",
+   "start": 2.96,
+   "end": 2.987
+  },
+  {
+   "char": "t",
+   "start": 2.987,
+   "end": 3.013
+  },
+  {
+   "char": "t",
+   "start": 3.013,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.08
+  },
+  {
+   "char": "f",
+   "start": 3.08,
+   "end": 3.12
+  },
+  {
+   "char": "ö",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "n",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "s",
+   "start": 3.28,
+   "end": 3.34
+  },
+  {
+   "char": "t",
+   "start": 3.34,
+   "end": 3.4
+  },
+  {
+   "char": "e",
+   "start": 3.4,
+   "end": 3.46
+  },
+  {
+   "char": "r",
+   "start": 3.46,
+   "end": 3.52
+  },
+  {
+   "char": " ",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": "i",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": " ",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": "k",
+   "start": 3.76,
+   "end": 3.8
+  },
+  {
+   "char": "v",
+   "start": 3.8,
+   "end": 3.84
+  },
+  {
+   "char": "ä",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "char": "l",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "l",
+   "start": 4,
+   "end": 4.08
+  },
+  {
+   "char": "?",
+   "start": 4.08,
+   "end": 4.56
+  }
+ ],
+ "audio": "tts/173c0d718db514d52e64.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:22:07.518Z"
+}

@@ -1,0 +1,307 @@
+{
+ "key": "110411db4f607ae6cbb0",
+ "text": "Och en ko… unge heter kalv. Och en hönsunge heter kyckling.",
+ "voice": "Sarah",
+ "model": "eleven_v4",
+ "durationSec": 5.7208163265306125,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "c",
+   "start": 0.08,
+   "end": 0.1
+  },
+  {
+   "char": "h",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "char": " ",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "e",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "n",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "k",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "char": "o",
+   "start": 0.72,
+   "end": 1.04
+  },
+  {
+   "char": "…",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "u",
+   "start": 1.2,
+   "end": 1.32
+  },
+  {
+   "char": "n",
+   "start": 1.32,
+   "end": 1.44
+  },
+  {
+   "char": "g",
+   "start": 1.44,
+   "end": 1.56
+  },
+  {
+   "char": "e",
+   "start": 1.56,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "h",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "e",
+   "start": 1.84,
+   "end": 1.9
+  },
+  {
+   "char": "t",
+   "start": 1.9,
+   "end": 1.96
+  },
+  {
+   "char": "e",
+   "start": 1.96,
+   "end": 2.02
+  },
+  {
+   "char": "r",
+   "start": 2.02,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "k",
+   "start": 2.16,
+   "end": 2.267
+  },
+  {
+   "char": "a",
+   "start": 2.267,
+   "end": 2.373
+  },
+  {
+   "char": "l",
+   "start": 2.373,
+   "end": 2.48
+  },
+  {
+   "char": "v",
+   "start": 2.48,
+   "end": 3.04
+  },
+  {
+   "char": ".",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.147
+  },
+  {
+   "char": "O",
+   "start": 3.147,
+   "end": 3.173
+  },
+  {
+   "char": "c",
+   "start": 3.173,
+   "end": 3.187
+  },
+  {
+   "char": "h",
+   "start": 3.187,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "e",
+   "start": 3.28,
+   "end": 3.32
+  },
+  {
+   "char": "n",
+   "start": 3.32,
+   "end": 3.36
+  },
+  {
+   "char": " ",
+   "start": 3.36,
+   "end": 3.4
+  },
+  {
+   "char": "h",
+   "start": 3.4,
+   "end": 3.44
+  },
+  {
+   "char": "ö",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "n",
+   "start": 3.52,
+   "end": 3.64
+  },
+  {
+   "char": "s",
+   "start": 3.64,
+   "end": 3.76
+  },
+  {
+   "char": "u",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "char": "n",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "char": "g",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "e",
+   "start": 4,
+   "end": 4.08
+  },
+  {
+   "char": " ",
+   "start": 4.08,
+   "end": 4.24
+  },
+  {
+   "char": "h",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "char": "e",
+   "start": 4.32,
+   "end": 4.38
+  },
+  {
+   "char": "t",
+   "start": 4.38,
+   "end": 4.44
+  },
+  {
+   "char": "e",
+   "start": 4.44,
+   "end": 4.5
+  },
+  {
+   "char": "r",
+   "start": 4.5,
+   "end": 4.56
+  },
+  {
+   "char": " ",
+   "start": 4.56,
+   "end": 4.64
+  },
+  {
+   "char": "k",
+   "start": 4.64,
+   "end": 4.68
+  },
+  {
+   "char": "y",
+   "start": 4.68,
+   "end": 4.72
+  },
+  {
+   "char": "c",
+   "start": 4.72,
+   "end": 4.8
+  },
+  {
+   "char": "k",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "char": "l",
+   "start": 4.88,
+   "end": 5.06
+  },
+  {
+   "char": "i",
+   "start": 5.06,
+   "end": 5.24
+  },
+  {
+   "char": "n",
+   "start": 5.24,
+   "end": 5.42
+  },
+  {
+   "char": "g",
+   "start": 5.42,
+   "end": 5.6
+  },
+  {
+   "char": ".",
+   "start": 5.6,
+   "end": 5.68
+  }
+ ],
+ "audio": "tts/110411db4f607ae6cbb0.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T22:36:42.033Z"
+}

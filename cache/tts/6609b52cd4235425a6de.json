@@ -1,0 +1,202 @@
+{
+ "key": "6609b52cd4235425a6de",
+ "text": "Och ett jättestort rött hus. Och höns!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.76,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "c",
+   "start": 0.08,
+   "end": 0.1
+  },
+  {
+   "char": "h",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "char": " ",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "e",
+   "start": 0.16,
+   "end": 0.213
+  },
+  {
+   "char": "t",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "char": "t",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "j",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "ä",
+   "start": 0.56,
+   "end": 0.68
+  },
+  {
+   "char": "t",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "char": "t",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "s",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "t",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "o",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "r",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "t",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "r",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "ö",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "t",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "t",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "h",
+   "start": 1.84,
+   "end": 2
+  },
+  {
+   "char": "u",
+   "start": 2,
+   "end": 2.16
+  },
+  {
+   "char": "s",
+   "start": 2.16,
+   "end": 2.32
+  },
+  {
+   "char": ".",
+   "start": 2.32,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": "O",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": "c",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "h",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "h",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "ö",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "n",
+   "start": 3.04,
+   "end": 3.24
+  },
+  {
+   "char": "s",
+   "start": 3.24,
+   "end": 3.44
+  },
+  {
+   "char": "!",
+   "start": 3.44,
+   "end": 3.76
+  }
+ ],
+ "audio": "tts/6609b52cd4235425a6de.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:38.622Z"
+}

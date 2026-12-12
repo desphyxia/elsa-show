@@ -1,0 +1,32 @@
+{
+ "key": "47e189142ed702ee475c",
+ "text": "Kör!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 0.8,
+ "timings": [
+  {
+   "char": "K",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ö",
+   "start": 0.08,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.48
+  },
+  {
+   "char": "!",
+   "start": 0.48,
+   "end": 0.8
+  }
+ ],
+ "audio": "tts/47e189142ed702ee475c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:21.212Z"
+}

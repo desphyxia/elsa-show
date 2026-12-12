@@ -1,0 +1,142 @@
+{
+ "key": "b7d6455695041e7aced5",
+ "text": "Akta er! Nu kommer kungen!",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 2.27265306122449,
+ "timings": [
+  {
+   "char": "A",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "k",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "t",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "a",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "e",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "r",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "!",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "N",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "u",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "k",
+   "start": 1.12,
+   "end": 1.147
+  },
+  {
+   "char": "o",
+   "start": 1.147,
+   "end": 1.173
+  },
+  {
+   "char": "m",
+   "start": 1.173,
+   "end": 1.2
+  },
+  {
+   "char": "m",
+   "start": 1.2,
+   "end": 1.253
+  },
+  {
+   "char": "e",
+   "start": 1.253,
+   "end": 1.307
+  },
+  {
+   "char": "r",
+   "start": 1.307,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "k",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": "u",
+   "start": 1.44,
+   "end": 1.536
+  },
+  {
+   "char": "n",
+   "start": 1.536,
+   "end": 1.632
+  },
+  {
+   "char": "g",
+   "start": 1.632,
+   "end": 1.728
+  },
+  {
+   "char": "e",
+   "start": 1.728,
+   "end": 1.824
+  },
+  {
+   "char": "n",
+   "start": 1.824,
+   "end": 1.92
+  },
+  {
+   "char": "!",
+   "start": 1.92,
+   "end": 2.24
+  }
+ ],
+ "audio": "tts/b7d6455695041e7aced5.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:39.611Z"
+}

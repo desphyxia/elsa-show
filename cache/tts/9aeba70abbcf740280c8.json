@@ -1,0 +1,202 @@
+{
+ "key": "9aeba70abbcf740280c8",
+ "text": "När jag är frisk åker vi dit. Allihop.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 2.88,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ä",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "r",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.187
+  },
+  {
+   "char": "j",
+   "start": 0.187,
+   "end": 0.213
+  },
+  {
+   "char": "a",
+   "start": 0.213,
+   "end": 0.227
+  },
+  {
+   "char": "g",
+   "start": 0.227,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ä",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "r",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "f",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "r",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "s",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "k",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "å",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "k",
+   "start": 0.96,
+   "end": 0.987
+  },
+  {
+   "char": "e",
+   "start": 0.987,
+   "end": 1.013
+  },
+  {
+   "char": "r",
+   "start": 1.013,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "v",
+   "start": 1.08,
+   "end": 1.1
+  },
+  {
+   "char": "i",
+   "start": 1.1,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.48
+  },
+  {
+   "char": "d",
+   "start": 1.48,
+   "end": 1.6
+  },
+  {
+   "char": "i",
+   "start": 1.6,
+   "end": 1.72
+  },
+  {
+   "char": "t",
+   "start": 1.72,
+   "end": 1.84
+  },
+  {
+   "char": ".",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "char": " ",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": "A",
+   "start": 1.92,
+   "end": 1.973
+  },
+  {
+   "char": "l",
+   "start": 1.973,
+   "end": 2.027
+  },
+  {
+   "char": "l",
+   "start": 2.027,
+   "end": 2.08
+  },
+  {
+   "char": "i",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "char": "h",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "char": "o",
+   "start": 2.16,
+   "end": 2.48
+  },
+  {
+   "char": "p",
+   "start": 2.48,
+   "end": 2.8
+  },
+  {
+   "char": ".",
+   "start": 2.8,
+   "end": 2.88
+  }
+ ],
+ "audio": "tts/9aeba70abbcf740280c8.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:22:03.010Z"
+}

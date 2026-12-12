@@ -1,0 +1,247 @@
+{
+ "key": "d0af0a24f7ac859ce749",
+ "text": "Vi tar med oss något till honom. Det lovar jag.",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.28,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "i",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "t",
+   "start": 0.32,
+   "end": 0.347
+  },
+  {
+   "char": "a",
+   "start": 0.347,
+   "end": 0.373
+  },
+  {
+   "char": "r",
+   "start": 0.373,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "m",
+   "start": 0.48,
+   "end": 0.507
+  },
+  {
+   "char": "e",
+   "start": 0.507,
+   "end": 0.533
+  },
+  {
+   "char": "d",
+   "start": 0.533,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "o",
+   "start": 0.64,
+   "end": 0.693
+  },
+  {
+   "char": "s",
+   "start": 0.693,
+   "end": 0.747
+  },
+  {
+   "char": "s",
+   "start": 0.747,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.84
+  },
+  {
+   "char": "n",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "char": "å",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "char": "g",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "o",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "t",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.173
+  },
+  {
+   "char": "t",
+   "start": 1.173,
+   "end": 1.227
+  },
+  {
+   "char": "i",
+   "start": 1.227,
+   "end": 1.244
+  },
+  {
+   "char": "l",
+   "start": 1.244,
+   "end": 1.262
+  },
+  {
+   "char": "l",
+   "start": 1.262,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "h",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "char": "o",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "n",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": "o",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "m",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": ".",
+   "start": 1.68,
+   "end": 1.88
+  },
+  {
+   "char": " ",
+   "start": 1.88,
+   "end": 2.08
+  },
+  {
+   "char": "D",
+   "start": 2.08,
+   "end": 2.133
+  },
+  {
+   "char": "e",
+   "start": 2.133,
+   "end": 2.187
+  },
+  {
+   "char": "t",
+   "start": 2.187,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "l",
+   "start": 2.32,
+   "end": 2.44
+  },
+  {
+   "char": "o",
+   "start": 2.44,
+   "end": 2.56
+  },
+  {
+   "char": "v",
+   "start": 2.56,
+   "end": 2.613
+  },
+  {
+   "char": "a",
+   "start": 2.613,
+   "end": 2.667
+  },
+  {
+   "char": "r",
+   "start": 2.667,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "j",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": "a",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "g",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": ".",
+   "start": 2.96,
+   "end": 3.28
+  }
+ ],
+ "audio": "tts/d0af0a24f7ac859ce749.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T22:36:30.805Z"
+}

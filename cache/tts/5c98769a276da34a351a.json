@@ -1,0 +1,42 @@
+{
+ "key": "5c98769a276da34a351a",
+ "text": "Wiiii!",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 1.0710204081632653,
+ "timings": [
+  {
+   "char": "W",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "i",
+   "start": 0.16,
+   "end": 0.28
+  },
+  {
+   "char": "i",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "char": "i",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "char": "!",
+   "start": 0.72,
+   "end": 1.04
+  }
+ ],
+ "audio": "tts/5c98769a276da34a351a.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:41.480Z"
+}

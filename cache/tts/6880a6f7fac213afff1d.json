@@ -1,0 +1,127 @@
+{
+ "key": "6880a6f7fac213afff1d",
+ "text": "Och en snögubbsunge då?",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.24,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "c",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "h",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "e",
+   "start": 0.32,
+   "end": 0.44
+  },
+  {
+   "char": "n",
+   "start": 0.44,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "s",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "n",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "ö",
+   "start": 0.8,
+   "end": 0.92
+  },
+  {
+   "char": "g",
+   "start": 0.92,
+   "end": 1.04
+  },
+  {
+   "char": "u",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "b",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": "b",
+   "start": 1.12,
+   "end": 1.24
+  },
+  {
+   "char": "s",
+   "start": 1.24,
+   "end": 1.36
+  },
+  {
+   "char": "u",
+   "start": 1.36,
+   "end": 1.42
+  },
+  {
+   "char": "n",
+   "start": 1.42,
+   "end": 1.48
+  },
+  {
+   "char": "g",
+   "start": 1.48,
+   "end": 1.54
+  },
+  {
+   "char": "e",
+   "start": 1.54,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "d",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": "å",
+   "start": 1.68,
+   "end": 2.16
+  },
+  {
+   "char": "?",
+   "start": 2.16,
+   "end": 2.24
+  }
+ ],
+ "audio": "tts/6880a6f7fac213afff1d.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:32.881Z"
+}

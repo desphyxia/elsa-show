@@ -1,0 +1,257 @@
+{
+ "key": "5876ccd854fbc57916b4",
+ "text": "Storgården? Där bor Stina, med sina kor och höns.",
+ "voice": "Matilda",
+ "model": "eleven_v4",
+ "durationSec": 4.519183673469388,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "t",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": "o",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "r",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "g",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "å",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "r",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "d",
+   "start": 0.64,
+   "end": 0.747
+  },
+  {
+   "char": "e",
+   "start": 0.747,
+   "end": 0.853
+  },
+  {
+   "char": "n",
+   "start": 0.853,
+   "end": 0.96
+  },
+  {
+   "char": "?",
+   "start": 0.96,
+   "end": 1.24
+  },
+  {
+   "char": " ",
+   "start": 1.24,
+   "end": 1.52
+  },
+  {
+   "char": "D",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "ä",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "r",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "b",
+   "start": 1.76,
+   "end": 1.813
+  },
+  {
+   "char": "o",
+   "start": 1.813,
+   "end": 1.867
+  },
+  {
+   "char": "r",
+   "start": 1.867,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "S",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "t",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "i",
+   "start": 2.16,
+   "end": 2.293
+  },
+  {
+   "char": "n",
+   "start": 2.293,
+   "end": 2.427
+  },
+  {
+   "char": "a",
+   "start": 2.427,
+   "end": 2.56
+  },
+  {
+   "char": ",",
+   "start": 2.56,
+   "end": 2.68
+  },
+  {
+   "char": " ",
+   "start": 2.68,
+   "end": 2.8
+  },
+  {
+   "char": "m",
+   "start": 2.8,
+   "end": 2.827
+  },
+  {
+   "char": "e",
+   "start": 2.827,
+   "end": 2.853
+  },
+  {
+   "char": "d",
+   "start": 2.853,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "s",
+   "start": 2.96,
+   "end": 3.08
+  },
+  {
+   "char": "i",
+   "start": 3.08,
+   "end": 3.12
+  },
+  {
+   "char": "n",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "a",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "k",
+   "start": 3.28,
+   "end": 3.387
+  },
+  {
+   "char": "o",
+   "start": 3.387,
+   "end": 3.493
+  },
+  {
+   "char": "r",
+   "start": 3.493,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "o",
+   "start": 3.68,
+   "end": 3.707
+  },
+  {
+   "char": "c",
+   "start": 3.707,
+   "end": 3.733
+  },
+  {
+   "char": "h",
+   "start": 3.733,
+   "end": 3.76
+  },
+  {
+   "char": " ",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "char": "h",
+   "start": 3.84,
+   "end": 3.88
+  },
+  {
+   "char": "ö",
+   "start": 3.88,
+   "end": 3.92
+  },
+  {
+   "char": "n",
+   "start": 3.92,
+   "end": 4.12
+  },
+  {
+   "char": "s",
+   "start": 4.12,
+   "end": 4.32
+  },
+  {
+   "char": ".",
+   "start": 4.32,
+   "end": 4.48
+  }
+ ],
+ "audio": "tts/5876ccd854fbc57916b4.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:54.564Z"
+}

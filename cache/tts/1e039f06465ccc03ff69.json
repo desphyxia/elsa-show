@@ -1,0 +1,152 @@
+{
+ "key": "1e039f06465ccc03ff69",
+ "text": "Sven! Höet är till kossorna!",
+ "voice": "Sarah",
+ "model": "eleven_v4",
+ "durationSec": 2.7689795918367346,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "v",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "char": "e",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "n",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": "!",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "H",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "ö",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": "e",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "t",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "ä",
+   "start": 1.4,
+   "end": 1.42
+  },
+  {
+   "char": "r",
+   "start": 1.42,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.493
+  },
+  {
+   "char": "t",
+   "start": 1.493,
+   "end": 1.547
+  },
+  {
+   "char": "i",
+   "start": 1.547,
+   "end": 1.564
+  },
+  {
+   "char": "l",
+   "start": 1.564,
+   "end": 1.582
+  },
+  {
+   "char": "l",
+   "start": 1.582,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "k",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": "o",
+   "start": 1.68,
+   "end": 1.787
+  },
+  {
+   "char": "s",
+   "start": 1.787,
+   "end": 1.893
+  },
+  {
+   "char": "s",
+   "start": 1.893,
+   "end": 2
+  },
+  {
+   "char": "o",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "r",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "n",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "a",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "!",
+   "start": 2.32,
+   "end": 2.72
+  }
+ ],
+ "audio": "tts/1e039f06465ccc03ff69.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:42.365Z"
+}

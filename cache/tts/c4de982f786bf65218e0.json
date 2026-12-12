@@ -1,0 +1,202 @@
+{
+ "key": "c4de982f786bf65218e0",
+ "text": "Vet du det? En kkilling är en getunge.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 3.5526530612244898,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "e",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "t",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "d",
+   "start": 0.28,
+   "end": 0.3
+  },
+  {
+   "char": "u",
+   "start": 0.3,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "d",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "e",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "t",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "?",
+   "start": 0.64,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "E",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "n",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "k",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "k",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "i",
+   "start": 1.52,
+   "end": 1.587
+  },
+  {
+   "char": "l",
+   "start": 1.587,
+   "end": 1.653
+  },
+  {
+   "char": "l",
+   "start": 1.653,
+   "end": 1.72
+  },
+  {
+   "char": "i",
+   "start": 1.72,
+   "end": 1.787
+  },
+  {
+   "char": "n",
+   "start": 1.787,
+   "end": 1.853
+  },
+  {
+   "char": "g",
+   "start": 1.853,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "ä",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "r",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "e",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": "n",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "g",
+   "start": 2.4,
+   "end": 2.507
+  },
+  {
+   "char": "e",
+   "start": 2.507,
+   "end": 2.613
+  },
+  {
+   "char": "t",
+   "start": 2.613,
+   "end": 2.72
+  },
+  {
+   "char": "u",
+   "start": 2.72,
+   "end": 2.82
+  },
+  {
+   "char": "n",
+   "start": 2.82,
+   "end": 2.92
+  },
+  {
+   "char": "g",
+   "start": 2.92,
+   "end": 3.02
+  },
+  {
+   "char": "e",
+   "start": 3.02,
+   "end": 3.12
+  },
+  {
+   "char": ".",
+   "start": 3.12,
+   "end": 3.52
+  }
+ ],
+ "audio": "tts/c4de982f786bf65218e0.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T22:36:34.108Z"
+}

@@ -1,0 +1,37 @@
+{
+ "key": "39b7c091405a4972b67f",
+ "text": "Pross",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 0.6791836734693878,
+ "timings": [
+  {
+   "char": "P",
+   "start": 0,
+   "end": 0.107
+  },
+  {
+   "char": "r",
+   "start": 0.107,
+   "end": 0.213
+  },
+  {
+   "char": "o",
+   "start": 0.213,
+   "end": 0.32
+  },
+  {
+   "char": "s",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "s",
+   "start": 0.48,
+   "end": 0.64
+  }
+ ],
+ "audio": "tts/39b7c091405a4972b67f.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T23:28:05.530Z"
+}

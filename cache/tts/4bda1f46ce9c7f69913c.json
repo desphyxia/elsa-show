@@ -1,0 +1,52 @@
+{
+ "key": "4bda1f46ce9c7f69913c",
+ "text": "Pro sit!",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.1493877551020408,
+ "timings": [
+  {
+   "char": "P",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "char": "r",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "char": "o",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "char": "s",
+   "start": 0.32,
+   "end": 0.453
+  },
+  {
+   "char": "i",
+   "start": 0.453,
+   "end": 0.587
+  },
+  {
+   "char": "t",
+   "start": 0.587,
+   "end": 0.72
+  },
+  {
+   "char": "!",
+   "start": 0.72,
+   "end": 1.12
+  }
+ ],
+ "audio": "tts/4bda1f46ce9c7f69913c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T23:14:39.283Z"
+}

@@ -1,0 +1,232 @@
+{
+ "key": "ea501f61dbe981160a39",
+ "text": "Och geten Getrud. Hon är Svens bästa kompis.",
+ "voice": "Matilda",
+ "model": "eleven_v4",
+ "durationSec": 4.362448979591837,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "c",
+   "start": 0.08,
+   "end": 0.1
+  },
+  {
+   "char": "h",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "char": " ",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "g",
+   "start": 0.16,
+   "end": 0.267
+  },
+  {
+   "char": "e",
+   "start": 0.267,
+   "end": 0.373
+  },
+  {
+   "char": "t",
+   "start": 0.373,
+   "end": 0.48
+  },
+  {
+   "char": "e",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "n",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.84
+  },
+  {
+   "char": "G",
+   "start": 0.84,
+   "end": 0.907
+  },
+  {
+   "char": "e",
+   "start": 0.907,
+   "end": 0.973
+  },
+  {
+   "char": "t",
+   "start": 0.973,
+   "end": 1.04
+  },
+  {
+   "char": "r",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "u",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "d",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": ".",
+   "start": 1.28,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "H",
+   "start": 1.84,
+   "end": 1.867
+  },
+  {
+   "char": "o",
+   "start": 1.867,
+   "end": 1.893
+  },
+  {
+   "char": "n",
+   "start": 1.893,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "ä",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "r",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "S",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "v",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "e",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "n",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "s",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "char": "b",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "ä",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "s",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "t",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "a",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "k",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "o",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "m",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "p",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "i",
+   "start": 3.52,
+   "end": 3.64
+  },
+  {
+   "char": "s",
+   "start": 3.64,
+   "end": 3.76
+  },
+  {
+   "char": ".",
+   "start": 3.76,
+   "end": 4.32
+  }
+ ],
+ "audio": "tts/ea501f61dbe981160a39.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:55.699Z"
+}

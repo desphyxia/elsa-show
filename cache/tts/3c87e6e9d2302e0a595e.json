@@ -1,0 +1,217 @@
+{
+ "key": "3c87e6e9d2302e0a595e",
+ "text": "Och Sven! Var har du Kristoffer i dag då?",
+ "voice": "Sarah",
+ "model": "eleven_v4",
+ "durationSec": 3.12,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "c",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "h",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "S",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "v",
+   "start": 0.32,
+   "end": 0.613
+  },
+  {
+   "char": "e",
+   "start": 0.613,
+   "end": 0.907
+  },
+  {
+   "char": "n",
+   "start": 0.907,
+   "end": 1.2
+  },
+  {
+   "char": "!",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": " ",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": "V",
+   "start": 1.28,
+   "end": 1.307
+  },
+  {
+   "char": "a",
+   "start": 1.307,
+   "end": 1.333
+  },
+  {
+   "char": "r",
+   "start": 1.333,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "h",
+   "start": 1.4,
+   "end": 1.413
+  },
+  {
+   "char": "a",
+   "start": 1.413,
+   "end": 1.427
+  },
+  {
+   "char": "r",
+   "start": 1.427,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "d",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "u",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "char": "K",
+   "start": 1.76,
+   "end": 1.792
+  },
+  {
+   "char": "r",
+   "start": 1.792,
+   "end": 1.824
+  },
+  {
+   "char": "i",
+   "start": 1.824,
+   "end": 1.856
+  },
+  {
+   "char": "s",
+   "start": 1.856,
+   "end": 1.888
+  },
+  {
+   "char": "t",
+   "start": 1.888,
+   "end": 1.92
+  },
+  {
+   "char": "o",
+   "start": 1.92,
+   "end": 1.968
+  },
+  {
+   "char": "f",
+   "start": 1.968,
+   "end": 2.016
+  },
+  {
+   "char": "f",
+   "start": 2.016,
+   "end": 2.064
+  },
+  {
+   "char": "e",
+   "start": 2.064,
+   "end": 2.112
+  },
+  {
+   "char": "r",
+   "start": 2.112,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "i",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": " ",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": "d",
+   "start": 2.32,
+   "end": 2.373
+  },
+  {
+   "char": "a",
+   "start": 2.373,
+   "end": 2.427
+  },
+  {
+   "char": "g",
+   "start": 2.427,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "char": "d",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "char": "å",
+   "start": 2.56,
+   "end": 3.04
+  },
+  {
+   "char": "?",
+   "start": 3.04,
+   "end": 3.12
+  }
+ ],
+ "audio": "tts/3c87e6e9d2302e0a595e.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:24.909Z"
+}

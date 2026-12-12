@@ -1,0 +1,92 @@
+{
+ "key": "936f9f29fd1809390bbf",
+ "text": "Du var inte med.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 1.6457142857142857,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "u",
+   "start": 0.12,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "v",
+   "start": 0.32,
+   "end": 0.347
+  },
+  {
+   "char": "a",
+   "start": 0.347,
+   "end": 0.373
+  },
+  {
+   "char": "r",
+   "start": 0.373,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.52
+  },
+  {
+   "char": "i",
+   "start": 0.52,
+   "end": 0.55
+  },
+  {
+   "char": "n",
+   "start": 0.55,
+   "end": 0.58
+  },
+  {
+   "char": "t",
+   "start": 0.58,
+   "end": 0.61
+  },
+  {
+   "char": "e",
+   "start": 0.61,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "m",
+   "start": 0.72,
+   "end": 0.853
+  },
+  {
+   "char": "e",
+   "start": 0.853,
+   "end": 0.987
+  },
+  {
+   "char": "d",
+   "start": 0.987,
+   "end": 1.12
+  },
+  {
+   "char": ".",
+   "start": 1.12,
+   "end": 1.6
+  }
+ ],
+ "audio": "tts/936f9f29fd1809390bbf.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:22:02.090Z"
+}

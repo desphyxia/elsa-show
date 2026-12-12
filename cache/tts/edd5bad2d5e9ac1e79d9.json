@@ -1,0 +1,87 @@
+{
+ "key": "edd5bad2d5e9ac1e79d9",
+ "text": "Här är slottet.",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 1.4889795918367348,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ä",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "r",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ä",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "r",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "s",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "l",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": "o",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "t",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "t",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "char": "t",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": ".",
+   "start": 1.2,
+   "end": 1.44
+  }
+ ],
+ "audio": "tts/edd5bad2d5e9ac1e79d9.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:44.828Z"
+}

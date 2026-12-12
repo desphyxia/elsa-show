@@ -1,0 +1,212 @@
+{
+ "key": "3de760af5dd4c342b2e3",
+ "text": "Jag tror att Sven vill säga en enda sak.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 3.1608163265306124,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "g",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "t",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "o",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "r",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "a",
+   "start": 0.56,
+   "end": 0.587
+  },
+  {
+   "char": "t",
+   "start": 0.587,
+   "end": 0.613
+  },
+  {
+   "char": "t",
+   "start": 0.613,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "S",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "char": "v",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "n",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "v",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "i",
+   "start": 1.04,
+   "end": 1.067
+  },
+  {
+   "char": "l",
+   "start": 1.067,
+   "end": 1.093
+  },
+  {
+   "char": "l",
+   "start": 1.093,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "s",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "ä",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "char": "g",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "e",
+   "start": 1.68,
+   "end": 1.8
+  },
+  {
+   "char": "n",
+   "start": 1.8,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "e",
+   "start": 2,
+   "end": 2.06
+  },
+  {
+   "char": "n",
+   "start": 2.06,
+   "end": 2.12
+  },
+  {
+   "char": "d",
+   "start": 2.12,
+   "end": 2.18
+  },
+  {
+   "char": "a",
+   "start": 2.18,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "s",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "a",
+   "start": 2.4,
+   "end": 2.56
+  },
+  {
+   "char": "k",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "char": ".",
+   "start": 2.72,
+   "end": 3.12
+  }
+ ],
+ "audio": "tts/3de760af5dd4c342b2e3.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:19.719Z"
+}

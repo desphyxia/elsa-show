@@ -1,0 +1,382 @@
+{
+ "key": "ff267eff23f613415a62",
+ "text": "I natt blåste det snöstorm. Kristoffer och Sven fick sova över på slottet.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 5.485714285714286,
+ "timings": [
+  {
+   "char": "I",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "n",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "a",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "t",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "t",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "b",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "l",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": "å",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "s",
+   "start": 0.72,
+   "end": 0.773
+  },
+  {
+   "char": "t",
+   "start": 0.773,
+   "end": 0.827
+  },
+  {
+   "char": "e",
+   "start": 0.827,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "d",
+   "start": 0.96,
+   "end": 0.987
+  },
+  {
+   "char": "e",
+   "start": 0.987,
+   "end": 1.013
+  },
+  {
+   "char": "t",
+   "start": 1.013,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "s",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "n",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "ö",
+   "start": 1.28,
+   "end": 1.52
+  },
+  {
+   "char": "s",
+   "start": 1.52,
+   "end": 1.616
+  },
+  {
+   "char": "t",
+   "start": 1.616,
+   "end": 1.712
+  },
+  {
+   "char": "o",
+   "start": 1.712,
+   "end": 1.808
+  },
+  {
+   "char": "r",
+   "start": 1.808,
+   "end": 1.904
+  },
+  {
+   "char": "m",
+   "start": 1.904,
+   "end": 2
+  },
+  {
+   "char": ".",
+   "start": 2,
+   "end": 2.28
+  },
+  {
+   "char": " ",
+   "start": 2.28,
+   "end": 2.56
+  },
+  {
+   "char": "K",
+   "start": 2.56,
+   "end": 2.608
+  },
+  {
+   "char": "r",
+   "start": 2.608,
+   "end": 2.656
+  },
+  {
+   "char": "i",
+   "start": 2.656,
+   "end": 2.704
+  },
+  {
+   "char": "s",
+   "start": 2.704,
+   "end": 2.752
+  },
+  {
+   "char": "t",
+   "start": 2.752,
+   "end": 2.8
+  },
+  {
+   "char": "o",
+   "start": 2.8,
+   "end": 2.864
+  },
+  {
+   "char": "f",
+   "start": 2.864,
+   "end": 2.928
+  },
+  {
+   "char": "f",
+   "start": 2.928,
+   "end": 2.992
+  },
+  {
+   "char": "e",
+   "start": 2.992,
+   "end": 3.056
+  },
+  {
+   "char": "r",
+   "start": 3.056,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "o",
+   "start": 3.16,
+   "end": 3.173
+  },
+  {
+   "char": "c",
+   "start": 3.173,
+   "end": 3.187
+  },
+  {
+   "char": "h",
+   "start": 3.187,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "S",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "v",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "e",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "n",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "f",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": "i",
+   "start": 3.76,
+   "end": 3.787
+  },
+  {
+   "char": "c",
+   "start": 3.787,
+   "end": 3.813
+  },
+  {
+   "char": "k",
+   "start": 3.813,
+   "end": 3.84
+  },
+  {
+   "char": " ",
+   "start": 3.84,
+   "end": 3.88
+  },
+  {
+   "char": "s",
+   "start": 3.88,
+   "end": 3.9
+  },
+  {
+   "char": "o",
+   "start": 3.9,
+   "end": 3.92
+  },
+  {
+   "char": "v",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "a",
+   "start": 4,
+   "end": 4.08
+  },
+  {
+   "char": " ",
+   "start": 4.08,
+   "end": 4.16
+  },
+  {
+   "char": "ö",
+   "start": 4.16,
+   "end": 4.24
+  },
+  {
+   "char": "v",
+   "start": 4.24,
+   "end": 4.293
+  },
+  {
+   "char": "e",
+   "start": 4.293,
+   "end": 4.347
+  },
+  {
+   "char": "r",
+   "start": 4.347,
+   "end": 4.4
+  },
+  {
+   "char": " ",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "char": "p",
+   "start": 4.48,
+   "end": 4.52
+  },
+  {
+   "char": "å",
+   "start": 4.52,
+   "end": 4.56
+  },
+  {
+   "char": " ",
+   "start": 4.56,
+   "end": 4.64
+  },
+  {
+   "char": "s",
+   "start": 4.64,
+   "end": 4.68
+  },
+  {
+   "char": "l",
+   "start": 4.68,
+   "end": 4.72
+  },
+  {
+   "char": "o",
+   "start": 4.72,
+   "end": 4.8
+  },
+  {
+   "char": "t",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "char": "t",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "char": "e",
+   "start": 4.96,
+   "end": 5.08
+  },
+  {
+   "char": "t",
+   "start": 5.08,
+   "end": 5.2
+  },
+  {
+   "char": ".",
+   "start": 5.2,
+   "end": 5.44
+  }
+ ],
+ "audio": "tts/ff267eff23f613415a62.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:23.720Z"
+}

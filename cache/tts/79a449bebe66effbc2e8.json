@@ -1,0 +1,147 @@
+{
+ "key": "79a449bebe66effbc2e8",
+ "text": "Du tittar i fel ände, Olof.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 2.4293877551020406,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "u",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "t",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "i",
+   "start": 0.24,
+   "end": 0.293
+  },
+  {
+   "char": "t",
+   "start": 0.293,
+   "end": 0.347
+  },
+  {
+   "char": "t",
+   "start": 0.347,
+   "end": 0.4
+  },
+  {
+   "char": "a",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "r",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "f",
+   "start": 0.72,
+   "end": 0.827
+  },
+  {
+   "char": "e",
+   "start": 0.827,
+   "end": 0.933
+  },
+  {
+   "char": "l",
+   "start": 0.933,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "ä",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "n",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "d",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "e",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": ",",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "O",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "l",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "o",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "f",
+   "start": 1.84,
+   "end": 2
+  },
+  {
+   "char": ".",
+   "start": 2,
+   "end": 2.4
+  }
+ ],
+ "audio": "tts/79a449bebe66effbc2e8.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:34.771Z"
+}

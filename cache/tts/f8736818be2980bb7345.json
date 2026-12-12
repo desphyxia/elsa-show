@@ -1,0 +1,287 @@
+{
+ "key": "f8736818be2980bb7345",
+ "text": "Vi tar med oss något till dig. Något som gör dig frisk!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.6,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "i",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "t",
+   "start": 0.32,
+   "end": 0.347
+  },
+  {
+   "char": "a",
+   "start": 0.347,
+   "end": 0.373
+  },
+  {
+   "char": "r",
+   "start": 0.373,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "m",
+   "start": 0.48,
+   "end": 0.507
+  },
+  {
+   "char": "e",
+   "start": 0.507,
+   "end": 0.533
+  },
+  {
+   "char": "d",
+   "start": 0.533,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "o",
+   "start": 0.64,
+   "end": 0.693
+  },
+  {
+   "char": "s",
+   "start": 0.693,
+   "end": 0.747
+  },
+  {
+   "char": "s",
+   "start": 0.747,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.84
+  },
+  {
+   "char": "n",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "char": "å",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "char": "g",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "o",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "t",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.147
+  },
+  {
+   "char": "t",
+   "start": 1.147,
+   "end": 1.173
+  },
+  {
+   "char": "i",
+   "start": 1.173,
+   "end": 1.182
+  },
+  {
+   "char": "l",
+   "start": 1.182,
+   "end": 1.191
+  },
+  {
+   "char": "l",
+   "start": 1.191,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "d",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "i",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "g",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": ".",
+   "start": 1.52,
+   "end": 1.72
+  },
+  {
+   "char": " ",
+   "start": 1.72,
+   "end": 1.92
+  },
+  {
+   "char": "N",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "å",
+   "start": 2,
+   "end": 2.12
+  },
+  {
+   "char": "g",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "char": "o",
+   "start": 2.16,
+   "end": 2.2
+  },
+  {
+   "char": "t",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "s",
+   "start": 2.32,
+   "end": 2.347
+  },
+  {
+   "char": "o",
+   "start": 2.347,
+   "end": 2.373
+  },
+  {
+   "char": "m",
+   "start": 2.373,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "g",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": "ö",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "char": "r",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.68
+  },
+  {
+   "char": "d",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": "i",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "g",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "f",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "r",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "i",
+   "start": 2.96,
+   "end": 3.093
+  },
+  {
+   "char": "s",
+   "start": 3.093,
+   "end": 3.227
+  },
+  {
+   "char": "k",
+   "start": 3.227,
+   "end": 3.36
+  },
+  {
+   "char": "!",
+   "start": 3.36,
+   "end": 3.6
+  }
+ ],
+ "audio": "tts/f8736818be2980bb7345.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T22:36:27.233Z"
+}

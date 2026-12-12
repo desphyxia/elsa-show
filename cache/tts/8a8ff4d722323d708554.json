@@ -1,0 +1,237 @@
+{
+ "key": "8a8ff4d722323d708554",
+ "text": "En get på en höstack? Där vill jag också stå!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 4.284081632653061,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "n",
+   "start": 0.12,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "g",
+   "start": 0.32,
+   "end": 0.427
+  },
+  {
+   "char": "e",
+   "start": 0.427,
+   "end": 0.533
+  },
+  {
+   "char": "t",
+   "start": 0.533,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "p",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "å",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "n",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "h",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "ö",
+   "start": 1.04,
+   "end": 1.28
+  },
+  {
+   "char": "s",
+   "start": 1.28,
+   "end": 1.376
+  },
+  {
+   "char": "t",
+   "start": 1.376,
+   "end": 1.472
+  },
+  {
+   "char": "a",
+   "start": 1.472,
+   "end": 1.568
+  },
+  {
+   "char": "c",
+   "start": 1.568,
+   "end": 1.664
+  },
+  {
+   "char": "k",
+   "start": 1.664,
+   "end": 1.76
+  },
+  {
+   "char": "?",
+   "start": 1.76,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "D",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "ä",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "r",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "v",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "char": "i",
+   "start": 2.52,
+   "end": 2.533
+  },
+  {
+   "char": "l",
+   "start": 2.533,
+   "end": 2.547
+  },
+  {
+   "char": "l",
+   "start": 2.547,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "j",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "a",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "g",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "o",
+   "start": 2.88,
+   "end": 2.94
+  },
+  {
+   "char": "c",
+   "start": 2.94,
+   "end": 3
+  },
+  {
+   "char": "k",
+   "start": 3,
+   "end": 3.06
+  },
+  {
+   "char": "s",
+   "start": 3.06,
+   "end": 3.12
+  },
+  {
+   "char": "å",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "s",
+   "start": 3.28,
+   "end": 3.493
+  },
+  {
+   "char": "t",
+   "start": 3.493,
+   "end": 3.707
+  },
+  {
+   "char": "å",
+   "start": 3.707,
+   "end": 3.92
+  },
+  {
+   "char": "!",
+   "start": 3.92,
+   "end": 4.24
+  }
+ ],
+ "audio": "tts/8a8ff4d722323d708554.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:40.755Z"
+}

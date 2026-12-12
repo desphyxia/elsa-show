@@ -1,0 +1,282 @@
+{
+ "key": "343a08594d8c74b4fc09",
+ "text": "Storgården? Där bor ju Getrud. Sven kommer att bli så…",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 4.675918367346939,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "t",
+   "start": 0.12,
+   "end": 0.24
+  },
+  {
+   "char": "o",
+   "start": 0.24,
+   "end": 0.347
+  },
+  {
+   "char": "r",
+   "start": 0.347,
+   "end": 0.453
+  },
+  {
+   "char": "g",
+   "start": 0.453,
+   "end": 0.56
+  },
+  {
+   "char": "å",
+   "start": 0.56,
+   "end": 0.68
+  },
+  {
+   "char": "r",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "char": "d",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "n",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "?",
+   "start": 1.04,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "D",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "ä",
+   "start": 1.56,
+   "end": 1.58
+  },
+  {
+   "char": "r",
+   "start": 1.58,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "b",
+   "start": 1.68,
+   "end": 1.707
+  },
+  {
+   "char": "o",
+   "start": 1.707,
+   "end": 1.733
+  },
+  {
+   "char": "r",
+   "start": 1.733,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "j",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "char": "u",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "G",
+   "start": 2,
+   "end": 2.107
+  },
+  {
+   "char": "e",
+   "start": 2.107,
+   "end": 2.213
+  },
+  {
+   "char": "t",
+   "start": 2.213,
+   "end": 2.32
+  },
+  {
+   "char": "r",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "u",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "d",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": ".",
+   "start": 2.56,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "S",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "v",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "e",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "n",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": " ",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "k",
+   "start": 3.52,
+   "end": 3.547
+  },
+  {
+   "char": "o",
+   "start": 3.547,
+   "end": 3.573
+  },
+  {
+   "char": "m",
+   "start": 3.573,
+   "end": 3.6
+  },
+  {
+   "char": "m",
+   "start": 3.6,
+   "end": 3.613
+  },
+  {
+   "char": "e",
+   "start": 3.613,
+   "end": 3.627
+  },
+  {
+   "char": "r",
+   "start": 3.627,
+   "end": 3.64
+  },
+  {
+   "char": " ",
+   "start": 3.64,
+   "end": 3.68
+  },
+  {
+   "char": "a",
+   "start": 3.68,
+   "end": 3.707
+  },
+  {
+   "char": "t",
+   "start": 3.707,
+   "end": 3.733
+  },
+  {
+   "char": "t",
+   "start": 3.733,
+   "end": 3.76
+  },
+  {
+   "char": " ",
+   "start": 3.76,
+   "end": 3.813
+  },
+  {
+   "char": "b",
+   "start": 3.813,
+   "end": 3.867
+  },
+  {
+   "char": "l",
+   "start": 3.867,
+   "end": 3.893
+  },
+  {
+   "char": "i",
+   "start": 3.893,
+   "end": 3.92
+  },
+  {
+   "char": " ",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "s",
+   "start": 4,
+   "end": 4.28
+  },
+  {
+   "char": "å",
+   "start": 4.28,
+   "end": 4.56
+  },
+  {
+   "char": "…",
+   "start": 4.56,
+   "end": 4.64
+  }
+ ],
+ "audio": "tts/343a08594d8c74b4fc09.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:02.285Z"
+}

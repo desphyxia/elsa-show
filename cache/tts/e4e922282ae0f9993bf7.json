@@ -1,0 +1,232 @@
+{
+ "key": "e4e922282ae0f9993bf7",
+ "text": "Oj! Allt är jättelångt bort. Och jättelitet!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 4.7542857142857144,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "j",
+   "start": 0.16,
+   "end": 0.4
+  },
+  {
+   "char": "!",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "char": "A",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "char": "l",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "l",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": "t",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.16
+  },
+  {
+   "char": "ä",
+   "start": 1.16,
+   "end": 1.22
+  },
+  {
+   "char": "r",
+   "start": 1.22,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "j",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "ä",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "t",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "t",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "e",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "l",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "å",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "n",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "g",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "t",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": " ",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": "b",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "o",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "r",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "t",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": ".",
+   "start": 2.4,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "O",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "c",
+   "start": 3.04,
+   "end": 3.08
+  },
+  {
+   "char": "h",
+   "start": 3.08,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "j",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "ä",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "t",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "t",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "e",
+   "start": 3.52,
+   "end": 3.64
+  },
+  {
+   "char": "l",
+   "start": 3.64,
+   "end": 3.76
+  },
+  {
+   "char": "i",
+   "start": 3.76,
+   "end": 3.88
+  },
+  {
+   "char": "t",
+   "start": 3.88,
+   "end": 4
+  },
+  {
+   "char": "e",
+   "start": 4,
+   "end": 4.12
+  },
+  {
+   "char": "t",
+   "start": 4.12,
+   "end": 4.24
+  },
+  {
+   "char": "!",
+   "start": 4.24,
+   "end": 4.72
+  }
+ ],
+ "audio": "tts/e4e922282ae0f9993bf7.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:20:33.915Z"
+}

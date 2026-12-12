@@ -1,0 +1,147 @@
+{
+ "key": "dc0e449d863b7509486d",
+ "text": "Han är sjuk. Han har feber.",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.64,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "a",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "n",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ä",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "r",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "s",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "j",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "u",
+   "start": 0.56,
+   "end": 0.76
+  },
+  {
+   "char": "k",
+   "start": 0.76,
+   "end": 0.96
+  },
+  {
+   "char": ".",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.44
+  },
+  {
+   "char": "H",
+   "start": 1.44,
+   "end": 1.493
+  },
+  {
+   "char": "a",
+   "start": 1.493,
+   "end": 1.547
+  },
+  {
+   "char": "n",
+   "start": 1.547,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "h",
+   "start": 1.68,
+   "end": 1.707
+  },
+  {
+   "char": "a",
+   "start": 1.707,
+   "end": 1.733
+  },
+  {
+   "char": "r",
+   "start": 1.733,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "f",
+   "start": 1.84,
+   "end": 1.96
+  },
+  {
+   "char": "e",
+   "start": 1.96,
+   "end": 2.08
+  },
+  {
+   "char": "b",
+   "start": 2.08,
+   "end": 2.187
+  },
+  {
+   "char": "e",
+   "start": 2.187,
+   "end": 2.293
+  },
+  {
+   "char": "r",
+   "start": 2.293,
+   "end": 2.4
+  },
+  {
+   "char": ".",
+   "start": 2.4,
+   "end": 2.64
+  }
+ ],
+ "audio": "tts/dc0e449d863b7509486d.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:25.755Z"
+}

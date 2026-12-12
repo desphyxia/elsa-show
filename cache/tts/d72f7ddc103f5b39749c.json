@@ -1,0 +1,297 @@
+{
+ "key": "d72f7ddc103f5b39749c",
+ "text": "Tjillingen har inget namn än. Vill du hitta på ett, Anna?",
+ "voice": "Sarah",
+ "model": "eleven_v4",
+ "durationSec": 4.2057142857142855,
+ "timings": [
+  {
+   "char": "T",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "j",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "i",
+   "start": 0.16,
+   "end": 0.213
+  },
+  {
+   "char": "l",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "char": "l",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "char": "i",
+   "start": 0.32,
+   "end": 0.373
+  },
+  {
+   "char": "n",
+   "start": 0.373,
+   "end": 0.427
+  },
+  {
+   "char": "g",
+   "start": 0.427,
+   "end": 0.48
+  },
+  {
+   "char": "e",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "n",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "h",
+   "start": 0.64,
+   "end": 0.667
+  },
+  {
+   "char": "a",
+   "start": 0.667,
+   "end": 0.693
+  },
+  {
+   "char": "r",
+   "start": 0.693,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "i",
+   "start": 0.8,
+   "end": 0.827
+  },
+  {
+   "char": "n",
+   "start": 0.827,
+   "end": 0.853
+  },
+  {
+   "char": "g",
+   "start": 0.853,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "t",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.16
+  },
+  {
+   "char": "n",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": "a",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "m",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": "n",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "ä",
+   "start": 1.44,
+   "end": 1.56
+  },
+  {
+   "char": "n",
+   "start": 1.56,
+   "end": 1.68
+  },
+  {
+   "char": ".",
+   "start": 1.68,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "V",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": "i",
+   "start": 2.28,
+   "end": 2.293
+  },
+  {
+   "char": "l",
+   "start": 2.293,
+   "end": 2.307
+  },
+  {
+   "char": "l",
+   "start": 2.307,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "d",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "u",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "h",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "i",
+   "start": 2.64,
+   "end": 2.66
+  },
+  {
+   "char": "t",
+   "start": 2.66,
+   "end": 2.68
+  },
+  {
+   "char": "t",
+   "start": 2.68,
+   "end": 2.7
+  },
+  {
+   "char": "a",
+   "start": 2.7,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "p",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "å",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": " ",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "e",
+   "start": 3.04,
+   "end": 3.093
+  },
+  {
+   "char": "t",
+   "start": 3.093,
+   "end": 3.147
+  },
+  {
+   "char": "t",
+   "start": 3.147,
+   "end": 3.2
+  },
+  {
+   "char": ",",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": " ",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": "A",
+   "start": 3.28,
+   "end": 3.34
+  },
+  {
+   "char": "n",
+   "start": 3.34,
+   "end": 3.4
+  },
+  {
+   "char": "n",
+   "start": 3.4,
+   "end": 3.46
+  },
+  {
+   "char": "a",
+   "start": 3.46,
+   "end": 3.52
+  },
+  {
+   "char": "?",
+   "start": 3.52,
+   "end": 4.16
+  }
+ ],
+ "audio": "tts/d72f7ddc103f5b39749c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-11T23:04:37.138Z"
+}

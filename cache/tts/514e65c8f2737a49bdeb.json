@@ -1,0 +1,332 @@
+{
+ "key": "514e65c8f2737a49bdeb",
+ "text": "Stina, jag såg en liten get i min kikare. Den stod på höstacken!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 4.96,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "t",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "i",
+   "start": 0.16,
+   "end": 0.267
+  },
+  {
+   "char": "n",
+   "start": 0.267,
+   "end": 0.373
+  },
+  {
+   "char": "a",
+   "start": 0.373,
+   "end": 0.48
+  },
+  {
+   "char": ",",
+   "start": 0.48,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.84
+  },
+  {
+   "char": "j",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "char": "a",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "g",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "s",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "å",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "g",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "e",
+   "start": 1.24,
+   "end": 1.26
+  },
+  {
+   "char": "n",
+   "start": 1.26,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "l",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "i",
+   "start": 1.44,
+   "end": 1.46
+  },
+  {
+   "char": "t",
+   "start": 1.46,
+   "end": 1.48
+  },
+  {
+   "char": "e",
+   "start": 1.48,
+   "end": 1.5
+  },
+  {
+   "char": "n",
+   "start": 1.5,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "g",
+   "start": 1.6,
+   "end": 1.733
+  },
+  {
+   "char": "e",
+   "start": 1.733,
+   "end": 1.867
+  },
+  {
+   "char": "t",
+   "start": 1.867,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "i",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "m",
+   "start": 2.16,
+   "end": 2.187
+  },
+  {
+   "char": "i",
+   "start": 2.187,
+   "end": 2.213
+  },
+  {
+   "char": "n",
+   "start": 2.213,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "k",
+   "start": 2.32,
+   "end": 2.44
+  },
+  {
+   "char": "i",
+   "start": 2.44,
+   "end": 2.5
+  },
+  {
+   "char": "k",
+   "start": 2.5,
+   "end": 2.56
+  },
+  {
+   "char": "a",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "r",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "e",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": ".",
+   "start": 2.8,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "D",
+   "start": 3.28,
+   "end": 3.307
+  },
+  {
+   "char": "e",
+   "start": 3.307,
+   "end": 3.333
+  },
+  {
+   "char": "n",
+   "start": 3.333,
+   "end": 3.36
+  },
+  {
+   "char": " ",
+   "start": 3.36,
+   "end": 3.4
+  },
+  {
+   "char": "s",
+   "start": 3.4,
+   "end": 3.42
+  },
+  {
+   "char": "t",
+   "start": 3.42,
+   "end": 3.44
+  },
+  {
+   "char": "o",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "d",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.64
+  },
+  {
+   "char": "p",
+   "start": 3.64,
+   "end": 3.68
+  },
+  {
+   "char": "å",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": " ",
+   "start": 3.76,
+   "end": 3.8
+  },
+  {
+   "char": "h",
+   "start": 3.8,
+   "end": 3.84
+  },
+  {
+   "char": "ö",
+   "start": 3.84,
+   "end": 4.08
+  },
+  {
+   "char": "s",
+   "start": 4.08,
+   "end": 4.16
+  },
+  {
+   "char": "t",
+   "start": 4.16,
+   "end": 4.24
+  },
+  {
+   "char": "a",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "char": "c",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "char": "k",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "char": "e",
+   "start": 4.48,
+   "end": 4.6
+  },
+  {
+   "char": "n",
+   "start": 4.6,
+   "end": 4.72
+  },
+  {
+   "char": "!",
+   "start": 4.72,
+   "end": 4.96
+  }
+ ],
+ "audio": "tts/514e65c8f2737a49bdeb.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:27.836Z"
+}

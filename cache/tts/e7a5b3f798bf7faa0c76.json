@@ -1,0 +1,112 @@
+{
+ "key": "e7a5b3f798bf7faa0c76",
+ "text": "Aj! Den är för varm.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 2.4293877551020406,
+ "timings": [
+  {
+   "char": "A",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "char": "j",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "char": "!",
+   "start": 0.48,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "D",
+   "start": 0.88,
+   "end": 0.907
+  },
+  {
+   "char": "e",
+   "start": 0.907,
+   "end": 0.933
+  },
+  {
+   "char": "n",
+   "start": 0.933,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "ä",
+   "start": 1,
+   "end": 1.02
+  },
+  {
+   "char": "r",
+   "start": 1.02,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "f",
+   "start": 1.12,
+   "end": 1.147
+  },
+  {
+   "char": "ö",
+   "start": 1.147,
+   "end": 1.173
+  },
+  {
+   "char": "r",
+   "start": 1.173,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "v",
+   "start": 1.28,
+   "end": 1.387
+  },
+  {
+   "char": "a",
+   "start": 1.387,
+   "end": 1.493
+  },
+  {
+   "char": "r",
+   "start": 1.493,
+   "end": 1.6
+  },
+  {
+   "char": "m",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "char": ".",
+   "start": 1.76,
+   "end": 2.4
+  }
+ ],
+ "audio": "tts/e7a5b3f798bf7faa0c76.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T17:21:54.446Z"
+}
