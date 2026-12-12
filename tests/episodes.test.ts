@@ -5,7 +5,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { numberOf, shelfTitle, subtitles, upsert, wrap, type Episode } from '../tools/site/episodes';
 
-const ep = (id: string, title = id): Episode => ({ id, n: numberOf(id), title, seconds: 60, bytes: 1, published: '2026-12-12' });
+const ep = (id: string, title = id): Episode => ({ id, n: numberOf(id), title, seconds: 60, bytes: 1, published: '2026-12-12', subtitles: true });
 
 test('the shelf title drops the series name, and the number comes from the id', () => {
   assert.equal(shelfTitle('Elsas Vinterland: Var är Olofs morot?'), 'Var är Olofs morot?');
@@ -35,9 +35,9 @@ test('subtitles: one cue per line, a chorus once, never running into the next li
   assert.equal(vtt, ['WEBVTT', '', '1', '00:00:01.000 --> 00:00:03.450', 'Hej!', '', '2', '00:00:03.500 --> 00:00:05.600', 'SVEN!', ''].join('\n'));
 });
 
-test('every listed episode has its poster and subtitles in episodes/', () => {
+test('every listed episode has its poster, and its subtitles if it has any, in episodes/', () => {
   const dir = path.resolve(import.meta.dirname, '..', 'episodes');
   const file = path.join(dir, 'episodes.json');
   const list: Episode[] = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-  for (const e of list) for (const ext of ['jpg', 'vtt']) assert.ok(fs.existsSync(path.join(dir, `${e.id}.${ext}`)), `${e.id}.${ext}`);
+  for (const e of list) for (const ext of e.subtitles ? ['jpg', 'vtt'] : ['jpg']) assert.ok(fs.existsSync(path.join(dir, `${e.id}.${ext}`)), `${e.id}.${ext}`);
 });

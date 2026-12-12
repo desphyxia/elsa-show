@@ -767,11 +767,14 @@ function openEpisode(id, opts = {}) {
   video.querySelectorAll('track').forEach((t) => t.remove());
   video.poster = `avsnitt/${id}.jpg`;
   video.src = `avsnitt/${id}.mp4`;
-  const track = document.createElement('track');
-  Object.assign(track, { kind: 'subtitles', srclang: 'sv', label: 'Svenska', src: `avsnitt/${id}.vtt`, default: subsOn });
-  video.append(track);
-  setSubs(subsOn);
-  track.addEventListener('load', () => setSubs(subsOn));
+  $('#subs').hidden = !ep.subtitles;
+  if (ep.subtitles) {
+    const track = document.createElement('track');
+    Object.assign(track, { kind: 'subtitles', srclang: 'sv', label: 'Svenska', src: `avsnitt/${id}.vtt`, default: subsOn });
+    video.append(track);
+    setSubs(subsOn);
+    track.addEventListener('load', () => setSubs(subsOn));
+  }
   $('#playerTitle').textContent = `${ep.n}. ${ep.title}`;
   // carry on where she stopped, unless that was right at the start or the end
   const w = watched[id];

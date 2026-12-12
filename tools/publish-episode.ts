@@ -4,6 +4,10 @@
 //                                                    # episodes/ep04.jpg, episodes/ep04.vtt, episodes/episodes.json
 //   npx tsx tools/publish-episode.ts ep04 --upload   # and upload out/web/ep04.mp4 to the release "avsnitt"
 //   npx tsx tools/publish-episode.ts ep04 --upload-only   # just upload the web video made before
+//   npx tsx tools/publish-episode.ts ep04 --video ~/Downloads/ep04.mp4 --upload   # a render from elsewhere
+//
+// Without the timeline beside the video (ep04.timeline.json) the episode gets no subtitles, and the title comes
+// from scripts/ep04.json.
 //
 // The web video is H.264 (High) + AAC stereo with the index at the front (+faststart), so a phone starts playing at
 // once, seeks without downloading everything, and an Apple TV plays it straight from the site over AirPlay.
@@ -41,35 +45,40 @@ const probeSeconds = (f: string) =>
 if (!flag('--upload-only')) {
   const video = path.resolve(opt('--video') ?? path.join(ROOT, 'out', `${id}.mp4`));
   const tlFile = video.replace(/\.mp4$/, '.timeline.json');
-  for (const f of [video, tlFile]) if (!fs.existsSync(f)) {
-    console.error(`Hittar inte ${path.relative(ROOT, f)}: rendera avsnittet först (npm run episode -- scripts/${id}.json).`);
+  if (!fs.existsSync(video)) {
+    console.error(`Hittar inte ${path.relative(ROOT, video)}: rendera avsnittet först (npm run episode -- scripts/${id}.json).`);
     process.exit(1);
   }
-  const tl: Timeline = JSON.parse(fs.readFileSync(tlFile, 'utf8'));
+  const tl: Timeline | null = fs.existsSync(tlFile) ? JSON.parse(fs.readFileSync(tlFile, 'utf8')) : null;
+  const scriptFile = path.join(ROOT, 'scripts', `${id}.json`);
+  const title = tl?.title ?? (fs.existsSync(scriptFile) ? JSON.parse(fs.readFileSync(scriptFile, 'utf8')).title : id);
+  if (!tl) console.log(`  (ingen ${path.basename(tlFile)} bredvid videon: avsnittet får ingen text)`);
   fs.mkdirSync(WEB, { recursive: true });
   fs.mkdirSync(EPISODES, { recursive: true });
 
-  console.log(`▶ ${tl.title}: webbvideo`);
+  console.log(`▶ ${title}: webbvideo`);
   ffmpeg(['-i', video, '-vf', 'scale=-2:min(1080\\,ih)', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-profile:v', 'high', '-level', '4.1',
     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ac', '2', '-ar', '48000', '-movflags', '+faststart', '-tag:v', 'avc1', web]);
 
-  // the poster: the title card (the second scene, after the intro), else a few seconds in
-  const card = tl.scenes[1] ?? tl.scenes[0];
-  const at = card ? (card.from + card.durationInFrames * 0.6) / tl.fps : 3;
+  // the poster: the title card (the second scene, after the intro; about 17 s in, the intro being the same in every episode)
+  const card = tl ? (tl.scenes[1] ?? tl.scenes[0]) : null;
+  const at = tl && card ? (card.from + card.durationInFrames * 0.6) / tl.fps : 17;
   ffmpeg(['-ss', at.toFixed(2), '-i', video, '-frames:v', '1', '-vf', 'scale=1280:-2', '-q:v', '4', path.join(EPISODES, `${id}.jpg`)]);
-  fs.writeFileSync(path.join(EPISODES, `${id}.vtt`), subtitles(tl));
+  const vtt = path.join(EPISODES, `${id}.vtt`);
+  if (tl) fs.writeFileSync(vtt, subtitles(tl)); else fs.rmSync(vtt, { force: true });
 
   const list: Episode[] = fs.existsSync(LIST) ? JSON.parse(fs.readFileSync(LIST, 'utf8')) : [];
   const ep: Episode = {
     id,
     n: numberOf(id),
-    title: shelfTitle(tl.title),
+    title: shelfTitle(title),
     seconds: Math.round(probeSeconds(web)),
     bytes: fs.statSync(web).size,
     published: new Date().toISOString().slice(0, 10),
+    subtitles: !!tl,
   };
   fs.writeFileSync(LIST, JSON.stringify(upsert(list, ep), null, 2) + '\n');
-  console.log(`  out/web/${id}.mp4 ${(ep.bytes / 1e6).toFixed(0)} MB, ${Math.round(ep.seconds / 60)} min · episodes/${id}.jpg · episodes/${id}.vtt · episodes/episodes.json`);
+  console.log(`  out/web/${id}.mp4 ${(ep.bytes / 1e6).toFixed(0)} MB, ${Math.round(ep.seconds / 60)} min · episodes/${id}.jpg${tl ? ` · episodes/${id}.vtt` : ''} · episodes/episodes.json`);
 }
 
 if (flag('--upload') || flag('--upload-only')) {

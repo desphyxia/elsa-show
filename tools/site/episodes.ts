@@ -14,6 +14,8 @@ export interface Episode {
   bytes: number;
   /** When it was last published (YYYY-MM-DD). */
   published: string;
+  /** Whether it has subtitles (<id>.vtt, made from the timeline). */
+  subtitles: boolean;
 }
 
 /** The title as the shelf shows it: without the series' name in front ("Elsas Vinterland: Var är Olofs morot?"). */

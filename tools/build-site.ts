@@ -57,7 +57,7 @@ for (const f of fs.readdirSync(VOICE)) if (f.endsWith('.mp3')) fs.copyFileSync(p
 fs.mkdirSync(path.join(OUT, 'avsnitt'), { recursive: true });
 for (const e of episodes) {
   fs.copyFileSync(path.join(WEB, `${e.id}.mp4`), path.join(OUT, 'avsnitt', `${e.id}.mp4`), fs.constants.COPYFILE_FICLONE);
-  for (const ext of ['jpg', 'vtt']) fs.copyFileSync(path.join(EPISODES, `${e.id}.${ext}`), path.join(OUT, 'avsnitt', `${e.id}.${ext}`));
+  for (const ext of e.subtitles ? ['jpg', 'vtt'] : ['jpg']) fs.copyFileSync(path.join(EPISODES, `${e.id}.${ext}`), path.join(OUT, 'avsnitt', `${e.id}.${ext}`));
 }
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 const kb = (f: string) => `${(fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0)} KB`;
