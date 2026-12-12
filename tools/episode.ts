@@ -14,7 +14,7 @@ import { renderMedia, selectComposition } from '@remotion/renderer';
 import crypto from 'node:crypto';
 import { buildSoundtrack } from '../src/audio/soundtrack';
 import { toWav } from '../src/audio/synth/core';
-import { Script } from '../src/script/schema';
+import { Script, spoken } from '../src/script/schema';
 import { buildTimeline, type LineAudio } from '../src/timeline/build';
 import { getLine, logUsage, pendingCharsBatch } from '../src/tts';
 import { contextFor, lineContexts } from '../src/tts/context';
@@ -67,7 +67,7 @@ const batch = lines.flatMap(({ b, si, bi }) =>
   b.type === 'line'
     ? speakersOf(b).map((who) => {
         const voice = voiceOf(who, who === b.character ? b.voice : undefined);
-        return { text: b.text, voice, context: contextFor(voice, contexts, si, bi), take: b.take };
+        return { text: spoken(b), voice, context: contextFor(voice, contexts, si, bi), take: b.take };
       })
     : [],
 );
@@ -87,7 +87,7 @@ for (const { b, si, bi } of lines) {
   if (b.type !== 'line') continue;
   for (const who of speakersOf(b)) {
     const voice = voiceOf(who, who === b.character ? b.voice : undefined);
-    const r = await getLine(CACHE, b.text, voice, fake, contextFor(voice, contexts, si, bi), b.take);
+    const r = await getLine(CACHE, spoken(b), voice, fake, contextFor(voice, contexts, si, bi), b.take);
     billed += r.charsBilled;
     if (r.retakes && r.charsBilled) console.log(`  (omtagning ×${r.retakes}: en utdragen ljudglitch spelades in igen)`);
     audio.set(`${si}:${bi}:${who}`, r);

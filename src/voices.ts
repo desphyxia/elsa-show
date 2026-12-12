@@ -50,8 +50,8 @@ const steady = (name: keyof typeof VOICE_IDS, s: Partial<VoiceSettings> = {}): V
   context: true,
 });
 
-/** Kristoffer doing his silly "Sven voice": same voice, livelier delivery (chosen: "livlig"; steadier model since episode 2). */
-export const SVEN_VOICE = steady('Chris', { stability: 0.55, style: 0.3, speed: 1.05 });
+/** Kristoffer doing his silly "Sven voice": same voice, livelier delivery (chosen: "livlig"; steadier model since episode 2), pitched up so it is not his own voice (episode 4 feedback, pitch 1.25 chosen by ear). */
+export const SVEN_VOICE: VoiceConfig = { ...steady('Chris', { stability: 0.55, style: 0.3, speed: 1.05 }), post: { pitch: 1.25 } };
 
 /** The cast (chosen after the voice tasting). */
 export const CAST_VOICES: Record<string, VoiceConfig> = {

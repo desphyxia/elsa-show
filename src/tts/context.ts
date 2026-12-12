@@ -7,7 +7,7 @@ interface ScriptLike {
   scenes: { beats: ({ type: string; text?: string } & Record<string, unknown>)[] }[];
 }
 
-/** Context per line beat, keyed "scene:beat". */
+/** Context per line beat, keyed "scene:beat". The neighbours' written text, not their `say`, so a respelling re-records only its own line. */
 export function lineContexts(script: ScriptLike): Map<string, LineContext> {
   const out = new Map<string, LineContext>();
   script.scenes.forEach((sc, si) => {

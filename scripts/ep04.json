@@ -570,6 +570,7 @@
      "type": "line",
      "character": "elsa",
      "text": "Prosit!",
+     "say": "Prosit",
      "expression": "forvanad",
      "toward": "kristoffer"
     },
@@ -1216,6 +1217,14 @@
      "wait": false
     },
     {
+     "type": "action",
+     "character": "kristoffer",
+     "action": "sitUp",
+     "toward": "left",
+     "seconds": 61.57,
+     "wait": false
+    },
+    {
      "type": "line",
      "character": "kristoffer",
      "text": "Storgården? Där bor ju Getrud. Sven kommer att bli så…",
@@ -1407,6 +1416,7 @@
      "type": "line",
      "character": "anna",
      "text": "Vi tar med något till dig. Något som gör dig frisk!",
+     "say": "Vi tar med oss något till dig. Något som gör dig frisk!",
      "expression": "glad",
      "toward": "kristoffer"
     },
@@ -1563,6 +1573,7 @@
      "type": "line",
      "character": "anna",
      "text": "Vi tar med något till honom. Det lovar jag.",
+     "say": "Vi tar med oss något till honom. Det lovar jag.",
      "expression": "glad"
     },
     {
@@ -1638,28 +1649,32 @@
      "type": "action",
      "character": "anna",
      "action": "sledRide",
-     "seconds": 20,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "elsa",
      "action": "sledRide",
-     "seconds": 20,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "olof",
      "action": "sledRide",
-     "seconds": 20,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "pappa",
      "action": "sledRide",
-     "seconds": 20,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
@@ -1699,45 +1714,41 @@
     {
      "type": "move",
      "character": "sven",
-     "to": 1.45,
+     "to": 1.9,
      "gait": "gallop",
-     "seconds": 3.2,
+     "seconds": 3.4,
      "wait": false
     },
     {
      "type": "move",
      "character": "anna",
-     "to": 1.21,
+     "to": 1.62,
      "gait": "slide",
-     "seconds": 3.2,
+     "seconds": 3.4,
      "wait": false
     },
     {
      "type": "move",
      "character": "elsa",
-     "to": 1.146,
+     "to": 1.556,
      "gait": "slide",
-     "seconds": 3.2,
+     "seconds": 3.4,
      "wait": false
     },
     {
      "type": "move",
      "character": "olof",
-     "to": 1.082,
+     "to": 1.492,
      "gait": "slide",
-     "seconds": 3.2,
+     "seconds": 3.4,
      "wait": false
     },
     {
      "type": "move",
      "character": "pappa",
-     "to": 1.018,
+     "to": 1.428,
      "gait": "slide",
-     "seconds": 3.2
-    },
-    {
-     "type": "pause",
-     "seconds": 0.4
+     "seconds": 3.4
     }
    ]
   },
@@ -2277,6 +2288,7 @@
      "type": "line",
      "character": "olof",
      "text": "Vad är en killing?",
+     "say": "Vad är en tjilling?",
      "expression": "fundersam",
      "toward": "stina"
     },
@@ -2284,12 +2296,14 @@
      "type": "line",
      "character": "narrator",
      "text": "Vet du det? En killing är en getunge.",
+     "say": "Vet du det? En tjilling är en getunge.",
      "pauseAfter": 0.6
     },
     {
      "type": "line",
      "character": "stina",
      "text": "Och en kounge heter kalv. Och en hönsunge heter kyckling.",
+     "say": "Och en ko-unge heter kalv. Och en hönsunge heter kyckling.",
      "expression": "glad"
     },
     {
@@ -2309,6 +2323,7 @@
      "type": "line",
      "character": "stina",
      "text": "Killingen har inget namn än. Vill du hitta på ett, Anna?",
+     "say": "Tjillingen har inget namn än. Vill du hitta på ett, Anna?",
      "expression": "glad",
      "toward": "anna"
     },
@@ -2733,6 +2748,7 @@
      "type": "line",
      "character": "anna",
      "text": "Har du bin? Var är de?",
+     "say": "Har du biin? Var är de?",
      "expression": "forvanad"
     },
     {
@@ -2846,28 +2862,32 @@
      "type": "action",
      "character": "anna",
      "action": "sledRide",
-     "seconds": 6,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "elsa",
      "action": "sledRide",
-     "seconds": 6,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "olof",
      "action": "sledRide",
-     "seconds": 6,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
      "type": "action",
      "character": "pappa",
      "action": "sledRide",
-     "seconds": 6,
+     "seconds": 0.6,
+     "hold": true,
      "wait": false
     },
     {
@@ -2886,7 +2906,7 @@
     {
      "type": "move",
      "character": "sven",
-     "to": -0.4,
+     "to": -0.5,
      "gait": "trot",
      "seconds": 3.6,
      "wait": false
@@ -2894,7 +2914,7 @@
     {
      "type": "move",
      "character": "anna",
-     "to": -0.16,
+     "to": -0.26,
      "gait": "slide",
      "seconds": 3.6,
      "wait": false
@@ -2902,7 +2922,7 @@
     {
      "type": "move",
      "character": "elsa",
-     "to": -0.096,
+     "to": -0.196,
      "gait": "slide",
      "seconds": 3.6,
      "wait": false
@@ -2910,7 +2930,7 @@
     {
      "type": "move",
      "character": "olof",
-     "to": -0.032,
+     "to": -0.132,
      "gait": "slide",
      "seconds": 3.6,
      "wait": false
@@ -2918,13 +2938,13 @@
     {
      "type": "move",
      "character": "pappa",
-     "to": 0.032,
+     "to": -0.068,
      "gait": "slide",
      "seconds": 3.6
     },
     {
      "type": "pause",
-     "seconds": 0.6
+     "seconds": 0.3
     }
    ]
   },
@@ -3048,6 +3068,14 @@
      "to": 0.33,
      "depth": 1,
      "seconds": 0.5,
+     "wait": false
+    },
+    {
+     "type": "action",
+     "character": "kristoffer",
+     "action": "sitUp",
+     "toward": "left",
+     "seconds": 55.57,
      "wait": false
     },
     {
@@ -3476,6 +3504,7 @@
      "type": "line",
      "character": "anna",
      "text": "Godnatt, Stjärna.",
+     "say": "Godnatt, Skärna.",
      "expression": "somnig",
      "pauseAfter": 0.8
     },

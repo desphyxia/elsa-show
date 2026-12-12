@@ -343,7 +343,7 @@ function guestRoom(p: Pal, id: string, name: string): Background {
           // the puffy patchwork quilt (room underneath for someone lying in bed) and the footboard
           let b = `<defs><clipPath id="gastsang-quilt"><path d="M${x0 + 150} ${top + 14} C${x0 + 150} ${top - 60} ${x0 + 260} ${top - 80} ${x0 + 340} ${top - 70} C${x1 - 200} ${top - 84} ${x1 - 80} ${top - 50} ${x1 - 34} ${top + 10} L${x1 - 30} ${k.floorY + 8} Q${(x0 + x1) / 2 + 60} ${k.floorY + 14} ${x0 + 150} ${k.floorY + 8}Z"/></clipPath></defs>`;
           b += `<g clip-path="url(#gastsang-quilt)" stroke="none">`;
-          for (let i = 0; i < 8; i++) for (let r = 0; r < 4; r++) b += `<rect x="${x0 + 150 + i * 60}" y="${top - 90 + r * 60}" width="60" height="60" fill="${patches[(i + r * 2) % patches.length]}"/>`;
+          for (let i = 0; i < 8; i++) for (let r = 0; r < 5; r++) b += `<rect x="${x0 + 150 + i * 60}" y="${top - 90 + r * 60}" width="60" height="60" fill="${patches[(i + r * 2) % patches.length]}"/>`;
           b += `</g><path d="M${x0 + 150} ${top + 14} C${x0 + 150} ${top - 60} ${x0 + 260} ${top - 80} ${x0 + 340} ${top - 70} C${x1 - 200} ${top - 84} ${x1 - 80} ${top - 50} ${x1 - 34} ${top + 10} L${x1 - 30} ${k.floorY + 8} Q${(x0 + x1) / 2 + 60} ${k.floorY + 14} ${x0 + 150} ${k.floorY + 8}Z" fill="none" ${k.L()}/>`;
           b += `<path d="M${x0 + 150} ${top + 14} Q${x0 + 140} ${top - 30} ${x0 + 170} ${top - 56}" fill="none" stroke="#FFF9EF" stroke-width="10" stroke-linecap="round"/>`;
           b += `<rect x="${x1 - 30}" y="${top - 10}" width="30" height="${k.floorY - top + 10}" rx="12" fill="${k.c(WOOD_DARK)}" ${k.L()}/>`;

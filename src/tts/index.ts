@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseBuffer } from 'music-metadata';
-import { pitchShift } from '../audio/ffmpeg';
+import { decodePcm, pitchShift, writeMp3 } from '../audio/ffmpeg';
 import { decodeMono16k, medianF0 } from '../audio/pitch';
 import { synthesizeWithTimestamps } from './elevenlabs';
 import { estimateDuration, fakeTimings, silentWav } from './fake';
@@ -46,6 +46,8 @@ interface Meta {
 /** Characters this line would bill if it is not cached yet (0 when cached or fake). */
 export function pendingChars(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean, context?: LineContext, take = 0): number {
   if (fake) return 0;
+  const pieces = textParts(text);
+  if (pieces.length > 1) return pieces.reduce((n, t) => n + pendingChars(cacheRoot, t, voice, fake, context, take), 0);
   const { post: _post, ...raw } = voice;
   const key = lineKey(text, raw, fake, take, context);
   return fs.existsSync(path.join(cacheRoot, 'tts', `${key}.json`)) ? 0 : [...text].length;
@@ -56,12 +58,14 @@ export function pendingCharsBatch(cacheRoot: string, items: { text: string; voic
   if (fake) return 0;
   const seen = new Set<string>();
   let n = 0;
-  for (const { text, voice, context, take } of items) {
-    const { post: _post, ...raw } = voice;
-    const key = lineKey(text, raw, fake, take ?? 0, context);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    n += pendingChars(cacheRoot, text, voice, fake, context, take ?? 0);
+  for (const { text: whole, voice, context, take } of items) {
+    for (const text of textParts(whole)) {
+      const { post: _post, ...raw } = voice;
+      const key = lineKey(text, raw, fake, take ?? 0, context);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      n += pendingChars(cacheRoot, text, voice, fake, context, take ?? 0);
+    }
   }
   return n;
 }
@@ -187,6 +191,7 @@ export async function getLine(
   context?: LineContext,
   first = 0
 ): Promise<TtsLine & { retakes: number; glitchy: boolean }> {
+  if (textParts(text).length > 1) return getJoinedLine(cacheRoot, text, voice, fake, context, first);
   const { post, ...raw } = voice;
   let best = await getRawLine(cacheRoot, text, raw, fake, first, context);
   let charsBilled = best.charsBilled;
@@ -204,6 +209,88 @@ export async function getLine(
   }
   const out = { ...best, charsBilled, retakes, glitchy: worst > 1 };
   return applyPost(cacheRoot, out, post, fake);
+}
+
+/** Where a line is cut into parts that are voiced one at a time and joined ("Pro|sit!"). */
+export const PART_MARK = '|';
+const textParts = (text: string): string[] => text.split(PART_MARK).map((t) => t.trim()).filter(Boolean);
+const JOIN_PAD = 0.01; // seconds of quiet kept on each side where two parts meet
+const JOIN_FADE = 0.015; // the parts overlap this long, fading into each other, so no gap is heard (short, so a final "s" is not faded away)
+const JOIN_QUIET = 0.006; // RMS below this is silence (a soft "s" sits around 0.01-0.02)
+
+/** First and last moment with sound in some samples, in seconds. */
+function soundSpan(x: Float32Array, sr: number): { start: number; end: number } {
+  const fr = Math.round(sr / 100);
+  let start = -1;
+  let end = 0;
+  for (let i = 0; i + fr <= x.length; i += fr) {
+    let e = 0;
+    for (let k = i; k < i + fr; k++) e += x[k] * x[k];
+    if (Math.sqrt(e / fr) > JOIN_QUIET) {
+      if (start < 0) start = i;
+      end = i + fr;
+    }
+  }
+  return { start: Math.max(0, start) / sr, end: end / sr };
+}
+
+/**
+ * A line written in parts ("Pro|sit!"): each part is voiced on its own, with the line's context, and the parts
+ * are joined where their sound starts and ends, fading into each other, so they run together like one word. For
+ * a word the voice keeps getting wrong when it is said whole, but says right in pieces. Timings follow the joined
+ * audio; the joined file is cached by its parts.
+ */
+async function getJoinedLine(cacheRoot: string, text: string, voice: VoiceConfig, fake: boolean, context: LineContext | undefined, first: number): Promise<TtsLine & { retakes: number; glitchy: boolean }> {
+  const pieces = textParts(text);
+  if (fake) return getLine(cacheRoot, pieces.join(''), voice, fake, context, first);
+  const got = [];
+  for (const t of pieces) got.push(await getLine(cacheRoot, t, voice, fake, context, first));
+  const last = got.length - 1;
+  const sr = 44100;
+  const pcm = got.map((l) => decodePcm(path.join(cacheRoot, l.audio), sr));
+  const cuts = pcm.map((x, i) => {
+    const s = soundSpan(x, sr);
+    const len = x.length / sr;
+    return { a: i > 0 ? Math.max(0, s.start - JOIN_PAD) : 0, b: i < last ? Math.min(len, s.end + JOIN_PAD) : len };
+  });
+  const fade = Math.round(JOIN_FADE * sr);
+  const key = crypto.createHash('sha256').update(JSON.stringify({ join: got.map((l) => l.audio), cuts, fade: JOIN_FADE, v: 3 })).digest('hex').slice(0, 20);
+  const rel = `tts/${key}-join.mp3`;
+  const abs = path.join(cacheRoot, rel);
+  if (!fs.existsSync(abs)) {
+    const segs = pcm.map((x, i) => x.subarray(Math.round(cuts[i].a * sr), Math.round(cuts[i].b * sr)));
+    const out = new Float32Array(segs.reduce((n, x) => n + x.length, 0) - fade * last);
+    let at = 0;
+    segs.forEach((x, i) => {
+      const f = i > 0 ? Math.min(fade, x.length) : 0;
+      for (let k = 0; k < x.length; k++) {
+        const fin = k < f ? k / f : 1; // this part fades in over the previous one's tail
+        const tail = i < last ? x.length - k : Infinity;
+        const fout = tail < fade ? tail / fade : 1;
+        out[at + k] += x[k] * fin * fout;
+      }
+      at += x.length - (i < last ? fade : 0);
+    });
+    writeMp3(out, abs, sr);
+  }
+  const timings: CharTiming[] = [];
+  let at = 0;
+  got.forEach((l, i) => {
+    const { a, b } = cuts[i];
+    for (const c of l.timings) if (c.end > a && c.start < b) timings.push({ char: c.char, start: at + Math.max(0, c.start - a), end: at + Math.min(b, c.end) - a });
+    at += b - a - (i < last ? JOIN_FADE : 0);
+  });
+  return {
+    key,
+    audio: rel,
+    durationSec: at,
+    timings,
+    fake,
+    cached: got.every((l) => l.cached),
+    charsBilled: got.reduce((n, l) => n + l.charsBilled, 0),
+    retakes: got.reduce((n, l) => n + l.retakes, 0),
+    glitchy: got.some((l) => l.glitchy),
+  };
 }
 
 function applyPost<T extends TtsLine>(cacheRoot: string, base: T, post: VoiceConfig['post'], fake: boolean): T {

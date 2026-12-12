@@ -14,6 +14,8 @@ export const ACTIONS = [
   'bounce', 'flopBack', 'unwrap', 'holdUp', 'shakeGlobe', 'sledRide', 'headHop',
   // episode 3: wobbling for balance on new skates; lying down (asleep in bed)
   'teeter', 'lieDown',
+  // episode 4: sitting up in bed (under a quilt that reaches the floor)
+  'sitUp',
   // magic poses (usually triggered by a magic beat)
   'blow', 'castForward', 'castSpin', 'shapeSnow', 'castWobble', 'castUp',
 ] as const;
@@ -26,7 +28,7 @@ export const ACTION_DURATION: Record<Action, number> = {
   lookAround: 1.8, shiver: 1.2, dance: 2.0, sneeze: 1.4, breathe: 3.0, shakeHead: 0.9, highFive: 1.0,
   munch: 1.4, prance: 1.4, sitDown: 1.6, headOff: 2.4, tailWag: 1.2, crossEyes: 1.8,
   bounce: 1.8, flopBack: 2.0, unwrap: 1.6, holdUp: 1.8, shakeGlobe: 2.4, sledRide: 3.0, headHop: 3.0,
-  teeter: 2.4, lieDown: 2.0,
+  teeter: 2.4, lieDown: 2.0, sitUp: 1.2,
   blow: 1.6, castForward: 2.2, castSpin: 2.0, shapeSnow: 2.0, castWobble: 2.8, castUp: 2.6,
 };
 
@@ -80,7 +82,7 @@ function resolve(rig: CharacterRig, a: Action): Action {
       crossArms: 'nod', dig: 'sniff', highFive: 'nod', fallLaugh: 'sitDown', headOff: 'laugh', dance: 'prance',
       blow: 'nod', castForward: 'nod', castSpin: 'prance', shapeSnow: 'nod', castWobble: 'shakeHead', castUp: 'prance',
       bounce: 'prance', flopBack: 'sitDown', unwrap: 'sniff', holdUp: 'nod', shakeGlobe: 'nod', headHop: 'laugh',
-      teeter: 'shakeHead', lieDown: 'sitDown',
+      teeter: 'shakeHead', lieDown: 'sitDown', sitUp: 'sitDown',
     };
     return map[a] ?? a;
   }
@@ -487,6 +489,24 @@ export function actionFrame(rig: CharacterRig, action: Action, t: number, ctx: A
       out.targetW = down;
       out.eyes = down > 0.6 ? 'closed' : undefined;
       out.mouth = down > 0.6 ? 'o' : undefined;
+      break;
+    }
+    case 'sitUp': {
+      // sitting up in bed, the back against the pillow at the head end (`toward`): sunk into the bed so the
+      // quilt comes up to the chest, leaning back a little; the legs are under the quilt (folded away, so they
+      // never show below it). For a bed whose quilt is furniture in front of the sleeper (Gästrummet): stand
+      // behind it at the floor (a move off the bed without `on`) and sit up there; with `hold` they stay sitting.
+      const r = Math.min(0.4, 0.45 / dur);
+      const up = keyedN(u, [[0, 0], [r, 1], [1 - r, 1], [1, 0]]);
+      const e = rig.motion.style.expressiveness || 1;
+      const hip = rig.ground - 0.3 * (rig.ground - rig.faceBox[1]);
+      out.pivot = [rig.size[0] / 2, hip];
+      out.rot = (dir * 8 * up) / e;
+      out.lift = 0.05 * (rig.ground - rig.faceBox[1]) * up; // down (lift is in the frame's y, like lieDown's)
+      // hands resting on the quilt in front; the legs folded away under it
+      const legs = rig.parts.filter((p) => /^(leg|foot)-/.test(p.id)).map((p) => [p.id, { sy: 0.05 }]);
+      out.target = { ...arms(rig, 22, 30, -22, -30), ...Object.fromEntries(legs) };
+      out.targetW = up;
       break;
     }
     case 'lieDown': {
