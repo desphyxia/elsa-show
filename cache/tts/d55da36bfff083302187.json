@@ -1,0 +1,92 @@
+{
+ "key": "d55da36bfff083302187",
+ "text": "Är det kväll nu?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.4106122448979592,
+ "timings": [
+  {
+   "char": "Ä",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "r",
+   "start": 0.08,
+   "end": 0.133
+  },
+  {
+   "char": " ",
+   "start": 0.133,
+   "end": 0.187
+  },
+  {
+   "char": "d",
+   "start": 0.187,
+   "end": 0.204
+  },
+  {
+   "char": "e",
+   "start": 0.204,
+   "end": 0.222
+  },
+  {
+   "char": "t",
+   "start": 0.222,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "k",
+   "start": 0.36,
+   "end": 0.42
+  },
+  {
+   "char": "v",
+   "start": 0.42,
+   "end": 0.48
+  },
+  {
+   "char": "ä",
+   "start": 0.48,
+   "end": 0.533
+  },
+  {
+   "char": "l",
+   "start": 0.533,
+   "end": 0.587
+  },
+  {
+   "char": "l",
+   "start": 0.587,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "n",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "char": "u",
+   "start": 0.84,
+   "end": 0.96
+  },
+  {
+   "char": "?",
+   "start": 0.96,
+   "end": 1.36
+  }
+ ],
+ "audio": "tts/d55da36bfff083302187.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:35.808Z"
+}

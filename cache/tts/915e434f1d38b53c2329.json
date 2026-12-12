@@ -1,0 +1,187 @@
+{
+ "key": "915e434f1d38b53c2329",
+ "text": "Hm. Nysnö. Den har täckt alla spår.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 4.362448979591837,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "m",
+   "start": 0.08,
+   "end": 0.4
+  },
+  {
+   "char": ".",
+   "start": 0.4,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "N",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "y",
+   "start": 1.12,
+   "end": 1.32
+  },
+  {
+   "char": "s",
+   "start": 1.32,
+   "end": 1.52
+  },
+  {
+   "char": "n",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "ö",
+   "start": 1.6,
+   "end": 1.84
+  },
+  {
+   "char": ".",
+   "start": 1.84,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "D",
+   "start": 2.32,
+   "end": 2.347
+  },
+  {
+   "char": "e",
+   "start": 2.347,
+   "end": 2.373
+  },
+  {
+   "char": "n",
+   "start": 2.373,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "h",
+   "start": 2.48,
+   "end": 2.507
+  },
+  {
+   "char": "a",
+   "start": 2.507,
+   "end": 2.533
+  },
+  {
+   "char": "r",
+   "start": 2.533,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.6
+  },
+  {
+   "char": "t",
+   "start": 2.6,
+   "end": 2.64
+  },
+  {
+   "char": "ä",
+   "start": 2.64,
+   "end": 2.8
+  },
+  {
+   "char": "c",
+   "start": 2.8,
+   "end": 2.853
+  },
+  {
+   "char": "k",
+   "start": 2.853,
+   "end": 2.907
+  },
+  {
+   "char": "t",
+   "start": 2.907,
+   "end": 2.96
+  },
+  {
+   "char": " ",
+   "start": 2.96,
+   "end": 3.12
+  },
+  {
+   "char": "a",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "l",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": "l",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "a",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": " ",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "s",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "p",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "å",
+   "start": 3.52,
+   "end": 3.64
+  },
+  {
+   "char": "r",
+   "start": 3.64,
+   "end": 3.76
+  },
+  {
+   "char": ".",
+   "start": 3.76,
+   "end": 4.32
+  }
+ ],
+ "audio": "tts/915e434f1d38b53c2329.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:23.594Z"
+}

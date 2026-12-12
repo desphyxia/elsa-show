@@ -1,0 +1,57 @@
+{
+ "key": "312fdc7cac2d98679518",
+ "text": "Stjärnan!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.2277551020408164,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "t",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": "j",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "ä",
+   "start": 0.36,
+   "end": 0.42
+  },
+  {
+   "char": "r",
+   "start": 0.42,
+   "end": 0.48
+  },
+  {
+   "char": "n",
+   "start": 0.48,
+   "end": 0.587
+  },
+  {
+   "char": "a",
+   "start": 0.587,
+   "end": 0.693
+  },
+  {
+   "char": "n",
+   "start": 0.693,
+   "end": 0.8
+  },
+  {
+   "char": "!",
+   "start": 0.8,
+   "end": 1.04
+  }
+ ],
+ "audio": "tts/312fdc7cac2d98679518.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:46.726Z"
+}

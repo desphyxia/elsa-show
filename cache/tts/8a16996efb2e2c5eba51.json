@@ -1,0 +1,112 @@
+{
+ "key": "8a16996efb2e2c5eba51",
+ "text": "Spår! Små, små spår!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.2,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "char": "p",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "å",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "r",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": "!",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 1.12
+  },
+  {
+   "char": "S",
+   "start": 1.12,
+   "end": 1.24
+  },
+  {
+   "char": "m",
+   "start": 1.24,
+   "end": 1.36
+  },
+  {
+   "char": "å",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "char": ",",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "char": "s",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "m",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "å",
+   "start": 2,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.32
+  },
+  {
+   "char": "s",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "p",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "å",
+   "start": 2.48,
+   "end": 2.68
+  },
+  {
+   "char": "r",
+   "start": 2.68,
+   "end": 2.88
+  },
+  {
+   "char": "!",
+   "start": 2.88,
+   "end": 3.2
+  }
+ ],
+ "audio": "tts/8a16996efb2e2c5eba51.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:55.249Z"
+}

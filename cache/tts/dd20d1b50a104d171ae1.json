@@ -1,0 +1,92 @@
+{
+ "key": "dd20d1b50a104d171ae1",
+ "text": "Jag smakar bara.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 1.6457142857142857,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "g",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "s",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "m",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "a",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "k",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "a",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "r",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.92
+  },
+  {
+   "char": "b",
+   "start": 0.92,
+   "end": 0.97
+  },
+  {
+   "char": "a",
+   "start": 0.97,
+   "end": 1.02
+  },
+  {
+   "char": "r",
+   "start": 1.02,
+   "end": 1.07
+  },
+  {
+   "char": "a",
+   "start": 1.07,
+   "end": 1.12
+  },
+  {
+   "char": ".",
+   "start": 1.12,
+   "end": 1.6
+  }
+ ],
+ "audio": "tts/dd20d1b50a104d171ae1.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:10.355Z"
+}

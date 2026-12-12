@@ -1,0 +1,287 @@
+{
+ "key": "005f3ba7be1c47771471",
+ "text": "När julafton var slut var alla mätta, trötta och glada.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.519183673469388,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ä",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "r",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "j",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "u",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "l",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "a",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "f",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "t",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "o",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "n",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "v",
+   "start": 0.8,
+   "end": 0.827
+  },
+  {
+   "char": "a",
+   "start": 0.827,
+   "end": 0.853
+  },
+  {
+   "char": "r",
+   "start": 0.853,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "s",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "l",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "u",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": "t",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "v",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "r",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "char": "a",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "char": "l",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": "l",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "a",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "m",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "ä",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "t",
+   "start": 2.28,
+   "end": 2.4
+  },
+  {
+   "char": "t",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "a",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": ",",
+   "start": 2.56,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "t",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "r",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "ö",
+   "start": 2.96,
+   "end": 3.08
+  },
+  {
+   "char": "t",
+   "start": 3.08,
+   "end": 3.2
+  },
+  {
+   "char": "t",
+   "start": 3.2,
+   "end": 3.32
+  },
+  {
+   "char": "a",
+   "start": 3.32,
+   "end": 3.44
+  },
+  {
+   "char": " ",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "char": "o",
+   "start": 3.6,
+   "end": 3.627
+  },
+  {
+   "char": "c",
+   "start": 3.627,
+   "end": 3.653
+  },
+  {
+   "char": "h",
+   "start": 3.653,
+   "end": 3.68
+  },
+  {
+   "char": " ",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": "g",
+   "start": 3.76,
+   "end": 3.8
+  },
+  {
+   "char": "l",
+   "start": 3.8,
+   "end": 3.84
+  },
+  {
+   "char": "a",
+   "start": 3.84,
+   "end": 3.973
+  },
+  {
+   "char": "d",
+   "start": 3.973,
+   "end": 4.107
+  },
+  {
+   "char": "a",
+   "start": 4.107,
+   "end": 4.24
+  },
+  {
+   "char": ".",
+   "start": 4.24,
+   "end": 4.48
+  }
+ ],
+ "audio": "tts/005f3ba7be1c47771471.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:20.971Z"
+}

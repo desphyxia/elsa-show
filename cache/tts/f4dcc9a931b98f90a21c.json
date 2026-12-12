@@ -1,0 +1,47 @@
+{
+ "key": "f4dcc9a931b98f90a21c",
+ "text": "Ikväll.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.2277551020408164,
+ "timings": [
+  {
+   "char": "I",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "k",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "v",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ä",
+   "start": 0.32,
+   "end": 0.427
+  },
+  {
+   "char": "l",
+   "start": 0.427,
+   "end": 0.533
+  },
+  {
+   "char": "l",
+   "start": 0.533,
+   "end": 0.64
+  },
+  {
+   "char": ".",
+   "start": 0.64,
+   "end": 1.2
+  }
+ ],
+ "audio": "tts/f4dcc9a931b98f90a21c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:13.066Z"
+}

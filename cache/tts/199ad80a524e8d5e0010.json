@@ -1,0 +1,117 @@
+{
+ "key": "199ad80a524e8d5e0010",
+ "text": "Det här är till Sven!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 1.6457142857142857,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "char": "e",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "char": "t",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "h",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "ä",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "r",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.533
+  },
+  {
+   "char": "t",
+   "start": 0.533,
+   "end": 0.587
+  },
+  {
+   "char": "i",
+   "start": 0.587,
+   "end": 0.604
+  },
+  {
+   "char": "l",
+   "start": 0.604,
+   "end": 0.622
+  },
+  {
+   "char": "l",
+   "start": 0.622,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "S",
+   "start": 0.72,
+   "end": 0.92
+  },
+  {
+   "char": "v",
+   "start": 0.92,
+   "end": 0.987
+  },
+  {
+   "char": "e",
+   "start": 0.987,
+   "end": 1.053
+  },
+  {
+   "char": "n",
+   "start": 1.053,
+   "end": 1.12
+  },
+  {
+   "char": "!",
+   "start": 1.12,
+   "end": 1.6
+  }
+ ],
+ "audio": "tts/199ad80a524e8d5e0010.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:58.798Z"
+}

@@ -1,0 +1,132 @@
+{
+ "key": "cc00c83f0e7c3bd86b67",
+ "text": "Elsa. Andas med mig. In…",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.36,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "l",
+   "start": 0.08,
+   "end": 0.213
+  },
+  {
+   "char": "s",
+   "start": 0.213,
+   "end": 0.347
+  },
+  {
+   "char": "a",
+   "start": 0.347,
+   "end": 0.48
+  },
+  {
+   "char": ".",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 1.04
+  },
+  {
+   "char": "A",
+   "start": 1.04,
+   "end": 1.147
+  },
+  {
+   "char": "n",
+   "start": 1.147,
+   "end": 1.253
+  },
+  {
+   "char": "d",
+   "start": 1.253,
+   "end": 1.36
+  },
+  {
+   "char": "a",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "s",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "m",
+   "start": 1.6,
+   "end": 1.653
+  },
+  {
+   "char": "e",
+   "start": 1.653,
+   "end": 1.707
+  },
+  {
+   "char": "d",
+   "start": 1.707,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "m",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": "i",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "g",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": ".",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.64
+  },
+  {
+   "char": "I",
+   "start": 2.64,
+   "end": 2.84
+  },
+  {
+   "char": "n",
+   "start": 2.84,
+   "end": 3.04
+  },
+  {
+   "char": "…",
+   "start": 3.04,
+   "end": 3.36
+  }
+ ],
+ "audio": "tts/cc00c83f0e7c3bd86b67.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:46.681Z"
+}

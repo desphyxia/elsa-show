@@ -1,0 +1,272 @@
+{
+ "key": "66c7c31532979060d40a",
+ "text": "Sven hade inte tagit Olofs näsa. Men var var den då?",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.64,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "v",
+   "start": 0.08,
+   "end": 0.187
+  },
+  {
+   "char": "e",
+   "start": 0.187,
+   "end": 0.293
+  },
+  {
+   "char": "n",
+   "start": 0.293,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "h",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": "a",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "d",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "e",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.92
+  },
+  {
+   "char": "i",
+   "start": 0.92,
+   "end": 0.97
+  },
+  {
+   "char": "n",
+   "start": 0.97,
+   "end": 1.02
+  },
+  {
+   "char": "t",
+   "start": 1.02,
+   "end": 1.07
+  },
+  {
+   "char": "e",
+   "start": 1.07,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "t",
+   "start": 1.2,
+   "end": 1.253
+  },
+  {
+   "char": "a",
+   "start": 1.253,
+   "end": 1.307
+  },
+  {
+   "char": "g",
+   "start": 1.307,
+   "end": 1.36
+  },
+  {
+   "char": "i",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "t",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "O",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": "l",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "o",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "f",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "s",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "n",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "ä",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "s",
+   "start": 2.08,
+   "end": 2.24
+  },
+  {
+   "char": "a",
+   "start": 2.24,
+   "end": 2.4
+  },
+  {
+   "char": ".",
+   "start": 2.4,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.16
+  },
+  {
+   "char": "M",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": "e",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "n",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": " ",
+   "start": 3.28,
+   "end": 3.52
+  },
+  {
+   "char": "v",
+   "start": 3.52,
+   "end": 3.573
+  },
+  {
+   "char": "a",
+   "start": 3.573,
+   "end": 3.627
+  },
+  {
+   "char": "r",
+   "start": 3.627,
+   "end": 3.68
+  },
+  {
+   "char": " ",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": "v",
+   "start": 3.76,
+   "end": 3.813
+  },
+  {
+   "char": "a",
+   "start": 3.813,
+   "end": 3.867
+  },
+  {
+   "char": "r",
+   "start": 3.867,
+   "end": 3.92
+  },
+  {
+   "char": " ",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "d",
+   "start": 4,
+   "end": 4.027
+  },
+  {
+   "char": "e",
+   "start": 4.027,
+   "end": 4.053
+  },
+  {
+   "char": "n",
+   "start": 4.053,
+   "end": 4.08
+  },
+  {
+   "char": " ",
+   "start": 4.08,
+   "end": 4.16
+  },
+  {
+   "char": "d",
+   "start": 4.16,
+   "end": 4.24
+  },
+  {
+   "char": "å",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "char": "?",
+   "start": 4.32,
+   "end": 4.64
+  }
+ ],
+ "audio": "tts/66c7c31532979060d40a.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:37.970Z"
+}

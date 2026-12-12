@@ -1,0 +1,82 @@
+{
+ "key": "0cd81e76317e331c4b27",
+ "text": "God jul, Anna.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.6457142857142857,
+ "timings": [
+  {
+   "char": "G",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "o",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "d",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "j",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "u",
+   "start": 0.48,
+   "end": 0.6
+  },
+  {
+   "char": "l",
+   "start": 0.6,
+   "end": 0.72
+  },
+  {
+   "char": ",",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": " ",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": "A",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "n",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "n",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "a",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": ".",
+   "start": 1.12,
+   "end": 1.6
+  }
+ ],
+ "audio": "tts/0cd81e76317e331c4b27.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:11.488Z"
+}

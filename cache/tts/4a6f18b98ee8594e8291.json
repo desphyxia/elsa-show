@@ -1,0 +1,162 @@
+{
+ "key": "4a6f18b98ee8594e8291",
+ "text": "Anna… den här har sex fingrar.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 3.317551020408163,
+ "timings": [
+  {
+   "char": "A",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "n",
+   "start": 0.12,
+   "end": 0.24
+  },
+  {
+   "char": "n",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "a",
+   "start": 0.36,
+   "end": 0.48
+  },
+  {
+   "char": "…",
+   "start": 0.48,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "d",
+   "start": 1.04,
+   "end": 1.093
+  },
+  {
+   "char": "e",
+   "start": 1.093,
+   "end": 1.147
+  },
+  {
+   "char": "n",
+   "start": 1.147,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "h",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": "ä",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "r",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.48
+  },
+  {
+   "char": "h",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "r",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "char": "s",
+   "start": 1.76,
+   "end": 1.867
+  },
+  {
+   "char": "e",
+   "start": 1.867,
+   "end": 1.973
+  },
+  {
+   "char": "x",
+   "start": 1.973,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "f",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "i",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": "n",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "g",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": "r",
+   "start": 2.4,
+   "end": 2.507
+  },
+  {
+   "char": "a",
+   "start": 2.507,
+   "end": 2.613
+  },
+  {
+   "char": "r",
+   "start": 2.613,
+   "end": 2.72
+  },
+  {
+   "char": ".",
+   "start": 2.72,
+   "end": 3.28
+  }
+ ],
+ "audio": "tts/4a6f18b98ee8594e8291.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:52.639Z"
+}

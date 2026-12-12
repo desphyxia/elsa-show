@@ -1,0 +1,182 @@
+{
+ "key": "0d8ff1c26df3823de56b",
+ "text": "God jul! God jul! God jul allihop!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 3.709387755102041,
+ "timings": [
+  {
+   "char": "G",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "o",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "char": "d",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "char": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "char": "j",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "char": "u",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "char": "l",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "char": "!",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "char": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "char": "G",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "o",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "d",
+   "start": 0.2,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 1.28
+  },
+  {
+   "char": "j",
+   "start": 1.28,
+   "end": 1.28
+  },
+  {
+   "char": "u",
+   "start": 1.28,
+   "end": 1.28
+  },
+  {
+   "char": "l",
+   "start": 1.28,
+   "end": 1.28
+  },
+  {
+   "char": "!",
+   "start": 1.28,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.28
+  },
+  {
+   "char": "G",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "o",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "d",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "j",
+   "start": 1.6,
+   "end": 2
+  },
+  {
+   "char": "u",
+   "start": 2,
+   "end": 2.96
+  },
+  {
+   "char": "l",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "a",
+   "start": 3.12,
+   "end": 3.147
+  },
+  {
+   "char": "l",
+   "start": 3.147,
+   "end": 3.173
+  },
+  {
+   "char": "l",
+   "start": 3.173,
+   "end": 3.2
+  },
+  {
+   "char": "i",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "h",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": "o",
+   "start": 3.28,
+   "end": 3.4
+  },
+  {
+   "char": "p",
+   "start": 3.4,
+   "end": 3.52
+  },
+  {
+   "char": "!",
+   "start": 3.52,
+   "end": 3.68
+  }
+ ],
+ "audio": "tts/0d8ff1c26df3823de56b.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:21.954Z"
+}

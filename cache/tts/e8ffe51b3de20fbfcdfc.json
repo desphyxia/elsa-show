@@ -1,0 +1,397 @@
+{
+ "key": "e8ffe51b3de20fbfcdfc",
+ "text": "Harungarna hade hittat moroten i snön. De visste inte att den var Olofs näsa.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 5.7208163265306125,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "r",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "u",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "n",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "g",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "a",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "r",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "n",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "a",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "h",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "a",
+   "start": 0.8,
+   "end": 0.827
+  },
+  {
+   "char": "d",
+   "start": 0.827,
+   "end": 0.853
+  },
+  {
+   "char": "e",
+   "start": 0.853,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "h",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": "i",
+   "start": 0.96,
+   "end": 1.013
+  },
+  {
+   "char": "t",
+   "start": 1.013,
+   "end": 1.067
+  },
+  {
+   "char": "t",
+   "start": 1.067,
+   "end": 1.12
+  },
+  {
+   "char": "a",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "t",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "m",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "o",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "r",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "o",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "t",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "e",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "n",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "i",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "s",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "n",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "ö",
+   "start": 2.24,
+   "end": 2.36
+  },
+  {
+   "char": "n",
+   "start": 2.36,
+   "end": 2.48
+  },
+  {
+   "char": ".",
+   "start": 2.48,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "D",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "e",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "v",
+   "start": 3.28,
+   "end": 3.333
+  },
+  {
+   "char": "i",
+   "start": 3.333,
+   "end": 3.387
+  },
+  {
+   "char": "s",
+   "start": 3.387,
+   "end": 3.44
+  },
+  {
+   "char": "s",
+   "start": 3.44,
+   "end": 3.493
+  },
+  {
+   "char": "t",
+   "start": 3.493,
+   "end": 3.547
+  },
+  {
+   "char": "e",
+   "start": 3.547,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "i",
+   "start": 3.68,
+   "end": 3.7
+  },
+  {
+   "char": "n",
+   "start": 3.7,
+   "end": 3.72
+  },
+  {
+   "char": "t",
+   "start": 3.72,
+   "end": 3.74
+  },
+  {
+   "char": "e",
+   "start": 3.74,
+   "end": 3.76
+  },
+  {
+   "char": " ",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "char": "a",
+   "start": 3.84,
+   "end": 3.867
+  },
+  {
+   "char": "t",
+   "start": 3.867,
+   "end": 3.893
+  },
+  {
+   "char": "t",
+   "start": 3.893,
+   "end": 3.92
+  },
+  {
+   "char": " ",
+   "start": 3.92,
+   "end": 3.96
+  },
+  {
+   "char": "d",
+   "start": 3.96,
+   "end": 3.973
+  },
+  {
+   "char": "e",
+   "start": 3.973,
+   "end": 3.987
+  },
+  {
+   "char": "n",
+   "start": 3.987,
+   "end": 4
+  },
+  {
+   "char": " ",
+   "start": 4,
+   "end": 4.08
+  },
+  {
+   "char": "v",
+   "start": 4.08,
+   "end": 4.107
+  },
+  {
+   "char": "a",
+   "start": 4.107,
+   "end": 4.133
+  },
+  {
+   "char": "r",
+   "start": 4.133,
+   "end": 4.16
+  },
+  {
+   "char": " ",
+   "start": 4.16,
+   "end": 4.24
+  },
+  {
+   "char": "O",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "char": "l",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "char": "o",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "char": "f",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "char": "s",
+   "start": 4.56,
+   "end": 4.64
+  },
+  {
+   "char": " ",
+   "start": 4.64,
+   "end": 4.68
+  },
+  {
+   "char": "n",
+   "start": 4.68,
+   "end": 4.72
+  },
+  {
+   "char": "ä",
+   "start": 4.72,
+   "end": 4.96
+  },
+  {
+   "char": "s",
+   "start": 4.96,
+   "end": 5.08
+  },
+  {
+   "char": "a",
+   "start": 5.08,
+   "end": 5.2
+  },
+  {
+   "char": ".",
+   "start": 5.2,
+   "end": 5.68
+  }
+ ],
+ "audio": "tts/e8ffe51b3de20fbfcdfc.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:07.028Z"
+}

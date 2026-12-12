@@ -1,0 +1,167 @@
+{
+ "key": "3f172c397acbab95a4d0",
+ "text": "Julskinka. Det bästa som finns.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 3.082448979591837,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.107
+  },
+  {
+   "char": "u",
+   "start": 0.107,
+   "end": 0.213
+  },
+  {
+   "char": "l",
+   "start": 0.213,
+   "end": 0.32
+  },
+  {
+   "char": "s",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "k",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "i",
+   "start": 0.48,
+   "end": 0.58
+  },
+  {
+   "char": "n",
+   "start": 0.58,
+   "end": 0.68
+  },
+  {
+   "char": "k",
+   "start": 0.68,
+   "end": 0.78
+  },
+  {
+   "char": "a",
+   "start": 0.78,
+   "end": 0.88
+  },
+  {
+   "char": ".",
+   "start": 0.88,
+   "end": 1.08
+  },
+  {
+   "char": " ",
+   "start": 1.08,
+   "end": 1.28
+  },
+  {
+   "char": "D",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "e",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "t",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "b",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "ä",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "s",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "t",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "a",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.12
+  },
+  {
+   "char": "s",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "char": "o",
+   "start": 2.16,
+   "end": 2.2
+  },
+  {
+   "char": "m",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.36
+  },
+  {
+   "char": "f",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": "i",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "n",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": "n",
+   "start": 2.48,
+   "end": 2.6
+  },
+  {
+   "char": "s",
+   "start": 2.6,
+   "end": 2.72
+  },
+  {
+   "char": ".",
+   "start": 2.72,
+   "end": 3.04
+  }
+ ],
+ "audio": "tts/3f172c397acbab95a4d0.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:09.771Z"
+}

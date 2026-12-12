@@ -1,0 +1,77 @@
+{
+ "key": "2f0fa2f2c1c2279cd271",
+ "text": "Ah… ah… ATJO!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.115918367346939,
+ "timings": [
+  {
+   "char": "A",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "h",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "char": "…",
+   "start": 0.32,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "char": "a",
+   "start": 0.84,
+   "end": 0.9
+  },
+  {
+   "char": "h",
+   "start": 0.9,
+   "end": 0.96
+  },
+  {
+   "char": "…",
+   "start": 0.96,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "char": "A",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "T",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "J",
+   "start": 1.6,
+   "end": 1.72
+  },
+  {
+   "char": "O",
+   "start": 1.72,
+   "end": 1.84
+  },
+  {
+   "char": "!",
+   "start": 1.84,
+   "end": 2.08
+  }
+ ],
+ "audio": "tts/2f0fa2f2c1c2279cd271.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:32:59.175Z"
+}

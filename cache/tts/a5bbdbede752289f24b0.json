@@ -1,0 +1,367 @@
+{
+ "key": "a5bbdbede752289f24b0",
+ "text": "Anna hittade en kotte, en vante och Kristoffers mössa. Men ingen morot.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 6.426122448979592,
+ "timings": [
+  {
+   "char": "A",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "n",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "a",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "h",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "i",
+   "start": 0.4,
+   "end": 0.453
+  },
+  {
+   "char": "t",
+   "start": 0.453,
+   "end": 0.507
+  },
+  {
+   "char": "t",
+   "start": 0.507,
+   "end": 0.56
+  },
+  {
+   "char": "a",
+   "start": 0.56,
+   "end": 0.613
+  },
+  {
+   "char": "d",
+   "start": 0.613,
+   "end": 0.667
+  },
+  {
+   "char": "e",
+   "start": 0.667,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "e",
+   "start": 0.8,
+   "end": 0.84
+  },
+  {
+   "char": "n",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "k",
+   "start": 0.96,
+   "end": 1.2
+  },
+  {
+   "char": "o",
+   "start": 1.2,
+   "end": 1.26
+  },
+  {
+   "char": "t",
+   "start": 1.26,
+   "end": 1.32
+  },
+  {
+   "char": "t",
+   "start": 1.32,
+   "end": 1.38
+  },
+  {
+   "char": "e",
+   "start": 1.38,
+   "end": 1.44
+  },
+  {
+   "char": ",",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "e",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "n",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "v",
+   "start": 1.92,
+   "end": 2.2
+  },
+  {
+   "char": "a",
+   "start": 2.2,
+   "end": 2.27
+  },
+  {
+   "char": "n",
+   "start": 2.27,
+   "end": 2.34
+  },
+  {
+   "char": "t",
+   "start": 2.34,
+   "end": 2.41
+  },
+  {
+   "char": "e",
+   "start": 2.41,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.64
+  },
+  {
+   "char": "o",
+   "start": 2.64,
+   "end": 2.667
+  },
+  {
+   "char": "c",
+   "start": 2.667,
+   "end": 2.693
+  },
+  {
+   "char": "h",
+   "start": 2.693,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "K",
+   "start": 2.8,
+   "end": 2.848
+  },
+  {
+   "char": "r",
+   "start": 2.848,
+   "end": 2.896
+  },
+  {
+   "char": "i",
+   "start": 2.896,
+   "end": 2.944
+  },
+  {
+   "char": "s",
+   "start": 2.944,
+   "end": 2.992
+  },
+  {
+   "char": "t",
+   "start": 2.992,
+   "end": 3.04
+  },
+  {
+   "char": "o",
+   "start": 3.04,
+   "end": 3.093
+  },
+  {
+   "char": "f",
+   "start": 3.093,
+   "end": 3.147
+  },
+  {
+   "char": "f",
+   "start": 3.147,
+   "end": 3.2
+  },
+  {
+   "char": "e",
+   "start": 3.2,
+   "end": 3.253
+  },
+  {
+   "char": "r",
+   "start": 3.253,
+   "end": 3.307
+  },
+  {
+   "char": "s",
+   "start": 3.307,
+   "end": 3.36
+  },
+  {
+   "char": " ",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "m",
+   "start": 3.44,
+   "end": 3.48
+  },
+  {
+   "char": "ö",
+   "start": 3.48,
+   "end": 3.52
+  },
+  {
+   "char": "s",
+   "start": 3.52,
+   "end": 3.653
+  },
+  {
+   "char": "s",
+   "start": 3.653,
+   "end": 3.787
+  },
+  {
+   "char": "a",
+   "start": 3.787,
+   "end": 3.92
+  },
+  {
+   "char": ".",
+   "start": 3.92,
+   "end": 4.48
+  },
+  {
+   "char": " ",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "char": "M",
+   "start": 4.56,
+   "end": 4.613
+  },
+  {
+   "char": "e",
+   "start": 4.613,
+   "end": 4.667
+  },
+  {
+   "char": "n",
+   "start": 4.667,
+   "end": 4.72
+  },
+  {
+   "char": " ",
+   "start": 4.72,
+   "end": 4.88
+  },
+  {
+   "char": "i",
+   "start": 4.88,
+   "end": 4.944
+  },
+  {
+   "char": "n",
+   "start": 4.944,
+   "end": 5.008
+  },
+  {
+   "char": "g",
+   "start": 5.008,
+   "end": 5.072
+  },
+  {
+   "char": "e",
+   "start": 5.072,
+   "end": 5.136
+  },
+  {
+   "char": "n",
+   "start": 5.136,
+   "end": 5.2
+  },
+  {
+   "char": " ",
+   "start": 5.2,
+   "end": 5.28
+  },
+  {
+   "char": "m",
+   "start": 5.28,
+   "end": 5.36
+  },
+  {
+   "char": "o",
+   "start": 5.36,
+   "end": 5.44
+  },
+  {
+   "char": "r",
+   "start": 5.44,
+   "end": 5.52
+  },
+  {
+   "char": "o",
+   "start": 5.52,
+   "end": 5.68
+  },
+  {
+   "char": "t",
+   "start": 5.68,
+   "end": 5.84
+  },
+  {
+   "char": ".",
+   "start": 5.84,
+   "end": 6.4
+  }
+ ],
+ "audio": "tts/a5bbdbede752289f24b0.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:19.254Z"
+}

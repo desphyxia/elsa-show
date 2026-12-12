@@ -1,0 +1,57 @@
+{
+ "key": "b1009836a79920366b86",
+ "text": "En vante!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.2277551020408164,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "n",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "v",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "a",
+   "start": 0.32,
+   "end": 0.44
+  },
+  {
+   "char": "n",
+   "start": 0.44,
+   "end": 0.56
+  },
+  {
+   "char": "t",
+   "start": 0.56,
+   "end": 0.68
+  },
+  {
+   "char": "e",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "char": "!",
+   "start": 0.8,
+   "end": 1.04
+  }
+ ],
+ "audio": "tts/b1009836a79920366b86.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:13.710Z"
+}

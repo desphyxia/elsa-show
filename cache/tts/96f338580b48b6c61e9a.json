@@ -1,0 +1,397 @@
+{
+ "key": "96f338580b48b6c61e9a",
+ "text": "Och där är Elsas och Annas mamma och pappa: drottning Hiduna och kung Agnarr.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 5.799183673469388,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "c",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "h",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "d",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "r",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "ä",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "r",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "E",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "l",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "char": "s",
+   "start": 0.84,
+   "end": 0.96
+  },
+  {
+   "char": "a",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "s",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "o",
+   "start": 1.2,
+   "end": 1.227
+  },
+  {
+   "char": "c",
+   "start": 1.227,
+   "end": 1.253
+  },
+  {
+   "char": "h",
+   "start": 1.253,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "A",
+   "start": 1.36,
+   "end": 1.413
+  },
+  {
+   "char": "n",
+   "start": 1.413,
+   "end": 1.467
+  },
+  {
+   "char": "n",
+   "start": 1.467,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "s",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "m",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "a",
+   "start": 1.84,
+   "end": 1.9
+  },
+  {
+   "char": "m",
+   "start": 1.9,
+   "end": 1.96
+  },
+  {
+   "char": "m",
+   "start": 1.96,
+   "end": 2.02
+  },
+  {
+   "char": "a",
+   "start": 2.02,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "o",
+   "start": 2.16,
+   "end": 2.187
+  },
+  {
+   "char": "c",
+   "start": 2.187,
+   "end": 2.213
+  },
+  {
+   "char": "h",
+   "start": 2.213,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": "p",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": "a",
+   "start": 2.32,
+   "end": 2.52
+  },
+  {
+   "char": "p",
+   "start": 2.52,
+   "end": 2.72
+  },
+  {
+   "char": "p",
+   "start": 2.72,
+   "end": 2.92
+  },
+  {
+   "char": "a",
+   "start": 2.92,
+   "end": 3.12
+  },
+  {
+   "char": ":",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": " ",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": "d",
+   "start": 3.2,
+   "end": 3.32
+  },
+  {
+   "char": "r",
+   "start": 3.32,
+   "end": 3.35
+  },
+  {
+   "char": "o",
+   "start": 3.35,
+   "end": 3.38
+  },
+  {
+   "char": "t",
+   "start": 3.38,
+   "end": 3.41
+  },
+  {
+   "char": "t",
+   "start": 3.41,
+   "end": 3.44
+  },
+  {
+   "char": "n",
+   "start": 3.44,
+   "end": 3.48
+  },
+  {
+   "char": "i",
+   "start": 3.48,
+   "end": 3.52
+  },
+  {
+   "char": "n",
+   "start": 3.52,
+   "end": 3.56
+  },
+  {
+   "char": "g",
+   "start": 3.56,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.64
+  },
+  {
+   "char": "H",
+   "start": 3.64,
+   "end": 3.68
+  },
+  {
+   "char": "i",
+   "start": 3.68,
+   "end": 3.8
+  },
+  {
+   "char": "d",
+   "start": 3.8,
+   "end": 3.92
+  },
+  {
+   "char": "u",
+   "start": 3.92,
+   "end": 4.027
+  },
+  {
+   "char": "n",
+   "start": 4.027,
+   "end": 4.133
+  },
+  {
+   "char": "a",
+   "start": 4.133,
+   "end": 4.24
+  },
+  {
+   "char": " ",
+   "start": 4.24,
+   "end": 4.28
+  },
+  {
+   "char": "o",
+   "start": 4.28,
+   "end": 4.293
+  },
+  {
+   "char": "c",
+   "start": 4.293,
+   "end": 4.307
+  },
+  {
+   "char": "h",
+   "start": 4.307,
+   "end": 4.32
+  },
+  {
+   "char": " ",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "char": "k",
+   "start": 4.4,
+   "end": 4.52
+  },
+  {
+   "char": "u",
+   "start": 4.52,
+   "end": 4.56
+  },
+  {
+   "char": "n",
+   "start": 4.56,
+   "end": 4.6
+  },
+  {
+   "char": "g",
+   "start": 4.6,
+   "end": 4.64
+  },
+  {
+   "char": " ",
+   "start": 4.64,
+   "end": 4.72
+  },
+  {
+   "char": "A",
+   "start": 4.72,
+   "end": 4.8
+  },
+  {
+   "char": "g",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "char": "n",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "char": "a",
+   "start": 4.96,
+   "end": 5.013
+  },
+  {
+   "char": "r",
+   "start": 5.013,
+   "end": 5.067
+  },
+  {
+   "char": "r",
+   "start": 5.067,
+   "end": 5.12
+  },
+  {
+   "char": ".",
+   "start": 5.12,
+   "end": 5.76
+  }
+ ],
+ "audio": "tts/96f338580b48b6c61e9a.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:43.301Z"
+}

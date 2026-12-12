@@ -1,0 +1,42 @@
+{
+ "key": "27c649690db02ad69815",
+ "text": "Pulka!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 0.9926530612244898,
+ "timings": [
+  {
+   "char": "P",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "u",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "l",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "k",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "a",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "!",
+   "start": 0.56,
+   "end": 0.96
+  }
+ ],
+ "audio": "tts/27c649690db02ad69815.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:16.543Z"
+}

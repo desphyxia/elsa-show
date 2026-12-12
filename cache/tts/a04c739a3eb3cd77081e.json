@@ -1,0 +1,42 @@
+{
+ "key": "a04c739a3eb3cd77081e",
+ "text": "Ååååh…",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.2277551020408164,
+ "timings": [
+  {
+   "char": "Å",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "char": "å",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "å",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "å",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "h",
+   "start": 0.56,
+   "end": 0.96
+  },
+  {
+   "char": "…",
+   "start": 0.96,
+   "end": 1.2
+  }
+ ],
+ "audio": "tts/a04c739a3eb3cd77081e.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:47.845Z"
+}

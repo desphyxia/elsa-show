@@ -1,0 +1,192 @@
+{
+ "key": "17ff9665f295d1d00535",
+ "text": "Någonstans i gröten finns en mandel.",
+ "voice": "Matilda",
+ "model": "eleven_v4",
+ "durationSec": 3.1608163265306124,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "å",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "g",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "o",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "n",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "s",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "t",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "a",
+   "start": 0.56,
+   "end": 0.613
+  },
+  {
+   "char": "n",
+   "start": 0.613,
+   "end": 0.667
+  },
+  {
+   "char": "s",
+   "start": 0.667,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "i",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "g",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "r",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "ö",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": "t",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "e",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "n",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "f",
+   "start": 1.52,
+   "end": 1.547
+  },
+  {
+   "char": "i",
+   "start": 1.547,
+   "end": 1.573
+  },
+  {
+   "char": "n",
+   "start": 1.573,
+   "end": 1.6
+  },
+  {
+   "char": "n",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "s",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "e",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "n",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "m",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "a",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "n",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "d",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "e",
+   "start": 2.24,
+   "end": 2.36
+  },
+  {
+   "char": "l",
+   "start": 2.36,
+   "end": 2.48
+  },
+  {
+   "char": ".",
+   "start": 2.48,
+   "end": 3.12
+  }
+ ],
+ "audio": "tts/17ff9665f295d1d00535.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:11.312Z"
+}

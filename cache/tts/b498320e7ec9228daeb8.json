@@ -1,0 +1,282 @@
+{
+ "key": "b498320e7ec9228daeb8",
+ "text": "Kan du se spåren? De glittrade hela vägen in i skogen.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.48,
+ "timings": [
+  {
+   "char": "K",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "n",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "d",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "u",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.44
+  },
+  {
+   "char": "s",
+   "start": 0.44,
+   "end": 0.5
+  },
+  {
+   "char": "e",
+   "start": 0.5,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "s",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "p",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": "å",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "char": "r",
+   "start": 0.88,
+   "end": 0.987
+  },
+  {
+   "char": "e",
+   "start": 0.987,
+   "end": 1.093
+  },
+  {
+   "char": "n",
+   "start": 1.093,
+   "end": 1.2
+  },
+  {
+   "char": "?",
+   "start": 1.2,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "D",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "e",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "g",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "l",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "i",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "t",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "t",
+   "start": 2.16,
+   "end": 2.224
+  },
+  {
+   "char": "r",
+   "start": 2.224,
+   "end": 2.288
+  },
+  {
+   "char": "a",
+   "start": 2.288,
+   "end": 2.352
+  },
+  {
+   "char": "d",
+   "start": 2.352,
+   "end": 2.416
+  },
+  {
+   "char": "e",
+   "start": 2.416,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "h",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "e",
+   "start": 2.64,
+   "end": 2.747
+  },
+  {
+   "char": "l",
+   "start": 2.747,
+   "end": 2.853
+  },
+  {
+   "char": "a",
+   "start": 2.853,
+   "end": 2.96
+  },
+  {
+   "char": " ",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "v",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "ä",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "g",
+   "start": 3.2,
+   "end": 3.253
+  },
+  {
+   "char": "e",
+   "start": 3.253,
+   "end": 3.307
+  },
+  {
+   "char": "n",
+   "start": 3.307,
+   "end": 3.36
+  },
+  {
+   "char": " ",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "i",
+   "start": 3.44,
+   "end": 3.48
+  },
+  {
+   "char": "n",
+   "start": 3.48,
+   "end": 3.52
+  },
+  {
+   "char": " ",
+   "start": 3.52,
+   "end": 3.56
+  },
+  {
+   "char": "i",
+   "start": 3.56,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "s",
+   "start": 3.68,
+   "end": 3.72
+  },
+  {
+   "char": "k",
+   "start": 3.72,
+   "end": 3.76
+  },
+  {
+   "char": "o",
+   "start": 3.76,
+   "end": 3.86
+  },
+  {
+   "char": "g",
+   "start": 3.86,
+   "end": 3.96
+  },
+  {
+   "char": "e",
+   "start": 3.96,
+   "end": 4.06
+  },
+  {
+   "char": "n",
+   "start": 4.06,
+   "end": 4.16
+  },
+  {
+   "char": ".",
+   "start": 4.16,
+   "end": 4.48
+  }
+ ],
+ "audio": "tts/b498320e7ec9228daeb8.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:58.251Z"
+}

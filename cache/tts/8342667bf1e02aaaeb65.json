@@ -1,0 +1,182 @@
+{
+ "key": "8342667bf1e02aaaeb65",
+ "text": "Men Olof! Då har ju du ingen näsa!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.3959183673469386,
+ "timings": [
+  {
+   "char": "M",
+   "start": 0,
+   "end": 0.213
+  },
+  {
+   "char": "e",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "char": "n",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "O",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "l",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "char": "o",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "char": "f",
+   "start": 0.88,
+   "end": 1.12
+  },
+  {
+   "char": "!",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "char": "D",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "å",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": " ",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": "h",
+   "start": 1.6,
+   "end": 1.627
+  },
+  {
+   "char": "a",
+   "start": 1.627,
+   "end": 1.653
+  },
+  {
+   "char": "r",
+   "start": 1.653,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "j",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "u",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "d",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "u",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.16
+  },
+  {
+   "char": "i",
+   "start": 2.16,
+   "end": 2.192
+  },
+  {
+   "char": "n",
+   "start": 2.192,
+   "end": 2.224
+  },
+  {
+   "char": "g",
+   "start": 2.224,
+   "end": 2.256
+  },
+  {
+   "char": "e",
+   "start": 2.256,
+   "end": 2.288
+  },
+  {
+   "char": "n",
+   "start": 2.288,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "n",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "ä",
+   "start": 2.48,
+   "end": 2.72
+  },
+  {
+   "char": "s",
+   "start": 2.72,
+   "end": 2.92
+  },
+  {
+   "char": "a",
+   "start": 2.92,
+   "end": 3.12
+  },
+  {
+   "char": "!",
+   "start": 3.12,
+   "end": 3.36
+  }
+ ],
+ "audio": "tts/8342667bf1e02aaaeb65.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:09.834Z"
+}

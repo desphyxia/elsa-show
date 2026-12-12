@@ -1,0 +1,337 @@
+{
+ "key": "754015cbad594872ea3f",
+ "text": "Det här är Olof. Olof är en snögubbe. Och Olof sover fortfarande.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 6.191020408163265,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.027
+  },
+  {
+   "char": "e",
+   "start": 0.027,
+   "end": 0.053
+  },
+  {
+   "char": "t",
+   "start": 0.053,
+   "end": 0.08
+  },
+  {
+   "char": " ",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "h",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "ä",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "r",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "O",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "char": "l",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "char": "o",
+   "start": 0.84,
+   "end": 0.96
+  },
+  {
+   "char": "f",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": ".",
+   "start": 1.04,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "O",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "char": "l",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "o",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "f",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "ä",
+   "start": 2.16,
+   "end": 2.18
+  },
+  {
+   "char": "r",
+   "start": 2.18,
+   "end": 2.2
+  },
+  {
+   "char": " ",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "char": "e",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "n",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "s",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "n",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "ö",
+   "start": 2.64,
+   "end": 2.76
+  },
+  {
+   "char": "g",
+   "start": 2.76,
+   "end": 2.88
+  },
+  {
+   "char": "u",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "b",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "b",
+   "start": 2.96,
+   "end": 3.08
+  },
+  {
+   "char": "e",
+   "start": 3.08,
+   "end": 3.2
+  },
+  {
+   "char": ".",
+   "start": 3.2,
+   "end": 3.68
+  },
+  {
+   "char": " ",
+   "start": 3.68,
+   "end": 3.72
+  },
+  {
+   "char": "O",
+   "start": 3.72,
+   "end": 3.76
+  },
+  {
+   "char": "c",
+   "start": 3.76,
+   "end": 3.8
+  },
+  {
+   "char": "h",
+   "start": 3.8,
+   "end": 3.84
+  },
+  {
+   "char": " ",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "char": "O",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "l",
+   "start": 4,
+   "end": 4.12
+  },
+  {
+   "char": "o",
+   "start": 4.12,
+   "end": 4.24
+  },
+  {
+   "char": "f",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "char": " ",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "char": "s",
+   "start": 4.4,
+   "end": 4.52
+  },
+  {
+   "char": "o",
+   "start": 4.52,
+   "end": 4.64
+  },
+  {
+   "char": "v",
+   "start": 4.64,
+   "end": 4.693
+  },
+  {
+   "char": "e",
+   "start": 4.693,
+   "end": 4.747
+  },
+  {
+   "char": "r",
+   "start": 4.747,
+   "end": 4.8
+  },
+  {
+   "char": " ",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "char": "f",
+   "start": 4.88,
+   "end": 4.94
+  },
+  {
+   "char": "o",
+   "start": 4.94,
+   "end": 5
+  },
+  {
+   "char": "r",
+   "start": 5,
+   "end": 5.06
+  },
+  {
+   "char": "t",
+   "start": 5.06,
+   "end": 5.12
+  },
+  {
+   "char": "f",
+   "start": 5.12,
+   "end": 5.173
+  },
+  {
+   "char": "a",
+   "start": 5.173,
+   "end": 5.227
+  },
+  {
+   "char": "r",
+   "start": 5.227,
+   "end": 5.28
+  },
+  {
+   "char": "a",
+   "start": 5.28,
+   "end": 5.36
+  },
+  {
+   "char": "n",
+   "start": 5.36,
+   "end": 5.44
+  },
+  {
+   "char": "d",
+   "start": 5.44,
+   "end": 5.52
+  },
+  {
+   "char": "e",
+   "start": 5.52,
+   "end": 5.6
+  },
+  {
+   "char": ".",
+   "start": 5.6,
+   "end": 6.16
+  }
+ ],
+ "audio": "tts/754015cbad594872ea3f.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:32:55.808Z"
+}

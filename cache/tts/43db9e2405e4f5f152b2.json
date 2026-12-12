@@ -1,0 +1,197 @@
+{
+ "key": "43db9e2405e4f5f152b2",
+ "text": "Jag har bara ätit mina egna morötter.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 2.7689795918367346,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "g",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "h",
+   "start": 0.24,
+   "end": 0.267
+  },
+  {
+   "char": "a",
+   "start": 0.267,
+   "end": 0.293
+  },
+  {
+   "char": "r",
+   "start": 0.293,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "b",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "a",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "r",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "a",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "ä",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "t",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": "i",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "t",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.08
+  },
+  {
+   "char": "m",
+   "start": 1.08,
+   "end": 1.11
+  },
+  {
+   "char": "i",
+   "start": 1.11,
+   "end": 1.14
+  },
+  {
+   "char": "n",
+   "start": 1.14,
+   "end": 1.17
+  },
+  {
+   "char": "a",
+   "start": 1.17,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "e",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "g",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "n",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.72
+  },
+  {
+   "char": "m",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "o",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "r",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": "ö",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "t",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "t",
+   "start": 2,
+   "end": 2.213
+  },
+  {
+   "char": "e",
+   "start": 2.213,
+   "end": 2.427
+  },
+  {
+   "char": "r",
+   "start": 2.427,
+   "end": 2.64
+  },
+  {
+   "char": ".",
+   "start": 2.64,
+   "end": 2.72
+  }
+ ],
+ "audio": "tts/43db9e2405e4f5f152b2.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:32.896Z"
+}

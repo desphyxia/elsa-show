@@ -1,0 +1,217 @@
+{
+ "key": "3169f1aebe6c0b709eb7",
+ "text": "Vill du också andas med Elsa? In… och ut.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.675918367346939,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "i",
+   "start": 0.08,
+   "end": 0.107
+  },
+  {
+   "char": "l",
+   "start": 0.107,
+   "end": 0.133
+  },
+  {
+   "char": "l",
+   "start": 0.133,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "d",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "u",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "o",
+   "start": 0.4,
+   "end": 0.46
+  },
+  {
+   "char": "c",
+   "start": 0.46,
+   "end": 0.52
+  },
+  {
+   "char": "k",
+   "start": 0.52,
+   "end": 0.58
+  },
+  {
+   "char": "s",
+   "start": 0.58,
+   "end": 0.64
+  },
+  {
+   "char": "å",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "a",
+   "start": 0.8,
+   "end": 0.864
+  },
+  {
+   "char": "n",
+   "start": 0.864,
+   "end": 0.928
+  },
+  {
+   "char": "d",
+   "start": 0.928,
+   "end": 0.992
+  },
+  {
+   "char": "a",
+   "start": 0.992,
+   "end": 1.056
+  },
+  {
+   "char": "s",
+   "start": 1.056,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "m",
+   "start": 1.2,
+   "end": 1.227
+  },
+  {
+   "char": "e",
+   "start": 1.227,
+   "end": 1.253
+  },
+  {
+   "char": "d",
+   "start": 1.253,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "E",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": "l",
+   "start": 1.36,
+   "end": 1.467
+  },
+  {
+   "char": "s",
+   "start": 1.467,
+   "end": 1.573
+  },
+  {
+   "char": "a",
+   "start": 1.573,
+   "end": 1.68
+  },
+  {
+   "char": "?",
+   "start": 1.68,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "I",
+   "start": 2.4,
+   "end": 2.6
+  },
+  {
+   "char": "n",
+   "start": 2.6,
+   "end": 2.8
+  },
+  {
+   "char": "…",
+   "start": 2.8,
+   "end": 3.68
+  },
+  {
+   "char": " ",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": "o",
+   "start": 3.76,
+   "end": 3.787
+  },
+  {
+   "char": "c",
+   "start": 3.787,
+   "end": 3.813
+  },
+  {
+   "char": "h",
+   "start": 3.813,
+   "end": 3.84
+  },
+  {
+   "char": " ",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "char": "u",
+   "start": 3.92,
+   "end": 4.12
+  },
+  {
+   "char": "t",
+   "start": 4.12,
+   "end": 4.32
+  },
+  {
+   "char": ".",
+   "start": 4.32,
+   "end": 4.64
+  }
+ ],
+ "audio": "tts/3169f1aebe6c0b709eb7.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:48.718Z"
+}

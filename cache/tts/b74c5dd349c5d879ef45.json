@@ -1,0 +1,192 @@
+{
+ "key": "b74c5dd349c5d879ef45",
+ "text": "Jag har inga händer. Jag har pinnar.",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 3.3959183673469386,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "g",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.28
+  },
+  {
+   "char": "h",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "a",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "r",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "i",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "n",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "g",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "a",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "h",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "ä",
+   "start": 0.96,
+   "end": 1.056
+  },
+  {
+   "char": "n",
+   "start": 1.056,
+   "end": 1.152
+  },
+  {
+   "char": "d",
+   "start": 1.152,
+   "end": 1.248
+  },
+  {
+   "char": "e",
+   "start": 1.248,
+   "end": 1.344
+  },
+  {
+   "char": "r",
+   "start": 1.344,
+   "end": 1.44
+  },
+  {
+   "char": ".",
+   "start": 1.44,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "J",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "a",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "g",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.2
+  },
+  {
+   "char": "h",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "char": "a",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": "r",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "p",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": "i",
+   "start": 2.4,
+   "end": 2.507
+  },
+  {
+   "char": "n",
+   "start": 2.507,
+   "end": 2.613
+  },
+  {
+   "char": "n",
+   "start": 2.613,
+   "end": 2.72
+  },
+  {
+   "char": "a",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "r",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": ".",
+   "start": 2.88,
+   "end": 3.36
+  }
+ ],
+ "audio": "tts/b74c5dd349c5d879ef45.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:14.859Z"
+}

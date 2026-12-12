@@ -1,0 +1,162 @@
+{
+ "key": "cca428a1d557088acfd3",
+ "text": "Och så gick de hem genom snön.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 2.507755102040816,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "c",
+   "start": 0.08,
+   "end": 0.1
+  },
+  {
+   "char": "h",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "char": " ",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "s",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "å",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "g",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "i",
+   "start": 0.4,
+   "end": 0.427
+  },
+  {
+   "char": "c",
+   "start": 0.427,
+   "end": 0.453
+  },
+  {
+   "char": "k",
+   "start": 0.453,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "d",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "e",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "h",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "e",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "m",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "g",
+   "start": 1.04,
+   "end": 1.093
+  },
+  {
+   "char": "e",
+   "start": 1.093,
+   "end": 1.147
+  },
+  {
+   "char": "n",
+   "start": 1.147,
+   "end": 1.2
+  },
+  {
+   "char": "o",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "m",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "s",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "n",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "ö",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "char": "n",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "char": ".",
+   "start": 1.84,
+   "end": 2.48
+  }
+ ],
+ "audio": "tts/cca428a1d557088acfd3.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:39.319Z"
+}

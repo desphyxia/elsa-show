@@ -1,0 +1,297 @@
+{
+ "key": "e851803f199c77957aa9",
+ "text": "Och jag åkte på en isbro. Och jag fick en snöhare-kompis!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 4.989387755102041,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "c",
+   "start": 0.08,
+   "end": 0.1
+  },
+  {
+   "char": "h",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "char": " ",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "j",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "a",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "g",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "å",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "k",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "t",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "e",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.747
+  },
+  {
+   "char": "p",
+   "start": 0.747,
+   "end": 0.773
+  },
+  {
+   "char": "å",
+   "start": 0.773,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "n",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "i",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": "s",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "char": "b",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "char": "r",
+   "start": 1.6,
+   "end": 1.84
+  },
+  {
+   "char": "o",
+   "start": 1.84,
+   "end": 2.08
+  },
+  {
+   "char": ".",
+   "start": 2.08,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "O",
+   "start": 2.4,
+   "end": 2.427
+  },
+  {
+   "char": "c",
+   "start": 2.427,
+   "end": 2.44
+  },
+  {
+   "char": "h",
+   "start": 2.44,
+   "end": 2.453
+  },
+  {
+   "char": " ",
+   "start": 2.453,
+   "end": 2.48
+  },
+  {
+   "char": "j",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "a",
+   "start": 2.56,
+   "end": 2.6
+  },
+  {
+   "char": "g",
+   "start": 2.6,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": "f",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": "i",
+   "start": 2.72,
+   "end": 2.747
+  },
+  {
+   "char": "c",
+   "start": 2.747,
+   "end": 2.773
+  },
+  {
+   "char": "k",
+   "start": 2.773,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "e",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "n",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": " ",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "s",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "n",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "ö",
+   "start": 3.2,
+   "end": 3.36
+  },
+  {
+   "char": "h",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "a",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "r",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": "e",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "-",
+   "start": 3.68,
+   "end": 3.72
+  },
+  {
+   "char": "k",
+   "start": 3.72,
+   "end": 3.76
+  },
+  {
+   "char": "o",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "char": "m",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "char": "p",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "i",
+   "start": 4,
+   "end": 4.32
+  },
+  {
+   "char": "s",
+   "start": 4.32,
+   "end": 4.64
+  },
+  {
+   "char": "!",
+   "start": 4.64,
+   "end": 4.96
+  }
+ ],
+ "audio": "tts/e851803f199c77957aa9.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:26.962Z"
+}

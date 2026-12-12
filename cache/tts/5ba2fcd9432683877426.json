@@ -1,0 +1,287 @@
+{
+ "key": "5ba2fcd9432683877426",
+ "text": "Det är morgon på Snökullen. Allt är vitt och glittrigt.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.284081632653061,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.107
+  },
+  {
+   "char": "e",
+   "start": 0.107,
+   "end": 0.133
+  },
+  {
+   "char": "t",
+   "start": 0.133,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "m",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "o",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "r",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "g",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "o",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "n",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "p",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "å",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "S",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "n",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": "ö",
+   "start": 1.12,
+   "end": 1.24
+  },
+  {
+   "char": "k",
+   "start": 1.24,
+   "end": 1.36
+  },
+  {
+   "char": "u",
+   "start": 1.36,
+   "end": 1.424
+  },
+  {
+   "char": "l",
+   "start": 1.424,
+   "end": 1.488
+  },
+  {
+   "char": "l",
+   "start": 1.488,
+   "end": 1.552
+  },
+  {
+   "char": "e",
+   "start": 1.552,
+   "end": 1.616
+  },
+  {
+   "char": "n",
+   "start": 1.616,
+   "end": 1.68
+  },
+  {
+   "char": ".",
+   "start": 1.68,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "A",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": "l",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "l",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": "t",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "ä",
+   "start": 2.56,
+   "end": 2.6
+  },
+  {
+   "char": "r",
+   "start": 2.6,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "v",
+   "start": 2.72,
+   "end": 2.92
+  },
+  {
+   "char": "i",
+   "start": 2.92,
+   "end": 2.987
+  },
+  {
+   "char": "t",
+   "start": 2.987,
+   "end": 3.053
+  },
+  {
+   "char": "t",
+   "start": 3.053,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "o",
+   "start": 3.16,
+   "end": 3.173
+  },
+  {
+   "char": "c",
+   "start": 3.173,
+   "end": 3.187
+  },
+  {
+   "char": "h",
+   "start": 3.187,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "g",
+   "start": 3.28,
+   "end": 3.32
+  },
+  {
+   "char": "l",
+   "start": 3.32,
+   "end": 3.36
+  },
+  {
+   "char": "i",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "t",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "t",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": "r",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "i",
+   "start": 3.68,
+   "end": 3.787
+  },
+  {
+   "char": "g",
+   "start": 3.787,
+   "end": 3.893
+  },
+  {
+   "char": "t",
+   "start": 3.893,
+   "end": 4
+  },
+  {
+   "char": ".",
+   "start": 4,
+   "end": 4.24
+  }
+ ],
+ "audio": "tts/5ba2fcd9432683877426.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:32:52.327Z"
+}

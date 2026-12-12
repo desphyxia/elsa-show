@@ -1,0 +1,117 @@
+{
+ "key": "3a8d949dccb8633b2d7a",
+ "text": "…Vart någon har gått.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 1.8024489795918368,
+ "timings": [
+  {
+   "char": "…",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "V",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "a",
+   "start": 0.16,
+   "end": 0.187
+  },
+  {
+   "char": "r",
+   "start": 0.187,
+   "end": 0.213
+  },
+  {
+   "char": "t",
+   "start": 0.213,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "n",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "å",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "g",
+   "start": 0.4,
+   "end": 0.453
+  },
+  {
+   "char": "o",
+   "start": 0.453,
+   "end": 0.507
+  },
+  {
+   "char": "n",
+   "start": 0.507,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "h",
+   "start": 0.64,
+   "end": 0.667
+  },
+  {
+   "char": "a",
+   "start": 0.667,
+   "end": 0.693
+  },
+  {
+   "char": "r",
+   "start": 0.693,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "g",
+   "start": 0.8,
+   "end": 0.84
+  },
+  {
+   "char": "å",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "char": "t",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "char": "t",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": ".",
+   "start": 1.2,
+   "end": 1.76
+  }
+ ],
+ "audio": "tts/3a8d949dccb8633b2d7a.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:22.462Z"
+}

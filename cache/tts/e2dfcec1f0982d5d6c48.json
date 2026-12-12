@@ -1,0 +1,172 @@
+{
+ "key": "e2dfcec1f0982d5d6c48",
+ "text": "Anna tänker inte. Anna springer.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 3.239183673469388,
+ "timings": [
+  {
+   "char": "A",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "n",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "a",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "t",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "ä",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "n",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "k",
+   "start": 0.64,
+   "end": 0.693
+  },
+  {
+   "char": "e",
+   "start": 0.693,
+   "end": 0.747
+  },
+  {
+   "char": "r",
+   "start": 0.747,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 1
+  },
+  {
+   "char": "i",
+   "start": 1,
+   "end": 1.05
+  },
+  {
+   "char": "n",
+   "start": 1.05,
+   "end": 1.1
+  },
+  {
+   "char": "t",
+   "start": 1.1,
+   "end": 1.15
+  },
+  {
+   "char": "e",
+   "start": 1.15,
+   "end": 1.2
+  },
+  {
+   "char": ".",
+   "start": 1.2,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "A",
+   "start": 1.68,
+   "end": 1.74
+  },
+  {
+   "char": "n",
+   "start": 1.74,
+   "end": 1.8
+  },
+  {
+   "char": "n",
+   "start": 1.8,
+   "end": 1.86
+  },
+  {
+   "char": "a",
+   "start": 1.86,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "s",
+   "start": 2,
+   "end": 2.067
+  },
+  {
+   "char": "p",
+   "start": 2.067,
+   "end": 2.133
+  },
+  {
+   "char": "r",
+   "start": 2.133,
+   "end": 2.2
+  },
+  {
+   "char": "i",
+   "start": 2.2,
+   "end": 2.267
+  },
+  {
+   "char": "n",
+   "start": 2.267,
+   "end": 2.333
+  },
+  {
+   "char": "g",
+   "start": 2.333,
+   "end": 2.4
+  },
+  {
+   "char": "e",
+   "start": 2.4,
+   "end": 2.52
+  },
+  {
+   "char": "r",
+   "start": 2.52,
+   "end": 2.64
+  },
+  {
+   "char": ".",
+   "start": 2.64,
+   "end": 3.2
+  }
+ ],
+ "audio": "tts/e2dfcec1f0982d5d6c48.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:10.647Z"
+}

@@ -1,0 +1,107 @@
+{
+ "key": "91754afd6b5b12a3c5f5",
+ "text": "Ska vi väcka honom?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.44,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "k",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "a",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "v",
+   "start": 0.28,
+   "end": 0.3
+  },
+  {
+   "char": "i",
+   "start": 0.3,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "v",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "ä",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": "c",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "k",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "a",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "h",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": "o",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "n",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "o",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "m",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "?",
+   "start": 1.12,
+   "end": 1.44
+  }
+ ],
+ "audio": "tts/91754afd6b5b12a3c5f5.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:32:57.782Z"
+}

@@ -1,0 +1,102 @@
+{
+ "key": "7b14a75e3815545942dd",
+ "text": "Jag ska hitta den!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.5673469387755101,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "g",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "s",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "k",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "a",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "h",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": "i",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "t",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": "t",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "a",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "d",
+   "start": 0.88,
+   "end": 0.987
+  },
+  {
+   "char": "e",
+   "start": 0.987,
+   "end": 1.093
+  },
+  {
+   "char": "n",
+   "start": 1.093,
+   "end": 1.2
+  },
+  {
+   "char": "!",
+   "start": 1.2,
+   "end": 1.52
+  }
+ ],
+ "audio": "tts/7b14a75e3815545942dd.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:12.923Z"
+}

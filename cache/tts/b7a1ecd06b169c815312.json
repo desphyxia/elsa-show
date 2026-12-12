@@ -1,0 +1,42 @@
+{
+ "key": "b7a1ecd06b169c815312",
+ "text": "Ååååh…",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 1.3061224489795917,
+ "timings": [
+  {
+   "char": "Å",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "char": "å",
+   "start": 0.32,
+   "end": 0.44
+  },
+  {
+   "char": "å",
+   "start": 0.44,
+   "end": 0.56
+  },
+  {
+   "char": "å",
+   "start": 0.56,
+   "end": 0.68
+  },
+  {
+   "char": "h",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "char": "…",
+   "start": 0.8,
+   "end": 1.28
+  }
+ ],
+ "audio": "tts/b7a1ecd06b169c815312.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:48.941Z"
+}

@@ -1,0 +1,132 @@
+{
+ "key": "d93a83d7aeebb4ac3c76",
+ "text": "Ser jag ut som en kotte?",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.115918367346939,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "e",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "r",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "j",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "a",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "g",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "u",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "t",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "s",
+   "start": 0.72,
+   "end": 0.747
+  },
+  {
+   "char": "o",
+   "start": 0.747,
+   "end": 0.773
+  },
+  {
+   "char": "m",
+   "start": 0.773,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "n",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "k",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "o",
+   "start": 1.04,
+   "end": 1.16
+  },
+  {
+   "char": "t",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
+   "char": "t",
+   "start": 1.28,
+   "end": 1.4
+  },
+  {
+   "char": "e",
+   "start": 1.4,
+   "end": 1.52
+  },
+  {
+   "char": "?",
+   "start": 1.52,
+   "end": 2.08
+  }
+ ],
+ "audio": "tts/d93a83d7aeebb4ac3c76.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:12.712Z"
+}

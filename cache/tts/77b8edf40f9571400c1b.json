@@ -1,0 +1,122 @@
+{
+ "key": "77b8edf40f9571400c1b",
+ "text": "Olof… var är din näsa?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.56,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "l",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "o",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "f",
+   "start": 0.32,
+   "end": 0.64
+  },
+  {
+   "char": "…",
+   "start": 0.64,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": "v",
+   "start": 1.2,
+   "end": 1.253
+  },
+  {
+   "char": "a",
+   "start": 1.253,
+   "end": 1.307
+  },
+  {
+   "char": "r",
+   "start": 1.307,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "ä",
+   "start": 1.44,
+   "end": 1.46
+  },
+  {
+   "char": "r",
+   "start": 1.46,
+   "end": 1.48
+  },
+  {
+   "char": " ",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "d",
+   "start": 1.52,
+   "end": 1.573
+  },
+  {
+   "char": "i",
+   "start": 1.573,
+   "end": 1.627
+  },
+  {
+   "char": "n",
+   "start": 1.627,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "n",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "ä",
+   "start": 1.76,
+   "end": 2
+  },
+  {
+   "char": "s",
+   "start": 2,
+   "end": 2.12
+  },
+  {
+   "char": "a",
+   "start": 2.12,
+   "end": 2.24
+  },
+  {
+   "char": "?",
+   "start": 2.24,
+   "end": 2.56
+  }
+ ],
+ "audio": "tts/77b8edf40f9571400c1b.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:02.233Z"
+}

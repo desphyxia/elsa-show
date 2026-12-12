@@ -1,0 +1,312 @@
+{
+ "key": "40a38109deb3ea819742",
+ "text": "Jag önskar… att vi firar jul tillsammans, allihop, varje år.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 5.36,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "g",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ö",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "s",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "k",
+   "start": 0.56,
+   "end": 0.827
+  },
+  {
+   "char": "a",
+   "start": 0.827,
+   "end": 1.093
+  },
+  {
+   "char": "r",
+   "start": 1.093,
+   "end": 1.36
+  },
+  {
+   "char": "…",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.547
+  },
+  {
+   "char": "t",
+   "start": 1.547,
+   "end": 1.573
+  },
+  {
+   "char": "t",
+   "start": 1.573,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "v",
+   "start": 1.64,
+   "end": 1.66
+  },
+  {
+   "char": "i",
+   "start": 1.66,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "f",
+   "start": 1.76,
+   "end": 1.813
+  },
+  {
+   "char": "i",
+   "start": 1.813,
+   "end": 1.867
+  },
+  {
+   "char": "r",
+   "start": 1.867,
+   "end": 1.92
+  },
+  {
+   "char": "a",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "r",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "char": "j",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "char": "u",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "l",
+   "start": 2.28,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "t",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "i",
+   "start": 2.56,
+   "end": 2.58
+  },
+  {
+   "char": "l",
+   "start": 2.58,
+   "end": 2.6
+  },
+  {
+   "char": "l",
+   "start": 2.6,
+   "end": 2.62
+  },
+  {
+   "char": "s",
+   "start": 2.62,
+   "end": 2.64
+  },
+  {
+   "char": "a",
+   "start": 2.64,
+   "end": 2.693
+  },
+  {
+   "char": "m",
+   "start": 2.693,
+   "end": 2.747
+  },
+  {
+   "char": "m",
+   "start": 2.747,
+   "end": 2.8
+  },
+  {
+   "char": "a",
+   "start": 2.8,
+   "end": 2.96
+  },
+  {
+   "char": "n",
+   "start": 2.96,
+   "end": 3.12
+  },
+  {
+   "char": "s",
+   "start": 3.12,
+   "end": 3.28
+  },
+  {
+   "char": ",",
+   "start": 3.28,
+   "end": 3.32
+  },
+  {
+   "char": " ",
+   "start": 3.32,
+   "end": 3.36
+  },
+  {
+   "char": "a",
+   "start": 3.36,
+   "end": 3.413
+  },
+  {
+   "char": "l",
+   "start": 3.413,
+   "end": 3.467
+  },
+  {
+   "char": "l",
+   "start": 3.467,
+   "end": 3.52
+  },
+  {
+   "char": "i",
+   "start": 3.52,
+   "end": 3.56
+  },
+  {
+   "char": "h",
+   "start": 3.56,
+   "end": 3.6
+  },
+  {
+   "char": "o",
+   "start": 3.6,
+   "end": 3.84
+  },
+  {
+   "char": "p",
+   "start": 3.84,
+   "end": 4.08
+  },
+  {
+   "char": ",",
+   "start": 4.08,
+   "end": 4.12
+  },
+  {
+   "char": " ",
+   "start": 4.12,
+   "end": 4.16
+  },
+  {
+   "char": "v",
+   "start": 4.16,
+   "end": 4.24
+  },
+  {
+   "char": "a",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "char": "r",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "char": "j",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "char": "e",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "char": " ",
+   "start": 4.56,
+   "end": 4.72
+  },
+  {
+   "char": "å",
+   "start": 4.72,
+   "end": 5
+  },
+  {
+   "char": "r",
+   "start": 5,
+   "end": 5.28
+  },
+  {
+   "char": ".",
+   "start": 5.28,
+   "end": 5.36
+  }
+ ],
+ "audio": "tts/40a38109deb3ea819742.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:19.266Z"
+}

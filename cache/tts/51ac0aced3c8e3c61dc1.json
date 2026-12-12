@@ -1,0 +1,222 @@
+{
+ "key": "51ac0aced3c8e3c61dc1",
+ "text": "Min näsa! Den sitter på en annan snögubbe!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 3.709387755102041,
+ "timings": [
+  {
+   "char": "M",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "char": "i",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "char": "n",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "n",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "ä",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "s",
+   "start": 0.56,
+   "end": 0.68
+  },
+  {
+   "char": "a",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "char": "!",
+   "start": 0.8,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "D",
+   "start": 1.28,
+   "end": 1.307
+  },
+  {
+   "char": "e",
+   "start": 1.307,
+   "end": 1.333
+  },
+  {
+   "char": "n",
+   "start": 1.333,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "s",
+   "start": 1.44,
+   "end": 1.56
+  },
+  {
+   "char": "i",
+   "start": 1.56,
+   "end": 1.584
+  },
+  {
+   "char": "t",
+   "start": 1.584,
+   "end": 1.608
+  },
+  {
+   "char": "t",
+   "start": 1.608,
+   "end": 1.632
+  },
+  {
+   "char": "e",
+   "start": 1.632,
+   "end": 1.656
+  },
+  {
+   "char": "r",
+   "start": 1.656,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.707
+  },
+  {
+   "char": "p",
+   "start": 1.707,
+   "end": 1.733
+  },
+  {
+   "char": "å",
+   "start": 1.733,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "e",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "char": "n",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "a",
+   "start": 2,
+   "end": 2.053
+  },
+  {
+   "char": "n",
+   "start": 2.053,
+   "end": 2.107
+  },
+  {
+   "char": "n",
+   "start": 2.107,
+   "end": 2.16
+  },
+  {
+   "char": "a",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "n",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "s",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "n",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": "ö",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "g",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "u",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "b",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "b",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "e",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "!",
+   "start": 2.96,
+   "end": 3.68
+  }
+ ],
+ "audio": "tts/51ac0aced3c8e3c61dc1.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:04.140Z"
+}

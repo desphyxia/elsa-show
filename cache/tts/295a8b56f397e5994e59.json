@@ -1,0 +1,307 @@
+{
+ "key": "295a8b56f397e5994e59",
+ "text": "När Elsa är lugn blir hennes magi alldeles lugn och vacker.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.911020408163266,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ä",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "r",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "E",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "l",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "s",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "a",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "ä",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "r",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "char": "l",
+   "start": 0.88,
+   "end": 0.933
+  },
+  {
+   "char": "u",
+   "start": 0.933,
+   "end": 0.987
+  },
+  {
+   "char": "g",
+   "start": 0.987,
+   "end": 1.04
+  },
+  {
+   "char": "n",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "char": "b",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "l",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": "i",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "r",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "h",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": "e",
+   "start": 1.6,
+   "end": 1.648
+  },
+  {
+   "char": "n",
+   "start": 1.648,
+   "end": 1.696
+  },
+  {
+   "char": "n",
+   "start": 1.696,
+   "end": 1.744
+  },
+  {
+   "char": "e",
+   "start": 1.744,
+   "end": 1.792
+  },
+  {
+   "char": "s",
+   "start": 1.792,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.96
+  },
+  {
+   "char": "m",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "a",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "g",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": "i",
+   "start": 2.08,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "a",
+   "start": 2.4,
+   "end": 2.453
+  },
+  {
+   "char": "l",
+   "start": 2.453,
+   "end": 2.507
+  },
+  {
+   "char": "l",
+   "start": 2.507,
+   "end": 2.56
+  },
+  {
+   "char": "d",
+   "start": 2.56,
+   "end": 2.6
+  },
+  {
+   "char": "e",
+   "start": 2.6,
+   "end": 2.64
+  },
+  {
+   "char": "l",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "e",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "s",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "l",
+   "start": 2.96,
+   "end": 3.067
+  },
+  {
+   "char": "u",
+   "start": 3.067,
+   "end": 3.173
+  },
+  {
+   "char": "g",
+   "start": 3.173,
+   "end": 3.28
+  },
+  {
+   "char": "n",
+   "start": 3.28,
+   "end": 3.44
+  },
+  {
+   "char": " ",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "o",
+   "start": 3.52,
+   "end": 3.547
+  },
+  {
+   "char": "c",
+   "start": 3.547,
+   "end": 3.573
+  },
+  {
+   "char": "h",
+   "start": 3.573,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "v",
+   "start": 3.68,
+   "end": 3.92
+  },
+  {
+   "char": "a",
+   "start": 3.92,
+   "end": 3.968
+  },
+  {
+   "char": "c",
+   "start": 3.968,
+   "end": 4.016
+  },
+  {
+   "char": "k",
+   "start": 4.016,
+   "end": 4.064
+  },
+  {
+   "char": "e",
+   "start": 4.064,
+   "end": 4.112
+  },
+  {
+   "char": "r",
+   "start": 4.112,
+   "end": 4.16
+  },
+  {
+   "char": ".",
+   "start": 4.16,
+   "end": 4.88
+  }
+ ],
+ "audio": "tts/295a8b56f397e5994e59.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:51.156Z"
+}

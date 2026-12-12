@@ -1,0 +1,282 @@
+{
+ "key": "c85c434df244d065f708",
+ "text": "En vän behöver en näsa mer än jag behöver en julmorot.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 4.08,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "n",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "v",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ä",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "b",
+   "start": 0.56,
+   "end": 0.587
+  },
+  {
+   "char": "e",
+   "start": 0.587,
+   "end": 0.613
+  },
+  {
+   "char": "h",
+   "start": 0.613,
+   "end": 0.64
+  },
+  {
+   "char": "ö",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "v",
+   "start": 0.72,
+   "end": 0.747
+  },
+  {
+   "char": "e",
+   "start": 0.747,
+   "end": 0.773
+  },
+  {
+   "char": "r",
+   "start": 0.773,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "n",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "n",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": "ä",
+   "start": 1.12,
+   "end": 1.44
+  },
+  {
+   "char": "s",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "m",
+   "start": 1.68,
+   "end": 1.733
+  },
+  {
+   "char": "e",
+   "start": 1.733,
+   "end": 1.787
+  },
+  {
+   "char": "r",
+   "start": 1.787,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "ä",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "n",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "j",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": "a",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "g",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "b",
+   "start": 2.32,
+   "end": 2.347
+  },
+  {
+   "char": "e",
+   "start": 2.347,
+   "end": 2.373
+  },
+  {
+   "char": "h",
+   "start": 2.373,
+   "end": 2.4
+  },
+  {
+   "char": "ö",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "v",
+   "start": 2.48,
+   "end": 2.507
+  },
+  {
+   "char": "e",
+   "start": 2.507,
+   "end": 2.533
+  },
+  {
+   "char": "r",
+   "start": 2.533,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "e",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": "n",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "j",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "u",
+   "start": 2.88,
+   "end": 3
+  },
+  {
+   "char": "l",
+   "start": 3,
+   "end": 3.12
+  },
+  {
+   "char": "m",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "o",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "r",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "o",
+   "start": 3.36,
+   "end": 3.68
+  },
+  {
+   "char": "t",
+   "start": 3.68,
+   "end": 4
+  },
+  {
+   "char": ".",
+   "start": 4,
+   "end": 4.08
+  }
+ ],
+ "audio": "tts/c85c434df244d065f708.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:14.038Z"
+}

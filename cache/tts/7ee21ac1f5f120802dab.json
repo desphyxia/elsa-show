@@ -1,0 +1,102 @@
+{
+ "key": "7ee21ac1f5f120802dab",
+ "text": "Och fler morötter.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 1.76,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "c",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "h",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "f",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "l",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "e",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "r",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "m",
+   "start": 0.64,
+   "end": 0.747
+  },
+  {
+   "char": "o",
+   "start": 0.747,
+   "end": 0.853
+  },
+  {
+   "char": "r",
+   "start": 0.853,
+   "end": 0.96
+  },
+  {
+   "char": "ö",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "t",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "t",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "e",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "r",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": ".",
+   "start": 1.36,
+   "end": 1.76
+  }
+ ],
+ "audio": "tts/7ee21ac1f5f120802dab.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:19.832Z"
+}

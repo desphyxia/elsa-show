@@ -1,0 +1,267 @@
+{
+ "key": "e26e4b08a2212a2a4771",
+ "text": "Tänk om det blir fel? Tänk om vi aldrig hittar den?",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 3.866122448979592,
+ "timings": [
+  {
+   "char": "T",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ä",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "n",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "k",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "o",
+   "start": 0.28,
+   "end": 0.3
+  },
+  {
+   "char": "m",
+   "start": 0.3,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "d",
+   "start": 0.36,
+   "end": 0.373
+  },
+  {
+   "char": "e",
+   "start": 0.373,
+   "end": 0.387
+  },
+  {
+   "char": "t",
+   "start": 0.387,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "b",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "l",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "r",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "f",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "char": "l",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": "?",
+   "start": 1.2,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "T",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": "ä",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "n",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "k",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": " ",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": "o",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "char": "m",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "v",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "i",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "a",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "l",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "d",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "r",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": "i",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "g",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "char": "h",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "char": "i",
+   "start": 2.56,
+   "end": 2.667
+  },
+  {
+   "char": "t",
+   "start": 2.667,
+   "end": 2.773
+  },
+  {
+   "char": "t",
+   "start": 2.773,
+   "end": 2.88
+  },
+  {
+   "char": "a",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "r",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": " ",
+   "start": 2.96,
+   "end": 3.12
+  },
+  {
+   "char": "d",
+   "start": 3.12,
+   "end": 3.173
+  },
+  {
+   "char": "e",
+   "start": 3.173,
+   "end": 3.227
+  },
+  {
+   "char": "n",
+   "start": 3.227,
+   "end": 3.28
+  },
+  {
+   "char": "?",
+   "start": 3.28,
+   "end": 3.84
+  }
+ ],
+ "audio": "tts/e26e4b08a2212a2a4771.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:40.986Z"
+}

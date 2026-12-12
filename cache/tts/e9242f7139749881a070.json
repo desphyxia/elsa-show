@@ -1,0 +1,122 @@
+{
+ "key": "e9242f7139749881a070",
+ "text": "God morgon, Snökullen!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.9591836734693877,
+ "timings": [
+  {
+   "char": "G",
+   "start": 0,
+   "end": 0.107
+  },
+  {
+   "char": "o",
+   "start": 0.107,
+   "end": 0.133
+  },
+  {
+   "char": "d",
+   "start": 0.133,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "m",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "o",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "r",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "g",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "o",
+   "start": 0.48,
+   "end": 0.6
+  },
+  {
+   "char": "n",
+   "start": 0.6,
+   "end": 0.72
+  },
+  {
+   "char": ",",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "S",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "n",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": "ö",
+   "start": 0.96,
+   "end": 1.08
+  },
+  {
+   "char": "k",
+   "start": 1.08,
+   "end": 1.2
+  },
+  {
+   "char": "u",
+   "start": 1.2,
+   "end": 1.264
+  },
+  {
+   "char": "l",
+   "start": 1.264,
+   "end": 1.328
+  },
+  {
+   "char": "l",
+   "start": 1.328,
+   "end": 1.392
+  },
+  {
+   "char": "e",
+   "start": 1.392,
+   "end": 1.456
+  },
+  {
+   "char": "n",
+   "start": 1.456,
+   "end": 1.52
+  },
+  {
+   "char": "!",
+   "start": 1.52,
+   "end": 1.92
+  }
+ ],
+ "audio": "tts/e9242f7139749881a070.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:32:53.132Z"
+}

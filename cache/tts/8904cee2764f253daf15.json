@@ -1,0 +1,67 @@
+{
+ "key": "8904cee2764f253daf15",
+ "text": "Igen! Igen!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.0375510204081633,
+ "timings": [
+  {
+   "char": "I",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "g",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "char": "e",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "n",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": "!",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "I",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "char": "g",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "char": "e",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "char": "n",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "char": "!",
+   "start": 1.6,
+   "end": 2
+  }
+ ],
+ "audio": "tts/8904cee2764f253daf15.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:34.755Z"
+}

@@ -1,0 +1,122 @@
+{
+ "key": "b09d2eee02e5bf0c26ef",
+ "text": "Harspår. Snyggt, Elsa.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 2.7689795918367346,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.213
+  },
+  {
+   "char": "r",
+   "start": 0.213,
+   "end": 0.347
+  },
+  {
+   "char": "s",
+   "start": 0.347,
+   "end": 0.48
+  },
+  {
+   "char": "p",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "å",
+   "start": 0.56,
+   "end": 0.68
+  },
+  {
+   "char": "r",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "char": ".",
+   "start": 0.8,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.52
+  },
+  {
+   "char": "S",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "n",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "y",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "g",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "g",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "t",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": ",",
+   "start": 2,
+   "end": 2.027
+  },
+  {
+   "char": " ",
+   "start": 2.027,
+   "end": 2.053
+  },
+  {
+   "char": "E",
+   "start": 2.053,
+   "end": 2.08
+  },
+  {
+   "char": "l",
+   "start": 2.08,
+   "end": 2.187
+  },
+  {
+   "char": "s",
+   "start": 2.187,
+   "end": 2.293
+  },
+  {
+   "char": "a",
+   "start": 2.293,
+   "end": 2.4
+  },
+  {
+   "char": ".",
+   "start": 2.4,
+   "end": 2.72
+  }
+ ],
+ "audio": "tts/b09d2eee02e5bf0c26ef.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:56.154Z"
+}

@@ -1,0 +1,197 @@
+{
+ "key": "75109602fd403e58b682",
+ "text": "Jag kanske kan hjälpa. Med lite magi.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 2.84734693877551,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "g",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "k",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "a",
+   "start": 0.36,
+   "end": 0.384
+  },
+  {
+   "char": "n",
+   "start": 0.384,
+   "end": 0.408
+  },
+  {
+   "char": "s",
+   "start": 0.408,
+   "end": 0.432
+  },
+  {
+   "char": "k",
+   "start": 0.432,
+   "end": 0.456
+  },
+  {
+   "char": "e",
+   "start": 0.456,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "k",
+   "start": 0.56,
+   "end": 0.587
+  },
+  {
+   "char": "a",
+   "start": 0.587,
+   "end": 0.613
+  },
+  {
+   "char": "n",
+   "start": 0.613,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "h",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": "j",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "char": "ä",
+   "start": 0.84,
+   "end": 0.9
+  },
+  {
+   "char": "l",
+   "start": 0.9,
+   "end": 0.96
+  },
+  {
+   "char": "p",
+   "start": 0.96,
+   "end": 1.08
+  },
+  {
+   "char": "a",
+   "start": 1.08,
+   "end": 1.2
+  },
+  {
+   "char": ".",
+   "start": 1.2,
+   "end": 1.4
+  },
+  {
+   "char": " ",
+   "start": 1.4,
+   "end": 1.6
+  },
+  {
+   "char": "M",
+   "start": 1.6,
+   "end": 1.653
+  },
+  {
+   "char": "e",
+   "start": 1.653,
+   "end": 1.707
+  },
+  {
+   "char": "d",
+   "start": 1.707,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "l",
+   "start": 1.84,
+   "end": 1.9
+  },
+  {
+   "char": "i",
+   "start": 1.9,
+   "end": 1.96
+  },
+  {
+   "char": "t",
+   "start": 1.96,
+   "end": 2.02
+  },
+  {
+   "char": "e",
+   "start": 2.02,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.24
+  },
+  {
+   "char": "m",
+   "start": 2.24,
+   "end": 2.293
+  },
+  {
+   "char": "a",
+   "start": 2.293,
+   "end": 2.347
+  },
+  {
+   "char": "g",
+   "start": 2.347,
+   "end": 2.4
+  },
+  {
+   "char": "i",
+   "start": 2.4,
+   "end": 2.64
+  },
+  {
+   "char": ".",
+   "start": 2.64,
+   "end": 2.8
+  }
+ ],
+ "audio": "tts/75109602fd403e58b682.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:38.916Z"
+}

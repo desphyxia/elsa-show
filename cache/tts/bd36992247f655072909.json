@@ -1,0 +1,107 @@
+{
+ "key": "bd36992247f655072909",
+ "text": "Wiiiii! Den är hal!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.24,
+ "timings": [
+  {
+   "char": "W",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "i",
+   "start": 0.16,
+   "end": 0.28
+  },
+  {
+   "char": "i",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "char": "i",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "i",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "!",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.08
+  },
+  {
+   "char": "D",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": "e",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "n",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "ä",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "r",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.64
+  },
+  {
+   "char": "h",
+   "start": 1.64,
+   "end": 1.733
+  },
+  {
+   "char": "a",
+   "start": 1.733,
+   "end": 1.827
+  },
+  {
+   "char": "l",
+   "start": 1.827,
+   "end": 1.92
+  },
+  {
+   "char": "!",
+   "start": 1.92,
+   "end": 2.24
+  }
+ ],
+ "audio": "tts/bd36992247f655072909.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:02.537Z"
+}

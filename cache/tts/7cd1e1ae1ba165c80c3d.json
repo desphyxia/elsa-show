@@ -1,0 +1,297 @@
+{
+ "key": "7cd1e1ae1ba165c80c3d",
+ "text": "Förlåt, Olof. Min magi blir så konstig när jag är orolig.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 4.7542857142857144,
+ "timings": [
+  {
+   "char": "F",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ö",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "r",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "l",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "å",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "t",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": ",",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": " ",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": "O",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "l",
+   "start": 0.8,
+   "end": 0.92
+  },
+  {
+   "char": "o",
+   "start": 0.92,
+   "end": 1.04
+  },
+  {
+   "char": "f",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": ".",
+   "start": 1.2,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "M",
+   "start": 1.68,
+   "end": 1.707
+  },
+  {
+   "char": "i",
+   "start": 1.707,
+   "end": 1.733
+  },
+  {
+   "char": "n",
+   "start": 1.733,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.88
+  },
+  {
+   "char": "m",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": "a",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "g",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "i",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "b",
+   "start": 2.16,
+   "end": 2.18
+  },
+  {
+   "char": "l",
+   "start": 2.18,
+   "end": 2.2
+  },
+  {
+   "char": "i",
+   "start": 2.2,
+   "end": 2.22
+  },
+  {
+   "char": "r",
+   "start": 2.22,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": "s",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": "å",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.64
+  },
+  {
+   "char": "k",
+   "start": 2.64,
+   "end": 2.693
+  },
+  {
+   "char": "o",
+   "start": 2.693,
+   "end": 2.747
+  },
+  {
+   "char": "n",
+   "start": 2.747,
+   "end": 2.8
+  },
+  {
+   "char": "s",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "t",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "i",
+   "start": 2.96,
+   "end": 3
+  },
+  {
+   "char": "g",
+   "start": 3,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "n",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "ä",
+   "start": 3.16,
+   "end": 3.18
+  },
+  {
+   "char": "r",
+   "start": 3.18,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.227
+  },
+  {
+   "char": "j",
+   "start": 3.227,
+   "end": 3.253
+  },
+  {
+   "char": "a",
+   "start": 3.253,
+   "end": 3.267
+  },
+  {
+   "char": "g",
+   "start": 3.267,
+   "end": 3.28
+  },
+  {
+   "char": " ",
+   "start": 3.28,
+   "end": 3.32
+  },
+  {
+   "char": "ä",
+   "start": 3.32,
+   "end": 3.34
+  },
+  {
+   "char": "r",
+   "start": 3.34,
+   "end": 3.36
+  },
+  {
+   "char": " ",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": "o",
+   "start": 3.44,
+   "end": 3.56
+  },
+  {
+   "char": "r",
+   "start": 3.56,
+   "end": 3.68
+  },
+  {
+   "char": "o",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": "l",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "char": "i",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "char": "g",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": ".",
+   "start": 4,
+   "end": 4.72
+  }
+ ],
+ "audio": "tts/7cd1e1ae1ba165c80c3d.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:44.369Z"
+}

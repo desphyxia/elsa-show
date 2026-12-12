@@ -1,0 +1,67 @@
+{
+ "key": "8038774938f94e3f4b2f",
+ "text": "Försiktigt.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.4889795918367348,
+ "timings": [
+  {
+   "char": "F",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ö",
+   "start": 0.08,
+   "end": 0.2
+  },
+  {
+   "char": "r",
+   "start": 0.2,
+   "end": 0.26
+  },
+  {
+   "char": "s",
+   "start": 0.26,
+   "end": 0.32
+  },
+  {
+   "char": "i",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "k",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "t",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.667
+  },
+  {
+   "char": "g",
+   "start": 0.667,
+   "end": 0.773
+  },
+  {
+   "char": "t",
+   "start": 0.773,
+   "end": 0.88
+  },
+  {
+   "char": ".",
+   "start": 0.88,
+   "end": 1.44
+  }
+ ],
+ "audio": "tts/8038774938f94e3f4b2f.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:32:58.380Z"
+}

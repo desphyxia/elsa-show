@@ -1,0 +1,82 @@
+{
+ "key": "83798c5317d74701bf9f",
+ "text": "Godnatt, Olof.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.4889795918367348,
+ "timings": [
+  {
+   "char": "G",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "char": "o",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "char": "d",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "a",
+   "start": 0.24,
+   "end": 0.293
+  },
+  {
+   "char": "t",
+   "start": 0.293,
+   "end": 0.347
+  },
+  {
+   "char": "t",
+   "start": 0.347,
+   "end": 0.4
+  },
+  {
+   "char": ",",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "O",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "l",
+   "start": 0.56,
+   "end": 0.68
+  },
+  {
+   "char": "o",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "char": "f",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "char": ".",
+   "start": 0.96,
+   "end": 1.44
+  }
+ ],
+ "audio": "tts/83798c5317d74701bf9f.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:34:28.497Z"
+}

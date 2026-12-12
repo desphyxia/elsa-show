@@ -1,0 +1,112 @@
+{
+ "key": "ed393dbd84f27f66209e",
+ "text": "Den sitter INTE här!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.115918367346939,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "e",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "s",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "i",
+   "start": 0.32,
+   "end": 0.384
+  },
+  {
+   "char": "t",
+   "start": 0.384,
+   "end": 0.448
+  },
+  {
+   "char": "t",
+   "start": 0.448,
+   "end": 0.512
+  },
+  {
+   "char": "e",
+   "start": 0.512,
+   "end": 0.576
+  },
+  {
+   "char": "r",
+   "start": 0.576,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "char": "I",
+   "start": 0.8,
+   "end": 0.92
+  },
+  {
+   "char": "N",
+   "start": 0.92,
+   "end": 1.04
+  },
+  {
+   "char": "T",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "E",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "h",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "ä",
+   "start": 1.36,
+   "end": 1.48
+  },
+  {
+   "char": "r",
+   "start": 1.48,
+   "end": 1.6
+  },
+  {
+   "char": "!",
+   "start": 1.6,
+   "end": 2.08
+  }
+ ],
+ "audio": "tts/ed393dbd84f27f66209e.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:03.981Z"
+}

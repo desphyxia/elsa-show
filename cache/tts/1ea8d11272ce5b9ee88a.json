@@ -1,0 +1,112 @@
+{
+ "key": "1ea8d11272ce5b9ee88a",
+ "text": "Varsågod. Glassgröt.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 2.3510204081632655,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.06
+  },
+  {
+   "char": "a",
+   "start": 0.06,
+   "end": 0.12
+  },
+  {
+   "char": "r",
+   "start": 0.12,
+   "end": 0.18
+  },
+  {
+   "char": "s",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": "å",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "g",
+   "start": 0.32,
+   "end": 0.427
+  },
+  {
+   "char": "o",
+   "start": 0.427,
+   "end": 0.533
+  },
+  {
+   "char": "d",
+   "start": 0.533,
+   "end": 0.64
+  },
+  {
+   "char": ".",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "G",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "l",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "a",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "s",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "s",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "g",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "r",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "ö",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "char": "t",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "char": ".",
+   "start": 1.84,
+   "end": 2.32
+  }
+ ],
+ "audio": "tts/1ea8d11272ce5b9ee88a.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:36:14.854Z"
+}

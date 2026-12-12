@@ -1,0 +1,37 @@
+{
+ "key": "7f52267b93cf91432bfe",
+ "text": "SVEN!",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 0.8359183673469388,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "char": "V",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "E",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "N",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": "!",
+   "start": 0.64,
+   "end": 0.8
+  }
+ ],
+ "audio": "tts/7f52267b93cf91432bfe.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:29.387Z"
+}

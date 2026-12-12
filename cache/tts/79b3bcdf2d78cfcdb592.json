@@ -1,0 +1,337 @@
+{
+ "key": "79b3bcdf2d78cfcdb592",
+ "text": "Ett, Kristoffer. Två, Anna. Tre, Elsa. Fyra, Olof. Och fem… Sven!",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 10.266122448979592,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "t",
+   "start": 0.08,
+   "end": 0.2
+  },
+  {
+   "char": "t",
+   "start": 0.2,
+   "end": 0.32
+  },
+  {
+   "char": ",",
+   "start": 0.32,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "char": "K",
+   "start": 0.88,
+   "end": 0.912
+  },
+  {
+   "char": "r",
+   "start": 0.912,
+   "end": 0.944
+  },
+  {
+   "char": "i",
+   "start": 0.944,
+   "end": 0.976
+  },
+  {
+   "char": "s",
+   "start": 0.976,
+   "end": 1.008
+  },
+  {
+   "char": "t",
+   "start": 1.008,
+   "end": 1.04
+  },
+  {
+   "char": "o",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "f",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "f",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "e",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "r",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": ".",
+   "start": 1.44,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "T",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "v",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "å",
+   "start": 2.24,
+   "end": 2.4
+  },
+  {
+   "char": ",",
+   "start": 2.4,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 3.12
+  },
+  {
+   "char": "A",
+   "start": 3.12,
+   "end": 3.18
+  },
+  {
+   "char": "n",
+   "start": 3.18,
+   "end": 3.24
+  },
+  {
+   "char": "n",
+   "start": 3.24,
+   "end": 3.3
+  },
+  {
+   "char": "a",
+   "start": 3.3,
+   "end": 3.36
+  },
+  {
+   "char": ".",
+   "start": 3.36,
+   "end": 3.92
+  },
+  {
+   "char": " ",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "T",
+   "start": 4,
+   "end": 4.133
+  },
+  {
+   "char": "r",
+   "start": 4.133,
+   "end": 4.267
+  },
+  {
+   "char": "e",
+   "start": 4.267,
+   "end": 4.4
+  },
+  {
+   "char": ",",
+   "start": 4.4,
+   "end": 4.8
+  },
+  {
+   "char": " ",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "char": "E",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "char": "l",
+   "start": 4.96,
+   "end": 5.093
+  },
+  {
+   "char": "s",
+   "start": 5.093,
+   "end": 5.227
+  },
+  {
+   "char": "a",
+   "start": 5.227,
+   "end": 5.36
+  },
+  {
+   "char": ".",
+   "start": 5.36,
+   "end": 5.92
+  },
+  {
+   "char": " ",
+   "start": 5.92,
+   "end": 6
+  },
+  {
+   "char": "F",
+   "start": 6,
+   "end": 6.08
+  },
+  {
+   "char": "y",
+   "start": 6.08,
+   "end": 6.24
+  },
+  {
+   "char": "r",
+   "start": 6.24,
+   "end": 6.36
+  },
+  {
+   "char": "a",
+   "start": 6.36,
+   "end": 6.48
+  },
+  {
+   "char": ",",
+   "start": 6.48,
+   "end": 6.8
+  },
+  {
+   "char": " ",
+   "start": 6.8,
+   "end": 6.88
+  },
+  {
+   "char": "O",
+   "start": 6.88,
+   "end": 7.04
+  },
+  {
+   "char": "l",
+   "start": 7.04,
+   "end": 7.16
+  },
+  {
+   "char": "o",
+   "start": 7.16,
+   "end": 7.28
+  },
+  {
+   "char": "f",
+   "start": 7.28,
+   "end": 7.44
+  },
+  {
+   "char": ".",
+   "start": 7.44,
+   "end": 7.84
+  },
+  {
+   "char": " ",
+   "start": 7.84,
+   "end": 7.92
+  },
+  {
+   "char": "O",
+   "start": 7.92,
+   "end": 8
+  },
+  {
+   "char": "c",
+   "start": 8,
+   "end": 8.04
+  },
+  {
+   "char": "h",
+   "start": 8.04,
+   "end": 8.08
+  },
+  {
+   "char": " ",
+   "start": 8.08,
+   "end": 8.16
+  },
+  {
+   "char": "f",
+   "start": 8.16,
+   "end": 8.24
+  },
+  {
+   "char": "e",
+   "start": 8.24,
+   "end": 8.4
+  },
+  {
+   "char": "m",
+   "start": 8.4,
+   "end": 8.56
+  },
+  {
+   "char": "…",
+   "start": 8.56,
+   "end": 9.04
+  },
+  {
+   "char": " ",
+   "start": 9.04,
+   "end": 9.12
+  },
+  {
+   "char": "S",
+   "start": 9.12,
+   "end": 9.28
+  },
+  {
+   "char": "v",
+   "start": 9.28,
+   "end": 9.44
+  },
+  {
+   "char": "e",
+   "start": 9.44,
+   "end": 9.6
+  },
+  {
+   "char": "n",
+   "start": 9.6,
+   "end": 9.76
+  },
+  {
+   "char": "!",
+   "start": 9.76,
+   "end": 10.24
+  }
+ ],
+ "audio": "tts/79b3bcdf2d78cfcdb592.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:30.376Z"
+}

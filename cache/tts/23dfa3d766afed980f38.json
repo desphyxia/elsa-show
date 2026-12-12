@@ -1,0 +1,87 @@
+{
+ "key": "23dfa3d766afed980f38",
+ "text": "Man åker pulka.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.8808163265306121,
+ "timings": [
+  {
+   "char": "M",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "å",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "k",
+   "start": 0.4,
+   "end": 0.453
+  },
+  {
+   "char": "e",
+   "start": 0.453,
+   "end": 0.507
+  },
+  {
+   "char": "r",
+   "start": 0.507,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "p",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "u",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "char": "l",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "char": "k",
+   "start": 1.04,
+   "end": 1.16
+  },
+  {
+   "char": "a",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
+   "char": ".",
+   "start": 1.28,
+   "end": 1.84
+  }
+ ],
+ "audio": "tts/23dfa3d766afed980f38.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:16.027Z"
+}

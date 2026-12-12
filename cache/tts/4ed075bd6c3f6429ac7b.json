@@ -1,0 +1,247 @@
+{
+ "key": "4ed075bd6c3f6429ac7b",
+ "text": "Kan du räkna hur många som får plats på pulkan?",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 3.12,
+ "timings": [
+  {
+   "char": "K",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "n",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "d",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "u",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.44
+  },
+  {
+   "char": "r",
+   "start": 0.44,
+   "end": 0.5
+  },
+  {
+   "char": "ä",
+   "start": 0.5,
+   "end": 0.56
+  },
+  {
+   "char": "k",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "n",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "a",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.84
+  },
+  {
+   "char": "h",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "char": "u",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "r",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "m",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "å",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "n",
+   "start": 1.12,
+   "end": 1.147
+  },
+  {
+   "char": "g",
+   "start": 1.147,
+   "end": 1.173
+  },
+  {
+   "char": "a",
+   "start": 1.173,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "s",
+   "start": 1.28,
+   "end": 1.307
+  },
+  {
+   "char": "o",
+   "start": 1.307,
+   "end": 1.333
+  },
+  {
+   "char": "m",
+   "start": 1.333,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "f",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": "å",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "r",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "p",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "l",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": "a",
+   "start": 1.68,
+   "end": 1.733
+  },
+  {
+   "char": "t",
+   "start": 1.733,
+   "end": 1.787
+  },
+  {
+   "char": "s",
+   "start": 1.787,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "p",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "å",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "p",
+   "start": 2.08,
+   "end": 2.56
+  },
+  {
+   "char": "u",
+   "start": 2.56,
+   "end": 2.656
+  },
+  {
+   "char": "l",
+   "start": 2.656,
+   "end": 2.752
+  },
+  {
+   "char": "k",
+   "start": 2.752,
+   "end": 2.848
+  },
+  {
+   "char": "a",
+   "start": 2.848,
+   "end": 2.944
+  },
+  {
+   "char": "n",
+   "start": 2.944,
+   "end": 3.04
+  },
+  {
+   "char": "?",
+   "start": 3.04,
+   "end": 3.12
+  }
+ ],
+ "audio": "tts/4ed075bd6c3f6429ac7b.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:27.915Z"
+}

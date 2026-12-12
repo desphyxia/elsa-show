@@ -1,0 +1,152 @@
+{
+ "key": "a9785f2304476336180c",
+ "text": "Min näsa? Den sitter ju här.",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.690612244897959,
+ "timings": [
+  {
+   "char": "M",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "i",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "n",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "ä",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "s",
+   "start": 0.56,
+   "end": 0.68
+  },
+  {
+   "char": "a",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "char": "?",
+   "start": 0.8,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "D",
+   "start": 1.28,
+   "end": 1.307
+  },
+  {
+   "char": "e",
+   "start": 1.307,
+   "end": 1.333
+  },
+  {
+   "char": "n",
+   "start": 1.333,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "s",
+   "start": 1.44,
+   "end": 1.56
+  },
+  {
+   "char": "i",
+   "start": 1.56,
+   "end": 1.584
+  },
+  {
+   "char": "t",
+   "start": 1.584,
+   "end": 1.608
+  },
+  {
+   "char": "t",
+   "start": 1.608,
+   "end": 1.632
+  },
+  {
+   "char": "e",
+   "start": 1.632,
+   "end": 1.656
+  },
+  {
+   "char": "r",
+   "start": 1.656,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "j",
+   "start": 1.72,
+   "end": 1.74
+  },
+  {
+   "char": "u",
+   "start": 1.74,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "h",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "ä",
+   "start": 1.92,
+   "end": 2.04
+  },
+  {
+   "char": "r",
+   "start": 2.04,
+   "end": 2.16
+  },
+  {
+   "char": ".",
+   "start": 2.16,
+   "end": 2.64
+  }
+ ],
+ "audio": "tts/a9785f2304476336180c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:03.133Z"
+}

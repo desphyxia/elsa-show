@@ -1,0 +1,247 @@
+{
+ "key": "8419dc7de4435c822968",
+ "text": "Wiii! Titta! Jag springer! Fast jag står still!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 4.284081632653061,
+ "timings": [
+  {
+   "char": "W",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "i",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "char": "i",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "i",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "!",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.92
+  },
+  {
+   "char": "T",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "char": "i",
+   "start": 0.96,
+   "end": 1.06
+  },
+  {
+   "char": "t",
+   "start": 1.06,
+   "end": 1.16
+  },
+  {
+   "char": "t",
+   "start": 1.16,
+   "end": 1.26
+  },
+  {
+   "char": "a",
+   "start": 1.26,
+   "end": 1.36
+  },
+  {
+   "char": "!",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.653
+  },
+  {
+   "char": "J",
+   "start": 1.653,
+   "end": 1.707
+  },
+  {
+   "char": "a",
+   "start": 1.707,
+   "end": 1.733
+  },
+  {
+   "char": "g",
+   "start": 1.733,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.96
+  },
+  {
+   "char": "s",
+   "start": 1.96,
+   "end": 1.993
+  },
+  {
+   "char": "p",
+   "start": 1.993,
+   "end": 2.027
+  },
+  {
+   "char": "r",
+   "start": 2.027,
+   "end": 2.06
+  },
+  {
+   "char": "i",
+   "start": 2.06,
+   "end": 2.093
+  },
+  {
+   "char": "n",
+   "start": 2.093,
+   "end": 2.127
+  },
+  {
+   "char": "g",
+   "start": 2.127,
+   "end": 2.16
+  },
+  {
+   "char": "e",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "r",
+   "start": 2.28,
+   "end": 2.4
+  },
+  {
+   "char": "!",
+   "start": 2.4,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.84
+  },
+  {
+   "char": "F",
+   "start": 2.84,
+   "end": 2.87
+  },
+  {
+   "char": "a",
+   "start": 2.87,
+   "end": 2.9
+  },
+  {
+   "char": "s",
+   "start": 2.9,
+   "end": 2.93
+  },
+  {
+   "char": "t",
+   "start": 2.93,
+   "end": 2.96
+  },
+  {
+   "char": " ",
+   "start": 2.96,
+   "end": 2.987
+  },
+  {
+   "char": "j",
+   "start": 2.987,
+   "end": 3.013
+  },
+  {
+   "char": "a",
+   "start": 3.013,
+   "end": 3.027
+  },
+  {
+   "char": "g",
+   "start": 3.027,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "s",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "t",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": "å",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "r",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": " ",
+   "start": 3.28,
+   "end": 3.52
+  },
+  {
+   "char": "s",
+   "start": 3.52,
+   "end": 3.568
+  },
+  {
+   "char": "t",
+   "start": 3.568,
+   "end": 3.616
+  },
+  {
+   "char": "i",
+   "start": 3.616,
+   "end": 3.664
+  },
+  {
+   "char": "l",
+   "start": 3.664,
+   "end": 3.712
+  },
+  {
+   "char": "l",
+   "start": 3.712,
+   "end": 3.76
+  },
+  {
+   "char": "!",
+   "start": 3.76,
+   "end": 4.24
+  }
+ ],
+ "audio": "tts/8419dc7de4435c822968.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:33:42.232Z"
+}

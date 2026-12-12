@@ -1,0 +1,132 @@
+{
+ "key": "f9144b11b5eeb2dff8d3",
+ "text": "Zzz… sommar… glass… Zzz…",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 4.83265306122449,
+ "timings": [
+  {
+   "char": "Z",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "z",
+   "start": 0.08,
+   "end": 0.44
+  },
+  {
+   "char": "z",
+   "start": 0.44,
+   "end": 0.8
+  },
+  {
+   "char": "…",
+   "start": 0.8,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.32
+  },
+  {
+   "char": "s",
+   "start": 1.32,
+   "end": 1.387
+  },
+  {
+   "char": "o",
+   "start": 1.387,
+   "end": 1.453
+  },
+  {
+   "char": "m",
+   "start": 1.453,
+   "end": 1.52
+  },
+  {
+   "char": "m",
+   "start": 1.52,
+   "end": 1.653
+  },
+  {
+   "char": "a",
+   "start": 1.653,
+   "end": 1.787
+  },
+  {
+   "char": "r",
+   "start": 1.787,
+   "end": 1.92
+  },
+  {
+   "char": "…",
+   "start": 1.92,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.76
+  },
+  {
+   "char": "g",
+   "start": 2.76,
+   "end": 2.832
+  },
+  {
+   "char": "l",
+   "start": 2.832,
+   "end": 2.904
+  },
+  {
+   "char": "a",
+   "start": 2.904,
+   "end": 2.976
+  },
+  {
+   "char": "s",
+   "start": 2.976,
+   "end": 3.048
+  },
+  {
+   "char": "s",
+   "start": 3.048,
+   "end": 3.12
+  },
+  {
+   "char": "…",
+   "start": 3.12,
+   "end": 3.76
+  },
+  {
+   "char": " ",
+   "start": 3.76,
+   "end": 3.88
+  },
+  {
+   "char": "Z",
+   "start": 3.88,
+   "end": 4
+  },
+  {
+   "char": "z",
+   "start": 4,
+   "end": 4.2
+  },
+  {
+   "char": "z",
+   "start": 4.2,
+   "end": 4.4
+  },
+  {
+   "char": "…",
+   "start": 4.4,
+   "end": 4.8
+  }
+ ],
+ "audio": "tts/f9144b11b5eeb2dff8d3.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:32:57.083Z"
+}

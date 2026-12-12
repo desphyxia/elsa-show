@@ -1,0 +1,137 @@
+{
+ "key": "e3dccce65b28e5958ea6",
+ "text": "Då åker vi alla på samma!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.115918367346939,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "å",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "å",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "k",
+   "start": 0.32,
+   "end": 0.373
+  },
+  {
+   "char": "e",
+   "start": 0.373,
+   "end": 0.427
+  },
+  {
+   "char": "r",
+   "start": 0.427,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.6
+  },
+  {
+   "char": "v",
+   "start": 0.6,
+   "end": 0.66
+  },
+  {
+   "char": "i",
+   "start": 0.66,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.92
+  },
+  {
+   "char": "a",
+   "start": 0.92,
+   "end": 0.97
+  },
+  {
+   "char": "l",
+   "start": 0.97,
+   "end": 1.02
+  },
+  {
+   "char": "l",
+   "start": 1.02,
+   "end": 1.07
+  },
+  {
+   "char": "a",
+   "start": 1.07,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "p",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": "å",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "s",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "char": "a",
+   "start": 1.6,
+   "end": 1.66
+  },
+  {
+   "char": "m",
+   "start": 1.66,
+   "end": 1.72
+  },
+  {
+   "char": "m",
+   "start": 1.72,
+   "end": 1.78
+  },
+  {
+   "char": "a",
+   "start": 1.78,
+   "end": 1.84
+  },
+  {
+   "char": "!",
+   "start": 1.84,
+   "end": 2.08
+  }
+ ],
+ "audio": "tts/e3dccce65b28e5958ea6.mp3",
+ "fake": false,
+ "createdAt": "2026-12-10T23:35:25.588Z"
+}
