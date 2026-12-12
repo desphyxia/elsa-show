@@ -1,0 +1,207 @@
+{
+ "key": "8251ae96b533dc8ea9c5",
+ "text": "En gång till. Sedan väntar Elsas paket.",
+ "voice": "Matilda",
+ "model": "eleven_v4",
+ "durationSec": 4.048979591836734,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "n",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "g",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "å",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "g",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "t",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "l",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "l",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": ".",
+   "start": 0.8,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "S",
+   "start": 1.44,
+   "end": 1.56
+  },
+  {
+   "char": "e",
+   "start": 1.56,
+   "end": 1.62
+  },
+  {
+   "char": "d",
+   "start": 1.62,
+   "end": 1.68
+  },
+  {
+   "char": "a",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "n",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "v",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "ä",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "n",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "t",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": "a",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "r",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "E",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "l",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "s",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": "a",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "s",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "p",
+   "start": 2.72,
+   "end": 3
+  },
+  {
+   "char": "a",
+   "start": 3,
+   "end": 3.07
+  },
+  {
+   "char": "k",
+   "start": 3.07,
+   "end": 3.14
+  },
+  {
+   "char": "e",
+   "start": 3.14,
+   "end": 3.21
+  },
+  {
+   "char": "t",
+   "start": 3.21,
+   "end": 3.28
+  },
+  {
+   "char": ".",
+   "start": 3.28,
+   "end": 4
+  }
+ ],
+ "audio": "tts/8251ae96b533dc8ea9c5.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:53.954Z"
+}

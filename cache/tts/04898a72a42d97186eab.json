@@ -1,0 +1,92 @@
+{
+ "key": "04898a72a42d97186eab",
+ "text": "Den har en ring!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.6,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.213
+  },
+  {
+   "char": "e",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "char": "n",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "h",
+   "start": 0.4,
+   "end": 0.427
+  },
+  {
+   "char": "a",
+   "start": 0.427,
+   "end": 0.453
+  },
+  {
+   "char": "r",
+   "start": 0.453,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "e",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "n",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "r",
+   "start": 0.8,
+   "end": 0.92
+  },
+  {
+   "char": "i",
+   "start": 0.92,
+   "end": 1.04
+  },
+  {
+   "char": "n",
+   "start": 1.04,
+   "end": 1.16
+  },
+  {
+   "char": "g",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
+   "char": "!",
+   "start": 1.28,
+   "end": 1.6
+  }
+ ],
+ "audio": "tts/04898a72a42d97186eab.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:33.578Z"
+}

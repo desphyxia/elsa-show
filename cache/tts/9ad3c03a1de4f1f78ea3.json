@@ -1,0 +1,62 @@
+{
+ "key": "9ad3c03a1de4f1f78ea3",
+ "text": "En kikare!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.3061224489795917,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "n",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "k",
+   "start": 0.32,
+   "end": 0.44
+  },
+  {
+   "char": "i",
+   "start": 0.44,
+   "end": 0.5
+  },
+  {
+   "char": "k",
+   "start": 0.5,
+   "end": 0.56
+  },
+  {
+   "char": "a",
+   "start": 0.56,
+   "end": 0.667
+  },
+  {
+   "char": "r",
+   "start": 0.667,
+   "end": 0.773
+  },
+  {
+   "char": "e",
+   "start": 0.773,
+   "end": 0.88
+  },
+  {
+   "char": "!",
+   "start": 0.88,
+   "end": 1.12
+  }
+ ],
+ "audio": "tts/9ad3c03a1de4f1f78ea3.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:22.583Z"
+}

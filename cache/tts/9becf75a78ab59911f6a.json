@@ -1,0 +1,232 @@
+{
+ "key": "9becf75a78ab59911f6a",
+ "text": "Nej, Olof. Där är det jättekallt hela tiden.",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 4.12734693877551,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "e",
+   "start": 0.12,
+   "end": 0.24
+  },
+  {
+   "char": "j",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": ",",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "O",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "l",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "o",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "f",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "char": ".",
+   "start": 0.96,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "D",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "ä",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "r",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "ä",
+   "start": 1.56,
+   "end": 1.58
+  },
+  {
+   "char": "r",
+   "start": 1.58,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.72
+  },
+  {
+   "char": "d",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "e",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "t",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "j",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "ä",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "t",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "t",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "e",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "k",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "a",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "l",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "l",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "t",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": " ",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": "h",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "char": "e",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "l",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "a",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "t",
+   "start": 3.2,
+   "end": 3.4
+  },
+  {
+   "char": "i",
+   "start": 3.4,
+   "end": 3.45
+  },
+  {
+   "char": "d",
+   "start": 3.45,
+   "end": 3.5
+  },
+  {
+   "char": "e",
+   "start": 3.5,
+   "end": 3.55
+  },
+  {
+   "char": "n",
+   "start": 3.55,
+   "end": 3.6
+  },
+  {
+   "char": ".",
+   "start": 3.6,
+   "end": 4.08
+  }
+ ],
+ "audio": "tts/9becf75a78ab59911f6a.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:37.881Z"
+}

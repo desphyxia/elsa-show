@@ -1,0 +1,132 @@
+{
+ "key": "d3cd5672786a976ecbfd",
+ "text": "Du är jätteduktig, Anna.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 2.1942857142857144,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "u",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.28
+  },
+  {
+   "char": "ä",
+   "start": 0.28,
+   "end": 0.34
+  },
+  {
+   "char": "r",
+   "start": 0.34,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "j",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "ä",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "t",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "t",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "e",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "d",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "u",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "k",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "t",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "i",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "g",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": ",",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": " ",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": "A",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "n",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "n",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "a",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": ".",
+   "start": 1.68,
+   "end": 2.16
+  }
+ ],
+ "audio": "tts/d3cd5672786a976ecbfd.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:17.139Z"
+}

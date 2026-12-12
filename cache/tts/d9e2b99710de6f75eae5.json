@@ -1,0 +1,42 @@
+{
+ "key": "d9e2b99710de6f75eae5",
+ "text": "Ta-da!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 1.1493877551020408,
+ "timings": [
+  {
+   "char": "T",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "char": "a",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "char": "-",
+   "start": 0.08,
+   "end": 0.267
+  },
+  {
+   "char": "d",
+   "start": 0.267,
+   "end": 0.453
+  },
+  {
+   "char": "a",
+   "start": 0.453,
+   "end": 0.64
+  },
+  {
+   "char": "!",
+   "start": 0.64,
+   "end": 1.12
+  }
+ ],
+ "audio": "tts/d9e2b99710de6f75eae5.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:07.816Z"
+}

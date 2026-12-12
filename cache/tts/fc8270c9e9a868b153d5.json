@@ -1,0 +1,232 @@
+{
+ "key": "fc8270c9e9a868b153d5",
+ "text": "Snart blir det mörkt. Hur ska vi se isen då?",
+ "voice": "Matilda",
+ "model": "eleven_v4",
+ "durationSec": 4.048979591836734,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "n",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "a",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "r",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "t",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "char": "b",
+   "start": 0.44,
+   "end": 0.46
+  },
+  {
+   "char": "l",
+   "start": 0.46,
+   "end": 0.48
+  },
+  {
+   "char": "i",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "r",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "d",
+   "start": 0.64,
+   "end": 0.667
+  },
+  {
+   "char": "e",
+   "start": 0.667,
+   "end": 0.693
+  },
+  {
+   "char": "t",
+   "start": 0.693,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "m",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "ö",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "r",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "k",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": "t",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "char": ".",
+   "start": 1.36,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "H",
+   "start": 1.92,
+   "end": 1.947
+  },
+  {
+   "char": "u",
+   "start": 1.947,
+   "end": 1.973
+  },
+  {
+   "char": "r",
+   "start": 1.973,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "s",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "char": "k",
+   "start": 2.12,
+   "end": 2.14
+  },
+  {
+   "char": "a",
+   "start": 2.14,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "v",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": "i",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "s",
+   "start": 2.4,
+   "end": 2.52
+  },
+  {
+   "char": "e",
+   "start": 2.52,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "i",
+   "start": 2.72,
+   "end": 2.82
+  },
+  {
+   "char": "s",
+   "start": 2.82,
+   "end": 2.92
+  },
+  {
+   "char": "e",
+   "start": 2.92,
+   "end": 3.02
+  },
+  {
+   "char": "n",
+   "start": 3.02,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "d",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": "å",
+   "start": 3.2,
+   "end": 3.36
+  },
+  {
+   "char": "?",
+   "start": 3.36,
+   "end": 4
+  }
+ ],
+ "audio": "tts/fc8270c9e9a868b153d5.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:59.890Z"
+}

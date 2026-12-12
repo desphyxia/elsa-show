@@ -1,0 +1,282 @@
+{
+ "key": "32e1cfabe42b60dba577",
+ "text": "Det är tidigt på morgonen, och Anna sover fortfarande.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.12734693877551,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.107
+  },
+  {
+   "char": "e",
+   "start": 0.107,
+   "end": 0.133
+  },
+  {
+   "char": "t",
+   "start": 0.133,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "t",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "i",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "d",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "i",
+   "start": 0.64,
+   "end": 0.693
+  },
+  {
+   "char": "g",
+   "start": 0.693,
+   "end": 0.747
+  },
+  {
+   "char": "t",
+   "start": 0.747,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.827
+  },
+  {
+   "char": "p",
+   "start": 0.827,
+   "end": 0.853
+  },
+  {
+   "char": "å",
+   "start": 0.853,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "m",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "o",
+   "start": 1.04,
+   "end": 1.067
+  },
+  {
+   "char": "r",
+   "start": 1.067,
+   "end": 1.093
+  },
+  {
+   "char": "g",
+   "start": 1.093,
+   "end": 1.12
+  },
+  {
+   "char": "o",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "n",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "e",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "n",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": ",",
+   "start": 1.44,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "o",
+   "start": 1.84,
+   "end": 1.893
+  },
+  {
+   "char": "c",
+   "start": 1.893,
+   "end": 1.947
+  },
+  {
+   "char": "h",
+   "start": 1.947,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.2
+  },
+  {
+   "char": "A",
+   "start": 2.2,
+   "end": 2.25
+  },
+  {
+   "char": "n",
+   "start": 2.25,
+   "end": 2.3
+  },
+  {
+   "char": "n",
+   "start": 2.3,
+   "end": 2.35
+  },
+  {
+   "char": "a",
+   "start": 2.35,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "s",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "char": "o",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "char": "v",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "e",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "r",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.92
+  },
+  {
+   "char": "f",
+   "start": 2.92,
+   "end": 2.95
+  },
+  {
+   "char": "o",
+   "start": 2.95,
+   "end": 2.98
+  },
+  {
+   "char": "r",
+   "start": 2.98,
+   "end": 3.01
+  },
+  {
+   "char": "t",
+   "start": 3.01,
+   "end": 3.04
+  },
+  {
+   "char": "f",
+   "start": 3.04,
+   "end": 3.093
+  },
+  {
+   "char": "a",
+   "start": 3.093,
+   "end": 3.147
+  },
+  {
+   "char": "r",
+   "start": 3.147,
+   "end": 3.2
+  },
+  {
+   "char": "a",
+   "start": 3.2,
+   "end": 3.26
+  },
+  {
+   "char": "n",
+   "start": 3.26,
+   "end": 3.32
+  },
+  {
+   "char": "d",
+   "start": 3.32,
+   "end": 3.38
+  },
+  {
+   "char": "e",
+   "start": 3.38,
+   "end": 3.44
+  },
+  {
+   "char": ".",
+   "start": 3.44,
+   "end": 4.08
+  }
+ ],
+ "audio": "tts/32e1cfabe42b60dba577.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:14.225Z"
+}

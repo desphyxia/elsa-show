@@ -1,0 +1,112 @@
+{
+ "key": "707a34e600c0ffb9f37b",
+ "text": "Hjälp! Isen rör sig!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.32,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "j",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "ä",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "l",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "p",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "!",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "char": "I",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "char": "s",
+   "start": 1,
+   "end": 1.12
+  },
+  {
+   "char": "e",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "n",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "r",
+   "start": 1.36,
+   "end": 1.48
+  },
+  {
+   "char": "ö",
+   "start": 1.48,
+   "end": 1.54
+  },
+  {
+   "char": "r",
+   "start": 1.54,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "s",
+   "start": 1.68,
+   "end": 1.787
+  },
+  {
+   "char": "i",
+   "start": 1.787,
+   "end": 1.893
+  },
+  {
+   "char": "g",
+   "start": 1.893,
+   "end": 2
+  },
+  {
+   "char": "!",
+   "start": 2,
+   "end": 2.32
+  }
+ ],
+ "audio": "tts/707a34e600c0ffb9f37b.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T19:27:42.864Z"
+}

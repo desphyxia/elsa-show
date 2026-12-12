@@ -1,0 +1,232 @@
+{
+ "key": "8cccd9105be0b1b6c50c",
+ "text": "En planet? Jag vill se en planet på riktigt.",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.76,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "n",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.56
+  },
+  {
+   "char": "p",
+   "start": 0.56,
+   "end": 0.613
+  },
+  {
+   "char": "l",
+   "start": 0.613,
+   "end": 0.667
+  },
+  {
+   "char": "a",
+   "start": 0.667,
+   "end": 0.72
+  },
+  {
+   "char": "n",
+   "start": 0.72,
+   "end": 0.773
+  },
+  {
+   "char": "e",
+   "start": 0.773,
+   "end": 0.827
+  },
+  {
+   "char": "t",
+   "start": 0.827,
+   "end": 0.88
+  },
+  {
+   "char": "?",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.36
+  },
+  {
+   "char": "J",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "a",
+   "start": 1.4,
+   "end": 1.42
+  },
+  {
+   "char": "g",
+   "start": 1.42,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.493
+  },
+  {
+   "char": "v",
+   "start": 1.493,
+   "end": 1.547
+  },
+  {
+   "char": "i",
+   "start": 1.547,
+   "end": 1.564
+  },
+  {
+   "char": "l",
+   "start": 1.564,
+   "end": 1.582
+  },
+  {
+   "char": "l",
+   "start": 1.582,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "s",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "e",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "e",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "n",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.28
+  },
+  {
+   "char": "p",
+   "start": 2.28,
+   "end": 2.327
+  },
+  {
+   "char": "l",
+   "start": 2.327,
+   "end": 2.373
+  },
+  {
+   "char": "a",
+   "start": 2.373,
+   "end": 2.42
+  },
+  {
+   "char": "n",
+   "start": 2.42,
+   "end": 2.467
+  },
+  {
+   "char": "e",
+   "start": 2.467,
+   "end": 2.513
+  },
+  {
+   "char": "t",
+   "start": 2.513,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "p",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": "å",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "r",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "i",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "k",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "t",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "i",
+   "start": 3.12,
+   "end": 3.227
+  },
+  {
+   "char": "g",
+   "start": 3.227,
+   "end": 3.333
+  },
+  {
+   "char": "t",
+   "start": 3.333,
+   "end": 3.44
+  },
+  {
+   "char": ".",
+   "start": 3.44,
+   "end": 3.76
+  }
+ ],
+ "audio": "tts/8cccd9105be0b1b6c50c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:21.095Z"
+}

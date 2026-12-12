@@ -1,0 +1,207 @@
+{
+ "key": "a796b14b94c120d6ac7b",
+ "text": "Jag vet. Vi bygger snölyktor runt isen!",
+ "voice": "Matilda",
+ "model": "eleven_v4",
+ "durationSec": 4.048979591836734,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "g",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "v",
+   "start": 0.32,
+   "end": 0.453
+  },
+  {
+   "char": "e",
+   "start": 0.453,
+   "end": 0.587
+  },
+  {
+   "char": "t",
+   "start": 0.587,
+   "end": 0.72
+  },
+  {
+   "char": ".",
+   "start": 0.72,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "V",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "i",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "b",
+   "start": 1.32,
+   "end": 1.34
+  },
+  {
+   "char": "y",
+   "start": 1.34,
+   "end": 1.36
+  },
+  {
+   "char": "g",
+   "start": 1.36,
+   "end": 1.42
+  },
+  {
+   "char": "g",
+   "start": 1.42,
+   "end": 1.48
+  },
+  {
+   "char": "e",
+   "start": 1.48,
+   "end": 1.54
+  },
+  {
+   "char": "r",
+   "start": 1.54,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "s",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "n",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "ö",
+   "start": 1.84,
+   "end": 2
+  },
+  {
+   "char": "l",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "y",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "k",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "t",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "o",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "r",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "char": "r",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "char": "u",
+   "start": 2.56,
+   "end": 2.613
+  },
+  {
+   "char": "n",
+   "start": 2.613,
+   "end": 2.667
+  },
+  {
+   "char": "t",
+   "start": 2.667,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "i",
+   "start": 2.8,
+   "end": 2.94
+  },
+  {
+   "char": "s",
+   "start": 2.94,
+   "end": 3.08
+  },
+  {
+   "char": "e",
+   "start": 3.08,
+   "end": 3.22
+  },
+  {
+   "char": "n",
+   "start": 3.22,
+   "end": 3.36
+  },
+  {
+   "char": "!",
+   "start": 3.36,
+   "end": 4
+  }
+ ],
+ "audio": "tts/a796b14b94c120d6ac7b.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:00.794Z"
+}

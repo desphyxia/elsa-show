@@ -1,0 +1,207 @@
+{
+ "key": "41bd5ed8e1cf2ac0dc42",
+ "text": "Isen står still. Det är du som rör dig.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 3.52,
+ "timings": [
+  {
+   "char": "I",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "s",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "char": "e",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "n",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "s",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "t",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "å",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "r",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "s",
+   "start": 0.8,
+   "end": 0.976
+  },
+  {
+   "char": "t",
+   "start": 0.976,
+   "end": 1.152
+  },
+  {
+   "char": "i",
+   "start": 1.152,
+   "end": 1.328
+  },
+  {
+   "char": "l",
+   "start": 1.328,
+   "end": 1.504
+  },
+  {
+   "char": "l",
+   "start": 1.504,
+   "end": 1.68
+  },
+  {
+   "char": ".",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "D",
+   "start": 1.8,
+   "end": 1.813
+  },
+  {
+   "char": "e",
+   "start": 1.813,
+   "end": 1.827
+  },
+  {
+   "char": "t",
+   "start": 1.827,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "ä",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "r",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "d",
+   "start": 2.08,
+   "end": 2.2
+  },
+  {
+   "char": "u",
+   "start": 2.2,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "s",
+   "start": 2.4,
+   "end": 2.427
+  },
+  {
+   "char": "o",
+   "start": 2.427,
+   "end": 2.453
+  },
+  {
+   "char": "m",
+   "start": 2.453,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "r",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "ö",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": "r",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "d",
+   "start": 2.8,
+   "end": 3.013
+  },
+  {
+   "char": "i",
+   "start": 3.013,
+   "end": 3.227
+  },
+  {
+   "char": "g",
+   "start": 3.227,
+   "end": 3.44
+  },
+  {
+   "char": ".",
+   "start": 3.44,
+   "end": 3.52
+  }
+ ],
+ "audio": "tts/41bd5ed8e1cf2ac0dc42.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:12.460Z"
+}

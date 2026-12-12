@@ -1,0 +1,72 @@
+{
+ "key": "1aa90faf077484879b80",
+ "text": "Vakna, Anna!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 1.2277551020408164,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "char": "k",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "a",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": ",",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": " ",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": "A",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "n",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "n",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "a",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "!",
+   "start": 0.96,
+   "end": 1.2
+  }
+ ],
+ "audio": "tts/1aa90faf077484879b80.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:18.095Z"
+}

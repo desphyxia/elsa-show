@@ -1,0 +1,207 @@
+{
+ "key": "f14e53400ab464feac6f",
+ "text": "Men först… ska vi prova den nya pulkan!",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 3.28,
+ "timings": [
+  {
+   "char": "M",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "char": "e",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "char": "n",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "f",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ö",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "r",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "s",
+   "start": 0.48,
+   "end": 0.6
+  },
+  {
+   "char": "t",
+   "start": 0.6,
+   "end": 0.72
+  },
+  {
+   "char": "…",
+   "start": 0.72,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "s",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "k",
+   "start": 1.16,
+   "end": 1.18
+  },
+  {
+   "char": "a",
+   "start": 1.18,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "v",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "i",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "p",
+   "start": 1.44,
+   "end": 1.493
+  },
+  {
+   "char": "r",
+   "start": 1.493,
+   "end": 1.547
+  },
+  {
+   "char": "o",
+   "start": 1.547,
+   "end": 1.6
+  },
+  {
+   "char": "v",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "a",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "d",
+   "start": 1.76,
+   "end": 1.813
+  },
+  {
+   "char": "e",
+   "start": 1.813,
+   "end": 1.867
+  },
+  {
+   "char": "n",
+   "start": 1.867,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "char": "n",
+   "start": 2.08,
+   "end": 2.133
+  },
+  {
+   "char": "y",
+   "start": 2.133,
+   "end": 2.187
+  },
+  {
+   "char": "a",
+   "start": 2.187,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": "p",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": "u",
+   "start": 2.32,
+   "end": 2.496
+  },
+  {
+   "char": "l",
+   "start": 2.496,
+   "end": 2.672
+  },
+  {
+   "char": "k",
+   "start": 2.672,
+   "end": 2.848
+  },
+  {
+   "char": "a",
+   "start": 2.848,
+   "end": 3.024
+  },
+  {
+   "char": "n",
+   "start": 3.024,
+   "end": 3.2
+  },
+  {
+   "char": "!",
+   "start": 3.2,
+   "end": 3.28
+  }
+ ],
+ "audio": "tts/f14e53400ab464feac6f.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:42.094Z"
+}

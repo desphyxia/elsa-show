@@ -1,0 +1,197 @@
+{
+ "key": "54b6144c087ef94c4f95",
+ "text": "Födelsedagsbarnet sitter längst fram!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.96,
+ "timings": [
+  {
+   "char": "F",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ö",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "d",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "char": "e",
+   "start": 0.32,
+   "end": 0.373
+  },
+  {
+   "char": "l",
+   "start": 0.373,
+   "end": 0.427
+  },
+  {
+   "char": "s",
+   "start": 0.427,
+   "end": 0.48
+  },
+  {
+   "char": "e",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "d",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "a",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "g",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "s",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "b",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "a",
+   "start": 0.96,
+   "end": 1.013
+  },
+  {
+   "char": "r",
+   "start": 1.013,
+   "end": 1.067
+  },
+  {
+   "char": "n",
+   "start": 1.067,
+   "end": 1.12
+  },
+  {
+   "char": "e",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "t",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "s",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "char": "i",
+   "start": 1.52,
+   "end": 1.552
+  },
+  {
+   "char": "t",
+   "start": 1.552,
+   "end": 1.584
+  },
+  {
+   "char": "t",
+   "start": 1.584,
+   "end": 1.616
+  },
+  {
+   "char": "e",
+   "start": 1.616,
+   "end": 1.648
+  },
+  {
+   "char": "r",
+   "start": 1.648,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "l",
+   "start": 1.76,
+   "end": 1.88
+  },
+  {
+   "char": "ä",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": "n",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "g",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "s",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "t",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "f",
+   "start": 2.24,
+   "end": 2.34
+  },
+  {
+   "char": "r",
+   "start": 2.34,
+   "end": 2.44
+  },
+  {
+   "char": "a",
+   "start": 2.44,
+   "end": 2.54
+  },
+  {
+   "char": "m",
+   "start": 2.54,
+   "end": 2.64
+  },
+  {
+   "char": "!",
+   "start": 2.64,
+   "end": 2.96
+  }
+ ],
+ "audio": "tts/54b6144c087ef94c4f95.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:44.877Z"
+}

@@ -1,0 +1,287 @@
+{
+ "key": "35557448c064c30400f3",
+ "text": "Sedan mindre och mindre. Och inuti tänder man ett ljus.",
+ "voice": "Matilda",
+ "model": "eleven_v4",
+ "durationSec": 5.067755102040817,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "e",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "d",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "a",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "n",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "m",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "n",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "d",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "r",
+   "start": 0.8,
+   "end": 0.92
+  },
+  {
+   "char": "e",
+   "start": 0.92,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "o",
+   "start": 1.12,
+   "end": 1.147
+  },
+  {
+   "char": "c",
+   "start": 1.147,
+   "end": 1.173
+  },
+  {
+   "char": "h",
+   "start": 1.173,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "char": "m",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "i",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": "n",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "d",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "r",
+   "start": 1.52,
+   "end": 1.64
+  },
+  {
+   "char": "e",
+   "start": 1.64,
+   "end": 1.76
+  },
+  {
+   "char": ".",
+   "start": 1.76,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "O",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "c",
+   "start": 2.44,
+   "end": 2.46
+  },
+  {
+   "char": "h",
+   "start": 2.46,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "i",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "n",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "u",
+   "start": 2.72,
+   "end": 2.853
+  },
+  {
+   "char": "t",
+   "start": 2.853,
+   "end": 2.987
+  },
+  {
+   "char": "i",
+   "start": 2.987,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.28
+  },
+  {
+   "char": "t",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "ä",
+   "start": 3.36,
+   "end": 3.408
+  },
+  {
+   "char": "n",
+   "start": 3.408,
+   "end": 3.456
+  },
+  {
+   "char": "d",
+   "start": 3.456,
+   "end": 3.504
+  },
+  {
+   "char": "e",
+   "start": 3.504,
+   "end": 3.552
+  },
+  {
+   "char": "r",
+   "start": 3.552,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "m",
+   "start": 3.68,
+   "end": 3.707
+  },
+  {
+   "char": "a",
+   "start": 3.707,
+   "end": 3.733
+  },
+  {
+   "char": "n",
+   "start": 3.733,
+   "end": 3.76
+  },
+  {
+   "char": " ",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "char": "e",
+   "start": 3.84,
+   "end": 3.867
+  },
+  {
+   "char": "t",
+   "start": 3.867,
+   "end": 3.893
+  },
+  {
+   "char": "t",
+   "start": 3.893,
+   "end": 3.92
+  },
+  {
+   "char": " ",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "l",
+   "start": 4,
+   "end": 4.04
+  },
+  {
+   "char": "j",
+   "start": 4.04,
+   "end": 4.08
+  },
+  {
+   "char": "u",
+   "start": 4.08,
+   "end": 4.24
+  },
+  {
+   "char": "s",
+   "start": 4.24,
+   "end": 4.4
+  },
+  {
+   "char": ".",
+   "start": 4.4,
+   "end": 5.04
+  }
+ ],
+ "audio": "tts/35557448c064c30400f3.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:04.010Z"
+}

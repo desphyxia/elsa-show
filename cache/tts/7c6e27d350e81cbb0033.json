@@ -1,0 +1,227 @@
+{
+ "key": "7c6e27d350e81cbb0033",
+ "text": "Olof. Det är ju meningen att hon ska vakna.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 3.239183673469388,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "l",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "o",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "f",
+   "start": 0.32,
+   "end": 0.56
+  },
+  {
+   "char": ".",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "D",
+   "start": 1.12,
+   "end": 1.147
+  },
+  {
+   "char": "e",
+   "start": 1.147,
+   "end": 1.173
+  },
+  {
+   "char": "t",
+   "start": 1.173,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.26
+  },
+  {
+   "char": "ä",
+   "start": 1.26,
+   "end": 1.29
+  },
+  {
+   "char": "r",
+   "start": 1.29,
+   "end": 1.32
+  },
+  {
+   "char": " ",
+   "start": 1.32,
+   "end": 1.38
+  },
+  {
+   "char": "j",
+   "start": 1.38,
+   "end": 1.41
+  },
+  {
+   "char": "u",
+   "start": 1.41,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "char": "m",
+   "start": 1.6,
+   "end": 1.653
+  },
+  {
+   "char": "e",
+   "start": 1.653,
+   "end": 1.707
+  },
+  {
+   "char": "n",
+   "start": 1.707,
+   "end": 1.76
+  },
+  {
+   "char": "i",
+   "start": 1.76,
+   "end": 1.792
+  },
+  {
+   "char": "n",
+   "start": 1.792,
+   "end": 1.824
+  },
+  {
+   "char": "g",
+   "start": 1.824,
+   "end": 1.856
+  },
+  {
+   "char": "e",
+   "start": 1.856,
+   "end": 1.888
+  },
+  {
+   "char": "n",
+   "start": 1.888,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "a",
+   "start": 2,
+   "end": 2.027
+  },
+  {
+   "char": "t",
+   "start": 2.027,
+   "end": 2.053
+  },
+  {
+   "char": "t",
+   "start": 2.053,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "char": "h",
+   "start": 2.12,
+   "end": 2.133
+  },
+  {
+   "char": "o",
+   "start": 2.133,
+   "end": 2.147
+  },
+  {
+   "char": "n",
+   "start": 2.147,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.2
+  },
+  {
+   "char": "s",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "char": "k",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": "a",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "char": "v",
+   "start": 2.48,
+   "end": 2.533
+  },
+  {
+   "char": "a",
+   "start": 2.533,
+   "end": 2.587
+  },
+  {
+   "char": "k",
+   "start": 2.587,
+   "end": 2.64
+  },
+  {
+   "char": "n",
+   "start": 2.64,
+   "end": 2.88
+  },
+  {
+   "char": "a",
+   "start": 2.88,
+   "end": 3.12
+  },
+  {
+   "char": ".",
+   "start": 3.12,
+   "end": 3.2
+  }
+ ],
+ "audio": "tts/7c6e27d350e81cbb0033.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:17.152Z"
+}

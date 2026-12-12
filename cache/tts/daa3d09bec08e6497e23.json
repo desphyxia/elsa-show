@@ -1,0 +1,197 @@
+{
+ "key": "daa3d09bec08e6497e23",
+ "text": "Titta nu där borta. På den lite gula.",
+ "voice": "Matilda",
+ "model": "eleven_v4",
+ "durationSec": 3.239183673469388,
+ "timings": [
+  {
+   "char": "T",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "i",
+   "start": 0.08,
+   "end": 0.14
+  },
+  {
+   "char": "t",
+   "start": 0.14,
+   "end": 0.2
+  },
+  {
+   "char": "t",
+   "start": 0.2,
+   "end": 0.26
+  },
+  {
+   "char": "a",
+   "start": 0.26,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.44
+  },
+  {
+   "char": "n",
+   "start": 0.44,
+   "end": 0.5
+  },
+  {
+   "char": "u",
+   "start": 0.5,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "d",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": "ä",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "r",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "b",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": "o",
+   "start": 0.8,
+   "end": 0.9
+  },
+  {
+   "char": "r",
+   "start": 0.9,
+   "end": 1
+  },
+  {
+   "char": "t",
+   "start": 1,
+   "end": 1.1
+  },
+  {
+   "char": "a",
+   "start": 1.1,
+   "end": 1.2
+  },
+  {
+   "char": ".",
+   "start": 1.2,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "P",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "å",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": " ",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": "d",
+   "start": 1.84,
+   "end": 1.867
+  },
+  {
+   "char": "e",
+   "start": 1.867,
+   "end": 1.893
+  },
+  {
+   "char": "n",
+   "start": 1.893,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2.04
+  },
+  {
+   "char": "l",
+   "start": 2.04,
+   "end": 2.07
+  },
+  {
+   "char": "i",
+   "start": 2.07,
+   "end": 2.1
+  },
+  {
+   "char": "t",
+   "start": 2.1,
+   "end": 2.13
+  },
+  {
+   "char": "e",
+   "start": 2.13,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "g",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "u",
+   "start": 2.32,
+   "end": 2.453
+  },
+  {
+   "char": "l",
+   "start": 2.453,
+   "end": 2.587
+  },
+  {
+   "char": "a",
+   "start": 2.587,
+   "end": 2.72
+  },
+  {
+   "char": ".",
+   "start": 2.72,
+   "end": 3.2
+  }
+ ],
+ "audio": "tts/daa3d09bec08e6497e23.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:32.900Z"
+}

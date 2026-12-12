@@ -1,0 +1,87 @@
+{
+ "key": "71422fdc61ebcf0b49f5",
+ "text": "Det är… vatten?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.08,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "e",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "t",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.44
+  },
+  {
+   "char": "ä",
+   "start": 0.44,
+   "end": 0.54
+  },
+  {
+   "char": "r",
+   "start": 0.54,
+   "end": 0.64
+  },
+  {
+   "char": "…",
+   "start": 0.64,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "v",
+   "start": 1.2,
+   "end": 1.48
+  },
+  {
+   "char": "a",
+   "start": 1.48,
+   "end": 1.536
+  },
+  {
+   "char": "t",
+   "start": 1.536,
+   "end": 1.592
+  },
+  {
+   "char": "t",
+   "start": 1.592,
+   "end": 1.648
+  },
+  {
+   "char": "e",
+   "start": 1.648,
+   "end": 1.704
+  },
+  {
+   "char": "n",
+   "start": 1.704,
+   "end": 1.76
+  },
+  {
+   "char": "?",
+   "start": 1.76,
+   "end": 2.08
+  }
+ ],
+ "audio": "tts/71422fdc61ebcf0b49f5.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:28.716Z"
+}

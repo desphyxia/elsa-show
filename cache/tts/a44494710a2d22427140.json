@@ -1,0 +1,222 @@
+{
+ "key": "a44494710a2d22427140",
+ "text": "Titta! Där är en stjärna som inte blinkar.",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.6,
+ "timings": [
+  {
+   "char": "T",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "i",
+   "start": 0.08,
+   "end": 0.18
+  },
+  {
+   "char": "t",
+   "start": 0.18,
+   "end": 0.28
+  },
+  {
+   "char": "t",
+   "start": 0.28,
+   "end": 0.38
+  },
+  {
+   "char": "a",
+   "start": 0.38,
+   "end": 0.48
+  },
+  {
+   "char": "!",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 1.12
+  },
+  {
+   "char": "D",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "ä",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "r",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "ä",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "r",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "e",
+   "start": 1.52,
+   "end": 1.56
+  },
+  {
+   "char": "n",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "s",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "t",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "j",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "ä",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "r",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "n",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "a",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "s",
+   "start": 2.24,
+   "end": 2.267
+  },
+  {
+   "char": "o",
+   "start": 2.267,
+   "end": 2.293
+  },
+  {
+   "char": "m",
+   "start": 2.293,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "i",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "n",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": "t",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "char": "e",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.8
+  },
+  {
+   "char": "b",
+   "start": 2.8,
+   "end": 2.848
+  },
+  {
+   "char": "l",
+   "start": 2.848,
+   "end": 2.896
+  },
+  {
+   "char": "i",
+   "start": 2.896,
+   "end": 2.944
+  },
+  {
+   "char": "n",
+   "start": 2.944,
+   "end": 2.992
+  },
+  {
+   "char": "k",
+   "start": 2.992,
+   "end": 3.04
+  },
+  {
+   "char": "a",
+   "start": 3.04,
+   "end": 3.16
+  },
+  {
+   "char": "r",
+   "start": 3.16,
+   "end": 3.28
+  },
+  {
+   "char": ".",
+   "start": 3.28,
+   "end": 3.6
+  }
+ ],
+ "audio": "tts/a44494710a2d22427140.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:18.809Z"
+}

@@ -1,0 +1,77 @@
+{
+ "key": "02379d15198a643c379c",
+ "text": "Stjärntornet!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.52,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "t",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": "j",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "ä",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "r",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.52
+  },
+  {
+   "char": "t",
+   "start": 0.52,
+   "end": 0.64
+  },
+  {
+   "char": "o",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "r",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "n",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "e",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "char": "t",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": "!",
+   "start": 1.2,
+   "end": 1.52
+  }
+ ],
+ "audio": "tts/02379d15198a643c379c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:25.454Z"
+}

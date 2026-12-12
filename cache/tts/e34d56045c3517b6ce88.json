@@ -1,0 +1,147 @@
+{
+ "key": "e34d56045c3517b6ce88",
+ "text": "Elsa, vad har du för paket?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.32,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "l",
+   "start": 0.08,
+   "end": 0.213
+  },
+  {
+   "char": "s",
+   "start": 0.213,
+   "end": 0.347
+  },
+  {
+   "char": "a",
+   "start": 0.347,
+   "end": 0.48
+  },
+  {
+   "char": ",",
+   "start": 0.48,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "v",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "a",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "d",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "h",
+   "start": 1.08,
+   "end": 1.093
+  },
+  {
+   "char": "a",
+   "start": 1.093,
+   "end": 1.107
+  },
+  {
+   "char": "r",
+   "start": 1.107,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "d",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "u",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "f",
+   "start": 1.36,
+   "end": 1.387
+  },
+  {
+   "char": "ö",
+   "start": 1.387,
+   "end": 1.413
+  },
+  {
+   "char": "r",
+   "start": 1.413,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "p",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.64
+  },
+  {
+   "char": "k",
+   "start": 1.64,
+   "end": 1.76
+  },
+  {
+   "char": "e",
+   "start": 1.76,
+   "end": 1.88
+  },
+  {
+   "char": "t",
+   "start": 1.88,
+   "end": 2
+  },
+  {
+   "char": "?",
+   "start": 2,
+   "end": 2.32
+  }
+ ],
+ "audio": "tts/e34d56045c3517b6ce88.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:36.419Z"
+}

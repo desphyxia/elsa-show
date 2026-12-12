@@ -1,0 +1,297 @@
+{
+ "key": "33a565947d91c33d5a35",
+ "text": "Men Elsa är vaken. För i dag är en alldeles särskild dag.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.597551020408163,
+ "timings": [
+  {
+   "char": "M",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "char": "e",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "char": "n",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "E",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "l",
+   "start": 0.32,
+   "end": 0.427
+  },
+  {
+   "char": "s",
+   "start": 0.427,
+   "end": 0.533
+  },
+  {
+   "char": "a",
+   "start": 0.533,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "ä",
+   "start": 0.68,
+   "end": 0.7
+  },
+  {
+   "char": "r",
+   "start": 0.7,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "v",
+   "start": 0.8,
+   "end": 1.04
+  },
+  {
+   "char": "a",
+   "start": 1.04,
+   "end": 1.1
+  },
+  {
+   "char": "k",
+   "start": 1.1,
+   "end": 1.16
+  },
+  {
+   "char": "e",
+   "start": 1.16,
+   "end": 1.22
+  },
+  {
+   "char": "n",
+   "start": 1.22,
+   "end": 1.28
+  },
+  {
+   "char": ".",
+   "start": 1.28,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "F",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": "ö",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "char": "r",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "i",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "d",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "a",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "g",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "ä",
+   "start": 2.36,
+   "end": 2.38
+  },
+  {
+   "char": "r",
+   "start": 2.38,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.52
+  },
+  {
+   "char": "e",
+   "start": 2.52,
+   "end": 2.58
+  },
+  {
+   "char": "n",
+   "start": 2.58,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "a",
+   "start": 2.72,
+   "end": 2.773
+  },
+  {
+   "char": "l",
+   "start": 2.773,
+   "end": 2.827
+  },
+  {
+   "char": "l",
+   "start": 2.827,
+   "end": 2.88
+  },
+  {
+   "char": "d",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "e",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "l",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "e",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "s",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "s",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": "ä",
+   "start": 3.28,
+   "end": 3.4
+  },
+  {
+   "char": "r",
+   "start": 3.4,
+   "end": 3.52
+  },
+  {
+   "char": "s",
+   "start": 3.52,
+   "end": 3.56
+  },
+  {
+   "char": "k",
+   "start": 3.56,
+   "end": 3.6
+  },
+  {
+   "char": "i",
+   "start": 3.6,
+   "end": 3.653
+  },
+  {
+   "char": "l",
+   "start": 3.653,
+   "end": 3.707
+  },
+  {
+   "char": "d",
+   "start": 3.707,
+   "end": 3.76
+  },
+  {
+   "char": " ",
+   "start": 3.76,
+   "end": 3.92
+  },
+  {
+   "char": "d",
+   "start": 3.92,
+   "end": 3.973
+  },
+  {
+   "char": "a",
+   "start": 3.973,
+   "end": 4.027
+  },
+  {
+   "char": "g",
+   "start": 4.027,
+   "end": 4.08
+  },
+  {
+   "char": ".",
+   "start": 4.08,
+   "end": 4.56
+  }
+ ],
+ "audio": "tts/33a565947d91c33d5a35.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:15.329Z"
+}

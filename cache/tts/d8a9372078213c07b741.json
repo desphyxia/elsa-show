@@ -1,0 +1,142 @@
+{
+ "key": "d8a9372078213c07b741",
+ "text": "Precis som jag hade tänkt!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.0375510204081633,
+ "timings": [
+  {
+   "char": "P",
+   "start": 0,
+   "end": 0.06
+  },
+  {
+   "char": "r",
+   "start": 0.06,
+   "end": 0.12
+  },
+  {
+   "char": "e",
+   "start": 0.12,
+   "end": 0.18
+  },
+  {
+   "char": "c",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": "i",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "s",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "s",
+   "start": 0.64,
+   "end": 0.667
+  },
+  {
+   "char": "o",
+   "start": 0.667,
+   "end": 0.693
+  },
+  {
+   "char": "m",
+   "start": 0.693,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "j",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": "a",
+   "start": 0.8,
+   "end": 0.813
+  },
+  {
+   "char": "g",
+   "start": 0.813,
+   "end": 0.827
+  },
+  {
+   "char": " ",
+   "start": 0.827,
+   "end": 0.853
+  },
+  {
+   "char": "h",
+   "start": 0.853,
+   "end": 0.88
+  },
+  {
+   "char": "a",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "d",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "e",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "t",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": "ä",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "n",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "k",
+   "start": 1.36,
+   "end": 1.48
+  },
+  {
+   "char": "t",
+   "start": 1.48,
+   "end": 1.6
+  },
+  {
+   "char": "!",
+   "start": 1.6,
+   "end": 2
+  }
+ ],
+ "audio": "tts/d8a9372078213c07b741.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:31.965Z"
+}

@@ -1,0 +1,282 @@
+{
+ "key": "f5f3de885211ff59b78f",
+ "text": "Tack, Olof! Det är den finaste snöbollen jag har fått.",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.92,
+ "timings": [
+  {
+   "char": "T",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "a",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "c",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "k",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": ",",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "O",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "l",
+   "start": 0.64,
+   "end": 0.76
+  },
+  {
+   "char": "o",
+   "start": 0.76,
+   "end": 0.88
+  },
+  {
+   "char": "f",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "char": "!",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "char": "D",
+   "start": 1.36,
+   "end": 1.387
+  },
+  {
+   "char": "e",
+   "start": 1.387,
+   "end": 1.413
+  },
+  {
+   "char": "t",
+   "start": 1.413,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "ä",
+   "start": 1.48,
+   "end": 1.5
+  },
+  {
+   "char": "r",
+   "start": 1.5,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.64
+  },
+  {
+   "char": "d",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": "e",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "n",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "f",
+   "start": 1.84,
+   "end": 1.947
+  },
+  {
+   "char": "i",
+   "start": 1.947,
+   "end": 2.053
+  },
+  {
+   "char": "n",
+   "start": 2.053,
+   "end": 2.16
+  },
+  {
+   "char": "a",
+   "start": 2.16,
+   "end": 2.22
+  },
+  {
+   "char": "s",
+   "start": 2.22,
+   "end": 2.28
+  },
+  {
+   "char": "t",
+   "start": 2.28,
+   "end": 2.34
+  },
+  {
+   "char": "e",
+   "start": 2.34,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "s",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "char": "n",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "char": "ö",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "char": "b",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "o",
+   "start": 2.8,
+   "end": 2.848
+  },
+  {
+   "char": "l",
+   "start": 2.848,
+   "end": 2.896
+  },
+  {
+   "char": "l",
+   "start": 2.896,
+   "end": 2.944
+  },
+  {
+   "char": "e",
+   "start": 2.944,
+   "end": 2.992
+  },
+  {
+   "char": "n",
+   "start": 2.992,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.067
+  },
+  {
+   "char": "j",
+   "start": 3.067,
+   "end": 3.093
+  },
+  {
+   "char": "a",
+   "start": 3.093,
+   "end": 3.107
+  },
+  {
+   "char": "g",
+   "start": 3.107,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "h",
+   "start": 3.2,
+   "end": 3.227
+  },
+  {
+   "char": "a",
+   "start": 3.227,
+   "end": 3.253
+  },
+  {
+   "char": "r",
+   "start": 3.253,
+   "end": 3.28
+  },
+  {
+   "char": " ",
+   "start": 3.28,
+   "end": 3.32
+  },
+  {
+   "char": "f",
+   "start": 3.32,
+   "end": 3.36
+  },
+  {
+   "char": "å",
+   "start": 3.36,
+   "end": 3.52
+  },
+  {
+   "char": "t",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": "t",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": ".",
+   "start": 3.68,
+   "end": 3.92
+  }
+ ],
+ "audio": "tts/f5f3de885211ff59b78f.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:33.043Z"
+}
