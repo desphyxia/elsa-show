@@ -1,0 +1,227 @@
+{
+ "key": "457f53a39353394e7018",
+ "text": "Jag vill också! Men jag har inga skridskor.",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 3.474285714285714,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "g",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.293
+  },
+  {
+   "char": "v",
+   "start": 0.293,
+   "end": 0.347
+  },
+  {
+   "char": "i",
+   "start": 0.347,
+   "end": 0.364
+  },
+  {
+   "char": "l",
+   "start": 0.364,
+   "end": 0.382
+  },
+  {
+   "char": "l",
+   "start": 0.382,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.6
+  },
+  {
+   "char": "o",
+   "start": 0.6,
+   "end": 0.65
+  },
+  {
+   "char": "c",
+   "start": 0.65,
+   "end": 0.7
+  },
+  {
+   "char": "k",
+   "start": 0.7,
+   "end": 0.75
+  },
+  {
+   "char": "s",
+   "start": 0.75,
+   "end": 0.8
+  },
+  {
+   "char": "å",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "!",
+   "start": 0.88,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "M",
+   "start": 1.36,
+   "end": 1.467
+  },
+  {
+   "char": "e",
+   "start": 1.467,
+   "end": 1.573
+  },
+  {
+   "char": "n",
+   "start": 1.573,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "j",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "a",
+   "start": 1.8,
+   "end": 1.82
+  },
+  {
+   "char": "g",
+   "start": 1.82,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "h",
+   "start": 1.92,
+   "end": 1.947
+  },
+  {
+   "char": "a",
+   "start": 1.947,
+   "end": 1.973
+  },
+  {
+   "char": "r",
+   "start": 1.973,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "i",
+   "start": 2.08,
+   "end": 2.107
+  },
+  {
+   "char": "n",
+   "start": 2.107,
+   "end": 2.133
+  },
+  {
+   "char": "g",
+   "start": 2.133,
+   "end": 2.16
+  },
+  {
+   "char": "a",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "s",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "k",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": "r",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "i",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "d",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "s",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "k",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "o",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "r",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": ".",
+   "start": 2.96,
+   "end": 3.44
+  }
+ ],
+ "audio": "tts/457f53a39353394e7018.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:15.758Z"
+}

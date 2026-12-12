@@ -1,0 +1,162 @@
+{
+ "key": "7a3f4192821fa2396bf3",
+ "text": "Grattis på födelsedagen, Anna!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.4293877551020406,
+ "timings": [
+  {
+   "char": "G",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "char": "r",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "t",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "t",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "i",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "s",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.533
+  },
+  {
+   "char": "p",
+   "start": 0.533,
+   "end": 0.587
+  },
+  {
+   "char": "å",
+   "start": 0.587,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "f",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "ö",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "d",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "e",
+   "start": 0.96,
+   "end": 1.013
+  },
+  {
+   "char": "l",
+   "start": 1.013,
+   "end": 1.067
+  },
+  {
+   "char": "s",
+   "start": 1.067,
+   "end": 1.12
+  },
+  {
+   "char": "e",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "d",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "a",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "g",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "e",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "n",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": ",",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": " ",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": "A",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "n",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "n",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "a",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "!",
+   "start": 2,
+   "end": 2.4
+  }
+ ],
+ "audio": "tts/7a3f4192821fa2396bf3.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:21.042Z"
+}

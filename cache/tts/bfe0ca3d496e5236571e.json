@@ -1,0 +1,72 @@
+{
+ "key": "bfe0ca3d496e5236571e",
+ "text": "Kör, sa jag!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.6457142857142857,
+ "timings": [
+  {
+   "char": "K",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "ö",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "char": "r",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": ",",
+   "start": 0.48,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "s",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "a",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "j",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "a",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "g",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": "!",
+   "start": 1.2,
+   "end": 1.6
+  }
+ ],
+ "audio": "tts/bfe0ca3d496e5236571e.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:45.931Z"
+}

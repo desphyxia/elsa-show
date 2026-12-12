@@ -1,0 +1,77 @@
+{
+ "key": "c869944c77ee4de8180b",
+ "text": "Åh, vad fint!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.76,
+ "timings": [
+  {
+   "char": "Å",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "char": "h",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": ",",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "v",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "a",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "d",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "char": "f",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "i",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "char": "n",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "char": "t",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "char": "!",
+   "start": 1.44,
+   "end": 1.76
+  }
+ ],
+ "audio": "tts/c869944c77ee4de8180b.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:11.534Z"
+}

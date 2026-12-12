@@ -1,0 +1,62 @@
+{
+ "key": "f424fe597bd86eb16e3c",
+ "text": "En isbana!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.4106122448979592,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "n",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "i",
+   "start": 0.36,
+   "end": 0.42
+  },
+  {
+   "char": "s",
+   "start": 0.42,
+   "end": 0.48
+  },
+  {
+   "char": "b",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "a",
+   "start": 0.56,
+   "end": 0.693
+  },
+  {
+   "char": "n",
+   "start": 0.693,
+   "end": 0.827
+  },
+  {
+   "char": "a",
+   "start": 0.827,
+   "end": 0.96
+  },
+  {
+   "char": "!",
+   "start": 0.96,
+   "end": 1.36
+  }
+ ],
+ "audio": "tts/f424fe597bd86eb16e3c.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:57.508Z"
+}

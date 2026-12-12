@@ -1,0 +1,337 @@
+{
+ "key": "10e6dadf752f9bfb3627",
+ "text": "Titta upp mot himlen i kväll. Ser du en stjärna som inte blinkar?",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.597551020408163,
+ "timings": [
+  {
+   "char": "T",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "char": "i",
+   "start": 0.12,
+   "end": 0.15
+  },
+  {
+   "char": "t",
+   "start": 0.15,
+   "end": 0.18
+  },
+  {
+   "char": "t",
+   "start": 0.18,
+   "end": 0.21
+  },
+  {
+   "char": "a",
+   "start": 0.21,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "u",
+   "start": 0.32,
+   "end": 0.373
+  },
+  {
+   "char": "p",
+   "start": 0.373,
+   "end": 0.427
+  },
+  {
+   "char": "p",
+   "start": 0.427,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "m",
+   "start": 0.56,
+   "end": 0.587
+  },
+  {
+   "char": "o",
+   "start": 0.587,
+   "end": 0.613
+  },
+  {
+   "char": "t",
+   "start": 0.613,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "h",
+   "start": 0.72,
+   "end": 0.773
+  },
+  {
+   "char": "i",
+   "start": 0.773,
+   "end": 0.827
+  },
+  {
+   "char": "m",
+   "start": 0.827,
+   "end": 0.88
+  },
+  {
+   "char": "l",
+   "start": 0.88,
+   "end": 0.933
+  },
+  {
+   "char": "e",
+   "start": 0.933,
+   "end": 0.987
+  },
+  {
+   "char": "n",
+   "start": 0.987,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "i",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "k",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "v",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": "ä",
+   "start": 1.28,
+   "end": 1.333
+  },
+  {
+   "char": "l",
+   "start": 1.333,
+   "end": 1.387
+  },
+  {
+   "char": "l",
+   "start": 1.387,
+   "end": 1.44
+  },
+  {
+   "char": ".",
+   "start": 1.44,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "S",
+   "start": 2.08,
+   "end": 2.133
+  },
+  {
+   "char": "e",
+   "start": 2.133,
+   "end": 2.187
+  },
+  {
+   "char": "r",
+   "start": 2.187,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "char": "d",
+   "start": 2.28,
+   "end": 2.3
+  },
+  {
+   "char": "u",
+   "start": 2.3,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "e",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "char": "n",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "char": "s",
+   "start": 2.52,
+   "end": 2.54
+  },
+  {
+   "char": "t",
+   "start": 2.54,
+   "end": 2.56
+  },
+  {
+   "char": "j",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "ä",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "r",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "n",
+   "start": 2.8,
+   "end": 2.84
+  },
+  {
+   "char": "a",
+   "start": 2.84,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "s",
+   "start": 2.96,
+   "end": 3.013
+  },
+  {
+   "char": "o",
+   "start": 3.013,
+   "end": 3.067
+  },
+  {
+   "char": "m",
+   "start": 3.067,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "i",
+   "start": 3.2,
+   "end": 3.26
+  },
+  {
+   "char": "n",
+   "start": 3.26,
+   "end": 3.32
+  },
+  {
+   "char": "t",
+   "start": 3.32,
+   "end": 3.38
+  },
+  {
+   "char": "e",
+   "start": 3.38,
+   "end": 3.44
+  },
+  {
+   "char": " ",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "char": "b",
+   "start": 3.52,
+   "end": 3.584
+  },
+  {
+   "char": "l",
+   "start": 3.584,
+   "end": 3.648
+  },
+  {
+   "char": "i",
+   "start": 3.648,
+   "end": 3.712
+  },
+  {
+   "char": "n",
+   "start": 3.712,
+   "end": 3.776
+  },
+  {
+   "char": "k",
+   "start": 3.776,
+   "end": 3.84
+  },
+  {
+   "char": "a",
+   "start": 3.84,
+   "end": 3.96
+  },
+  {
+   "char": "r",
+   "start": 3.96,
+   "end": 4.08
+  },
+  {
+   "char": "?",
+   "start": 4.08,
+   "end": 4.56
+  }
+ ],
+ "audio": "tts/10e6dadf752f9bfb3627.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:43.429Z"
+}

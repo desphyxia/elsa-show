@@ -1,0 +1,212 @@
+{
+ "key": "8ddaab3f4e5bd8f76667",
+ "text": "Mitt först! Jag har slagit in det själv.",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.84734693877551,
+ "timings": [
+  {
+   "char": "M",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "i",
+   "start": 0.08,
+   "end": 0.133
+  },
+  {
+   "char": "t",
+   "start": 0.133,
+   "end": 0.187
+  },
+  {
+   "char": "t",
+   "start": 0.187,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "f",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "ö",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "r",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "s",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "t",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "!",
+   "start": 0.72,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "J",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "a",
+   "start": 1.16,
+   "end": 1.18
+  },
+  {
+   "char": "g",
+   "start": 1.18,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "h",
+   "start": 1.24,
+   "end": 1.253
+  },
+  {
+   "char": "a",
+   "start": 1.253,
+   "end": 1.267
+  },
+  {
+   "char": "r",
+   "start": 1.267,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "s",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "l",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": "a",
+   "start": 1.44,
+   "end": 1.5
+  },
+  {
+   "char": "g",
+   "start": 1.5,
+   "end": 1.56
+  },
+  {
+   "char": "i",
+   "start": 1.56,
+   "end": 1.62
+  },
+  {
+   "char": "t",
+   "start": 1.62,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "i",
+   "start": 1.72,
+   "end": 1.74
+  },
+  {
+   "char": "n",
+   "start": 1.74,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "d",
+   "start": 1.84,
+   "end": 1.867
+  },
+  {
+   "char": "e",
+   "start": 1.867,
+   "end": 1.893
+  },
+  {
+   "char": "t",
+   "start": 1.893,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "s",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "j",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "ä",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "l",
+   "start": 2.28,
+   "end": 2.34
+  },
+  {
+   "char": "v",
+   "start": 2.34,
+   "end": 2.4
+  },
+  {
+   "char": ".",
+   "start": 2.4,
+   "end": 2.8
+  }
+ ],
+ "audio": "tts/8ddaab3f4e5bd8f76667.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:28.131Z"
+}

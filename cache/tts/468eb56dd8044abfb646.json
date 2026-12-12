@@ -1,0 +1,107 @@
+{
+ "key": "468eb56dd8044abfb646",
+ "text": "Vad är en snölykta?",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 2.0375510204081633,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "d",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "ä",
+   "start": 0.28,
+   "end": 0.3
+  },
+  {
+   "char": "r",
+   "start": 0.3,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "e",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "n",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "s",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "n",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "ö",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "char": "l",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "y",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "k",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "char": "t",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "a",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "?",
+   "start": 1.44,
+   "end": 2
+  }
+ ],
+ "audio": "tts/468eb56dd8044abfb646.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:01.389Z"
+}

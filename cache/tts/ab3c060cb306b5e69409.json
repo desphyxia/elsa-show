@@ -1,0 +1,187 @@
+{
+ "key": "ab3c060cb306b5e69409",
+ "text": "Tack! Nu kan jag prova skridskorna!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.72,
+ "timings": [
+  {
+   "char": "T",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.187
+  },
+  {
+   "char": "c",
+   "start": 0.187,
+   "end": 0.293
+  },
+  {
+   "char": "k",
+   "start": 0.293,
+   "end": 0.4
+  },
+  {
+   "char": "!",
+   "start": 0.4,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "N",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "u",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": " ",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "k",
+   "start": 1.12,
+   "end": 1.147
+  },
+  {
+   "char": "a",
+   "start": 1.147,
+   "end": 1.173
+  },
+  {
+   "char": "n",
+   "start": 1.173,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "j",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "a",
+   "start": 1.32,
+   "end": 1.34
+  },
+  {
+   "char": "g",
+   "start": 1.34,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "p",
+   "start": 1.44,
+   "end": 1.467
+  },
+  {
+   "char": "r",
+   "start": 1.467,
+   "end": 1.493
+  },
+  {
+   "char": "o",
+   "start": 1.493,
+   "end": 1.52
+  },
+  {
+   "char": "v",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "a",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "s",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "k",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": "r",
+   "start": 1.84,
+   "end": 1.893
+  },
+  {
+   "char": "i",
+   "start": 1.893,
+   "end": 1.947
+  },
+  {
+   "char": "d",
+   "start": 1.947,
+   "end": 2
+  },
+  {
+   "char": "s",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "k",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "o",
+   "start": 2.16,
+   "end": 2.22
+  },
+  {
+   "char": "r",
+   "start": 2.22,
+   "end": 2.28
+  },
+  {
+   "char": "n",
+   "start": 2.28,
+   "end": 2.34
+  },
+  {
+   "char": "a",
+   "start": 2.34,
+   "end": 2.4
+  },
+  {
+   "char": "!",
+   "start": 2.4,
+   "end": 2.72
+  }
+ ],
+ "audio": "tts/ab3c060cb306b5e69409.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:58.937Z"
+}

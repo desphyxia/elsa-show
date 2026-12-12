@@ -1,0 +1,162 @@
+{
+ "key": "9ee7173ae72d73dc33f1",
+ "text": "Wiii! Jag är en skridskogubbe!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 3.082448979591837,
+ "timings": [
+  {
+   "char": "W",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "i",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "char": "i",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "i",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "!",
+   "start": 0.56,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "J",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "a",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "g",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "ä",
+   "start": 1.24,
+   "end": 1.26
+  },
+  {
+   "char": "r",
+   "start": 1.26,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "e",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "n",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "s",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "k",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "r",
+   "start": 1.68,
+   "end": 1.733
+  },
+  {
+   "char": "i",
+   "start": 1.733,
+   "end": 1.787
+  },
+  {
+   "char": "d",
+   "start": 1.787,
+   "end": 1.84
+  },
+  {
+   "char": "s",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "k",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "o",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "g",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "u",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "b",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "b",
+   "start": 2.32,
+   "end": 2.44
+  },
+  {
+   "char": "e",
+   "start": 2.44,
+   "end": 2.56
+  },
+  {
+   "char": "!",
+   "start": 2.56,
+   "end": 3.04
+  }
+ ],
+ "audio": "tts/9ee7173ae72d73dc33f1.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:16.502Z"
+}

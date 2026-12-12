@@ -1,0 +1,167 @@
+{
+ "key": "8baff68c26591f24e283",
+ "text": "Här? Men här finns ju bara snö.",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 3.04,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "ä",
+   "start": 0.16,
+   "end": 0.36
+  },
+  {
+   "char": "r",
+   "start": 0.36,
+   "end": 0.56
+  },
+  {
+   "char": "?",
+   "start": 0.56,
+   "end": 0.76
+  },
+  {
+   "char": " ",
+   "start": 0.76,
+   "end": 0.96
+  },
+  {
+   "char": "M",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "e",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "n",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "char": "h",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "ä",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "char": "r",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "f",
+   "start": 1.6,
+   "end": 1.627
+  },
+  {
+   "char": "i",
+   "start": 1.627,
+   "end": 1.653
+  },
+  {
+   "char": "n",
+   "start": 1.653,
+   "end": 1.68
+  },
+  {
+   "char": "n",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "s",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "j",
+   "start": 1.8,
+   "end": 1.82
+  },
+  {
+   "char": "u",
+   "start": 1.82,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "b",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "a",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "r",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "a",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": " ",
+   "start": 2.08,
+   "end": 2.24
+  },
+  {
+   "char": "s",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "n",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "ö",
+   "start": 2.4,
+   "end": 2.72
+  },
+  {
+   "char": ".",
+   "start": 2.72,
+   "end": 3.04
+  }
+ ],
+ "audio": "tts/8baff68c26591f24e283.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:56.932Z"
+}

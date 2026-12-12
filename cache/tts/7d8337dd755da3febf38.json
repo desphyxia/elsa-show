@@ -1,0 +1,67 @@
+{
+ "key": "7d8337dd755da3febf38",
+ "text": "På riktigt?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.28,
+ "timings": [
+  {
+   "char": "P",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "å",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.34
+  },
+  {
+   "char": "i",
+   "start": 0.34,
+   "end": 0.4
+  },
+  {
+   "char": "k",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "t",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.693
+  },
+  {
+   "char": "g",
+   "start": 0.693,
+   "end": 0.827
+  },
+  {
+   "char": "t",
+   "start": 0.827,
+   "end": 0.96
+  },
+  {
+   "char": "?",
+   "start": 0.96,
+   "end": 1.28
+  }
+ ],
+ "audio": "tts/7d8337dd755da3febf38.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:24.096Z"
+}

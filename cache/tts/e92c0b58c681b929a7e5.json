@@ -1,0 +1,332 @@
+{
+ "key": "e92c0b58c681b929a7e5",
+ "text": "Och så åkte de en gång till. Och en gång till. Och en gång till.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 5.68,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "c",
+   "start": 0.08,
+   "end": 0.1
+  },
+  {
+   "char": "h",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "char": " ",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "s",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "å",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "char": "å",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "char": "k",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "t",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "e",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.76
+  },
+  {
+   "char": "d",
+   "start": 0.76,
+   "end": 0.82
+  },
+  {
+   "char": "e",
+   "start": 0.82,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "e",
+   "start": 0.96,
+   "end": 1.08
+  },
+  {
+   "char": "n",
+   "start": 1.08,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "g",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": "å",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "n",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "g",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "t",
+   "start": 1.52,
+   "end": 2
+  },
+  {
+   "char": "i",
+   "start": 2,
+   "end": 2.16
+  },
+  {
+   "char": "l",
+   "start": 2.16,
+   "end": 2.32
+  },
+  {
+   "char": "l",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "char": ".",
+   "start": 2.48,
+   "end": 2.507
+  },
+  {
+   "char": " ",
+   "start": 2.507,
+   "end": 2.533
+  },
+  {
+   "char": "O",
+   "start": 2.533,
+   "end": 2.56
+  },
+  {
+   "char": "c",
+   "start": 2.56,
+   "end": 2.6
+  },
+  {
+   "char": "h",
+   "start": 2.6,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "e",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "n",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "g",
+   "start": 2.96,
+   "end": 3
+  },
+  {
+   "char": "å",
+   "start": 3,
+   "end": 3.04
+  },
+  {
+   "char": "n",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "g",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "t",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": "i",
+   "start": 3.28,
+   "end": 3.52
+  },
+  {
+   "char": "l",
+   "start": 3.52,
+   "end": 3.76
+  },
+  {
+   "char": "l",
+   "start": 3.76,
+   "end": 4
+  },
+  {
+   "char": ".",
+   "start": 4,
+   "end": 4.04
+  },
+  {
+   "char": " ",
+   "start": 4.04,
+   "end": 4.08
+  },
+  {
+   "char": "O",
+   "start": 4.08,
+   "end": 4.16
+  },
+  {
+   "char": "c",
+   "start": 4.16,
+   "end": 4.2
+  },
+  {
+   "char": "h",
+   "start": 4.2,
+   "end": 4.24
+  },
+  {
+   "char": " ",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "char": "e",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "char": "n",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "char": " ",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "char": "g",
+   "start": 4.56,
+   "end": 4.64
+  },
+  {
+   "char": "å",
+   "start": 4.64,
+   "end": 4.72
+  },
+  {
+   "char": "n",
+   "start": 4.72,
+   "end": 4.76
+  },
+  {
+   "char": "g",
+   "start": 4.76,
+   "end": 4.8
+  },
+  {
+   "char": " ",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "char": "t",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "char": "i",
+   "start": 4.96,
+   "end": 5.067
+  },
+  {
+   "char": "l",
+   "start": 5.067,
+   "end": 5.173
+  },
+  {
+   "char": "l",
+   "start": 5.173,
+   "end": 5.28
+  },
+  {
+   "char": ".",
+   "start": 5.28,
+   "end": 5.68
+  }
+ ],
+ "audio": "tts/e92c0b58c681b929a7e5.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:55.509Z"
+}

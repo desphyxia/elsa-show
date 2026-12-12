@@ -1,0 +1,332 @@
+{
+ "key": "1f53d786a9d835e1807b",
+ "text": "Man rullar snöbollar och lägger dem i en ring. Stora längst ner.",
+ "voice": "Matilda",
+ "model": "eleven_v4",
+ "durationSec": 5.877551020408164,
+ "timings": [
+  {
+   "char": "M",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "u",
+   "start": 0.32,
+   "end": 0.373
+  },
+  {
+   "char": "l",
+   "start": 0.373,
+   "end": 0.427
+  },
+  {
+   "char": "l",
+   "start": 0.427,
+   "end": 0.48
+  },
+  {
+   "char": "a",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "r",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "s",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "n",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "ö",
+   "start": 0.88,
+   "end": 1.12
+  },
+  {
+   "char": "b",
+   "start": 1.12,
+   "end": 1.36
+  },
+  {
+   "char": "o",
+   "start": 1.36,
+   "end": 1.408
+  },
+  {
+   "char": "l",
+   "start": 1.408,
+   "end": 1.456
+  },
+  {
+   "char": "l",
+   "start": 1.456,
+   "end": 1.504
+  },
+  {
+   "char": "a",
+   "start": 1.504,
+   "end": 1.552
+  },
+  {
+   "char": "r",
+   "start": 1.552,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "char": "o",
+   "start": 1.76,
+   "end": 1.787
+  },
+  {
+   "char": "c",
+   "start": 1.787,
+   "end": 1.813
+  },
+  {
+   "char": "h",
+   "start": 1.813,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "l",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "ä",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "g",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "g",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": "e",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "char": "r",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "d",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "char": "e",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "m",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "i",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": " ",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "e",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": "n",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.92
+  },
+  {
+   "char": "r",
+   "start": 2.92,
+   "end": 2.97
+  },
+  {
+   "char": "i",
+   "start": 2.97,
+   "end": 3.02
+  },
+  {
+   "char": "n",
+   "start": 3.02,
+   "end": 3.07
+  },
+  {
+   "char": "g",
+   "start": 3.07,
+   "end": 3.12
+  },
+  {
+   "char": ".",
+   "start": 3.12,
+   "end": 3.76
+  },
+  {
+   "char": " ",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "char": "S",
+   "start": 3.84,
+   "end": 3.88
+  },
+  {
+   "char": "t",
+   "start": 3.88,
+   "end": 3.92
+  },
+  {
+   "char": "o",
+   "start": 3.92,
+   "end": 4.053
+  },
+  {
+   "char": "r",
+   "start": 4.053,
+   "end": 4.187
+  },
+  {
+   "char": "a",
+   "start": 4.187,
+   "end": 4.32
+  },
+  {
+   "char": " ",
+   "start": 4.32,
+   "end": 4.48
+  },
+  {
+   "char": "l",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "char": "ä",
+   "start": 4.56,
+   "end": 4.613
+  },
+  {
+   "char": "n",
+   "start": 4.613,
+   "end": 4.667
+  },
+  {
+   "char": "g",
+   "start": 4.667,
+   "end": 4.72
+  },
+  {
+   "char": "s",
+   "start": 4.72,
+   "end": 4.8
+  },
+  {
+   "char": "t",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "char": " ",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "char": "n",
+   "start": 4.96,
+   "end": 5.067
+  },
+  {
+   "char": "e",
+   "start": 5.067,
+   "end": 5.173
+  },
+  {
+   "char": "r",
+   "start": 5.173,
+   "end": 5.28
+  },
+  {
+   "char": ".",
+   "start": 5.28,
+   "end": 5.84
+  }
+ ],
+ "audio": "tts/1f53d786a9d835e1807b.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:02.822Z"
+}

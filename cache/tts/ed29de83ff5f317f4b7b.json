@@ -1,0 +1,47 @@
+{
+ "key": "ed29de83ff5f317f4b7b",
+ "text": "Pulkan!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 0.9926530612244898,
+ "timings": [
+  {
+   "char": "P",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "u",
+   "start": 0.08,
+   "end": 0.176
+  },
+  {
+   "char": "l",
+   "start": 0.176,
+   "end": 0.272
+  },
+  {
+   "char": "k",
+   "start": 0.272,
+   "end": 0.368
+  },
+  {
+   "char": "a",
+   "start": 0.368,
+   "end": 0.464
+  },
+  {
+   "char": "n",
+   "start": 0.464,
+   "end": 0.56
+  },
+  {
+   "char": "!",
+   "start": 0.56,
+   "end": 0.96
+  }
+ ],
+ "audio": "tts/ed29de83ff5f317f4b7b.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:42.477Z"
+}

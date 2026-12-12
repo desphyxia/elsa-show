@@ -1,0 +1,282 @@
+{
+ "key": "af399672e6aa50dc77a5",
+ "text": "Vad tror du? Något som bara fungerar när det är mörkt…",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.362448979591837,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "d",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "t",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "r",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": "o",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "r",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.6
+  },
+  {
+   "char": "d",
+   "start": 0.6,
+   "end": 0.66
+  },
+  {
+   "char": "u",
+   "start": 0.66,
+   "end": 0.72
+  },
+  {
+   "char": "?",
+   "start": 0.72,
+   "end": 1.2
+  },
+  {
+   "char": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "N",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "å",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": "g",
+   "start": 1.36,
+   "end": 1.413
+  },
+  {
+   "char": "o",
+   "start": 1.413,
+   "end": 1.467
+  },
+  {
+   "char": "t",
+   "start": 1.467,
+   "end": 1.52
+  },
+  {
+   "char": " ",
+   "start": 1.52,
+   "end": 1.64
+  },
+  {
+   "char": "s",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": "o",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "m",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "b",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "a",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "r",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "a",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "f",
+   "start": 2.24,
+   "end": 2.267
+  },
+  {
+   "char": "u",
+   "start": 2.267,
+   "end": 2.293
+  },
+  {
+   "char": "n",
+   "start": 2.293,
+   "end": 2.32
+  },
+  {
+   "char": "g",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "e",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "r",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "a",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "char": "r",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "n",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": "ä",
+   "start": 2.8,
+   "end": 2.84
+  },
+  {
+   "char": "r",
+   "start": 2.84,
+   "end": 2.88
+  },
+  {
+   "char": " ",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "d",
+   "start": 2.92,
+   "end": 2.933
+  },
+  {
+   "char": "e",
+   "start": 2.933,
+   "end": 2.947
+  },
+  {
+   "char": "t",
+   "start": 2.947,
+   "end": 2.96
+  },
+  {
+   "char": " ",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "ä",
+   "start": 3.04,
+   "end": 3.08
+  },
+  {
+   "char": "r",
+   "start": 3.08,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "m",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": "ö",
+   "start": 3.2,
+   "end": 3.32
+  },
+  {
+   "char": "r",
+   "start": 3.32,
+   "end": 3.44
+  },
+  {
+   "char": "k",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "char": "t",
+   "start": 3.6,
+   "end": 3.76
+  },
+  {
+   "char": "…",
+   "start": 3.76,
+   "end": 4.32
+  }
+ ],
+ "audio": "tts/af399672e6aa50dc77a5.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:41.292Z"
+}

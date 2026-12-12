@@ -1,0 +1,322 @@
+{
+ "key": "e0628e4c3a2f1d156950",
+ "text": "Vilken snöboll ska ligga högst upp? Den stora eller den lilla?",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.597551020408163,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "i",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "l",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": "k",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "e",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "n",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "s",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "n",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "ö",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "char": "b",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "o",
+   "start": 0.8,
+   "end": 0.853
+  },
+  {
+   "char": "l",
+   "start": 0.853,
+   "end": 0.907
+  },
+  {
+   "char": "l",
+   "start": 0.907,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "char": "s",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "k",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "a",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "l",
+   "start": 1.2,
+   "end": 1.227
+  },
+  {
+   "char": "i",
+   "start": 1.227,
+   "end": 1.253
+  },
+  {
+   "char": "g",
+   "start": 1.253,
+   "end": 1.28
+  },
+  {
+   "char": "g",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "a",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "h",
+   "start": 1.44,
+   "end": 1.56
+  },
+  {
+   "char": "ö",
+   "start": 1.56,
+   "end": 1.62
+  },
+  {
+   "char": "g",
+   "start": 1.62,
+   "end": 1.68
+  },
+  {
+   "char": "s",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "t",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "u",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "p",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "p",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "?",
+   "start": 2.08,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "char": "D",
+   "start": 2.56,
+   "end": 2.587
+  },
+  {
+   "char": "e",
+   "start": 2.587,
+   "end": 2.613
+  },
+  {
+   "char": "n",
+   "start": 2.613,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "s",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "char": "t",
+   "start": 2.76,
+   "end": 2.8
+  },
+  {
+   "char": "o",
+   "start": 2.8,
+   "end": 2.933
+  },
+  {
+   "char": "r",
+   "start": 2.933,
+   "end": 3.067
+  },
+  {
+   "char": "a",
+   "start": 3.067,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.36
+  },
+  {
+   "char": "e",
+   "start": 3.36,
+   "end": 3.392
+  },
+  {
+   "char": "l",
+   "start": 3.392,
+   "end": 3.424
+  },
+  {
+   "char": "l",
+   "start": 3.424,
+   "end": 3.456
+  },
+  {
+   "char": "e",
+   "start": 3.456,
+   "end": 3.488
+  },
+  {
+   "char": "r",
+   "start": 3.488,
+   "end": 3.52
+  },
+  {
+   "char": " ",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "char": "d",
+   "start": 3.6,
+   "end": 3.627
+  },
+  {
+   "char": "e",
+   "start": 3.627,
+   "end": 3.653
+  },
+  {
+   "char": "n",
+   "start": 3.653,
+   "end": 3.68
+  },
+  {
+   "char": " ",
+   "start": 3.68,
+   "end": 3.72
+  },
+  {
+   "char": "l",
+   "start": 3.72,
+   "end": 3.76
+  },
+  {
+   "char": "i",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "char": "l",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "char": "l",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "char": "a",
+   "start": 4,
+   "end": 4.08
+  },
+  {
+   "char": "?",
+   "start": 4.08,
+   "end": 4.56
+  }
+ ],
+ "audio": "tts/e0628e4c3a2f1d156950.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:05.919Z"
+}

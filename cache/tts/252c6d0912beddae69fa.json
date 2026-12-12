@@ -1,0 +1,157 @@
+{
+ "key": "252c6d0912beddae69fa",
+ "text": "Jag åker! Jag åker skridskor!",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 2.72,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "char": "a",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "char": "g",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "å",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "k",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "e",
+   "start": 0.48,
+   "end": 0.613
+  },
+  {
+   "char": "r",
+   "start": 0.613,
+   "end": 0.747
+  },
+  {
+   "char": "!",
+   "start": 0.747,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 1.24
+  },
+  {
+   "char": "J",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": "a",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "g",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.4
+  },
+  {
+   "char": "å",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "char": "k",
+   "start": 1.44,
+   "end": 1.493
+  },
+  {
+   "char": "e",
+   "start": 1.493,
+   "end": 1.547
+  },
+  {
+   "char": "r",
+   "start": 1.547,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": "s",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "k",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "char": "r",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "i",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "d",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "s",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "char": "k",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "o",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "char": "r",
+   "start": 2.28,
+   "end": 2.4
+  },
+  {
+   "char": "!",
+   "start": 2.4,
+   "end": 2.72
+  }
+ ],
+ "audio": "tts/252c6d0912beddae69fa.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:14.292Z"
+}

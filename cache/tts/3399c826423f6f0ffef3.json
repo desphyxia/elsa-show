@@ -1,0 +1,57 @@
+{
+ "key": "3399c826423f6f0ffef3",
+ "text": "Wiiiiiii!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 1.1493877551020408,
+ "timings": [
+  {
+   "char": "W",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "i",
+   "start": 0.16,
+   "end": 0.28
+  },
+  {
+   "char": "i",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "char": "i",
+   "start": 0.4,
+   "end": 0.5
+  },
+  {
+   "char": "i",
+   "start": 0.5,
+   "end": 0.6
+  },
+  {
+   "char": "i",
+   "start": 0.6,
+   "end": 0.667
+  },
+  {
+   "char": "i",
+   "start": 0.667,
+   "end": 0.733
+  },
+  {
+   "char": "i",
+   "start": 0.733,
+   "end": 0.8
+  },
+  {
+   "char": "!",
+   "start": 0.8,
+   "end": 1.12
+  }
+ ],
+ "audio": "tts/3399c826423f6f0ffef3.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:48.211Z"
+}

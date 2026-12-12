@@ -1,0 +1,292 @@
+{
+ "key": "d3c6be3f740a15ade0a1",
+ "text": "Den som inte blinkar är ingen stjärna. Det är en planet.",
+ "voice": "Matilda",
+ "model": "eleven_v4",
+ "durationSec": 4.83265306122449,
+ "timings": [
+  {
+   "char": "D",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "e",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "n",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "s",
+   "start": 0.32,
+   "end": 0.347
+  },
+  {
+   "char": "o",
+   "start": 0.347,
+   "end": 0.373
+  },
+  {
+   "char": "m",
+   "start": 0.373,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "i",
+   "start": 0.48,
+   "end": 0.54
+  },
+  {
+   "char": "n",
+   "start": 0.54,
+   "end": 0.6
+  },
+  {
+   "char": "t",
+   "start": 0.6,
+   "end": 0.66
+  },
+  {
+   "char": "e",
+   "start": 0.66,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "b",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "l",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "i",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "n",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "k",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "a",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "r",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "char": "ä",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": "r",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "char": "i",
+   "start": 1.84,
+   "end": 1.872
+  },
+  {
+   "char": "n",
+   "start": 1.872,
+   "end": 1.904
+  },
+  {
+   "char": "g",
+   "start": 1.904,
+   "end": 1.936
+  },
+  {
+   "char": "e",
+   "start": 1.936,
+   "end": 1.968
+  },
+  {
+   "char": "n",
+   "start": 1.968,
+   "end": 2
+  },
+  {
+   "char": " ",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "char": "s",
+   "start": 2.04,
+   "end": 2.06
+  },
+  {
+   "char": "t",
+   "start": 2.06,
+   "end": 2.08
+  },
+  {
+   "char": "j",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "char": "ä",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "r",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "n",
+   "start": 2.32,
+   "end": 2.44
+  },
+  {
+   "char": "a",
+   "start": 2.44,
+   "end": 2.56
+  },
+  {
+   "char": ".",
+   "start": 2.56,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "D",
+   "start": 3.12,
+   "end": 3.147
+  },
+  {
+   "char": "e",
+   "start": 3.147,
+   "end": 3.173
+  },
+  {
+   "char": "t",
+   "start": 3.173,
+   "end": 3.2
+  },
+  {
+   "char": " ",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "ä",
+   "start": 3.24,
+   "end": 3.26
+  },
+  {
+   "char": "r",
+   "start": 3.26,
+   "end": 3.28
+  },
+  {
+   "char": " ",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "e",
+   "start": 3.36,
+   "end": 3.4
+  },
+  {
+   "char": "n",
+   "start": 3.4,
+   "end": 3.44
+  },
+  {
+   "char": " ",
+   "start": 3.44,
+   "end": 3.8
+  },
+  {
+   "char": "p",
+   "start": 3.8,
+   "end": 3.86
+  },
+  {
+   "char": "l",
+   "start": 3.86,
+   "end": 3.92
+  },
+  {
+   "char": "a",
+   "start": 3.92,
+   "end": 3.98
+  },
+  {
+   "char": "n",
+   "start": 3.98,
+   "end": 4.04
+  },
+  {
+   "char": "e",
+   "start": 4.04,
+   "end": 4.1
+  },
+  {
+   "char": "t",
+   "start": 4.1,
+   "end": 4.16
+  },
+  {
+   "char": ".",
+   "start": 4.16,
+   "end": 4.8
+  }
+ ],
+ "audio": "tts/d3c6be3f740a15ade0a1.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:19.888Z"
+}

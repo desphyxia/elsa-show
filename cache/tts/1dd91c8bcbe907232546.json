@@ -1,0 +1,277 @@
+{
+ "key": "1dd91c8bcbe907232546",
+ "text": "Stjärntornet har aldrig haft någon kikare. Förrän nu.",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 4.284081632653061,
+ "timings": [
+  {
+   "char": "S",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "char": "t",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "char": "j",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "ä",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "char": "r",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "char": "n",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "char": "t",
+   "start": 0.36,
+   "end": 0.48
+  },
+  {
+   "char": "o",
+   "start": 0.48,
+   "end": 0.533
+  },
+  {
+   "char": "r",
+   "start": 0.533,
+   "end": 0.587
+  },
+  {
+   "char": "n",
+   "start": 0.587,
+   "end": 0.64
+  },
+  {
+   "char": "e",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "t",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "h",
+   "start": 0.8,
+   "end": 0.853
+  },
+  {
+   "char": "a",
+   "start": 0.853,
+   "end": 0.907
+  },
+  {
+   "char": "r",
+   "start": 0.907,
+   "end": 0.96
+  },
+  {
+   "char": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "a",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "l",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "d",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "r",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": "i",
+   "start": 1.28,
+   "end": 1.32
+  },
+  {
+   "char": "g",
+   "start": 1.32,
+   "end": 1.36
+  },
+  {
+   "char": " ",
+   "start": 1.36,
+   "end": 1.48
+  },
+  {
+   "char": "h",
+   "start": 1.48,
+   "end": 1.51
+  },
+  {
+   "char": "a",
+   "start": 1.51,
+   "end": 1.54
+  },
+  {
+   "char": "f",
+   "start": 1.54,
+   "end": 1.57
+  },
+  {
+   "char": "t",
+   "start": 1.57,
+   "end": 1.6
+  },
+  {
+   "char": " ",
+   "start": 1.6,
+   "end": 1.627
+  },
+  {
+   "char": "n",
+   "start": 1.627,
+   "end": 1.653
+  },
+  {
+   "char": "å",
+   "start": 1.653,
+   "end": 1.68
+  },
+  {
+   "char": "g",
+   "start": 1.68,
+   "end": 1.733
+  },
+  {
+   "char": "o",
+   "start": 1.733,
+   "end": 1.787
+  },
+  {
+   "char": "n",
+   "start": 1.787,
+   "end": 1.84
+  },
+  {
+   "char": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "k",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "i",
+   "start": 2,
+   "end": 2.12
+  },
+  {
+   "char": "k",
+   "start": 2.12,
+   "end": 2.24
+  },
+  {
+   "char": "a",
+   "start": 2.24,
+   "end": 2.347
+  },
+  {
+   "char": "r",
+   "start": 2.347,
+   "end": 2.453
+  },
+  {
+   "char": "e",
+   "start": 2.453,
+   "end": 2.56
+  },
+  {
+   "char": ".",
+   "start": 2.56,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": "F",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "ö",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": "r",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "r",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": "ä",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "n",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "char": " ",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "char": "n",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "char": "u",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": ".",
+   "start": 3.76,
+   "end": 4.24
+  }
+ ],
+ "audio": "tts/1dd91c8bcbe907232546.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:27.832Z"
+}

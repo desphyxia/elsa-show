@@ -1,0 +1,102 @@
+{
+ "key": "b3d8fa789530139cccad",
+ "text": "Och pulkan är hel.",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 1.76,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "c",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "char": "h",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "p",
+   "start": 0.24,
+   "end": 0.44
+  },
+  {
+   "char": "u",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "char": "l",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "k",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "a",
+   "start": 0.56,
+   "end": 0.6
+  },
+  {
+   "char": "n",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "ä",
+   "start": 0.72,
+   "end": 0.76
+  },
+  {
+   "char": "r",
+   "start": 0.76,
+   "end": 0.8
+  },
+  {
+   "char": " ",
+   "start": 0.8,
+   "end": 1.24
+  },
+  {
+   "char": "h",
+   "start": 1.24,
+   "end": 1.387
+  },
+  {
+   "char": "e",
+   "start": 1.387,
+   "end": 1.533
+  },
+  {
+   "char": "l",
+   "start": 1.533,
+   "end": 1.68
+  },
+  {
+   "char": ".",
+   "start": 1.68,
+   "end": 1.76
+  }
+ ],
+ "audio": "tts/b3d8fa789530139cccad.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:50.941Z"
+}

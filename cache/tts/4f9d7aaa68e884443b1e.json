@@ -1,0 +1,267 @@
+{
+ "key": "4f9d7aaa68e884443b1e",
+ "text": "Hörde ni? Kungen sa \"igen\"! Det brukar ju jag säga!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 4.48,
+ "timings": [
+  {
+   "char": "H",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "ö",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "r",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "d",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "char": "e",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "n",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "i",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "?",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "K",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "u",
+   "start": 1.04,
+   "end": 1.088
+  },
+  {
+   "char": "n",
+   "start": 1.088,
+   "end": 1.136
+  },
+  {
+   "char": "g",
+   "start": 1.136,
+   "end": 1.184
+  },
+  {
+   "char": "e",
+   "start": 1.184,
+   "end": 1.232
+  },
+  {
+   "char": "n",
+   "start": 1.232,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "s",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "char": "a",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.893
+  },
+  {
+   "char": "\"",
+   "start": 1.893,
+   "end": 2.107
+  },
+  {
+   "char": "i",
+   "start": 2.107,
+   "end": 2.16
+  },
+  {
+   "char": "g",
+   "start": 2.16,
+   "end": 2.213
+  },
+  {
+   "char": "e",
+   "start": 2.213,
+   "end": 2.267
+  },
+  {
+   "char": "n",
+   "start": 2.267,
+   "end": 2.32
+  },
+  {
+   "char": "\"",
+   "start": 2.32,
+   "end": 2.64
+  },
+  {
+   "char": "!",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": " ",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": "D",
+   "start": 2.72,
+   "end": 2.747
+  },
+  {
+   "char": "e",
+   "start": 2.747,
+   "end": 2.773
+  },
+  {
+   "char": "t",
+   "start": 2.773,
+   "end": 2.8
+  },
+  {
+   "char": " ",
+   "start": 2.8,
+   "end": 2.84
+  },
+  {
+   "char": "b",
+   "start": 2.84,
+   "end": 2.86
+  },
+  {
+   "char": "r",
+   "start": 2.86,
+   "end": 2.88
+  },
+  {
+   "char": "u",
+   "start": 2.88,
+   "end": 2.92
+  },
+  {
+   "char": "k",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "char": "a",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "r",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "j",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "char": "u",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "char": " ",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "j",
+   "start": 3.36,
+   "end": 3.48
+  },
+  {
+   "char": "a",
+   "start": 3.48,
+   "end": 3.54
+  },
+  {
+   "char": "g",
+   "start": 3.54,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.64
+  },
+  {
+   "char": "s",
+   "start": 3.64,
+   "end": 3.68
+  },
+  {
+   "char": "ä",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "char": "g",
+   "start": 3.76,
+   "end": 4.08
+  },
+  {
+   "char": "a",
+   "start": 4.08,
+   "end": 4.4
+  },
+  {
+   "char": "!",
+   "start": 4.4,
+   "end": 4.48
+  }
+ ],
+ "audio": "tts/4f9d7aaa68e884443b1e.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:53.078Z"
+}

@@ -1,0 +1,207 @@
+{
+ "key": "7e1a72b5382b24aab912",
+ "text": "Var tysta, allihop! Hon får inte vakna!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 3.474285714285714,
+ "timings": [
+  {
+   "char": "V",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "char": "a",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "char": "r",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "t",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "y",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "s",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "t",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "a",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "char": ",",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "char": " ",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "char": "a",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "char": "l",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "char": "l",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "char": "i",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "h",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": "o",
+   "start": 1.2,
+   "end": 1.32
+  },
+  {
+   "char": "p",
+   "start": 1.32,
+   "end": 1.44
+  },
+  {
+   "char": "!",
+   "start": 1.44,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "H",
+   "start": 1.84,
+   "end": 1.867
+  },
+  {
+   "char": "o",
+   "start": 1.867,
+   "end": 1.893
+  },
+  {
+   "char": "n",
+   "start": 1.893,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "char": "f",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "char": "å",
+   "start": 2,
+   "end": 2.12
+  },
+  {
+   "char": "r",
+   "start": 2.12,
+   "end": 2.24
+  },
+  {
+   "char": " ",
+   "start": 2.24,
+   "end": 2.44
+  },
+  {
+   "char": "i",
+   "start": 2.44,
+   "end": 2.49
+  },
+  {
+   "char": "n",
+   "start": 2.49,
+   "end": 2.54
+  },
+  {
+   "char": "t",
+   "start": 2.54,
+   "end": 2.59
+  },
+  {
+   "char": "e",
+   "start": 2.59,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.8
+  },
+  {
+   "char": "v",
+   "start": 2.8,
+   "end": 2.853
+  },
+  {
+   "char": "a",
+   "start": 2.853,
+   "end": 2.907
+  },
+  {
+   "char": "k",
+   "start": 2.907,
+   "end": 2.96
+  },
+  {
+   "char": "n",
+   "start": 2.96,
+   "end": 3.08
+  },
+  {
+   "char": "a",
+   "start": 3.08,
+   "end": 3.2
+  },
+  {
+   "char": "!",
+   "start": 3.2,
+   "end": 3.44
+  }
+ ],
+ "audio": "tts/7e1a72b5382b24aab912.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:16.313Z"
+}

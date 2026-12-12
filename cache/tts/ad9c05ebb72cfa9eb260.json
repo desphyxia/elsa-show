@@ -1,0 +1,117 @@
+{
+ "key": "ad9c05ebb72cfa9eb260",
+ "text": "Grattis, lillasyster.",
+ "voice": "Jessica",
+ "model": "eleven_v4",
+ "durationSec": 1.8808163265306121,
+ "timings": [
+  {
+   "char": "G",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "r",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "a",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "t",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "t",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "i",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "s",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": ",",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "char": "l",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "char": "i",
+   "start": 0.72,
+   "end": 0.768
+  },
+  {
+   "char": "l",
+   "start": 0.768,
+   "end": 0.816
+  },
+  {
+   "char": "l",
+   "start": 0.816,
+   "end": 0.864
+  },
+  {
+   "char": "a",
+   "start": 0.864,
+   "end": 0.912
+  },
+  {
+   "char": "s",
+   "start": 0.912,
+   "end": 0.96
+  },
+  {
+   "char": "y",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "char": "s",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "char": "t",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "e",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "r",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": ".",
+   "start": 1.36,
+   "end": 1.84
+  }
+ ],
+ "audio": "tts/ad9c05ebb72cfa9eb260.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:40.217Z"
+}

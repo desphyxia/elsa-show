@@ -1,0 +1,37 @@
+{
+ "key": "edaf92cd89c7d09705c1",
+ "text": "Jaha!",
+ "voice": "Charlie",
+ "model": "eleven_v4",
+ "durationSec": 1.0710204081632653,
+ "timings": [
+  {
+   "char": "J",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "a",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "char": "h",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "char": "a",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "char": "!",
+   "start": 0.56,
+   "end": 1.04
+  }
+ ],
+ "audio": "tts/edaf92cd89c7d09705c1.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:17.578Z"
+}

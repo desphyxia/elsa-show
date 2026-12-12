@@ -1,0 +1,162 @@
+{
+ "key": "a06b902d9d4510ce24e0",
+ "text": "Grattis på födelsedagen, Anna!",
+ "voice": "Chris",
+ "model": "eleven_v4",
+ "durationSec": 2.3510204081632655,
+ "timings": [
+  {
+   "char": "G",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "r",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": "a",
+   "start": 0.16,
+   "end": 0.213
+  },
+  {
+   "char": "t",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "char": "t",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "char": "i",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "s",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": " ",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "char": "p",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "char": "å",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "f",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "ö",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "d",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "char": "e",
+   "start": 0.96,
+   "end": 1.013
+  },
+  {
+   "char": "l",
+   "start": 1.013,
+   "end": 1.067
+  },
+  {
+   "char": "s",
+   "start": 1.067,
+   "end": 1.12
+  },
+  {
+   "char": "e",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "char": "d",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "char": "a",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "g",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "char": "e",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "char": "n",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "char": ",",
+   "start": 1.6,
+   "end": 1.707
+  },
+  {
+   "char": " ",
+   "start": 1.707,
+   "end": 1.813
+  },
+  {
+   "char": "A",
+   "start": 1.813,
+   "end": 1.84
+  },
+  {
+   "char": "n",
+   "start": 1.84,
+   "end": 1.867
+  },
+  {
+   "char": "n",
+   "start": 1.867,
+   "end": 1.893
+  },
+  {
+   "char": "a",
+   "start": 1.893,
+   "end": 1.92
+  },
+  {
+   "char": "!",
+   "start": 1.92,
+   "end": 2.32
+  }
+ ],
+ "audio": "tts/a06b902d9d4510ce24e0.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:21.765Z"
+}

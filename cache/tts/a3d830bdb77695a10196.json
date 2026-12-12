@@ -1,0 +1,262 @@
+{
+ "key": "a3d830bdb77695a10196",
+ "text": "Elsa? Det här var den bästa födelsedagen någonsin.",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 4.4,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "l",
+   "start": 0.08,
+   "end": 0.213
+  },
+  {
+   "char": "s",
+   "start": 0.213,
+   "end": 0.347
+  },
+  {
+   "char": "a",
+   "start": 0.347,
+   "end": 0.48
+  },
+  {
+   "char": "?",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "char": "D",
+   "start": 1.04,
+   "end": 1.067
+  },
+  {
+   "char": "e",
+   "start": 1.067,
+   "end": 1.093
+  },
+  {
+   "char": "t",
+   "start": 1.093,
+   "end": 1.12
+  },
+  {
+   "char": " ",
+   "start": 1.12,
+   "end": 1.16
+  },
+  {
+   "char": "h",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "char": "ä",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "char": "r",
+   "start": 1.24,
+   "end": 1.28
+  },
+  {
+   "char": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "char": "v",
+   "start": 1.36,
+   "end": 1.387
+  },
+  {
+   "char": "a",
+   "start": 1.387,
+   "end": 1.413
+  },
+  {
+   "char": "r",
+   "start": 1.413,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.56
+  },
+  {
+   "char": "d",
+   "start": 1.56,
+   "end": 1.6
+  },
+  {
+   "char": "e",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "char": "n",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "char": " ",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "char": "b",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "char": "ä",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "char": "s",
+   "start": 1.84,
+   "end": 1.947
+  },
+  {
+   "char": "t",
+   "start": 1.947,
+   "end": 2.053
+  },
+  {
+   "char": "a",
+   "start": 2.053,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "f",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "ö",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "d",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "char": "e",
+   "start": 2.48,
+   "end": 2.533
+  },
+  {
+   "char": "l",
+   "start": 2.533,
+   "end": 2.587
+  },
+  {
+   "char": "s",
+   "start": 2.587,
+   "end": 2.64
+  },
+  {
+   "char": "e",
+   "start": 2.64,
+   "end": 2.68
+  },
+  {
+   "char": "d",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "char": "a",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "g",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "e",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "n",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": " ",
+   "start": 3.04,
+   "end": 3.2
+  },
+  {
+   "char": "n",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "char": "å",
+   "start": 3.28,
+   "end": 3.44
+  },
+  {
+   "char": "g",
+   "start": 3.44,
+   "end": 3.54
+  },
+  {
+   "char": "o",
+   "start": 3.54,
+   "end": 3.64
+  },
+  {
+   "char": "n",
+   "start": 3.64,
+   "end": 3.74
+  },
+  {
+   "char": "s",
+   "start": 3.74,
+   "end": 3.84
+  },
+  {
+   "char": "i",
+   "start": 3.84,
+   "end": 3.96
+  },
+  {
+   "char": "n",
+   "start": 3.96,
+   "end": 4.08
+  },
+  {
+   "char": ".",
+   "start": 4.08,
+   "end": 4.4
+  }
+ ],
+ "audio": "tts/a3d830bdb77695a10196.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T19:27:44.958Z"
+}

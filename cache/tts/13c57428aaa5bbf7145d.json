@@ -1,0 +1,247 @@
+{
+ "key": "13c57428aaa5bbf7145d",
+ "text": "En planetkikare. Med den kan man se planeterna.",
+ "voice": "George",
+ "model": "eleven_v4",
+ "durationSec": 4.048979591836734,
+ "timings": [
+  {
+   "char": "E",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "char": "n",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "char": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "p",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "l",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "char": "a",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "n",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "e",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "t",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "k",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "char": "i",
+   "start": 0.84,
+   "end": 0.9
+  },
+  {
+   "char": "k",
+   "start": 0.9,
+   "end": 0.96
+  },
+  {
+   "char": "a",
+   "start": 0.96,
+   "end": 1.067
+  },
+  {
+   "char": "r",
+   "start": 1.067,
+   "end": 1.173
+  },
+  {
+   "char": "e",
+   "start": 1.173,
+   "end": 1.28
+  },
+  {
+   "char": ".",
+   "start": 1.28,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "M",
+   "start": 1.84,
+   "end": 1.867
+  },
+  {
+   "char": "e",
+   "start": 1.867,
+   "end": 1.893
+  },
+  {
+   "char": "d",
+   "start": 1.893,
+   "end": 1.92
+  },
+  {
+   "char": " ",
+   "start": 1.92,
+   "end": 2.04
+  },
+  {
+   "char": "d",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "char": "e",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "char": "n",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "char": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "k",
+   "start": 2.24,
+   "end": 2.267
+  },
+  {
+   "char": "a",
+   "start": 2.267,
+   "end": 2.293
+  },
+  {
+   "char": "n",
+   "start": 2.293,
+   "end": 2.32
+  },
+  {
+   "char": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "char": "m",
+   "start": 2.4,
+   "end": 2.427
+  },
+  {
+   "char": "a",
+   "start": 2.427,
+   "end": 2.453
+  },
+  {
+   "char": "n",
+   "start": 2.453,
+   "end": 2.48
+  },
+  {
+   "char": " ",
+   "start": 2.48,
+   "end": 2.6
+  },
+  {
+   "char": "s",
+   "start": 2.6,
+   "end": 2.66
+  },
+  {
+   "char": "e",
+   "start": 2.66,
+   "end": 2.72
+  },
+  {
+   "char": " ",
+   "start": 2.72,
+   "end": 2.96
+  },
+  {
+   "char": "p",
+   "start": 2.96,
+   "end": 3
+  },
+  {
+   "char": "l",
+   "start": 3,
+   "end": 3.04
+  },
+  {
+   "char": "a",
+   "start": 3.04,
+   "end": 3.08
+  },
+  {
+   "char": "n",
+   "start": 3.08,
+   "end": 3.12
+  },
+  {
+   "char": "e",
+   "start": 3.12,
+   "end": 3.16
+  },
+  {
+   "char": "t",
+   "start": 3.16,
+   "end": 3.2
+  },
+  {
+   "char": "e",
+   "start": 3.2,
+   "end": 3.26
+  },
+  {
+   "char": "r",
+   "start": 3.26,
+   "end": 3.32
+  },
+  {
+   "char": "n",
+   "start": 3.32,
+   "end": 3.38
+  },
+  {
+   "char": "a",
+   "start": 3.38,
+   "end": 3.44
+  },
+  {
+   "char": ".",
+   "start": 3.44,
+   "end": 4
+  }
+ ],
+ "audio": "tts/13c57428aaa5bbf7145d.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:23.534Z"
+}

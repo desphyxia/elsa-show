@@ -1,0 +1,62 @@
+{
+ "key": "a6b62aa97b1d1ddb3da0",
+ "text": "Och ni då?",
+ "voice": "Bella",
+ "model": "eleven_v4",
+ "durationSec": 1.28,
+ "timings": [
+  {
+   "char": "O",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "char": "c",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "char": "h",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": " ",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "char": "n",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "char": "i",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "d",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "å",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "char": "?",
+   "start": 0.96,
+   "end": 1.28
+  }
+ ],
+ "audio": "tts/a6b62aa97b1d1ddb3da0.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:13:37.986Z"
+}

@@ -1,0 +1,307 @@
+{
+ "key": "c8ebf2a66d19a66c90cc",
+ "text": "Nu var det mörkt. Och snölyktorna lyste som små hus av snö.",
+ "voice": "Will",
+ "model": "eleven_v4",
+ "durationSec": 4.911020408163266,
+ "timings": [
+  {
+   "char": "N",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "char": "u",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "char": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "char": "v",
+   "start": 0.32,
+   "end": 0.347
+  },
+  {
+   "char": "a",
+   "start": 0.347,
+   "end": 0.373
+  },
+  {
+   "char": "r",
+   "start": 0.373,
+   "end": 0.4
+  },
+  {
+   "char": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "char": "d",
+   "start": 0.48,
+   "end": 0.507
+  },
+  {
+   "char": "e",
+   "start": 0.507,
+   "end": 0.533
+  },
+  {
+   "char": "t",
+   "start": 0.533,
+   "end": 0.56
+  },
+  {
+   "char": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "char": "m",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "char": "ö",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "char": "r",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "char": "k",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "char": "t",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "char": ".",
+   "start": 1.2,
+   "end": 1.44
+  },
+  {
+   "char": " ",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "char": "O",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "char": "c",
+   "start": 1.72,
+   "end": 1.74
+  },
+  {
+   "char": "h",
+   "start": 1.74,
+   "end": 1.76
+  },
+  {
+   "char": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "char": "s",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "char": "n",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "char": "ö",
+   "start": 2,
+   "end": 2.16
+  },
+  {
+   "char": "l",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "char": "y",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "char": "k",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "char": "t",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "char": "o",
+   "start": 2.4,
+   "end": 2.46
+  },
+  {
+   "char": "r",
+   "start": 2.46,
+   "end": 2.52
+  },
+  {
+   "char": "n",
+   "start": 2.52,
+   "end": 2.58
+  },
+  {
+   "char": "a",
+   "start": 2.58,
+   "end": 2.64
+  },
+  {
+   "char": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "char": "l",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "char": "y",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "char": "s",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "char": "t",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "char": "e",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "char": " ",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "char": "s",
+   "start": 3.2,
+   "end": 3.227
+  },
+  {
+   "char": "o",
+   "start": 3.227,
+   "end": 3.253
+  },
+  {
+   "char": "m",
+   "start": 3.253,
+   "end": 3.28
+  },
+  {
+   "char": " ",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "char": "s",
+   "start": 3.36,
+   "end": 3.4
+  },
+  {
+   "char": "m",
+   "start": 3.4,
+   "end": 3.44
+  },
+  {
+   "char": "å",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "char": " ",
+   "start": 3.6,
+   "end": 3.8
+  },
+  {
+   "char": "h",
+   "start": 3.8,
+   "end": 3.867
+  },
+  {
+   "char": "u",
+   "start": 3.867,
+   "end": 3.933
+  },
+  {
+   "char": "s",
+   "start": 3.933,
+   "end": 4
+  },
+  {
+   "char": " ",
+   "start": 4,
+   "end": 4.08
+  },
+  {
+   "char": "a",
+   "start": 4.08,
+   "end": 4.12
+  },
+  {
+   "char": "v",
+   "start": 4.12,
+   "end": 4.16
+  },
+  {
+   "char": " ",
+   "start": 4.16,
+   "end": 4.24
+  },
+  {
+   "char": "s",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "char": "n",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "char": "ö",
+   "start": 4.4,
+   "end": 4.64
+  },
+  {
+   "char": ".",
+   "start": 4.64,
+   "end": 4.88
+  }
+ ],
+ "audio": "tts/c8ebf2a66d19a66c90cc.mp3",
+ "fake": false,
+ "createdAt": "2026-12-03T20:14:10.926Z"
+}
