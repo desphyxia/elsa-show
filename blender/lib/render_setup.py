@@ -63,6 +63,9 @@ def setup(scene, mode='preview', samples=None, glow=True):
         e.use_shadows = True
         e.shadow_ray_count = 2
         e.shadow_step_count = 6
+        # room for every lamp's shadows (the night cabin's window lights and lantern overflow the
+        # default 512 MB in a long animation, and shadows then come and go: a flicker on the wall)
+        e.shadow_pool_size = '1024'
         e.use_fast_gi = True  # soft bounce light off the snow
         e.fast_gi_method = 'GLOBAL_ILLUMINATION'
     else:
