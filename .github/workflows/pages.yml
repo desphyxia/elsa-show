@@ -1,6 +1,8 @@
 # Publishes the children's site (the world map with every place's scenes) to GitHub Pages.
 # Built by `npm run site` (tools/build-site.ts) into out/site. Turn it on once in the repository:
 # Settings → Pages → Build and deployment → Source: GitHub Actions.
+# The episodes' videos (Sagorummet) are not in git: they are in Cloudflare R2, uploaded by tools/publish-episode.ts,
+# and the site plays them from there. Each episode's entry (with the link), poster and subtitles are in episodes/.
 name: Barnsidan (GitHub Pages)
 
 on:
@@ -15,6 +17,7 @@ on:
       - 'src/rig/**'
       - 'tools/build-site.ts'
       - 'tools/site/**'
+      - 'episodes/**'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/pages.yml'

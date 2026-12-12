@@ -14,7 +14,8 @@
     "voice-review": "tsx tools/voice-review.ts",
     "test": "node --import tsx --test tests/*.test.ts",
     "tableread": "tsx tools/table-read.ts",
-    "site": "tsx tools/build-site.ts"
+    "site": "tsx tools/build-site.ts",
+    "publish-episode": "tsx tools/publish-episode.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
