@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
+import type { Episode } from './site/episodes';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'out', 'site');
@@ -26,6 +27,14 @@ const data = {
   places: W.places.map((p: any) => ({ id: p.id, level: p.level, title: nm(p.name), bg: p.bg ?? null, zoom: p.zoom ?? null, x: p.x, y: p.y })),
 };
 
+// The episodes, shown in Sagorummet (tools/publish-episode.ts). Their videos are not in git: the Pages workflow downloads
+// them from the release "avsnitt" into out/web/ before this runs, and only an episode whose video is there is listed.
+const EPISODES = path.join(ROOT, 'episodes');
+const WEB = path.join(ROOT, 'out', 'web');
+const listed: Episode[] = fs.existsSync(path.join(EPISODES, 'episodes.json')) ? JSON.parse(fs.readFileSync(path.join(EPISODES, 'episodes.json'), 'utf8')) : [];
+const episodes = listed.filter((e) => fs.existsSync(path.join(WEB, `${e.id}.mp4`)));
+for (const e of listed) if (!episodes.includes(e)) console.warn(`  (${e.id} saknar out/web/${e.id}.mp4 och visas inte)`);
+
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const [entry, globalName, out] of [['scenes.ts', 'SCENES', 'scenes.js'], ['games/index.ts', 'GAMES', 'games.js']]) {
@@ -36,7 +45,7 @@ for (const [entry, globalName, out] of [['scenes.ts', 'SCENES', 'scenes.js'], ['
   });
 }
 const page = fs.readFileSync(path.join(ROOT, 'tools/site/index.template.html'), 'utf8')
-  .replace('/*DATA*/', () => `const WORLD = ${JSON.stringify(data)};`)
+  .replace('/*DATA*/', () => `const WORLD = ${JSON.stringify(data)};\nconst EPISODES = ${JSON.stringify(episodes)};`)
   .replace('<!--MAPS-->', () => maps);
 fs.writeFileSync(path.join(OUT, 'index.html'), page);
 fs.copyFileSync(path.join(ROOT, 'tools/site/icon.svg'), path.join(OUT, 'icon.svg'));
@@ -44,6 +53,12 @@ fs.copyFileSync(path.join(ROOT, 'tools/site/icon.svg'), path.join(OUT, 'icon.svg
 const VOICE = path.join(ROOT, 'assets/site-voice');
 fs.mkdirSync(path.join(OUT, 'voice'), { recursive: true });
 for (const f of fs.readdirSync(VOICE)) if (f.endsWith('.mp3')) fs.copyFileSync(path.join(VOICE, f), path.join(OUT, 'voice', f));
+// each episode: the video (a cheap clone where the disk allows), its poster and its subtitles
+fs.mkdirSync(path.join(OUT, 'avsnitt'), { recursive: true });
+for (const e of episodes) {
+  fs.copyFileSync(path.join(WEB, `${e.id}.mp4`), path.join(OUT, 'avsnitt', `${e.id}.mp4`), fs.constants.COPYFILE_FICLONE);
+  for (const ext of ['jpg', 'vtt']) fs.copyFileSync(path.join(EPISODES, `${e.id}.${ext}`), path.join(OUT, 'avsnitt', `${e.id}.${ext}`));
+}
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 const kb = (f: string) => `${(fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0)} KB`;
-console.log(`wrote out/site: index.html ${kb('index.html')}, scenes.js ${kb('scenes.js')}, games.js ${kb('games.js')}`);
+console.log(`wrote out/site: index.html ${kb('index.html')}, scenes.js ${kb('scenes.js')}, games.js ${kb('games.js')}, ${episodes.length} avsnitt`);

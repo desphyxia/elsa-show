@@ -55,7 +55,7 @@ button:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
 .round svg { width: 28px; height: 28px; }
 .round:active { transform: scale(.94); }
 .round[hidden] { display: none; }
-nav.floors { display: flex; gap: 6px; flex: none; overflow-x: auto; scrollbar-width: none; }
+nav.floors { display: flex; gap: 6px; flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
 nav.floors[hidden] { display: none; }
 nav.floors button { border: 3px solid var(--line); background: var(--surface); border-radius: 16px; padding: 8px 14px; font-weight: 600; font-size: 1rem; cursor: pointer; white-space: nowrap; }
 nav.floors button[aria-current="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
@@ -264,6 +264,61 @@ nav.floors button[aria-current="true"] { border-color: var(--accent); background
   .gprogress { padding-bottom: 6px; }
   .gprogress i { width: 14px; height: 14px; }
 }
+/* ---- films: Sagorummet's shelf of episodes, and the player (AirPlay to the TV from the iPhone or iPad) ---- */
+.filmbtn { background: #D9577A; color: #FFFFFF; }
+.filmbtn[hidden] { display: none; }
+.map svg .film-badge { cursor: pointer; }
+.card .cardfilm { position: absolute; top: 6px; left: 6px; width: 34px; height: 34px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
+.scene .watch { background: #FFFFFF; color: #2B2D5C; }
+.film { position: fixed; inset: 0; z-index: 20; background: #1C1E3D; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
+.film[hidden] { display: none; }
+.film .fbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .6; }
+.film .fbar, .film .shelf { position: relative; }
+.fbar { display: flex; align-items: center; gap: 12px; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+.film .round, .player .round { background: #FFFFFF; color: #2B2D5C; border-color: #2B2D5C; }
+.fbar .name, .pbar .name { flex: 1 1 auto; min-width: 0; text-align: center; }
+.fbar .name span, .pbar .name span { display: inline-block; max-width: 100%; background: rgba(255, 255, 255, .94); color: #2B2D5C; border: 3px solid #2B2D5C; border-radius: 999px; padding: 6px 20px; font-weight: 600; font-size: clamp(1.1rem, 1.6vw + .7rem, 1.8rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.fbar .spacer { flex: none; width: 56px; }
+.shelf { overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 20px; align-content: start; padding: 20px max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); touch-action: pan-y; }
+.ep { border: 3px solid #2B2D5C; border-radius: 22px; background: #FFFFFF; color: #2B2D5C; padding: 0; overflow: hidden; cursor: pointer; text-align: left; box-shadow: 0 8px 22px rgba(0, 0, 0, .3); display: grid; }
+.ep:active { transform: scale(.97); }
+.ep .poster { position: relative; aspect-ratio: 16 / 9; background: #2B2D5C; }
+.ep .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bigplay { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #D9577A; border: 4px solid #FFFFFF; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); display: grid; place-items: center; }
+.bigplay svg { width: 34px; height: 34px; margin-left: 5px; }
+.ep .seen { position: absolute; top: 10px; right: 10px; background: #3FA56F; color: #FFFFFF; border: 3px solid #FFFFFF; border-radius: 999px; padding: 2px 12px; font-weight: 600; font-size: .95rem; }
+.ep .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: rgba(255, 255, 255, .55); }
+.ep .prog i { display: block; height: 100%; background: #F2C14E; }
+.ep .info { padding: 10px 16px 14px; }
+.ep .info small { color: #5A5E8C; font-weight: 600; font-size: 1rem; }
+.ep .info b { display: block; font-size: clamp(1.25rem, 1vw + 1rem, 1.6rem); font-weight: 600; line-height: 1.15; }
+.shelf .empty { background: #FFFFFF; color: #2B2D5C; border: 3px solid #2B2D5C; border-radius: 22px; padding: 24px; font-size: 1.3rem; }
+.player { position: fixed; inset: 0; z-index: 25; background: #000000; display: grid; }
+.player[hidden] { display: none; }
+.player video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000000; }
+.player video::cue { font-family: var(--display); font-size: 1.15em; background: rgba(28, 30, 61, .82); color: #FFFFFF; }
+.pbar { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); pointer-events: none; transition: opacity .4s; }
+.pbar > * { pointer-events: auto; }
+.player.idle .pbar { opacity: 0; }
+.player.idle .pbar > * { pointer-events: none; }
+.pbtn { flex: none; display: flex; align-items: center; gap: 8px; border: 3px solid #2B2D5C; background: #FFFFFF; color: #2B2D5C; border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 1.1rem; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+.pbtn svg { width: 26px; height: 26px; }
+.pbtn[hidden] { display: none; }
+.pbtn[aria-pressed="true"] { background: #2B2D5C; color: #FFFFFF; border-color: #FFFFFF; }
+.pbtn:active { transform: scale(.95); }
+.endcard { position: absolute; inset: 0; background: rgba(28, 30, 61, .9); display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; color: #FFFFFF; }
+.endcard[hidden] { display: none; }
+.endcard h2 { margin: 0; font-weight: 600; font-size: clamp(1.4rem, 2vw + 1rem, 2.2rem); }
+.endcard .ep { width: min(420px, 80vw); }
+.endcard .more { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+@media (max-width: 600px) {
+  .filmbtn span { display: none; }
+  .filmbtn { padding: 6px 8px; }
+  .pbtn span { display: none; }
+  .pbtn { padding: 8px 10px; }
+  .fbar .spacer { width: 46px; }
+}
+
 @media (max-width: 600px) {
   .gamesbtn { padding: 6px 12px 6px 8px; font-size: 1rem; }
   .gamesbtn svg { width: 22px; height: 22px; }
@@ -279,6 +334,7 @@ nav.floors button[aria-current="true"] { border-color: var(--accent); background
     <button class="round" id="up" aria-label="Tillbaka" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h1 id="title"></h1>
     <nav class="floors" id="floors" aria-label="Våning" hidden></nav>
+    <button class="gamesbtn filmbtn" id="filmBtn" aria-label="Film" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="#FFFFFF" stroke="#2B2D5C" stroke-width="1.8"/><path d="M10 9v6l5.2-3Z" fill="#D9577A" stroke="#2B2D5C" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Film</span></button>
     <button class="gamesbtn" id="gamesBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7Z" fill="#F2C14E" stroke="#2B2D5C" stroke-width="1.6" stroke-linejoin="round"/></svg>Spel</button>
   </header>
   <div class="gamespanel" id="gamesPanel" hidden></div>
@@ -311,12 +367,34 @@ nav.floors button[aria-current="true"] { border-color: var(--accent); background
   <div class="bottom">
   <div class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2" stroke-linecap="round"/></svg>Vänd telefonen</div>
   <div class="views" id="views" role="group" aria-label="Fler bilder" hidden></div>
+  <button class="go watch" id="watch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="#FFFFFF" stroke="#2B2D5C" stroke-width="1.8"/><path d="M10 9v6l5.2-3Z" fill="#D9577A" stroke="#2B2D5C" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Titta på film</span></button>
   <button class="go play" id="play" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7Z" fill="#F2C14E" stroke="#2B2D5C" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="playText">Spela</span></button>
   <button class="go" id="goIn" hidden><span id="goText">Gå närmare</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </div>
 
 <div class="game" id="game" hidden></div>
+
+<div class="film" id="film" hidden>
+  <img class="fbg" id="filmBg" alt="">
+  <div class="fbar">
+    <button class="round" id="filmClose" aria-label="Tillbaka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="name"><span>Filmer i Sagorummet</span></div>
+    <div class="spacer"></div>
+  </div>
+  <div class="shelf" id="shelf" aria-label="Avsnitt"></div>
+</div>
+
+<div class="player" id="player" hidden>
+  <video id="video" controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata"></video>
+  <div class="pbar">
+    <button class="round" id="playerClose" aria-label="Tillbaka till filmerna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="name"><span id="playerTitle"></span></div>
+    <button class="pbtn" id="subs" aria-pressed="false" aria-label="Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6.5 14.5h5M13.5 14.5h4M6.5 11h3M11.5 11h6" stroke-linecap="round"/></svg><span>Text</span></button>
+    <button class="pbtn" id="tv" aria-pressed="false" aria-label="Visa på tv:n" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 17H4.5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H17"/><path d="M12 14l5 6H7Z" fill="currentColor"/></svg><span>Visa på tv:n</span></button>
+  </div>
+  <div class="endcard" id="endcard" hidden></div>
+</div>
 
 <script src="scenes.js"></script>
 <script src="games.js"></script>
@@ -328,6 +406,10 @@ const placeById = Object.fromEntries(WORLD.places.map((p) => [p.id, p]));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7Z" fill="#F2C14E" stroke="#2B2D5C" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const DOOR = '<svg viewBox="0 0 24 24" fill="none" stroke="#2B2D5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" fill="#FFFFFF"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg>';
+const FILM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="#FFFFFF" stroke="#2B2D5C" stroke-width="1.8"/><path d="M10 9v6l5.2-3Z" fill="#D9577A" stroke="#2B2D5C" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+// The episodes live in Sagorummet: a film badge on the map, a Film button in the title bar, "Titta på film" in its scene.
+const FILM_PLACE = 'sagorummet';
+const hasFilms = EPISODES.length > 0 && !!placeById[FILM_PLACE];
 let level = null;
 
 // ---------------- levels ----------------
@@ -374,7 +456,7 @@ function renderStrip() {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'card'; b.dataset.id = p.id;
     const v = viewsOf(p)[0];
-    b.innerHTML = (v ? `<img class="pic" alt="" data-bg="${v}">` : `<div class="door">${DOOR}</div>`) + `<span>${p.title}</span>` + (GAMES.byPlace(p.id) ? `<i class="cardstar">${STAR}</i>` : '');
+    b.innerHTML = (v ? `<img class="pic" alt="" data-bg="${v}">` : `<div class="door">${DOOR}</div>`) + `<span>${p.title}</span>` + (GAMES.byPlace(p.id) ? `<i class="cardstar">${STAR}</i>` : '') + (hasFilms && p.id === FILM_PLACE ? `<i class="cardfilm">${FILM}</i>` : '');
     b.addEventListener('click', (e) => { ping(p.id); openPlace(p.id, e.detail === 0); });
     strip.append(b);
     const img = b.querySelector('img'); if (img) io.observe(img);
@@ -431,6 +513,7 @@ viewer.addEventListener('click', (e) => {
   if (moved > 8) return;
   const star = e.target.closest('.game-star');
   if (star) { openGame(star.dataset.place, { from: 'map' }); return; }
+  if (e.target.closest('.film-badge')) { openFilm({ from: 'map' }); return; }
   const g = e.target.closest('.place') || downPlace; if (!g) return;
   openPlace(g.dataset.id);
 });
@@ -529,6 +612,7 @@ function openScene(id, opts = {}) {
   $('#goIn').hidden = !cur.zoom;
   const gm = GAMES.byPlace(id);
   $('#play').hidden = !gm;
+  $('#watch').hidden = !(hasFilms && id === FILM_PLACE);
   if (gm) $('#playText').textContent = `Spela ${gm.title}`;
   if (cur.zoom) $('#goText').textContent = `Gå in i ${levelById[cur.zoom].floor ? WORLD.names.castle : levelById[cur.zoom].title}`;
   scene.hidden = false;
@@ -613,15 +697,182 @@ live.addEventListener('pointermove', (e) => {
 const endDrag = () => { drag = null; scene.classList.remove('dragging'); };
 live.addEventListener('pointerup', endDrag); live.addEventListener('pointercancel', endDrag);
 
-// ---------------- the address bar: #level, #level/place or #level/place/spel, so the back button works ----------------
+// ---------------- films: the shelf of episodes in Sagorummet, and the player ----------------
+// The video is a plain <video> with the phone's own controls: on an iPhone or iPad they carry AirPlay, so a film can
+// be sent to an Apple TV (or a TV with AirPlay) and keeps playing there with the phone locked. "Visa på tv:n" opens
+// the same picker; in Chrome on Android it offers a Chromecast instead (the Remote Playback API).
+const film = $('#film'), shelf = $('#shelf'), player = $('#player'), video = $('#video'), endcard = $('#endcard');
+let filmFrom = 'map', playing = null;
+const store = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+const keep = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* private mode */ } };
+const watched = store('elsa-film', {}); // id -> { t: seconds in, done: seen to the end }
+let subsOn = store('elsa-film-text', false);
+const minutes = (s) => `${Math.max(1, Math.round(s / 60))} min`;
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12Z" fill="#FFFFFF"/></svg>';
+function epCard(ep, label) {
+  const w = watched[ep.id] || {};
+  const part = !w.done && w.t > 15 ? Math.min(100, (100 * w.t) / ep.seconds) : 0;
+  return `<button type="button" class="ep" data-ep="${ep.id}" aria-label="${label || `Avsnitt ${ep.n}`}: ${ep.title}">`
+    + `<span class="poster"><img alt="" loading="lazy" src="avsnitt/${ep.id}.jpg"><span class="bigplay">${PLAY}</span>`
+    + (w.done ? '<span class="seen">Sedd</span>' : '') + (part ? `<span class="prog"><i style="width:${part.toFixed(1)}%"></i></span>` : '') + '</span>'
+    + `<span class="info"><small>${label || `Avsnitt ${ep.n}`} · ${minutes(ep.seconds)}</small><b>${ep.title}</b></span></button>`;
+}
+function renderShelf() {
+  shelf.innerHTML = EPISODES.length ? EPISODES.map((ep) => epCard(ep)).join('') : '<p class="empty">Här kommer filmerna snart.</p>';
+}
+shelf.addEventListener('click', (e) => { const b = e.target.closest('.ep'); if (b) openEpisode(b.dataset.ep); });
+
+function openFilm(opts = {}) {
+  if (!hasFilms) return;
+  const p = placeById[FILM_PLACE];
+  if (level !== p.level) go(p.level, { noHistory: true });
+  closeScene({ noHistory: true }); closeGame({ noHistory: true }); closePlayer({ noHistory: true });
+  filmFrom = opts.from || filmFrom;
+  const bg = viewsOf(p)[0];
+  $('#filmBg').src = stillOf(nightOf(bg) || bg);
+  renderShelf();
+  film.hidden = false;
+  if (!opts.noHistory) setHash(`${p.level}/${FILM_PLACE}/film`);
+}
+function closeFilm(opts = {}) {
+  if (film.hidden) return;
+  closePlayer({ noHistory: true });
+  film.hidden = true;
+  if (opts.noHistory) return;
+  if (filmFrom === 'scene') openScene(FILM_PLACE); else setHash(level);
+}
+$('#filmClose').onclick = () => closeFilm();
+$('#filmBtn').onclick = () => openFilm({ from: 'map' });
+$('#watch').onclick = () => openFilm({ from: 'scene' });
+
+function setSubs(on) {
+  subsOn = on; keep('elsa-film-text', on);
+  $('#subs').setAttribute('aria-pressed', String(on));
+  for (const t of video.textTracks) t.mode = on ? 'showing' : 'hidden';
+}
+$('#subs').onclick = () => setSubs(!subsOn);
+
+function saveProgress() {
+  if (!playing || !video.currentTime) return;
+  const w = watched[playing.id] || {};
+  watched[playing.id] = { ...w, t: Math.round(video.currentTime) };
+  keep('elsa-film', watched);
+}
+function openEpisode(id, opts = {}) {
+  const ep = EPISODES.find((e) => e.id === id); if (!ep) return;
+  if (film.hidden) openFilm({ noHistory: true, from: opts.from });
+  if (playing) saveProgress();
+  playing = ep;
+  endcard.hidden = true;
+  video.querySelectorAll('track').forEach((t) => t.remove());
+  video.poster = `avsnitt/${id}.jpg`;
+  video.src = `avsnitt/${id}.mp4`;
+  const track = document.createElement('track');
+  Object.assign(track, { kind: 'subtitles', srclang: 'sv', label: 'Svenska', src: `avsnitt/${id}.vtt`, default: subsOn });
+  video.append(track);
+  setSubs(subsOn);
+  track.addEventListener('load', () => setSubs(subsOn));
+  $('#playerTitle').textContent = `${ep.n}. ${ep.title}`;
+  // carry on where she stopped, unless that was right at the start or the end
+  const w = watched[id];
+  const from = w && w.t > 15 && w.t < ep.seconds - 30 ? w.t : 0;
+  video.addEventListener('loadedmetadata', () => { if (from) video.currentTime = from; }, { once: true });
+  player.hidden = false;
+  watchTv();
+  wake();
+  if (!opts.noHistory) setHash(`${level}/${FILM_PLACE}/film/${id}`, opts.replace);
+  video.play().catch(() => { /* needs a tap first (opened from the address bar): the play button is there */ });
+}
+function closePlayer(opts = {}) {
+  if (player.hidden) return;
+  saveProgress();
+  video.pause(); video.removeAttribute('src'); video.load();
+  player.hidden = true; playing = null;
+  renderShelf();
+  if (!opts.noHistory) setHash(`${level}/${FILM_PLACE}/film`);
+}
+$('#playerClose').onclick = () => closePlayer();
+let lastSave = 0;
+video.addEventListener('timeupdate', () => { if (performance.now() - lastSave > 4000) { lastSave = performance.now(); saveProgress(); } });
+video.addEventListener('pause', saveProgress);
+video.addEventListener('ended', () => {
+  if (!playing) return;
+  watched[playing.id] = { t: 0, done: true }; keep('elsa-film', watched);
+  const next = EPISODES[EPISODES.findIndex((e) => e.id === playing.id) + 1];
+  endcard.innerHTML = (next ? `<h2>Vill du se nästa?</h2>${epCard(next, `Avsnitt ${next.n}`)}` : '<h2>Slut för den här gången!</h2>')
+    + `<div class="more"><button type="button" class="pbtn" data-do="again">Se igen</button><button type="button" class="pbtn" data-do="shelf">Alla filmer</button></div>`;
+  endcard.hidden = false;
+});
+endcard.addEventListener('click', (e) => {
+  const b = e.target.closest('.ep, [data-do]'); if (!b) return;
+  if (b.dataset.ep) { openEpisode(b.dataset.ep, { replace: true }); return; }
+  if (b.dataset.do === 'again') { endcard.hidden = true; video.currentTime = 0; video.play().catch(() => {}); }
+  if (b.dataset.do === 'shelf') closePlayer();
+});
+
+// The TV button: AirPlay on the iPhone and iPad, the Remote Playback API elsewhere. Shown only when a TV is near.
+const tvBtn = $('#tv');
+let tvWatched = false;
+function watchTv() {
+  if (tvWatched) return; tvWatched = true;
+  if (window.WebKitPlaybackTargetAvailabilityEvent) {
+    video.addEventListener('webkitplaybacktargetavailabilitychanged', (e) => { tvBtn.hidden = e.availability !== 'available'; });
+    video.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', () => tvBtn.setAttribute('aria-pressed', String(!!video.webkitCurrentPlaybackTargetIsWireless)));
+    tvBtn.onclick = () => video.webkitShowPlaybackTargetPicker();
+  } else if (video.remote && video.remote.watchAvailability) {
+    video.remote.watchAvailability((a) => { tvBtn.hidden = !a; }).catch(() => { tvBtn.hidden = true; });
+    for (const ev of ['connect', 'disconnect']) video.remote.addEventListener(ev, () => tvBtn.setAttribute('aria-pressed', String(video.remote.state === 'connected')));
+    tvBtn.onclick = () => video.remote.prompt().catch(() => {});
+  }
+}
+
+// While the film plays, the buttons at the top fade away; a touch brings them back.
+let idleT = 0;
+function wake() {
+  player.classList.remove('idle'); clearTimeout(idleT);
+  if (!video.paused) idleT = setTimeout(() => player.classList.add('idle'), 3000);
+}
+for (const ev of ['pointerdown', 'pointermove']) player.addEventListener(ev, wake);
+for (const ev of ['play', 'pause']) video.addEventListener(ev, wake);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (!player.hidden) closePlayer(); else if (!film.hidden) closeFilm();
+});
+
+if (hasFilms) {
+  $('#filmBtn').hidden = false;
+  // the badge on the map, where a game's star would be
+  const p = placeById[FILM_PLACE];
+  const svg = document.querySelector(`.map[data-level="${p.level}"] svg`);
+  const r = svg && svg.querySelector(`.place[data-id="${FILM_PLACE}"] rect`);
+  const at = p.x != null ? [p.x + 20, p.y - 22] : r ? [+r.getAttribute('x') + +r.getAttribute('width') - 18, +r.getAttribute('y') + 20] : null;
+  if (svg && at) {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'film-badge');
+    g.setAttribute('transform', `translate(${at[0]} ${at[1]})`);
+    g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', 'Titta på film');
+    g.innerHTML = `<circle r="17" fill="#D9577A" stroke="#2B2D5C" stroke-width="2.5"/><path transform="translate(-12 -12)" d="M2.5 8.5a3.5 3.5 0 0 1 3.5-3.5h12a3.5 3.5 0 0 1 3.5 3.5v7a3.5 3.5 0 0 1-3.5 3.5H6a3.5 3.5 0 0 1-3.5-3.5Z" fill="#FFFFFF" stroke="#2B2D5C" stroke-width="1.6"/><path transform="translate(-12 -12)" d="M10 9v6l5.2-3Z" fill="#D9577A"/>`;
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFilm({ from: 'map' }); } });
+    svg.querySelector('g[clip-path]')?.append(g) ?? svg.append(g);
+  }
+}
+
+// ---------------- the address bar: #level, #level/place, #level/place/spel or #level/sagorummet/film[/ep04], so the back button works ----------------
 function setHash(h, replace) {
   if (location.hash.slice(1) === h) return;
   // Some embedded viewers refuse history changes; the site works without them, only the back button does less.
   try { history[replace ? 'replaceState' : 'pushState'](null, '', '#' + h); } catch { /* ignore */ }
 }
 function route() {
-  const [lv, id, g] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const [lv, id, g, ep] = decodeURIComponent(location.hash.slice(1)).split('/');
   go(levelById[lv] ? lv : 'kingdom', { noHistory: true });
+  if (g === 'film' && id === FILM_PLACE && hasFilms) {
+    closeGame({ noHistory: true }); closeScene({ noHistory: true });
+    if (film.hidden) openFilm({ noHistory: true });
+    if (ep && EPISODES.some((e) => e.id === ep)) { if (!playing || playing.id !== ep) openEpisode(ep, { noHistory: true }); } else closePlayer({ noHistory: true });
+    return;
+  }
+  closeFilm({ noHistory: true });
   if (g === 'spel' && GAMES.byPlace(id)) { if (gamePlace !== id) openGame(id, { noHistory: true }); return; }
   closeGame({ noHistory: true });
   if (id && placeById[id] && viewsOf(placeById[id]).length) openScene(id, { noHistory: true }); else closeScene({ noHistory: true });

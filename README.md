@@ -129,6 +129,13 @@ Places, camera and props:
   - **Stjärntornet**: the planets by name, in order and in riddles; joining the stars into Karlavagnen, Lilla björnen, Kassiopeja, Orion, Svanen and Tvillingarna; the hard shapes by their proper names (pentagon, hexagon, heptagon, oktagon, romb, parallellogram, parallelltrapets, halvcirkel, ellips), their corners, and the solids.
   - **Klädkammaren**: the weather, dressing Anna for it, reading plus and minus degrees on a thermometer, and clothes for the temperature.
 
+  **The episodes** play in **Sagorummet** (a film badge on the map, a Film button in the title bar, Titta på film in its scene): a shelf of the finished episodes with their posters, and a player that remembers where she stopped, can show the lines as text (subtitles made from the timeline) and offers the next episode at the end. The player is the phone's own, so on an iPhone or iPad its AirPlay button (and Visa på tv:n) sends the film to an Apple TV or a TV with AirPlay; in Chrome on Android the same button offers a Chromecast. To put an episode there, after rendering it:
+  ```bash
+  npm run publish-episode -- ep04 --upload   # out/ep04.mp4 -> a web copy (H.264 + AAC, faststart) uploaded to the release "avsnitt",
+                                             # plus episodes/ep04.jpg (poster), episodes/ep04.vtt (text) and episodes/episodes.json
+  ```
+  then commit and push `episodes/`. The videos are too big for git, so they live on the GitHub release `avsnitt`; the Pages workflow downloads them into the site (`avsnitt/`) and lists only the episodes whose video it found. GitHub Pages takes about 1 GB in all, so roughly 15 episodes of 50–70 MB.
+
   The games after Klockan share one frame (`shell.ts`: the bar, the one who asks, the levels and the rules above); each game gives its levels and makes its rounds. Progress is kept in the browser only. Everything the games say is recorded with the narrator's voice (`npx tsx tools/site-voice.ts --yes` records new sentences into `assets/site-voice`; a test checks none is missing), and checked on the voice review page (see *Voice review for the games*).
 
 Sound, made in code (free; `src/audio`):
