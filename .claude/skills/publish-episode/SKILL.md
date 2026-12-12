@@ -55,8 +55,9 @@ git push -u origin <this session's branch>
 
 The site rebuilds when `episodes/` changes on the default branch (`.github/workflows/pages.yml`). The user merges each
 finished step by a pull request into the default branch; offer that in one line ("Öppna PR och merga?"), and do it only
-when they say yes. After the merge, the episode is at https://desphyxia.github.io/elsa-show/#floor-over/sagorummet/film
-once the Pages run has finished (`gh api "repos/desphyxia/elsa-show/actions/runs?per_page=1" --jq '.workflow_runs[0] | .status, .conclusion'`).
+when they say yes. After the merge, the episode is on the site once its build has finished: on Cloudflare (Workers
+Builds, `wrangler.jsonc`; each pushed branch also gets a preview address) and, while it still runs, on GitHub Pages at
+https://desphyxia.github.io/elsa-show/#floor-over/sagorummet/film (Pages run: `gh api "repos/desphyxia/elsa-show/actions/runs?per_page=1" --jq '.workflow_runs[0] | .status, .conclusion'`).
 
 If two sessions published the same episode, `episodes/<id>.json` conflicts on merge: keep the newer entry (the later
 `published`, whose `key` is the one now in R2).
