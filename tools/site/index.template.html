@@ -758,6 +758,14 @@ function saveProgress() {
   watched[playing.id] = { ...w, t: Math.round(video.currentTime) };
   keep('elsa-film', watched);
 }
+// Where the video is played from: on Cloudflare the site's own /media/ (worker/index.ts reads it from R2); on GitHub
+// Pages and locally the bucket's public link; a local build's own copy if it was never uploaded. If the first choice
+// fails, the player tries the public link once.
+const viaWorker = !/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
+const videoSrc = (ep) => (ep.key && viaWorker ? `media/${ep.key}` : ep.video || `episodes/${ep.id}.mp4`);
+video.addEventListener('error', () => {
+  if (playing && playing.video && video.src !== playing.video && !video.src.endsWith(`episodes/${playing.id}.mp4`)) video.src = playing.video;
+});
 function openEpisode(id, opts = {}) {
   const ep = EPISODES.find((e) => e.id === id); if (!ep) return;
   if (film.hidden) openFilm({ noHistory: true, from: opts.from });
@@ -766,7 +774,7 @@ function openEpisode(id, opts = {}) {
   endcard.hidden = true;
   video.querySelectorAll('track').forEach((t) => t.remove());
   video.poster = `episodes/${id}.jpg`;
-  video.src = ep.video || `episodes/${id}.mp4`;
+  video.src = videoSrc(ep);
   $('#subs').hidden = !ep.subtitles;
   if (ep.subtitles) {
     const track = document.createElement('track');

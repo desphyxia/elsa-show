@@ -1,0 +1,15 @@
+// The children's site on Cloudflare Workers, built from GitHub by Workers Builds (build command: npm run site).
+// The built site (out/site) is served as static files; the episodes' videos come from the R2 bucket through
+// worker/index.ts under /media/. The Worker's name must match the project's name in the Cloudflare dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "elsa-show",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out/site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/media/*"]
+  },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "elsa-show" }]
+}
